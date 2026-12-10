@@ -2,8 +2,9 @@
 
     freecadcmd modele/generer.py
 
-Écrit dans docs-site/static/porte/ (publié avec la documentation) une vue 3D
-glTF binaire (.glb) par préréglage. Ces fichiers sont commités ; la CI relance
+Écrit dans docs-site/static/porte/ (publié avec la documentation), par
+préréglage, une vue 3D glTF binaire (.glb) et la liste des pièces chiffrée
+(.csv, au prix de modele/prix.csv). Ces fichiers sont commités ; la CI relance
 ce script et échoue s’ils ne correspondent plus au modèle.
 
 freecadcmd importe ce fichier comme un module (pas en __main__) et rend 0 même

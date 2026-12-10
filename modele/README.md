@@ -10,8 +10,15 @@ Le modèle paramétrique de la porte, en Python, piloté par FreeCAD (sur le mod
 | `porte/boitier.py` | Le boîtier (boîte Gewiss 44 choisie une taille au-dessus du besoin), la motorisation (platine, JGY-370, arbre, joint à lèvre, pignon), le débrayage, la carte, les capteurs reed et l’aimant ; l’engrenage module 1. |
 | `porte/piece.py` | Une pièce : forme FreeCAD et débit ; `Collecte` les range par groupe et les nomme. |
 | `porte/export.py` | La vue 3D glTF binaire, un matériau par matériau réel, déterministe. |
-| `porte/livrables.py` | Écrit un `.glb` par préréglage dans un dossier. |
+| `prix.csv` | La table de prix, **tenue à la main** : référence, article, mesure du besoin (u, m, m²), conditionnement, unité d’achat, prix TTC, date du relevé, type de fournisseur. |
+| `porte/prix.py` | Copié d’alektor : lit et valide `prix.csv` (colonnes, mesure, prix, conditionnement, date, référence en double refusée). |
+| `porte/chiffrage.py` | La liste des pièces chiffrée : relie chaque pièce du modèle à ses références (`REGLES`) ; une pièce sans prix est signalée, jamais comptée à zéro ; le total est daté du relevé le plus ancien. |
+| `porte/livrables.py` | Écrit, par préréglage, un `.glb` et la liste chiffrée `pieces-<préréglage>.csv` dans un dossier. |
 | `comparer_livrables.py` | Copié d’alektor : compare les livrables commités à une régénération (les `.glb` par ce qu’ils disent du modèle, à 2 mm près). |
+
+## Changer un prix
+
+Corrige la ligne de `prix.csv` et sa date de relevé, puis régénère. Une nouvelle pièce du modèle demande une règle dans `porte/chiffrage.py` (les tests refusent une pièce qu’aucune règle ne relie à une référence).
 
 ## Régénérer
 

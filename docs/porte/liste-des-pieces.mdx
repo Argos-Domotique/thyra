@@ -1,0 +1,45 @@
+---
+sidebar_position: 3
+title: Liste des pièces chiffrée
+---
+
+import TableauPieces from '@site/src/components/TableauPieces';
+
+# Liste des pièces chiffrée
+
+Ce que coûte une porte, préréglage par préréglage : chaque pièce du modèle (`modele/`), reliée à sa référence d’achat et à son prix TTC.
+
+## 350 × 450
+
+<TableauPieces src="/porte/pieces-350x450.csv" />
+
+[Télécharger la liste chiffrée du 350 × 450 (CSV)](pathname:///porte/pieces-350x450.csv)
+
+## 400 × 500
+
+<TableauPieces src="/porte/pieces-400x500.csv" />
+
+[Télécharger la liste chiffrée du 400 × 500 (CSV)](pathname:///porte/pieces-400x500.csv)
+
+## D’où viennent les prix
+
+- **La table de prix** est `modele/prix.csv`, tenue à la main et versionnée : une ligne par article, avec sa référence, ce qu’on achète, la mesure du besoin (à la pièce, au mètre ou à la surface), le conditionnement, l’unité d’achat, le prix TTC, la date du relevé et le type de fournisseur. Aucun prix n’est récupéré automatiquement.
+- **Le chiffrage** (`modele/porte/chiffrage.py`) relie chaque pièce du modèle à ses références. Les profilés se comptent au mètre, les tôles à la surface, le reste à la pièce. On achète 10 % de plus au mètre et à la surface pour les chutes ; une barre ou un jeu s’achète entier.
+- **Une pièce sans prix** (aucune référence, ou une référence absente de la table) reste dans la liste, surlignée, avec « sans prix » au lieu d’un montant. Elle n’est jamais comptée à zéro : le total se dit alors « partiel ».
+- **Le total est daté** du relevé le plus ancien parmi les prix qu’il utilise.
+
+## Ce que la liste ne compte pas encore
+
+- **Les premiers prix sont des estimations**, à remplacer par des relevés chez les fournisseurs.
+- La visserie, les câbles et les connecteurs ne sont pas dans le modèle.
+- Les supercondensateurs de la réserve et leur chargeur ne sont pas encore placés dans le modèle : ils seront chiffrés avec le schéma électronique.
+
+## Changer un prix
+
+Corrige la ligne de `modele/prix.csv` et sa date, puis régénère :
+
+```bash
+freecadcmd modele/generer.py
+```
+
+Le script réécrit les CSV sous `docs-site/static/porte/`. La CI les régénère à chaque PR et les compare octet pour octet à ceux commités.

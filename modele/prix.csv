@@ -1,0 +1,28 @@
+reference;article;mesure;conditionnement;unite_achat;prix_unitaire_eur;date_releve;type_fournisseur
+ALU-TR-40x80x2;Tube rectangulaire aluminium 6060 40×80×2;m;1;m;14,00;2026-12-11;vente en ligne de profilés
+ALU-U-40x40x3;Profilé U aluminium 6060 40×40×3;m;1;m;9,00;2026-12-11;vente en ligne de profilés
+ALU-CORNIERE-30x30x3;Cornière aluminium 6060 30×30×3;m;1;m;5,00;2026-12-11;vente en ligne de profilés
+PEHD-PLAT-15;Plat PEHD 15×15;m;1;m;4,00;2026-12-11;vente en ligne de plastiques
+ALU-TOLE-4;Tôle aluminium 5754 4 mm, découpe sur mesure;m²;1;m²;130,00;2026-12-11;métallerie
+ALU-TOLE-3;Tôle aluminium 5754 3 mm, découpe sur mesure;m²;1;m²;100,00;2026-12-11;métallerie
+ALU-TOLE-1,5;Tôle aluminium 5754 1,5 mm, découpe et pliage sur mesure;m²;1;m²;60,00;2026-12-11;métallerie
+CREMAILLERE-M1-POM;Crémaillère module 1 POM 10×10, barre de 1 m;m;1;barre de 1 m;15,00;2026-12-11;transmission mécanique
+EPDM-BOUDIN-12;Boudin EPDM cellulaire Ø 12;m;1;m;3,00;2026-12-11;quincaillerie
+GEWISS-GW44207;Boîte étanche Gewiss GW 44 207, 190×140×70, IP56;u;1;pièce;25,00;2026-12-11;distributeur électrique
+JOINT-LEVRE-8x22x7;Joint à lèvre NBR 8×22×7;u;1;pièce;2,00;2026-12-11;transmission mécanique
+RESSORT-LEVIER;Ressort de traction et axe du levier de débrayage;u;1;jeu;3,00;2026-12-11;quincaillerie
+BOUTON-ETANCHE-16;Bouton poussoir étanche Ø 16, IP67;u;1;pièce;4,00;2026-12-11;électronique en ligne
+LED-RGB-8;LED tricolore et support étanche Ø 8;u;1;pièce;3,00;2026-12-11;électronique en ligne
+JGY-370-10;Motoréducteur JGY-370 12 V à vis sans fin, 10 tr/min, codeur à effet Hall;u;1;pièce;18,00;2026-12-11;électronique en ligne
+INOX-ROND-8;Rond inox Ø 8, barre de 1 m;m;1;barre de 1 m;8,00;2026-12-11;métallerie
+PIGNON-M1-Z20;Pignon acier module 1, 20 dents, alésage 8;u;1;pièce;8,00;2026-12-11;transmission mécanique
+CARTE-PASTILLES-9x5;Carte à pastilles 9 × 5 cm;u;1;pièce;2,00;2026-12-11;électronique en ligne
+ESP32-S3-DEVKITC-1;Carte ESP32-S3 DevKitC-1 (Espressif);u;1;pièce;15,00;2026-12-11;électronique en ligne
+DRV8871;Module pilote de moteur DRV8871;u;1;pièce;8,00;2026-12-11;électronique en ligne
+INA219;Module de mesure du courant INA219;u;1;pièce;5,00;2026-12-11;électronique en ligne
+RS485-3V3;Module émetteur-récepteur RS-485 3,3 V;u;1;pièce;4,00;2026-12-11;électronique en ligne
+DS3231;Module horloge DS3231 et pile;u;1;pièce;6,00;2026-12-11;électronique en ligne
+ABAISSEUR-12-5;Module abaisseur 12 → 5 V;u;1;pièce;4,00;2026-12-11;électronique en ligne
+MICRO-RUPTEUR;Micro-rupteur à levier;u;1;pièce;2,00;2026-12-11;électronique en ligne
+REED-ETANCHE;Capteur reed étanche, contact sec;u;1;pièce;5,00;2026-12-11;électronique en ligne
+AIMANT-NEODYME;Aimant néodyme sous capuchon;u;1;pièce;2,00;2026-12-11;quincaillerie

@@ -14,3 +14,5 @@
 - **Perte de contact** — aucune trame valide adressée à la porte depuis un délai réglable.
 - **Contrat** — `api/contrat.yaml`, la description indépendante du transport de ce que la porte expose ; ses formes Modbus et HTTP en sont générées.
 - **Fiche d’intégration** — le fichier JSON d’un préréglage qui donne à un intégrateur l’encombrement, les fixations, le câble, la masse, la consommation et le prix.
+- **Table de prix** — `modele/prix.csv`, tenue à la main : une ligne par article, avec son prix TTC et la date de son relevé.
+- **Liste des pièces chiffrée** — le CSV d’un préréglage qui relie chaque pièce du modèle à ses références et à leur prix ; une pièce sans prix y est signalée, le total est daté du relevé le plus ancien.

@@ -1,0 +1,29 @@
+groupe;designation;section;materiau;longueur_mm;quantite;mesure;besoin;reference;article;quantite_achat;unite_achat;prix_unitaire_eur;montant_eur;date_releve;type_fournisseur
+Cadre;Montant;Tube 40×80×2, 3 trous Ø 7;Aluminium 6060, profilé;570;2;m;1,140;ALU-TR-40x80x2;Tube rectangulaire aluminium 6060 40×80×2;1,26;m;14,00;17,64;2026-12-11;vente en ligne de profilés
+Guidage;U du haut;U 40×40×3;Aluminium 6060, profilé;936;1;m;0,936;ALU-U-40x40x3;Profilé U aluminium 6060 40×40×3;1,03;m;9,00;9,27;2026-12-11;vente en ligne de profilés
+Guidage;Patin PEHD;Plat 15×15;PEHD;936;2;m;1,872;PEHD-PLAT-15;Plat PEHD 15×15;2,06;m;4,00;8,24;2026-12-11;vente en ligne de plastiques
+Guidage;Cornière de la fente basse;Cornière 30×30×3;Aluminium 6060, profilé;936;2;m;1,872;ALU-CORNIERE-30x30x3;Cornière aluminium 6060 30×30×3;2,06;m;5,00;10,30;2026-12-11;vente en ligne de profilés
+Vantail;Vantail;Tôle aluminium 3 mm, angles R 6;Aluminium 5754, tôle;472;1;m²;0,258;ALU-TOLE-3;Tôle aluminium 5754 3 mm, découpe sur mesure;0,29;m²;100,00;29,00;2026-12-11;métallerie
+Vantail;Crémaillère;Crémaillère module 1, 10×10, 150 dents;Polyacétal (POM);472;1;m;0,472;CREMAILLERE-M1-POM;Crémaillère module 1 POM 10×10, barre de 1 m;1;barre de 1 m;15,00;15,00;2026-12-11;transmission mécanique
+Vantail;Boudin EPDM;Boudin Ø 12;EPDM;500;1;m;0,500;EPDM-BOUDIN-12;Boudin EPDM cellulaire Ø 12;0,55;m;3,00;1,65;2026-12-11;quincaillerie
+Capot;Capot;Tôle aluminium 1,5 mm pliée;Aluminium 5754, tôle;499;1;m²;0,335;ALU-TOLE-1,5;Tôle aluminium 5754 1,5 mm, découpe et pliage sur mesure;0,37;m²;60,00;22,20;2026-12-11;métallerie
+Boîtier;Boîte étanche;Gewiss GW 44 207, 190×140×70;Technopolymère gris (boîte Gewiss);190;1;u;1;GEWISS-GW44207;Boîte étanche Gewiss GW 44 207, 190×140×70, IP56;1;pièce;25,00;25,00;2026-12-11;distributeur électrique
+Boîtier;Joint à lèvre;Joint à lèvre 8×22×7;NBR;7;1;u;1;JOINT-LEVRE-8x22x7;Joint à lèvre NBR 8×22×7;1;pièce;2,00;2,00;2026-12-11;transmission mécanique
+Boîtier;Levier de débrayage;Levier à ressort, débattement 4 mm;Aluminium 5754, tôle;45;1;u;1;RESSORT-LEVIER;Ressort de traction et axe du levier de débrayage;1;jeu;3,00;3,00;2026-12-11;quincaillerie
+Boîtier;Bouton local;Bouton étanche Ø 16;ABS;10;1;u;1;BOUTON-ETANCHE-16;Bouton poussoir étanche Ø 16, IP67;1;pièce;4,00;4,00;2026-12-11;électronique en ligne
+Boîtier;LED tricolore;LED tricolore Ø 8, rouge-vert-bleu;Polycarbonate translucide;6;1;u;1;LED-RGB-8;LED tricolore et support étanche Ø 8;1;pièce;3,00;3,00;2026-12-11;électronique en ligne
+Motorisation;Platine moteur;Platine adaptatrice, tôle 3 mm;Aluminium 5754, tôle;180;1;m²;0,024;ALU-TOLE-3;Tôle aluminium 5754 3 mm, découpe sur mesure;0,03;m²;100,00;3,00;2026-12-11;métallerie
+Motorisation;Moteur;Motoréducteur JGY-370 12 V à vis sans fin, 10 tr/min, codeur à effet Hall;Acier;87;1;u;1;JGY-370-10;Motoréducteur JGY-370 12 V à vis sans fin, 10 tr/min, codeur à effet Hall;1;pièce;18,00;18,00;2026-12-11;électronique en ligne
+Motorisation;Arbre;Rond Ø 8, accouplé à la sortie du réducteur;Acier inoxydable;60;1;m;0,060;INOX-ROND-8;Rond inox Ø 8, barre de 1 m;1;barre de 1 m;8,00;8,00;2026-12-11;métallerie
+Motorisation;Pignon;Pignon module 1, 20 dents;Acier;8;1;u;1;PIGNON-M1-Z20;Pignon acier module 1, 20 dents, alésage 8;1;pièce;8,00;8,00;2026-12-11;transmission mécanique
+Électronique;Carte à pastilles;Carte 9 × 5 cm et ses modules (ESP32-S3, DRV8871, INA219, RS-485, DS3231, abaisseur);Époxy (carte à pastilles);90;1;u;1;CARTE-PASTILLES-9x5;Carte à pastilles 9 × 5 cm;1;pièce;2,00;2,00;2026-12-11;électronique en ligne
+Électronique;Carte à pastilles;Carte 9 × 5 cm et ses modules (ESP32-S3, DRV8871, INA219, RS-485, DS3231, abaisseur);Époxy (carte à pastilles);90;1;u;1;ESP32-S3-DEVKITC-1;Carte ESP32-S3 DevKitC-1 (Espressif);1;pièce;15,00;15,00;2026-12-11;électronique en ligne
+Électronique;Carte à pastilles;Carte 9 × 5 cm et ses modules (ESP32-S3, DRV8871, INA219, RS-485, DS3231, abaisseur);Époxy (carte à pastilles);90;1;u;1;DRV8871;Module pilote de moteur DRV8871;1;pièce;8,00;8,00;2026-12-11;électronique en ligne
+Électronique;Carte à pastilles;Carte 9 × 5 cm et ses modules (ESP32-S3, DRV8871, INA219, RS-485, DS3231, abaisseur);Époxy (carte à pastilles);90;1;u;1;INA219;Module de mesure du courant INA219;1;pièce;5,00;5,00;2026-12-11;électronique en ligne
+Électronique;Carte à pastilles;Carte 9 × 5 cm et ses modules (ESP32-S3, DRV8871, INA219, RS-485, DS3231, abaisseur);Époxy (carte à pastilles);90;1;u;1;RS485-3V3;Module émetteur-récepteur RS-485 3,3 V;1;pièce;4,00;4,00;2026-12-11;électronique en ligne
+Électronique;Carte à pastilles;Carte 9 × 5 cm et ses modules (ESP32-S3, DRV8871, INA219, RS-485, DS3231, abaisseur);Époxy (carte à pastilles);90;1;u;1;DS3231;Module horloge DS3231 et pile;1;pièce;6,00;6,00;2026-12-11;électronique en ligne
+Électronique;Carte à pastilles;Carte 9 × 5 cm et ses modules (ESP32-S3, DRV8871, INA219, RS-485, DS3231, abaisseur);Époxy (carte à pastilles);90;1;u;1;ABAISSEUR-12-5;Module abaisseur 12 → 5 V;1;pièce;4,00;4,00;2026-12-11;électronique en ligne
+Électronique;Contact débrayée;Micro-rupteur « débrayée »;ABS;20;1;u;1;MICRO-RUPTEUR;Micro-rupteur à levier;1;pièce;2,00;2,00;2026-12-11;électronique en ligne
+Capteurs;Capteur reed;Capteur reed étanche, contact sec;ABS;28;2;u;2;REED-ETANCHE;Capteur reed étanche, contact sec;2;pièces;5,00;10,00;2026-12-11;électronique en ligne
+Capteurs;Aimant;Aimant néodyme sous capuchon;Aimant néodyme;20;1;u;1;AIMANT-NEODYME;Aimant néodyme sous capuchon;1;pièce;2,00;2,00;2026-12-11;quincaillerie
+Total;Total;;;;;;;;;;;;245,30;2026-12-11;

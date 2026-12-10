@@ -1,0 +1,19 @@
+from pathlib import Path
+
+from parametres import PREREGLAGES
+from porte.livrables import nom_csv
+
+DEPOT = Path(__file__).resolve().parents[2]
+PAGE = DEPOT / "docs" / "porte" / "liste-des-pieces.mdx"
+
+
+def test_la_page_montre_la_liste_chiffree_de_chaque_prereglage():
+    texte = PAGE.read_text("utf-8")
+    assert "title: Liste des pièces chiffrée" in texte
+    for nom in PREREGLAGES:
+        csv = nom_csv(nom)
+        assert f"## {nom}" in texte
+        assert f'<TableauPieces src="/porte/{csv}" />' in texte
+        assert f"(pathname:///porte/{csv})" in texte
+        assert (DEPOT / "docs-site" / "static" / "porte" / csv).is_file()
+    assert "modele/prix.csv" in texte

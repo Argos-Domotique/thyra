@@ -72,12 +72,17 @@ Spec : [`specs/conception-porte.md`](specs/conception-porte.md). ADR : [0001](ad
   - Débrayage : le levier à ressort soulève l’ensemble moteur-pignon de 4 mm (plus qu’une dent). La cinématique exacte (pivot de la platine ou du boîtier) reste à concevoir avec les plans de perçage.
   - Capteurs reed sous l’aile avant du U, aimant collé sur la face protégée du vantail, 10 mm d’écart (portée retenue ≤ 15 mm).
   - Les supercondensateurs de la réserve ne sont pas encore placés : ni dans la boîte, ni ailleurs (à trancher avec le schéma électronique).
+- **Liste des pièces chiffrée** (`modele/porte/chiffrage.py`, ticket #4) : un CSV par préréglage, `docs-site/static/porte/pieces-<préréglage>.csv`, au prix de `modele/prix.csv` (lecture et validation copiées d’alektor, `modele/porte/prix.py`). Choix, à revoir au chiffrage réel :
+  - Seules les pièces du modèle sont comptées : ni quincaillerie ni outils (contrairement à alektor) ; la visserie, les câbles et les connecteurs viendront avec les plans de perçage et le schéma, les supercondensateurs quand ils seront placés.
+  - Une pièce peut réunir plusieurs articles : la carte à pastilles compte la carte et chacun des modules que nomme sa section. Le couvercle est vendu avec la boîte (`FOURNIES_AVEC`), sans ligne.
+  - Profilés, patins, boudin et crémaillère au mètre, tôles (vantail, capot, platine) à la surface (moitié de l’aire de la forme, chants compris : ≈ 2 % en plus), le reste à la pièce ; 10 % de chutes au mètre et à la surface ; un article vendu en barre ou en jeu (crémaillère, rond inox) s’achète en unités entières.
+  - **Les prix du 11 décembre 2026 sont des estimations** (ordres de grandeur des vendeurs en ligne), pas des relevés : ≈ 239 € pour le 350 × 450, ≈ 245 € pour le 400 × 500, hors visserie et réserve. À remplacer par des relevés pendant `conception-porte`.
 - **Outils** : FreeCAD 26.3 piloté par Python, livrables vérifiés par la CI comme dans alektor ; prix dans `prix.csv` tenu à la main. Livrables par préréglage : `.glb`, plans A3, pièces chiffrées, **fiche d’intégration** JSON (sans zones RFID : alektor les réserve).
 
 ## Ouvert à ce jour
 
 - Couples et courants réels du moteur, seuils de force et de courant : à mesurer à `essai-porte` (aucune norme pour les volailles ; les normes de portails motorisés visent l’humain).
-- Référence exacte du boîtier Gewiss et prix non relevés (crémaillère, patins, supercondensateurs, EPDM…) : relevés pendant `conception-porte`.
+- Prix réels : `modele/prix.csv` ne contient que des estimations (11 décembre 2026) ; chaque ligne est à relever chez un fournisseur, et les supercondensateurs, la visserie et les câbles sont encore à chiffrer.
 
 ## Sources
 
