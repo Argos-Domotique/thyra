@@ -1,0 +1,297 @@
+# Contrat d’API de la porte Thyra : la seule source.
+#
+# Indépendant du transport. La table des registres Modbus RTU, l’OpenAPI du
+# transport HTTP et la page « Contrat d’API » en sont générées par
+# « python3 api/generer.py » ; la CI refuse des formes générées qui ne
+# correspondent plus à ce fichier.
+#
+# Chaque élément a un nom (identifiant ASCII, repris tel quel par HTTP), un titre
+# et une description en français, et sa place dans la table Modbus
+# (« registre », ou « bobine » pour une commande). Une adresse Modbus ne change
+# jamais une fois publiée : un nouvel élément prend une adresse libre.
+#
+# Types :
+#   enumeration — une valeur parmi « valeurs » (Modbus : son code ; HTTP : son nom)
+#   booleen     — Modbus : 0 ou 1 ; HTTP : true ou false
+#   entier      — borné par min et max, dans son « unite »
+#   decimal     — borné par min et max, « decimales » chiffres après la virgule
+#                 (Modbus : entier signé 32 bits, valeur × 10^decimales)
+#   horodatage  — instant UTC (Modbus : secondes depuis 1970 sur 32 bits ;
+#                 HTTP : date et heure ISO 8601)
+#   defauts     — l’ensemble des défauts actifs (Modbus : un bit par défaut ;
+#                 HTTP : la liste de leurs noms)
+#   defaut      — un défaut, ou aucun (Modbus : son code, 0 pour aucun ; HTTP :
+#                 son nom, ou null)
+# « facultatif » : la valeur peut être absente (Modbus : tous les bits à 1 pour
+# un type non signé, la plus petite valeur pour un type signé ; HTTP : null).
+
+nom: Thyra
+version: "1.0"
+
+transports:
+  modbus:
+    vitesse_bauds: 19200
+    format: 8 bits, parité paire, 1 bit d’arrêt
+    adresses: 1 à 16, par les micro-interrupteurs de la carte (valeur + 1)
+    interrogation_max_s: 5
+    mots_32_bits: mot de poids fort au premier registre
+  http:
+    sse_clients_max: 3
+    webhook_essais: 3
+    webhook_intervalle_s: 30
+
+etat_principal:
+  nom: etat
+  titre: État principal
+  description: >-
+    Ce qu’on lit d’abord de la porte, en une seule valeur. Le détail d’une
+    alarme est dans les défauts.
+  registre: 10
+  valeurs:
+    - nom: ouverte
+      code: 0
+      titre: Ouverte
+      description: Le capteur « ouverte » voit le vantail.
+    - nom: fermee
+      code: 1
+      titre: Fermée
+      description: >-
+        Le capteur « fermée » voit le vantail. Cet état vient toujours du
+        capteur, jamais du moteur.
+    - nom: en_mouvement
+      code: 2
+      titre: En mouvement
+      description: Le moteur tourne sur une commande (API, bouton ou réglage).
+    - nom: alarme
+      code: 3
+      titre: Alarme
+      description: >-
+        Un défaut est actif. Une porte arrêtée entre les deux capteurs sans
+        mouvement commandé est aussi en alarme.
+
+defauts:
+  - nom: bloquee
+    code: 1
+    titre: Bloquée
+    verrouille: true
+    description: >-
+      Le moteur a fini sa course sans que le capteur attendu voie le vantail,
+      ou la course a duré plus de 1,5 fois sa durée normale.
+  - nom: obstacle
+    code: 2
+    titre: Obstacle
+    verrouille: true
+    description: >-
+      Obstacle en ouverture, ou en fermeture après trois essais espacés
+      d’une minute : la porte reste où elle est.
+  - nom: debrayee
+    code: 3
+    titre: Débrayée
+    verrouille: false
+    description: >-
+      Le levier a sorti le pignon de la crémaillère : la porte refuse tout
+      mouvement jusqu’au réembrayage.
+  - nom: sur_reserve
+    code: 4
+    titre: Sur réserve
+    verrouille: false
+    description: Le 12 V est coupé ; la porte vit sur ses supercondensateurs.
+  - nom: contact_perdu
+    code: 5
+    titre: Contact perdu
+    verrouille: false
+    description: >-
+      Aucune trame valide adressée à la porte depuis le délai de perte de
+      contact.
+
+commandes:
+  - nom: ouvrir
+    titre: Ouvrir
+    bobine: 0
+    description: Ouvre la porte. Refusée tant qu’un défaut verrouillé ou « débrayée » est actif.
+  - nom: fermer
+    titre: Fermer
+    bobine: 1
+    description: Ferme la porte. Refusée tant qu’un défaut verrouillé ou « débrayée » est actif.
+  - nom: arreter
+    titre: Arrêter
+    bobine: 2
+    description: Arrête le mouvement en cours ; la porte reste où elle est (alarme si entre les capteurs).
+  - nom: acquitter
+    titre: Acquitter
+    bobine: 3
+    description: >-
+      Lève les défauts verrouillés (bloquée, obstacle), comme un appui long sur
+      le bouton. Un défaut dont la cause demeure revient aussitôt.
+
+mesures:
+  - nom: courant
+    titre: Courant du moteur
+    type: entier
+    unite: mA
+    min: 0
+    max: 5000
+    registre: 30
+    description: Courant mesuré par l’INA219 ; 0 à l’arrêt.
+  - nom: tension_reserve
+    titre: Tension de la réserve
+    type: entier
+    unite: mV
+    min: 0
+    max: 16000
+    registre: 31
+    description: Tension du banc de supercondensateurs (15 V chargé, 7 V au plus bas utile).
+
+suivi:
+  - nom: compteur_evenements
+    titre: Compteur d’événements
+    type: entier
+    min: 0
+    max: 65535
+    registre: 20
+    description: >-
+      Augmente de 1 à chaque événement (changement de l’état principal,
+      apparition ou disparition d’un défaut) et repart à 0 après 65535. Lu à
+      chaque interrogation, il montre qu’un événement est survenu entre deux.
+  - nom: dernier_defaut
+    titre: Dernier défaut
+    type: defaut
+    registre: 21
+    description: Le dernier défaut apparu depuis la mise sous tension, ou aucun.
+  - nom: date_dernier_defaut
+    titre: Date du dernier défaut
+    type: horodatage
+    facultatif: true
+    registre: 22
+    description: L’instant où le dernier défaut est apparu, d’après l’horloge de la porte.
+  - nom: defauts
+    titre: Défauts actifs
+    type: defauts
+    registre: 11
+    description: Les défauts actifs en ce moment ; aucun quand l’état principal n’est pas « alarme ».
+
+reglages:
+  - nom: latitude
+    titre: Latitude
+    type: decimal
+    unite: °
+    decimales: 6
+    min: -90
+    max: 90
+    facultatif: true
+    usine: null
+    registre: 100
+    description: >-
+      Écrite à l’installation, gardée dans la porte. Avec la longitude, elle
+      permet de calculer le crépuscule et le lever du jour. Sans coordonnées,
+      la porte refuse les choix liés au soleil.
+  - nom: longitude
+    titre: Longitude
+    type: decimal
+    unite: °
+    decimales: 6
+    min: -180
+    max: 180
+    facultatif: true
+    usine: null
+    registre: 102
+    description: Positive à l’est de Greenwich. Voir la latitude.
+  - nom: decalage_crepuscule
+    titre: Décalage du crépuscule
+    type: entier
+    unite: min
+    min: -180
+    max: 180
+    usine: 30
+    registre: 104
+    description: Ajouté à l’heure du crépuscule civil pour les choix « crépuscule » et « à la tombée de la nuit ».
+  - nom: decalage_lever
+    titre: Décalage du lever
+    type: entier
+    unite: min
+    min: -180
+    max: 180
+    usine: 0
+    registre: 105
+    description: Ajouté à l’heure du lever du jour pour « ouvrir au lever ».
+  - nom: delai_perte_contact
+    titre: Délai de perte de contact
+    type: entier
+    unite: min
+    min: 1
+    max: 1440
+    usine: 10
+    registre: 106
+    description: >-
+      Sans trame valide adressée à la porte pendant ce délai, elle est en
+      perte de contact. Toute trame valide (Modbus) ou requête authentifiée
+      (HTTP) le remet à zéro.
+  - nom: perte_contact_fermer
+    titre: En perte de contact, fermer
+    type: enumeration
+    usine: jamais
+    registre: 107
+    description: Ce que fait la porte, ouverte, quand le contact est perdu.
+    valeurs:
+      - nom: jamais
+        code: 0
+        titre: Jamais
+      - nom: crepuscule
+        code: 1
+        titre: Au crépuscule
+        exige_coordonnees: true
+      - nom: tout_de_suite
+        code: 2
+        titre: Tout de suite
+  - nom: perte_contact_ouvrir_au_lever
+    titre: En perte de contact, ouvrir au lever
+    type: booleen
+    usine: false
+    exige_coordonnees: true
+    registre: 108
+    description: Oui pour ouvrir la porte au lever du jour (plus le décalage) tant que le contact reste perdu.
+  - nom: en_coupure
+    titre: En coupure
+    type: enumeration
+    usine: fermer_a_la_tombee_de_la_nuit
+    registre: 109
+    description: >-
+      Ce que fait la porte quand le 12 V est coupé. Au retour du courant, une
+      porte fermée reste fermée jusqu’à une commande.
+    valeurs:
+      - nom: fermer_a_la_tombee_de_la_nuit
+        code: 0
+        titre: Fermer à la tombée de la nuit
+        description: >-
+          Reste où elle est le jour et ferme au crépuscule (plus le décalage)
+          si le courant n’est pas revenu ; ferme tout de suite si la coupure
+          survient de nuit ou sans coordonnées.
+      - nom: fermer_tout_de_suite
+        code: 1
+        titre: Fermer tout de suite
+      - nom: rester
+        code: 2
+        titre: Rester
+  - nom: heure
+    titre: Heure
+    type: horodatage
+    registre: 110
+    description: >-
+      L’heure de l’horloge de la porte (DS3231 sur pile), en UTC. L’écrire la
+      remet à l’heure ; elle n’a pas de valeur d’usine.
+  - nom: adresse
+    titre: Adresse Modbus
+    type: entier
+    min: 1
+    max: 16
+    lecture_seule: true
+    registre: 40
+    description: Lue sur les micro-interrupteurs de la carte ; ne s’écrit pas par l’API.
+
+evenements:
+  - nom: etat
+    titre: Changement d’état
+    description: L’état principal a changé.
+  - nom: defaut
+    titre: Défaut
+    description: Un défaut est apparu ou a disparu.

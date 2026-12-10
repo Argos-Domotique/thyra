@@ -1,0 +1,90 @@
+---
+sidebar_position: 6
+title: Contrat d’API
+---
+
+import {Commandes, Defauts, EtatPrincipal, Mesures, Reglages, RegistresModbus, RoutesHttp, transports, versionContrat} from '@site/src/components/ContratApi';
+
+# Contrat d’API
+
+Ce qu’un contrôleur (un boîtier domotique, un automate) lit et commande sur la porte. Le contrat est **un seul fichier**, `api/contrat.yaml`, indépendant du transport ; la porte le sert de deux façons, au choix de l’installation :
+
+- en **Modbus RTU sur RS-485** : filaire, sur le câble à 4 conducteurs du [bornier](./schema-electronique#le-bornier), sans réglage réseau ;
+- en **HTTP local** sur Wi-Fi, en JSON : coupé par défaut, sans cloud.
+
+La table des registres Modbus et l’OpenAPI sont **générées** depuis le contrat (version <strong>{versionContrat}</strong>) : la CI refuse un contrat dont un élément manque sur un transport, ou dont les formes générées ne sont plus à jour.
+
+[La table des registres (CSV)](pathname:///api/registres-modbus.csv) · [L’OpenAPI (JSON)](pathname:///api/openapi.json) · [Le contrat et la table (JSON)](pathname:///api/contrat.json)
+
+## L’état principal
+
+Ce qu’on lit d’abord, en une seule valeur. Tout le reste est du détail.
+
+<EtatPrincipal />
+
+## Les défauts
+
+Le détail d’une alarme. Plusieurs défauts peuvent être actifs en même temps. Un défaut **verrouillé** reste actif, même si sa cause disparaît, jusqu’à la commande « acquitter » (ou un appui long sur le bouton) ; les autres disparaissent avec leur cause.
+
+<Defauts />
+
+## Les commandes
+
+Une commande refusée (défaut verrouillé, porte débrayée) laisse la porte où elle est ; le bouton local fait la même chose qu’une commande.
+
+<Commandes />
+
+## Les mesures et le suivi
+
+En lecture seule. Le compteur d’événements, le dernier défaut et sa date permettent à un contrôleur qui interroge la porte de voir ce qui s’est passé entre deux lectures.
+
+<Mesures />
+
+## Les réglages
+
+Gardés dans la porte. Un choix lié au soleil (crépuscule, lever, tombée de la nuit) a besoin des coordonnées : sans elles, la porte refuse de l’écrire (« en coupure, fermer à la tombée de la nuit » ferme alors tout de suite). Les coordonnées s’écrivent à l’installation, jamais dans la documentation ni dans le dépôt.
+
+<Reglages />
+
+## Les registres Modbus
+
+- **Liaison** : {transports.modbus.vitesse_bauds} bauds, {transports.modbus.format} ; adresses {transports.modbus.adresses}. La porte est esclave.
+- **Interrogation** : le contrôleur interroge chaque porte **au moins toutes les {transports.modbus.interrogation_max_s} s**. Toute trame valide adressée à la porte remet à zéro le délai de perte de contact.
+- **Valeurs sur 32 bits** : deux registres, {transports.modbus.mots_32_bits}. Une valeur facultative absente a tous ses bits à 1 (non signée) ou vaut la plus petite valeur du format (signée) : colonne « Absente ».
+- **Refus** : une valeur hors bornes, un choix lié au soleil sans coordonnées ou l’écriture d’un registre d’entrée répondent par l’exception 03 (valeur invalide) ou 02 (adresse invalide) ; une commande refusée par l’exception 04.
+- Les registres 0 et 1 donnent toujours la version du contrat : un contrôleur peut vérifier qu’il parle la bonne.
+
+<RegistresModbus />
+
+## Les routes HTTP
+
+- **Clé** : toute requête porte la clé écrite à l’installation, dans l’en-tête `X-Thyra-Cle` ; sans elle, réponse 401. Toute requête authentifiée remet à zéro le délai de perte de contact.
+- La porte est trouvée par mDNS (`thyra.local` par défaut) ; aucun service extérieur.
+- Une commande acceptée répond 202 ; refusée, 409 avec les défauts qui la bloquent. Un réglage refusé répond 422 et rien n’est modifié.
+
+<RoutesHttp />
+
+### Le flux d’événements (SSE)
+
+`GET /evenements` reste ouvert et pousse chaque événement (changement de l’état principal, apparition ou disparition d’un défaut) sous la forme :
+
+```text
+event: etat
+data: {"type": "etat", "compteur": 42, "date": "2026-12-11T17:02:11Z", "etat": {…}}
+```
+
+`etat` reprend tout l’état (`GET /etat`). {transports.http.sse_clients_max} clients au plus en même temps ; le suivant reçoit 503.
+
+### Le webhook
+
+Facultatif : une adresse écrite par `PUT /webhook` reçoit chaque événement en `POST`, avec le même corps que le flux. L’envoi est **signé avec la clé** : l’en-tête `X-Thyra-Signature` vaut `sha256=` suivi du HMAC-SHA256 du corps, en hexadécimal ; le récepteur le recalcule et refuse un envoi qui ne correspond pas. Sans réponse 2xx, la porte réessaie toutes les {transports.http.webhook_intervalle_s} s, {transports.http.webhook_essais} fois au plus.
+
+## Changer le contrat
+
+Change `api/contrat.yaml`, puis :
+
+```bash
+python3 api/generer.py
+```
+
+Une adresse Modbus publiée ne change plus : un nouvel élément prend une adresse libre, et la version du contrat augmente (mineure pour un ajout, majeure pour un changement qui casse un contrôleur existant). La CI (`.github/workflows/contrat.yml`) lance les tests, régénère les formes et échoue si un fichier commité ne correspond plus.

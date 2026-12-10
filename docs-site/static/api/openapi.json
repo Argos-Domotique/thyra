@@ -1,0 +1,777 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Thyra — HTTP local",
+    "version": "1.0",
+    "description": "Le transport HTTP local du contrat de la porte, généré depuis api/contrat.yaml. Wi-Fi coupé par défaut, porte trouvée par mDNS, aucun cloud. Toute requête porte la clé dans l’en-tête X-Thyra-Cle ; toute requête authentifiée remet à zéro le délai de perte de contact."
+  },
+  "servers": [
+    {
+      "url": "http://{hote}",
+      "variables": {
+        "hote": {
+          "default": "thyra.local"
+        }
+      }
+    }
+  ],
+  "security": [
+    {
+      "cle": []
+    }
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "operationId": "lireIdentite",
+        "summary": "Le nom de la porte et la version du contrat.",
+        "responses": {
+          "200": {
+            "description": "Identité.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Identite"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Clé absente ou fausse.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/etat": {
+      "get": {
+        "operationId": "lireEtat",
+        "summary": "L’état principal, les défauts et le suivi.",
+        "responses": {
+          "200": {
+            "description": "État.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Etat"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Clé absente ou fausse.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/mesures": {
+      "get": {
+        "operationId": "lireMesures",
+        "summary": "Les mesures.",
+        "responses": {
+          "200": {
+            "description": "Mesures.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Mesures"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Clé absente ou fausse.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/reglages": {
+      "get": {
+        "operationId": "lireReglages",
+        "summary": "Tous les réglages.",
+        "responses": {
+          "200": {
+            "description": "Réglages.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Reglages"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Clé absente ou fausse.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "operationId": "modifierReglages",
+        "summary": "Modifie les réglages envoyés ; les autres ne changent pas.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Reglages"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tous les réglages, après modification.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Reglages"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Clé absente ou fausse.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Réglage refusé : hors bornes, en lecture seule, ou choix lié au soleil sans coordonnées. Rien n’est modifié.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/commandes/ouvrir": {
+      "post": {
+        "operationId": "commande_ouvrir",
+        "summary": "Ouvrir",
+        "description": "Ouvre la porte. Refusée tant qu’un défaut verrouillé ou « débrayée » est actif.",
+        "responses": {
+          "202": {
+            "description": "Commande acceptée ; l’état suivant arrive par /evenements.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Etat"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Clé absente ou fausse.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Commande refusée (défaut verrouillé, porte débrayée…).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/commandes/fermer": {
+      "post": {
+        "operationId": "commande_fermer",
+        "summary": "Fermer",
+        "description": "Ferme la porte. Refusée tant qu’un défaut verrouillé ou « débrayée » est actif.",
+        "responses": {
+          "202": {
+            "description": "Commande acceptée ; l’état suivant arrive par /evenements.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Etat"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Clé absente ou fausse.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Commande refusée (défaut verrouillé, porte débrayée…).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/commandes/arreter": {
+      "post": {
+        "operationId": "commande_arreter",
+        "summary": "Arrêter",
+        "description": "Arrête le mouvement en cours ; la porte reste où elle est (alarme si entre les capteurs).",
+        "responses": {
+          "202": {
+            "description": "Commande acceptée ; l’état suivant arrive par /evenements.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Etat"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Clé absente ou fausse.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Commande refusée (défaut verrouillé, porte débrayée…).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/commandes/acquitter": {
+      "post": {
+        "operationId": "commande_acquitter",
+        "summary": "Acquitter",
+        "description": "Lève les défauts verrouillés (bloquée, obstacle), comme un appui long sur le bouton. Un défaut dont la cause demeure revient aussitôt.",
+        "responses": {
+          "202": {
+            "description": "Commande acceptée ; l’état suivant arrive par /evenements.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Etat"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Clé absente ou fausse.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Commande refusée (défaut verrouillé, porte débrayée…).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/evenements": {
+      "get": {
+        "operationId": "suivreEvenements",
+        "summary": "Flux SSE des événements (changements d’état, défauts).",
+        "description": "Server-Sent Events : chaque événement est envoyé sous la forme « event: <type> » puis « data: <Evenement en JSON> ». 3 clients au plus en même temps.",
+        "responses": {
+          "200": {
+            "description": "Le flux, ouvert tant que le client reste connecté.",
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "type": "string"
+                },
+                "x-evenement": {
+                  "$ref": "#/components/schemas/Evenement"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Clé absente ou fausse.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Déjà 3 clients connectés au flux.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/webhook": {
+      "get": {
+        "operationId": "lireWebhook",
+        "summary": "L’adresse du webhook.",
+        "responses": {
+          "200": {
+            "description": "Webhook.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Webhook"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Clé absente ou fausse.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "ecrireWebhook",
+        "summary": "Écrit l’adresse du webhook (null pour l’arrêter).",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Webhook"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Webhook.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Webhook"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Clé absente ou fausse.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Adresse invalide.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "webhooks": {
+    "evenement": {
+      "post": {
+        "operationId": "recevoirEvenement",
+        "summary": "Envoyé à l’adresse du webhook à chaque événement.",
+        "description": "Signé avec la clé : l’en-tête X-Thyra-Signature vaut « sha256= » suivi du HMAC-SHA256 du corps, en hexadécimal. Sans réponse 2xx, nouvel essai toutes les 30 s, 3 essais au plus.",
+        "security": [],
+        "parameters": [
+          {
+            "name": "X-Thyra-Signature",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^sha256=[0-9a-f]{64}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Evenement"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Reçu."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "cle": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Thyra-Cle",
+        "description": "La clé écrite à l’installation."
+      }
+    },
+    "schemas": {
+      "Identite": {
+        "type": "object",
+        "required": [
+          "nom",
+          "version_contrat"
+        ],
+        "properties": {
+          "nom": {
+            "type": "string",
+            "const": "Thyra"
+          },
+          "version_contrat": {
+            "type": "string",
+            "const": "1.0"
+          }
+        }
+      },
+      "Etat": {
+        "type": "object",
+        "description": "L’état principal, puis le détail des défauts et le suivi des événements.",
+        "required": [
+          "etat",
+          "compteur_evenements",
+          "dernier_defaut",
+          "date_dernier_defaut",
+          "defauts"
+        ],
+        "properties": {
+          "etat": {
+            "title": "État principal",
+            "description": "Ce qu’on lit d’abord de la porte, en une seule valeur. Le détail d’une alarme est dans les défauts. Valeurs : « ouverte » (Ouverte) ; « fermee » (Fermée) ; « en_mouvement » (En mouvement) ; « alarme » (Alarme).",
+            "type": "string",
+            "enum": [
+              "ouverte",
+              "fermee",
+              "en_mouvement",
+              "alarme"
+            ]
+          },
+          "compteur_evenements": {
+            "title": "Compteur d’événements",
+            "description": "Augmente de 1 à chaque événement (changement de l’état principal, apparition ou disparition d’un défaut) et repart à 0 après 65535. Lu à chaque interrogation, il montre qu’un événement est survenu entre deux.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 65535
+          },
+          "dernier_defaut": {
+            "title": "Dernier défaut",
+            "description": "Le dernier défaut apparu depuis la mise sous tension, ou aucun.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "bloquee",
+              "obstacle",
+              "debrayee",
+              "sur_reserve",
+              "contact_perdu",
+              null
+            ]
+          },
+          "date_dernier_defaut": {
+            "title": "Date du dernier défaut",
+            "description": "L’instant où le dernier défaut est apparu, d’après l’horloge de la porte.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "defauts": {
+            "title": "Défauts actifs",
+            "description": "Les défauts actifs en ce moment ; aucun quand l’état principal n’est pas « alarme ».",
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "bloquee",
+                "obstacle",
+                "debrayee",
+                "sur_reserve",
+                "contact_perdu"
+              ]
+            }
+          }
+        }
+      },
+      "Mesures": {
+        "type": "object",
+        "required": [
+          "courant",
+          "tension_reserve"
+        ],
+        "properties": {
+          "courant": {
+            "title": "Courant du moteur",
+            "description": "Courant mesuré par l’INA219 ; 0 à l’arrêt. Unité : mA.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5000
+          },
+          "tension_reserve": {
+            "title": "Tension de la réserve",
+            "description": "Tension du banc de supercondensateurs (15 V chargé, 7 V au plus bas utile). Unité : mV.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 16000
+          }
+        }
+      },
+      "Reglages": {
+        "type": "object",
+        "description": "Les réglages et leur valeur d’usine (« default »). En lecture, tous sont présents ; une modification (PATCH) n’envoie que ceux qui changent.",
+        "properties": {
+          "latitude": {
+            "title": "Latitude",
+            "description": "Écrite à l’installation, gardée dans la porte. Avec la longitude, elle permet de calculer le crépuscule et le lever du jour. Sans coordonnées, la porte refuse les choix liés au soleil. Unité : °.",
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": -90,
+            "maximum": 90,
+            "default": null
+          },
+          "longitude": {
+            "title": "Longitude",
+            "description": "Positive à l’est de Greenwich. Voir la latitude. Unité : °.",
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": -180,
+            "maximum": 180,
+            "default": null
+          },
+          "decalage_crepuscule": {
+            "title": "Décalage du crépuscule",
+            "description": "Ajouté à l’heure du crépuscule civil pour les choix « crépuscule » et « à la tombée de la nuit ». Unité : min.",
+            "type": "integer",
+            "minimum": -180,
+            "maximum": 180,
+            "default": 30
+          },
+          "decalage_lever": {
+            "title": "Décalage du lever",
+            "description": "Ajouté à l’heure du lever du jour pour « ouvrir au lever ». Unité : min.",
+            "type": "integer",
+            "minimum": -180,
+            "maximum": 180,
+            "default": 0
+          },
+          "delai_perte_contact": {
+            "title": "Délai de perte de contact",
+            "description": "Sans trame valide adressée à la porte pendant ce délai, elle est en perte de contact. Toute trame valide (Modbus) ou requête authentifiée (HTTP) le remet à zéro. Unité : min.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1440,
+            "default": 10
+          },
+          "perte_contact_fermer": {
+            "title": "En perte de contact, fermer",
+            "description": "Ce que fait la porte, ouverte, quand le contact est perdu. Valeurs : « jamais » (Jamais) ; « crepuscule » (Au crépuscule, exige des coordonnées) ; « tout_de_suite » (Tout de suite).",
+            "type": "string",
+            "enum": [
+              "jamais",
+              "crepuscule",
+              "tout_de_suite"
+            ],
+            "default": "jamais"
+          },
+          "perte_contact_ouvrir_au_lever": {
+            "title": "En perte de contact, ouvrir au lever",
+            "description": "Oui pour ouvrir la porte au lever du jour (plus le décalage) tant que le contact reste perdu. Refusé sans coordonnées.",
+            "type": "boolean",
+            "default": false
+          },
+          "en_coupure": {
+            "title": "En coupure",
+            "description": "Ce que fait la porte quand le 12 V est coupé. Au retour du courant, une porte fermée reste fermée jusqu’à une commande. Valeurs : « fermer_a_la_tombee_de_la_nuit » (Fermer à la tombée de la nuit) ; « fermer_tout_de_suite » (Fermer tout de suite) ; « rester » (Rester).",
+            "type": "string",
+            "enum": [
+              "fermer_a_la_tombee_de_la_nuit",
+              "fermer_tout_de_suite",
+              "rester"
+            ],
+            "default": "fermer_a_la_tombee_de_la_nuit"
+          },
+          "heure": {
+            "title": "Heure",
+            "description": "L’heure de l’horloge de la porte (DS3231 sur pile), en UTC. L’écrire la remet à l’heure ; elle n’a pas de valeur d’usine.",
+            "type": "string",
+            "format": "date-time"
+          },
+          "adresse": {
+            "title": "Adresse Modbus",
+            "description": "Lue sur les micro-interrupteurs de la carte ; ne s’écrit pas par l’API.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16,
+            "readOnly": true
+          }
+        }
+      },
+      "Evenement": {
+        "type": "object",
+        "required": [
+          "type",
+          "compteur",
+          "date",
+          "etat"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "etat",
+              "defaut"
+            ],
+            "description": "« etat » : L’état principal a changé. ; « defaut » : Un défaut est apparu ou a disparu."
+          },
+          "compteur": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 65535,
+            "description": "La valeur du compteur d’événements après cet événement."
+          },
+          "date": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "etat": {
+            "$ref": "#/components/schemas/Etat"
+          }
+        }
+      },
+      "Webhook": {
+        "type": "object",
+        "required": [
+          "adresse"
+        ],
+        "properties": {
+          "adresse": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri",
+            "default": null,
+            "description": "L’adresse qui reçoit chaque événement ; null pour aucun webhook."
+          }
+        }
+      },
+      "Erreur": {
+        "type": "object",
+        "required": [
+          "erreur"
+        ],
+        "properties": {
+          "erreur": {
+            "type": "string",
+            "description": "La raison, en français."
+          },
+          "defauts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Pour une commande refusée : les défauts qui la bloquent."
+          }
+        }
+      }
+    }
+  }
+}
