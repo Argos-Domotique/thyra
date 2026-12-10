@@ -1,0 +1,45 @@
+{
+  "versions": [
+    {
+      "version": null,
+      "titre": "Concevoir la porte",
+      "resume": "Le propriétaire a les plans complets de sa porte et sait ce qu’elle coûte : un modèle 3D paramétrique de la porte (vantail, glissières, moteur, boîtier électronique propre à la…",
+      "href": "/docs/feuille-de-route/conception-porte",
+      "slug": "conception-porte",
+      "etat": "ouvrable",
+      "attend": [],
+      "prochaine": true
+    },
+    {
+      "version": null,
+      "titre": "Le programme de la porte",
+      "resume": "La porte obéit à qui la commande : sa carte ouvre et ferme la porte sur demande par son API, s’arrête et recule sur un obstacle, signale une porte bloquée d’après ses capteurs de…",
+      "href": "/docs/feuille-de-route/firmware-porte",
+      "slug": "firmware-porte",
+      "etat": "bloquee",
+      "attend": [
+        {
+          "titre": "Concevoir la porte",
+          "href": "/docs/feuille-de-route/conception-porte"
+        }
+      ],
+      "prochaine": false
+    },
+    {
+      "version": null,
+      "titre": "Essai de la porte",
+      "resume": "Avant d’en poser trois au poulailler, une porte de chaque taille est construite et éprouvée : force sur un obstacle, gel, poussière, coupure de courant, tentative d’effraction. Le…",
+      "href": "/docs/feuille-de-route/essai-porte",
+      "slug": "essai-porte",
+      "etat": "bloquee",
+      "attend": [
+        {
+          "titre": "Le programme de la porte",
+          "href": "/docs/feuille-de-route/firmware-porte"
+        }
+      ],
+      "prochaine": false
+    }
+  ],
+  "plusTard": []
+}

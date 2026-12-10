@@ -1,0 +1,45 @@
+# Skills refer to roles. Paths live only here.
+# Lookup: roles.<name>.paths  (always a list)
+#
+# Unresolved (key missing, or a listed path not on disk): **stop**.
+# Do not skip. Do not invent a path or file. Do not continue later steps.
+# Tell the user: to continue, run **Créer <name>** (creates the missing
+# file and, if needed, the key here). A listed directory that exists may
+# be empty.
+#
+# Optional roles added only when enabled at /init (or adopter/update flags):
+#   suivi-avancement  — --with-suivi / init o
+#   docs-site         — --with-docs / init o  → docs-site/
+#
+# Optional role written by hand, never added by a script:
+#   livrables         — paths that reach the end user (images, packages,
+#                       app sources). Read by finaliser-la-version: a version
+#                       whose diff touches none of them (tests/ and *.md
+#                       ignored) gets no Release. Missing → always a Release.
+#   suivi-alternance  — folder of a richer suivi (README, template-semaine.html,
+#                       generer-pdf.mjs, criteres.yml, calendrier.yml), when the
+#                       weeks (role suivi-avancement) live in a sub-folder of it.
+#                       /os then writes a semaine.md per week and /msa ticks it.
+#                       Missing → the weeks folder holds the convention, no semaine.md.
+
+roles:
+  roadmap:
+    paths:
+      - docs/dev/feuille-de-route/feuille-de-route-dev.md
+  glossary:
+    paths:
+      - docs/glossaire.md
+  spec:
+    paths:
+      - docs/specs/
+  adr:
+    paths:
+      - docs/adr/
+  readme:
+    paths:
+      - README.md
+  agent-adapter:
+    paths:
+      - AGENTS.md
+      - .claude/CLAUDE.md
+      - agents/
