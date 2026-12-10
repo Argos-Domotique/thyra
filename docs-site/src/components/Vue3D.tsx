@@ -17,7 +17,7 @@ type Groupe = {nom: string; libelle: string; visible: boolean};
 /**
  * Vue 3D de la porte, à faire tourner (glisser), zoomer (molette) et déplacer
  * (clic droit). Le choix du préréglage, au-dessus, recharge la vue. Chaque
- * nœud racine du glTF est un groupe (Cadre, Guidage, Vantail, Capot) que
+ * nœud racine du glTF est un groupe (Cadre, Guidage, Vantail, Capot, Boîtier…) que
  * l’on affiche ou masque. Inspirée de la vue 3D d’alektor (docs-site), réduite :
  * ni sélection de pièce, ni étapes de montage, ni terrain.
  */

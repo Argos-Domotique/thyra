@@ -4,9 +4,10 @@ Le modèle paramétrique de la porte, en Python, piloté par FreeCAD (sur le mod
 
 | Fichier | Rôle |
 | --- | --- |
-| `parametres.py` | **Le seul fichier de paramètres** : les préréglages (« 350 × 450 », « 400 × 500 »), la plage du passage (250–600 × 300–700 mm, cotes hors plage refusées), le côté de rangement (gauche ou droite, vu du côté protégé) et l’épaisseur du vantail. |
+| `parametres.py` | **Le seul fichier de paramètres** : les préréglages (« 350 × 450 », « 400 × 500 »), la plage du passage (250–600 × 300–700 mm, cotes hors plage refusées), le côté de rangement (gauche ou droite, vu du côté protégé) l’épaisseur du vantail et la marge libre dans le boîtier (`MARGE_BOITIER`). |
 | `generer.py` | Script `freecadcmd` : régénère les livrables. |
-| `porte/modele.py` | Construit la porte (cadre, guidage, vantail, capot), fermée ou ouverte, rangée à droite ou en miroir à gauche ; ses cotes de dessin et les trous de fixation. |
+| `porte/modele.py` | Construit la porte (cadre, guidage, vantail, capot, puis le boîtier), fermée ou ouverte, rangée à droite ou en miroir à gauche ; ses cotes de dessin et les trous de fixation. |
+| `porte/boitier.py` | Le boîtier (boîte Gewiss 44 choisie une taille au-dessus du besoin), la motorisation (platine, JGY-370, arbre, joint à lèvre, pignon), le débrayage, la carte, les capteurs reed et l’aimant ; l’engrenage module 1. |
 | `porte/piece.py` | Une pièce : forme FreeCAD et débit ; `Collecte` les range par groupe et les nomme. |
 | `porte/export.py` | La vue 3D glTF binaire, un matériau par matériau réel, déterministe. |
 | `porte/livrables.py` | Écrit un `.glb` par préréglage dans un dossier. |

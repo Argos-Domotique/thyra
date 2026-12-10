@@ -92,13 +92,14 @@ def test_la_fente_basse_est_ouverte_en_dessous_sur_toute_la_course(fermee, ouver
         assert _touchent(modele, dessous) == []
 
 
-LONGUEUR_CADRE = {"350 × 450": 884, "400 × 500": 984}
+LONGUEUR_CADRE = {"350 × 450": 916, "400 × 500": 1016}
 
 
 def test_longueur_du_cadre(nom, fermee, ouverte):
     """Le cadre porte le vantail fermé et rangé : deux montants de 40 mm, le
-    boudin, le vantail (passage + 2 × 20 mm de recouvrement), sa course et un
-    jeu de 10 mm en fin de rangement : 2 × largeur + 184 mm."""
+    boudin, le vantail (sa course + 2 × 15 mm de marge d’engrènement), sa
+    course (passage + 42 mm) et un jeu de 10 mm en fin de rangement :
+    2 × largeur + 216 mm."""
     cadre = fermee.boite_englobante()
     assert round(cadre.XLength) == LONGUEUR_CADRE[nom] == fermee.longueur_cadre
     for modele in (fermee, ouverte):

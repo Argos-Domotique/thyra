@@ -15,6 +15,16 @@ import struct
 from array import array
 from dataclasses import dataclass
 
+from porte.boitier import (
+    ABS,
+    ACIER,
+    EPOXY,
+    INOX,
+    NBR,
+    NEODYME,
+    POLYCARBONATE,
+    TECHNOPOLYMERE,
+)
 from porte.modele import ALU_PROFILE, ALU_TOLE, EPDM, PEHD, POM, Modele
 from porte.piece import Piece
 
@@ -40,6 +50,14 @@ MATERIAUX = {
     PEHD: Rendu((0.92, 0.92, 0.90), 0.0, 0.50),
     POM: Rendu((0.95, 0.95, 0.93), 0.0, 0.40),
     EPDM: Rendu((0.03, 0.03, 0.03), 0.0, 0.90),
+    TECHNOPOLYMERE: Rendu((0.55, 0.57, 0.58), 0.0, 0.60),
+    ACIER: Rendu((0.45, 0.46, 0.48), 0.8, 0.40),
+    INOX: Rendu((0.70, 0.70, 0.72), 0.9, 0.25),
+    NBR: Rendu((0.05, 0.05, 0.05), 0.0, 0.80),
+    EPOXY: Rendu((0.10, 0.35, 0.15), 0.0, 0.50),
+    ABS: Rendu((0.08, 0.08, 0.09), 0.0, 0.50),
+    POLYCARBONATE: Rendu((0.90, 0.30, 0.20), 0.0, 0.20),
+    NEODYME: Rendu((0.60, 0.60, 0.62), 0.9, 0.30),
 }
 
 

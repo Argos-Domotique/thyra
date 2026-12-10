@@ -27,6 +27,11 @@ class Piece:
         return forme
 
 
+def boite(x0, x1, y0, y1, z0, z1) -> Part.Shape:
+    """Un pavé donné par ses bornes (mm)."""
+    return Part.makeBox(x1 - x0, y1 - y0, z1 - z0, FreeCAD.Vector(x0, y0, z0))
+
+
 def depuis_forme(nom, groupe, designation, materiau, section, longueur,
                  forme: Part.Shape) -> Piece:
     """Une pièce dont la forme est déjà à sa place : son repère est posé au coin

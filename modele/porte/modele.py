@@ -1,4 +1,5 @@
-"""La porte : cadre, guidage, vantail et capot, construits depuis les paramètres.
+"""La porte : cadre, guidage, vantail, capot, boîtier, motorisation et
+capteurs, construits depuis les paramètres.
 
 Repère (mm) : x le long du passage, de 0 à sa largeur, de gauche à droite vu
 du côté protégé ; y du côté protégé vers le mur (la face avant du cadre en
@@ -20,9 +21,22 @@ import FreeCAD
 import Part
 
 from parametres import Parametres
-from porte.piece import Collecte, Piece, depuis_forme
+from porte import boitier
+from porte.boitier import (
+    ANGLE_PRESSION,
+    ARBRE,
+    DEBATTEMENT_DEBRAYAGE,
+    JEU_PIGNON,
+    LARGEUR_PIGNON,
+    MARGE_ENGRENEMENT,
+    MODULE,
+    RAYON_PRIMITIF,
+    RAYON_TETE,
+    Boite,
+)
+from porte.piece import Collecte, Piece, boite, depuis_forme
 
-GROUPES = ("Cadre", "Guidage", "Vantail", "Capot")
+GROUPES = ("Cadre", "Guidage", "Vantail", "Capot", *boitier.GROUPES)
 POSITIONS = ("fermee", "ouverte")
 
 ALU_PROFILE = "Aluminium 6060, profilé"
@@ -31,7 +45,9 @@ PEHD = "PEHD"
 POM = "Polyacétal (POM)"
 EPDM = "EPDM"
 
-# Le vantail fermé dépasse le passage de chaque côté.
+# Le vantail fermé dépasse le passage de chaque côté ; côté rangement, il
+# dépasse en plus de ce qu’il faut pour que la crémaillère reste sous le pignon
+# sur toute la course (voir construire).
 RECOUVREMENT = 20
 # Le vantail entre dans le U en haut et dans la fente en bas : au moins
 # ENGAGEMENT_MIN, pour qu’aucun jour ne laisse faire levier.
@@ -59,11 +75,10 @@ JEU_FENTE = 2
 # Le plan médian du vantail, à mi-profondeur des montants.
 Y_VANTAIL = MONTANT_Y / 2
 
-# Crémaillère module 1, section 10 × 10, sur le chant haut du vantail.
-MODULE = 1.0
+# Crémaillère module 1 (porte/boitier.py), section 10 × 10, sur le chant haut
+# du vantail.
 CREMAILLERE_LARGEUR = 10
 CREMAILLERE_HAUTEUR = 10
-ANGLE_PRESSION = math.radians(20)
 
 CAPOT_EP = 1.5
 
@@ -86,6 +101,7 @@ class Modele:
     longueur_cadre: int
     course: float  # déplacement du vantail de fermé à rangé
     dents_cremaillere: int
+    boite: Boite  # la boîte étanche du boîtier
 
     def groupes(self) -> list[str]:
         return [g for g in GROUPES if any(p.groupe == g for p in self.pieces)]
@@ -103,14 +119,19 @@ class Modele:
         return boite
 
 
-def _boite(x0, x1, y0, y1, z0, z1) -> Part.Shape:
-    return Part.makeBox(x1 - x0, y1 - y0, z1 - z0, FreeCAD.Vector(x0, y0, z0))
+_boite = boite
 
 
 def _tube(x0, x1, y0, y1, z0, z1, ep) -> Part.Shape:
     """Tube rectangulaire vertical (le long de z)."""
     return _boite(x0, x1, y0, y1, z0, z1).cut(
         _boite(x0 + ep, x1 - ep, y0 + ep, y1 - ep, z0 - 1, z1 + 1))
+
+
+def _debut_dents(x0, longueur) -> float:
+    """Le milieu de la première dent d’une crémaillère commencée en x0."""
+    pas = math.pi * MODULE
+    return x0 + (longueur - (math.floor(longueur / pas) - 1) * pas) / 2
 
 
 def _cremaillere(x0, longueur, y0, z0) -> tuple[Part.Shape, int]:
@@ -123,7 +144,7 @@ def _cremaillere(x0, longueur, y0, z0) -> tuple[Part.Shape, int]:
     z_tete = z0 + CREMAILLERE_HAUTEUR
     pied = pas / 2 + 2 * 1.25 * MODULE * math.tan(ANGLE_PRESSION)
     tete = pas / 2 - 2 * MODULE * math.tan(ANGLE_PRESSION)
-    debut = x0 + (longueur - (dents - 1) * pas) / 2
+    debut = _debut_dents(x0, longueur)
     points = [FreeCAD.Vector(x0, 0, z0), FreeCAD.Vector(x0, 0, z_pied)]
     for i in range(dents):
         c = debut + i * pas
@@ -151,12 +172,15 @@ def construire(parametres: Parametres, position: str = "fermee") -> Modele:
         raise ValueError(f"position {position!r} : fermee ou ouverte")
     L, H, ep = parametres.largeur, parametres.hauteur, parametres.epaisseur_vantail
 
-    # Le vantail et sa course.
-    largeur_vantail = L + 2 * RECOUVREMENT
+    # Le vantail et sa course. Le pignon est fixe : la crémaillère (longue
+    # comme le vantail) doit le dépasser de MARGE_ENGRENEMENT aux deux bouts de
+    # la course, donc être plus longue que la course de 2 marges.
     x_vantail_ferme = -RECOUVREMENT
     x_vantail_range = L + GARDE + BOUDIN  # bord du vantail, boudin devant
     course = x_vantail_range - x_vantail_ferme
+    largeur_vantail = course + 2 * MARGE_ENGRENEMENT
     decalage = course if position == "ouverte" else 0
+    x_pignon = x_vantail_range + MARGE_ENGRENEMENT
 
     # Le cadre : montant de gauche contre le boudin du vantail fermé, montant
     # de droite après le vantail rangé.
@@ -179,10 +203,21 @@ def construire(parametres: Parametres, position: str = "fermee") -> Modele:
                        f"Tube {MONTANT_X}×{MONTANT_Y}×{MONTANT_EP}, {len(_trous(x_trou, z_bas, z_haut))} trous Ø {TROU}",
                        z_haut - z_bas, montant)
 
-    # Le U du haut, ouvert vers le bas, ses ailes posées sur le haut du passage.
+    # L’axe du pignon : son rayon primitif au-dessus de la ligne primitive de
+    # la crémaillère (une saillie sous le sommet des dents).
+    z_vantail_bas, z_vantail_haut = -ENGAGEMENT, H + ENGAGEMENT
+    z_pignon = z_vantail_haut + CREMAILLERE_HAUTEUR - MODULE + RAYON_PRIMITIF
+    haut_pignon = z_pignon + RAYON_TETE + DEBATTEMENT_DEBRAYAGE  # débrayé
+
+    # Le U du haut, ouvert vers le bas, ses ailes posées sur le haut du passage ;
+    # une lumière dans l’aile avant et l’âme laisse passer l’arbre et le pignon.
     y0, y1 = Y_VANTAIL - U_LARGEUR / 2, Y_VANTAIL + U_LARGEUR / 2
     u = _boite(x_gauche, x_droite, y0, y1, H, H + U_HAUTEUR).cut(
         _boite(x_gauche - 1, x_droite + 1, y0 + U_EP, y1 - U_EP, H - 1, H + U_HAUTEUR - U_EP))
+    ecart = RAYON_TETE + JEU_PIGNON
+    u = u.cut(_boite(x_pignon - ecart, x_pignon + ecart, y0 - 1,
+                     Y_VANTAIL + LARGEUR_PIGNON / 2 + JEU_PIGNON,
+                     z_pignon - ecart, H + U_HAUTEUR + 1))
     pieces.ajouter("Guidage", "U du haut", ALU_PROFILE, f"U {U_LARGEUR}×{U_HAUTEUR}×{U_EP}",
                    longueur_guides, u)
     face_vantail = (Y_VANTAIL - ep / 2, Y_VANTAIL + ep / 2)
@@ -204,7 +239,6 @@ def construire(parametres: Parametres, position: str = "fermee") -> Modele:
     # Le vantail, sa crémaillère sur le chant haut et le boudin du bord de
     # fermeture (à gauche quand il se range à droite).
     xv = x_vantail_ferme + decalage
-    z_vantail_bas, z_vantail_haut = -ENGAGEMENT, H + ENGAGEMENT
     vantail = _boite(xv, xv + largeur_vantail, *face_vantail, z_vantail_bas, z_vantail_haut)
     angles = [a for a in vantail.Edges
               if abs(a.Vertexes[0].Point.y - a.Vertexes[1].Point.y) > 0]
@@ -222,18 +256,35 @@ def construire(parametres: Parametres, position: str = "fermee") -> Modele:
     pieces.ajouter("Vantail", "Boudin EPDM", EPDM, f"Boudin Ø {BOUDIN}", H, boudin)
 
     # Le capot : tôle pliée sur la zone de rangement, dessus et face avant,
-    # entre le passage et le montant du côté de rangement.
+    # entre le passage et le montant du côté de rangement ; il passe au-dessus
+    # du pignon débrayé, et sa face avant a une lumière pour l’arbre.
     x_capot = L + GARDE / 2
-    capot = _boite(x_capot, x_droite, -CAPOT_EP, MONTANT_Y, z_haut, z_haut + CAPOT_EP).fuse(
-        _boite(x_capot, x_droite, -CAPOT_EP, 0, z_bas, z_haut)).removeSplitter()
+    z_capot = max(z_haut, haut_pignon + JEU_PIGNON)
+    capot = _boite(x_capot, x_droite, -CAPOT_EP, MONTANT_Y, z_capot, z_capot + CAPOT_EP).fuse(
+        _boite(x_capot, x_droite, -CAPOT_EP, 0, z_bas, z_capot)).removeSplitter()
+    rayon_lumiere = ARBRE / 2 + 1
+    capot = capot.cut(_boite(x_pignon - rayon_lumiere, x_pignon + rayon_lumiere, -CAPOT_EP - 1, 1,
+                             z_pignon - rayon_lumiere,
+                             z_pignon + rayon_lumiere + DEBATTEMENT_DEBRAYAGE))
     pieces.ajouter("Capot", "Capot", ALU_TOLE, f"Tôle aluminium {CAPOT_EP:g} mm pliée".replace(".", ","),
                    x_droite - x_capot, capot)
+
+    # Le boîtier, la motorisation et les capteurs.
+    debut = _debut_dents(xv, largeur_vantail)
+    pas = math.pi * MODULE
+    dent = debut + round((x_pignon - debut) / pas) * pas
+    x_aimant_ferme = x_vantail_ferme + largeur_vantail - boitier.AIMANT_DEPUIS_BORD
+    boite_choisie = boitier.ajouter(pieces, boitier.Implantation(
+        largeur=L, hauteur=H, y_avant=-CAPOT_EP, x_axe=x_pignon, z_axe=z_pignon,
+        y_pignon=Y_VANTAIL, ecart_dent=dent - x_pignon, y_capteurs=y0 + U_EP,
+        y_vantail_avant=face_vantail[0], x_aimant=x_aimant_ferme + decalage,
+        x_aimant_ferme=x_aimant_ferme, course=course))
 
     liste = pieces.liste()
     if parametres.cote_rangement == "gauche":
         liste = [_miroir(p, L) for p in liste]
         trous = [Trou(round(L - t.x_mm, 1) + 0.0, t.z_mm, t.diametre_mm) for t in trous]
-    return Modele(parametres, position, liste, trous, longueur_cadre, course, dents)
+    return Modele(parametres, position, liste, trous, longueur_cadre, course, dents, boite_choisie)
 
 
 def _miroir(piece: Piece, largeur: float) -> Piece:

@@ -58,3 +58,9 @@ PREREGLAGES = {
         Parametres(400, 500, epaisseur_vantail=3),
     )
 }
+
+# Place libre (mm) gardée dans le boîtier autour du moteur et des modules, et
+# entre eux. La boîte retenue est la taille de la série Gewiss 44 au-dessus de
+# la plus petite qui les loge avec cette marge : la place en plus accueille un
+# autre moteur ou d’autres modules.
+MARGE_BOITIER = 5

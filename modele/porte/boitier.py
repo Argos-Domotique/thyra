@@ -1,0 +1,282 @@
+"""Le boîtier électronique de la porte, sa motorisation, le débrayage et les
+capteurs de position.
+
+Même repère que porte/modele.py (mm) : x le long du passage, y du côté protégé
+(y < 0) vers le mur, z vers le haut ; dessiné rangé à droite, le miroir est
+fait par modele.py.
+
+Le boîtier est une boîte étanche du commerce (série Gewiss 44), posée contre la
+face protégée du cadre, au-dessus du passage, à la limite entre le passage et
+la zone de rangement. Dedans, sur une platine adaptatrice en aluminium : le
+motoréducteur JGY-370 (vis sans fin, codeur à effet Hall), la carte à pastilles
+des modules et le contact « débrayée ». L’arbre traverse le fond de la boîte
+par un joint à lèvre, le capot et le U du haut par des lumières, et porte le
+pignon qui engrène la crémaillère du vantail. Le levier de débrayage soulève
+l’ensemble de DEBATTEMENT_DEBRAYAGE : le pignon sort de la crémaillère. Deux
+capteurs reed tiennent sous le U, l’aimant est collé sur le vantail.
+
+Les cotes du moteur et des modules sont approximatives (fiches des vendeurs) :
+à relever à l’essai (version essai-porte).
+"""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass
+
+import FreeCAD
+import Part
+
+from parametres import MARGE_BOITIER
+from porte.piece import Collecte, boite
+
+GROUPES = ("Boîtier", "Motorisation", "Électronique", "Capteurs")
+
+TECHNOPOLYMERE = "Technopolymère gris (boîte Gewiss)"
+ACIER = "Acier"
+INOX = "Acier inoxydable"
+NBR = "NBR"
+EPOXY = "Époxy (carte à pastilles)"
+ABS = "ABS"
+POLYCARBONATE = "Polycarbonate translucide"
+NEODYME = "Aimant néodyme"
+ALU_TOLE = "Aluminium 5754, tôle"
+
+# L’engrenage : crémaillère et pignon de module 1, flancs à 20°.
+MODULE = 1.0
+ANGLE_PRESSION = math.radians(20)
+DENTS_PIGNON = 20
+RAYON_PRIMITIF = MODULE * DENTS_PIGNON / 2
+RAYON_TETE = RAYON_PRIMITIF + MODULE
+RAYON_PIED = RAYON_PRIMITIF - 1.25 * MODULE
+LARGEUR_PIGNON = 8
+ARBRE = 8  # diamètre de l’arbre du pignon
+# La crémaillère dépasse l’axe du pignon d’au moins cette longueur aux deux
+# bouts de la course : le rayon de tête du pignon (11 mm) et plus d’une dent.
+MARGE_ENGRENEMENT = 15
+# Le levier soulève le pignon de plus que la hauteur d’une dent (2,25 mm).
+DEBATTEMENT_DEBRAYAGE = 4
+JEU_PIGNON = 3  # entre le pignon (débrayé compris) et le U ou le capot
+
+# Boîte : parois et couvercle de BOITE_EP ; écartée du capot pour loger le
+# joint à lèvre.
+BOITE_EP = 3
+ECART_BOITE = 8
+JOINT_DIAMETRE, JOINT_EP = 22, 7
+PLATINE_EP = 3
+
+# Motoréducteur JGY-370, couché le long du passage : codeur, moteur, réducteur ;
+# l’arbre de sortie sort du réducteur vers le mur.
+CODEUR_DIAMETRE, CODEUR_LONG = 26, 10
+MOTEUR_DIAMETRE, MOTEUR_LONG = 24.4, 31
+REDUCTEUR = (46, 32, 25)  # x, z, y
+ARBRE_DEPUIS_BOUT = 12  # de l’axe de sortie au bout du réducteur
+AXE_MOTEUR_Y = 14  # de la platine à l’axe du moteur
+CARTE = (90, 50, 26)  # carte à pastilles 9 × 5 cm et ses modules : x, z, y
+CONTACT = (20, 10, 6)  # micro-rupteur « débrayée » : x, z, y
+
+LEVIER = (12, 45, 8)
+BOUTON_DIAMETRE, BOUTON_SAILLIE = 16, 10
+LED_DIAMETRE, LED_SAILLIE = 8, 6
+
+# Capteurs reed étanches (boîtier rectangulaire) et aimant néodyme.
+CAPTEUR = (28, 10, 14)  # x, y, z
+AIMANT = (20, 5, 10)
+PORTEE_REED = 15  # distance de déclenchement retenue, sous celle des vendeurs
+AIMANT_DEPUIS_BORD = 15  # du bord arrière du vantail au milieu de l’aimant
+
+
+class BoiteTropPetite(ValueError):
+    """Aucune boîte de la série ne laisse une taille au-dessus du besoin."""
+
+
+@dataclass(frozen=True)
+class Boite:
+    """Une boîte de la série Gewiss 44, cotes extérieures (mm) relevées chez
+    les distributeurs : largeur le long du passage, hauteur, profondeur."""
+    reference: str
+    largeur: int
+    hauteur: int
+    profondeur: int
+
+    def interieur(self) -> tuple[float, float, float]:
+        return (self.largeur - 2 * BOITE_EP, self.hauteur - 2 * BOITE_EP,
+                self.profondeur - 2 * BOITE_EP)
+
+
+# Boîtes à parois lisses, de la plus petite à la plus grande. Le GW 44 207
+# est relevé (190 × 140 × 70) ; les autres cotes sont à confirmer au relevé
+# des prix.
+BOITES_GEWISS_44 = (
+    Boite("GW 44 204", 100, 100, 50),
+    Boite("GW 44 205", 120, 80, 50),
+    Boite("GW 44 206", 150, 110, 70),
+    Boite("GW 44 207", 190, 140, 70),
+    Boite("GW 44 208", 240, 190, 90),
+    Boite("GW 44 209", 300, 220, 120),
+)
+
+
+def choisir_boite(besoin: tuple[float, float, float]) -> Boite:
+    """La taille au-dessus de la plus petite boîte dont l’intérieur loge le
+    besoin (largeur, hauteur, profondeur intérieures, mm)."""
+    for i, candidate in enumerate(BOITES_GEWISS_44):
+        if all(d >= b for d, b in zip(candidate.interieur(), besoin)):
+            if i + 1 < len(BOITES_GEWISS_44):
+                return BOITES_GEWISS_44[i + 1]
+            break
+    raise BoiteTropPetite(
+        f"intérieur de {' × '.join(f'{b:g}' for b in besoin)} mm : aucune boîte "
+        "de la série Gewiss 44 n’en laisse une taille au-dessus")
+
+
+# Le contenu de la boîte, en cotes intérieures (u le long de x depuis la paroi
+# de gauche, v le long de z depuis le fond) : moteur en bas, contact à sa
+# droite, carte au-dessus ; MARGE_BOITIER autour de chacun.
+MOTEUR_LONGUEUR = CODEUR_LONG + MOTEUR_LONG + REDUCTEUR[0]
+BLOC_LARGEUR = max(MOTEUR_LONGUEUR + MARGE_BOITIER + CONTACT[0], CARTE[0])
+BLOC_HAUTEUR = REDUCTEUR[1] + MARGE_BOITIER + CARTE[1]
+PROFONDEUR_CONTENU = max(AXE_MOTEUR_Y + CODEUR_DIAMETRE / 2, CARTE[2], REDUCTEUR[2])
+BESOIN = (BLOC_LARGEUR + 2 * MARGE_BOITIER, BLOC_HAUTEUR + 2 * MARGE_BOITIER,
+          PLATINE_EP + PROFONDEUR_CONTENU + MARGE_BOITIER)
+
+
+def _cylindre_y(x, z, y0, y1, diametre) -> Part.Shape:
+    return Part.makeCylinder(diametre / 2, y1 - y0, FreeCAD.Vector(x, y0, z),
+                             FreeCAD.Vector(0, 1, 0))
+
+
+def _pignon(x, z, y0, angle_creux) -> Part.Shape:
+    """Pignon droit de DENTS_PIGNON dents, axe selon y : dents trapézoïdales
+    (épaisseur π m / 2 au primitif, flancs à 20°) ; un creux est tourné vers
+    angle_creux (radians, dans le plan x-z, 0 vers +x)."""
+    demi = math.pi * MODULE / 4
+    a_tete = (demi - MODULE * math.tan(ANGLE_PRESSION)) / RAYON_TETE
+    a_pied = (demi + 1.25 * MODULE * math.tan(ANGLE_PRESSION)) / RAYON_PIED
+    pas = 2 * math.pi / DENTS_PIGNON
+    points = []
+    for k in range(DENTS_PIGNON):
+        t = angle_creux + pas / 2 + k * pas
+        for a, r in ((-a_pied, RAYON_PIED), (-a_tete, RAYON_TETE),
+                     (a_tete, RAYON_TETE), (a_pied, RAYON_PIED)):
+            points.append(FreeCAD.Vector(x + r * math.cos(t + a), 0, z + r * math.sin(t + a)))
+    points.append(points[0])
+    forme = Part.Face(Part.makePolygon(points)).extrude(FreeCAD.Vector(0, LARGEUR_PIGNON, 0))
+    forme.translate(FreeCAD.Vector(0, y0, 0))
+    return forme.cut(_cylindre_y(x, z, y0 - 1, y0 + LARGEUR_PIGNON + 1, ARBRE))
+
+
+@dataclass(frozen=True)
+class Implantation:
+    """Ce que le reste de la porte demande au boîtier (rangé à droite)."""
+    largeur: float  # passage
+    hauteur: float
+    y_avant: float  # face côté protégé du capot : la boîte s’y adosse
+    x_axe: float  # axe du pignon
+    z_axe: float
+    y_pignon: float  # plan médian du pignon (celui du vantail)
+    ecart_dent: float  # de l’axe du pignon au milieu de la dent de crémaillère la plus proche
+    y_capteurs: float  # face des capteurs côté vantail (sous le U)
+    y_vantail_avant: float  # face côté protégé du vantail
+    x_aimant: float  # milieu de l’aimant, à la position dessinée
+    x_aimant_ferme: float
+    course: float
+
+
+def ajouter(pieces: Collecte, imp: Implantation) -> Boite:
+    """Ajoute boîtier, motorisation, électronique et capteurs ; rend la boîte."""
+    b = choisir_boite(BESOIN)
+    larg_in, haut_in, _ = b.interieur()
+    M = MARGE_BOITIER
+    # Le bloc du contenu est centré en largeur, posé au fond (marge comprise).
+    u0 = (larg_in - BLOC_LARGEUR) / 2
+    u_arbre = u0 + MOTEUR_LONGUEUR - ARBRE_DEPUIS_BOUT
+    v_arbre = M + REDUCTEUR[1] / 2
+    x0 = imp.x_axe - BOITE_EP - u_arbre  # bord gauche de la boîte
+    z0 = imp.z_axe - BOITE_EP - v_arbre  # dessous de la boîte
+    x1, z1 = x0 + b.largeur, z0 + b.hauteur
+    y_fond = imp.y_avant - ECART_BOITE  # face arrière de la boîte
+    y_couvercle = y_fond - b.profondeur  # face avant du couvercle
+    xi0, zi0 = x0 + BOITE_EP, z0 + BOITE_EP  # coin intérieur
+    y_platine = y_fond - BOITE_EP - PLATINE_EP  # face avant de la platine
+
+    def u(v):
+        return xi0 + v
+
+    def w(v):
+        return zi0 + v
+
+    # La boîte, ouverte côté protégé, et son couvercle.
+    corps = boite(x0, x1, y_couvercle + BOITE_EP, y_fond, z0, z1).cut(
+        boite(xi0, x1 - BOITE_EP, y_couvercle, y_fond - BOITE_EP, zi0, z1 - BOITE_EP))
+    corps = corps.cut(_cylindre_y(imp.x_axe, imp.z_axe, y_fond - BOITE_EP - 1, y_fond + 1, ARBRE + 1))
+    pieces.ajouter("Boîtier", "Boîte étanche", TECHNOPOLYMERE,
+                   f"Gewiss {b.reference}, {b.largeur}×{b.hauteur}×{b.profondeur}",
+                   b.largeur, corps)
+    pieces.ajouter("Boîtier", "Couvercle", TECHNOPOLYMERE, f"Couvercle {b.reference}",
+                   b.largeur, boite(x0, x1, y_couvercle, y_couvercle + BOITE_EP, z0, z1))
+    pieces.ajouter("Boîtier", "Joint à lèvre", NBR, f"Joint à lèvre {ARBRE}×{JOINT_DIAMETRE}×{JOINT_EP}",
+                   JOINT_EP, _cylindre_y(imp.x_axe, imp.z_axe, y_fond, y_fond + JOINT_EP, JOINT_DIAMETRE)
+                   .cut(_cylindre_y(imp.x_axe, imp.z_axe, y_fond - 1, y_fond + JOINT_EP + 1, ARBRE)))
+
+    # Commandes sur la face avant du couvercle : levier devant le contact
+    # « débrayée », bouton et LED en haut.
+    u_contact = u0 + MOTEUR_LONGUEUR + M
+    x_levier = u(u_contact + CONTACT[0] / 2)
+    pieces.ajouter("Boîtier", "Levier de débrayage", ALU_TOLE,
+                   f"Levier à ressort, débattement {DEBATTEMENT_DEBRAYAGE} mm", LEVIER[1],
+                   boite(x_levier - LEVIER[0] / 2, x_levier + LEVIER[0] / 2,
+                         y_couvercle - LEVIER[2], y_couvercle, w(M), w(M) + LEVIER[1]))
+    z_commandes = z1 - BOITE_EP - 25
+    x_milieu = (x0 + x1) / 2
+    pieces.ajouter("Boîtier", "Bouton local", ABS, f"Bouton étanche Ø {BOUTON_DIAMETRE}",
+                   BOUTON_SAILLIE, _cylindre_y(x_milieu - 20, z_commandes, y_couvercle - BOUTON_SAILLIE,
+                                               y_couvercle, BOUTON_DIAMETRE))
+    pieces.ajouter("Boîtier", "LED tricolore", POLYCARBONATE, f"LED tricolore Ø {LED_DIAMETRE}, rouge-vert-bleu",
+                   LED_SAILLIE, _cylindre_y(x_milieu + 20, z_commandes, y_couvercle - LED_SAILLIE,
+                                            y_couvercle, LED_DIAMETRE))
+
+    # Motorisation : platine, motoréducteur, arbre, pignon.
+    platine = boite(xi0 + 2, x1 - BOITE_EP - 2, y_platine, y_platine + PLATINE_EP,
+                    zi0 + 2, z1 - BOITE_EP - 2).cut(
+        _cylindre_y(imp.x_axe, imp.z_axe, y_platine - 1, y_platine + PLATINE_EP + 1, ARBRE + 4))
+    pieces.ajouter("Motorisation", "Platine moteur", ALU_TOLE,
+                   f"Platine adaptatrice, tôle {PLATINE_EP} mm", larg_in - 4, platine)
+    ux = u0
+    codeur = Part.makeCylinder(CODEUR_DIAMETRE / 2, CODEUR_LONG,
+                               FreeCAD.Vector(u(ux), y_platine - AXE_MOTEUR_Y, imp.z_axe),
+                               FreeCAD.Vector(1, 0, 0))
+    moteur = Part.makeCylinder(MOTEUR_DIAMETRE / 2, MOTEUR_LONG,
+                               FreeCAD.Vector(u(ux + CODEUR_LONG), y_platine - AXE_MOTEUR_Y, imp.z_axe),
+                               FreeCAD.Vector(1, 0, 0))
+    reducteur = boite(u(ux + CODEUR_LONG + MOTEUR_LONG), u(ux + MOTEUR_LONGUEUR),
+                      y_platine - REDUCTEUR[2], y_platine, w(M), w(M) + REDUCTEUR[1])
+    pieces.ajouter("Motorisation", "Moteur", ACIER,
+                   "Motoréducteur JGY-370 12 V à vis sans fin, 10 tr/min, codeur à effet Hall",
+                   MOTEUR_LONGUEUR, codeur.fuse([moteur, reducteur]).removeSplitter())
+    y_bout = imp.y_pignon + LARGEUR_PIGNON / 2
+    pieces.ajouter("Motorisation", "Arbre", INOX, f"Rond Ø {ARBRE}, accouplé à la sortie du réducteur",
+                   y_bout - y_platine, _cylindre_y(imp.x_axe, imp.z_axe, y_platine, y_bout, ARBRE))
+    creux = -math.pi / 2 + imp.ecart_dent / RAYON_PRIMITIF
+    pieces.ajouter("Motorisation", "Pignon", ACIER, f"Pignon module 1, {DENTS_PIGNON} dents",
+                   LARGEUR_PIGNON, _pignon(imp.x_axe, imp.z_axe, imp.y_pignon - LARGEUR_PIGNON / 2, creux))
+
+    # Électronique : carte à pastilles au-dessus du moteur, contact « débrayée ».
+    pieces.ajouter("Électronique", "Carte à pastilles", EPOXY,
+                   "Carte 9 × 5 cm et ses modules (ESP32-S3, DRV8871, INA219, RS-485, DS3231, abaisseur)",
+                   CARTE[0], boite(u(u0), u(u0 + CARTE[0]), y_platine - CARTE[2], y_platine,
+                                   w(M + REDUCTEUR[1] + M), w(M + REDUCTEUR[1] + M + CARTE[1])))
+    pieces.ajouter("Électronique", "Contact débrayée", ABS, "Micro-rupteur « débrayée »", CONTACT[0],
+                   boite(u(u_contact), u(u_contact + CONTACT[0]), y_platine - CONTACT[2], y_platine,
+                         w(M), w(M + CONTACT[1])))
+
+    # Capteurs : sous le U, devant l’aimant à chaque bout de course.
+    for lieu, x in (("fermée", imp.x_aimant_ferme), ("ouverte", imp.x_aimant_ferme + imp.course)):
+        pieces.ajouter("Capteurs", "Capteur reed", ABS, "Capteur reed étanche, contact sec", CAPTEUR[0],
+                       boite(x - CAPTEUR[0] / 2, x + CAPTEUR[0] / 2, imp.y_capteurs - CAPTEUR[1],
+                             imp.y_capteurs, imp.hauteur - CAPTEUR[2], imp.hauteur), lieu=lieu)
+    pieces.ajouter("Capteurs", "Aimant", NEODYME, "Aimant néodyme sous capuchon", AIMANT[0],
+                   boite(imp.x_aimant - AIMANT[0] / 2, imp.x_aimant + AIMANT[0] / 2,
+                         imp.y_vantail_avant - AIMANT[1], imp.y_vantail_avant,
+                         imp.hauteur - 2 - AIMANT[2], imp.hauteur - 2))
+    return b

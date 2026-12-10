@@ -20,7 +20,8 @@ def test_gltf_2_0_avec_un_noeud_par_groupe_et_par_piece(modele, document):
     assert document["asset"]["version"] == "2.0"
     scene = document["scenes"][document["scene"]]
     racines = [document["nodes"][i] for i in scene["nodes"]]
-    assert [n["name"] for n in racines] == modele.groupes() == ["Cadre", "Guidage", "Vantail", "Capot"]
+    assert [n["name"] for n in racines] == modele.groupes() == [
+        "Cadre", "Guidage", "Vantail", "Capot", "Boîtier", "Motorisation", "Électronique", "Capteurs"]
     for racine in racines:
         enfants = [document["nodes"][i]["name"] for i in racine["children"]]
         assert enfants == [p.nom for p in modele.groupe(racine["name"])]
@@ -40,18 +41,19 @@ def test_un_materiau_sans_rendu_est_refuse(modele):
     piece = replace(modele.pieces[0], materiau="Bois flotté")
     autre = Modele(modele.parametres, modele.position, [piece, *modele.pieces[1:]],
                    modele.trous_fixation, modele.longueur_cadre, modele.course,
-                   modele.dents_cremaillere)
+                   modele.dents_cremaillere, modele.boite)
     with pytest.raises(KeyError, match="MATERIAUX"):
         glb(autre, "350 × 450")
 
 
 def test_en_metres_y_vers_le_haut(modele, document):
-    """Le haut du capot est le point le plus haut, au-dessus du passage."""
+    """Le haut du boîtier est le point le plus haut, au-dessus du passage."""
     y_max = max(document["accessors"][document["meshes"][n["mesh"]]["primitives"][0]
                                       ["attributes"]["POSITION"]]["max"][1] + n["translation"][1]
                 for n in document["nodes"] if "mesh" in n)
     assert y_max == pytest.approx(modele.boite_englobante().ZMax / 1000, abs=0.002)
-    assert 0.45 < y_max < 0.6
+    assert y_max == pytest.approx(modele.piece("Boîte étanche 1").forme.BoundBox.ZMax / 1000, abs=0.002)
+    assert 0.45 < y_max < 0.65
 
 
 def test_la_scene_dit_le_prereglage_le_cote_et_les_trous_de_fixation(modele, document):
@@ -59,7 +61,7 @@ def test_la_scene_dit_le_prereglage_le_cote_et_les_trous_de_fixation(modele, doc
     assert extras["prereglage"] == "350 × 450"
     assert extras["passage_mm"] == {"largeur": 350, "hauteur": 450}
     assert extras["cote_rangement"] == "droite"
-    assert extras["longueur_cadre_mm"] == 884
+    assert extras["longueur_cadre_mm"] == 916
     assert extras["trous_fixation"] == [
         {"x_mm": t.x_mm, "z_mm": t.z_mm, "diametre_mm": t.diametre_mm}
         for t in modele.trous_fixation]
