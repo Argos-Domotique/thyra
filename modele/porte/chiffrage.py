@@ -74,6 +74,7 @@ REGLES: list[Regle] = [
     R("RESSORT-LEVIER", "u", "Levier de débrayage"),
     R("BOUTON-ETANCHE-16", "u", "Bouton local"),
     R("LED-RGB-8", "u", "LED tricolore"),
+    R("PRESSE-ETOUPE-M16", "u", "Presse-étoupe", r"Presse-étoupe M16.*"),
     # Motorisation
     R("JGY-370-10", "u", "Moteur", r"Motoréducteur JGY-370 12 V.*10 tr/min.*"),
     R("INOX-ROND-8", "m", "Arbre", r"Rond Ø 8.*"),

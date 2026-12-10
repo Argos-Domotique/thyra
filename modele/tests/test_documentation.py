@@ -17,3 +17,17 @@ def test_la_page_montre_la_liste_chiffree_de_chaque_prereglage():
         assert f"(pathname:///porte/{csv})" in texte
         assert (DEPOT / "docs-site" / "static" / "porte" / csv).is_file()
     assert "modele/prix.csv" in texte
+
+
+def test_la_page_plans_donne_les_planches_de_chaque_prereglage():
+    from porte.livrables import nom_plan
+    from porte.planches import PLANCHES
+
+    texte = (DEPOT / "docs" / "porte" / "plans.mdx").read_text("utf-8")
+    assert "title: Plans" in texte
+    for nom in PREREGLAGES:
+        assert f"## {nom}" in texte
+        for cle, (titre, reference) in PLANCHES.items():
+            pdf = nom_plan(nom, cle)
+            assert f"[{reference} {titre} (PDF)](pathname:///porte/{pdf})" in texte
+            assert (DEPOT / "docs-site" / "static" / "porte" / pdf).is_file()

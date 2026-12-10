@@ -12,6 +12,7 @@ Boîtier;Joint à lèvre;Joint à lèvre 8×22×7;NBR;7;1;u;1;JOINT-LEVRE-8x22x7
 Boîtier;Levier de débrayage;Levier à ressort, débattement 4 mm;Aluminium 5754, tôle;45;1;u;1;RESSORT-LEVIER;Ressort de traction et axe du levier de débrayage;1;jeu;3,00;3,00;2026-12-11;quincaillerie
 Boîtier;Bouton local;Bouton étanche Ø 16;ABS;10;1;u;1;BOUTON-ETANCHE-16;Bouton poussoir étanche Ø 16, IP67;1;pièce;4,00;4,00;2026-12-11;électronique en ligne
 Boîtier;LED tricolore;LED tricolore Ø 8, rouge-vert-bleu;Polycarbonate translucide;6;1;u;1;LED-RGB-8;LED tricolore et support étanche Ø 8;1;pièce;3,00;3,00;2026-12-11;électronique en ligne
+Boîtier;Presse-étoupe;Presse-étoupe M16, IP68;Polyamide (presse-étoupe);20;2;u;2;PRESSE-ETOUPE-M16;Presse-étoupe M16 polyamide IP68 et son contre-écrou;2;pièces;1,50;3,00;2026-12-11;distributeur électrique
 Motorisation;Platine moteur;Platine adaptatrice, tôle 3 mm;Aluminium 5754, tôle;180;1;m²;0,024;ALU-TOLE-3;Tôle aluminium 5754 3 mm, découpe sur mesure;0,03;m²;100,00;3,00;2026-12-11;métallerie
 Motorisation;Moteur;Motoréducteur JGY-370 12 V à vis sans fin, 10 tr/min, codeur à effet Hall;Acier;87;1;u;1;JGY-370-10;Motoréducteur JGY-370 12 V à vis sans fin, 10 tr/min, codeur à effet Hall;1;pièce;18,00;18,00;2026-12-11;électronique en ligne
 Motorisation;Arbre;Rond Ø 8, accouplé à la sortie du réducteur;Acier inoxydable;60;1;m;0,060;INOX-ROND-8;Rond inox Ø 8, barre de 1 m;1;barre de 1 m;8,00;8,00;2026-12-11;métallerie
@@ -26,4 +27,4 @@ Motorisation;Pignon;Pignon module 1, 20 dents;Acier;8;1;u;1;PIGNON-M1-Z20;Pignon
 Électronique;Contact débrayée;Micro-rupteur « débrayée »;ABS;20;1;u;1;MICRO-RUPTEUR;Micro-rupteur à levier;1;pièce;2,00;2,00;2026-12-11;électronique en ligne
 Capteurs;Capteur reed;Capteur reed étanche, contact sec;ABS;28;2;u;2;REED-ETANCHE;Capteur reed étanche, contact sec;2;pièces;5,00;10,00;2026-12-11;électronique en ligne
 Capteurs;Aimant;Aimant néodyme sous capuchon;Aimant néodyme;20;1;u;1;AIMANT-NEODYME;Aimant néodyme sous capuchon;1;pièce;2,00;2,00;2026-12-11;quincaillerie
-Total;Total;;;;;;;;;;;;239,24;2026-12-11;
+Total;Total;;;;;;;;;;;;242,24;2026-12-11;

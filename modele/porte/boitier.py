@@ -13,7 +13,12 @@ des modules et le contact « débrayée ». L’arbre traverse le fond de la bo�
 par un joint à lèvre, le capot et le U du haut par des lumières, et porte le
 pignon qui engrène la crémaillère du vantail. Le levier de débrayage soulève
 l’ensemble de DEBATTEMENT_DEBRAYAGE : le pignon sort de la crémaillère. Deux
-capteurs reed tiennent sous le U, l’aimant est collé sur le vantail.
+capteurs reed tiennent sous le U, l’aimant est collé sur le vantail. Deux
+presse-étoupes sous la boîte font entrer le câble du bus (12 V, 0 V, A, B) et
+les câbles des capteurs.
+
+Chaque trou à percer dans la boîte ou son couvercle est un Percage : les plans
+(porte/planches.py) les cotent.
 
 Les cotes du moteur et des modules sont approximatives (fiches des vendeurs) :
 à relever à l’essai (version essai-porte).
@@ -41,6 +46,7 @@ ABS = "ABS"
 POLYCARBONATE = "Polycarbonate translucide"
 NEODYME = "Aimant néodyme"
 ALU_TOLE = "Aluminium 5754, tôle"
+POLYAMIDE = "Polyamide (presse-étoupe)"
 
 # L’engrenage : crémaillère et pignon de module 1, flancs à 20°.
 MODULE = 1.0
@@ -78,6 +84,14 @@ CONTACT = (20, 10, 6)  # micro-rupteur « débrayée » : x, z, y
 LEVIER = (12, 45, 8)
 BOUTON_DIAMETRE, BOUTON_SAILLIE = 16, 10
 LED_DIAMETRE, LED_SAILLIE = 8, 6
+# L’axe du levier traverse le couvercle en haut du levier. Position à revoir
+# avec la cinématique du débrayage (pivot de la platine ou du boîtier).
+AXE_LEVIER = 6
+# Presse-étoupes M16 sous la boîte : écrou-chapeau dehors, perçage de passage.
+PRESSE_ETOUPE = "M16"
+PERCAGE_PRESSE_ETOUPE = 16.5
+PRESSE_ETOUPE_DIAMETRE, PRESSE_ETOUPE_SAILLIE = 22, 20
+FACES = ("fond", "couvercle", "dessous")
 
 # Capteurs reed étanches (boîtier rectangulaire) et aimant néodyme.
 CAPTEUR = (28, 10, 14)  # x, y, z
@@ -115,6 +129,25 @@ BOITES_GEWISS_44 = (
     Boite("GW 44 208", 240, 190, 90),
     Boite("GW 44 209", 300, 220, 120),
 )
+
+
+@dataclass(frozen=True)
+class Percage:
+    """Un trou rond à percer dans la boîte (fond ou dessous) ou dans son
+    couvercle, dans le repère du modèle : sur le fond et le couvercle, x et z
+    de son axe (h = z) ; sur le dessous, x et y (h = y)."""
+    nom: str
+    face: str  # fond, couvercle ou dessous
+    x_mm: float
+    h_mm: float
+    diametre_mm: float
+
+
+@dataclass(frozen=True)
+class Boitier:
+    """Ce que le boîtier rend au modèle : la boîte choisie et ses perçages."""
+    boite: Boite
+    percages: tuple[Percage, ...]
 
 
 def choisir_boite(besoin: tuple[float, float, float]) -> Boite:
@@ -183,8 +216,9 @@ class Implantation:
     course: float
 
 
-def ajouter(pieces: Collecte, imp: Implantation) -> Boite:
-    """Ajoute boîtier, motorisation, électronique et capteurs ; rend la boîte."""
+def ajouter(pieces: Collecte, imp: Implantation) -> Boitier:
+    """Ajoute boîtier, motorisation, électronique et capteurs ; rend la boîte
+    et ses perçages."""
     b = choisir_boite(BESOIN)
     larg_in, haut_in, _ = b.interieur()
     M = MARGE_BOITIER
@@ -206,35 +240,69 @@ def ajouter(pieces: Collecte, imp: Implantation) -> Boite:
     def w(v):
         return zi0 + v
 
+    percages: list[Percage] = [Percage("Passage de l’arbre", "fond", imp.x_axe, imp.z_axe, ARBRE + 1)]
+    u_contact = u0 + MOTEUR_LONGUEUR + M
+    x_levier = u(u_contact + CONTACT[0] / 2)
+    z_commandes = z1 - BOITE_EP - 25
+    x_milieu = (x0 + x1) / 2
+    percages += [
+        Percage("Bouton local", "couvercle", x_milieu - 20, z_commandes, BOUTON_DIAMETRE),
+        Percage("LED tricolore", "couvercle", x_milieu + 20, z_commandes, LED_DIAMETRE),
+        Percage("Axe du levier", "couvercle", x_levier, w(M) + LEVIER[1] - LEVIER[0] / 2, AXE_LEVIER),
+    ]
+    # Les presse-étoupes, côte à côte en profondeur dans la bande libre à
+    # droite du contenu : au-dessus de la zone de rangement, jamais au-dessus
+    # du passage (la boîte n’est qu’à quelques mm au-dessus de lui).
+    x_presse = u(larg_in - u0 / 2)
+    y_milieu = (y_couvercle + y_fond) / 2
+    ecart_presses = (PRESSE_ETOUPE_DIAMETRE + 6) / 2
+    presses = (("câble", y_milieu - ecart_presses), ("capteurs", y_milieu + ecart_presses))
+    percages += [Percage(f"Presse-étoupe {lieu}", "dessous", x_presse, y, PERCAGE_PRESSE_ETOUPE)
+                 for lieu, y in presses]
+
+    def trous(face, y0, y1) -> list[Part.Shape]:
+        return [_cylindre_y(p.x_mm, p.h_mm, y0, y1, p.diametre_mm)
+                for p in percages if p.face == face]
+
     # La boîte, ouverte côté protégé, et son couvercle.
     corps = boite(x0, x1, y_couvercle + BOITE_EP, y_fond, z0, z1).cut(
         boite(xi0, x1 - BOITE_EP, y_couvercle, y_fond - BOITE_EP, zi0, z1 - BOITE_EP))
-    corps = corps.cut(_cylindre_y(imp.x_axe, imp.z_axe, y_fond - BOITE_EP - 1, y_fond + 1, ARBRE + 1))
+    for trou in trous("fond", y_fond - BOITE_EP - 1, y_fond + 1):
+        corps = corps.cut(trou)
+    for p in percages:
+        if p.face == "dessous":
+            corps = corps.cut(Part.makeCylinder(p.diametre_mm / 2, BOITE_EP + 2,
+                                                FreeCAD.Vector(p.x_mm, p.h_mm, z0 - 1)))
     pieces.ajouter("Boîtier", "Boîte étanche", TECHNOPOLYMERE,
                    f"Gewiss {b.reference}, {b.largeur}×{b.hauteur}×{b.profondeur}",
                    b.largeur, corps)
+    couvercle = boite(x0, x1, y_couvercle, y_couvercle + BOITE_EP, z0, z1)
+    for trou in trous("couvercle", y_couvercle - 1, y_couvercle + BOITE_EP + 1):
+        couvercle = couvercle.cut(trou)
     pieces.ajouter("Boîtier", "Couvercle", TECHNOPOLYMERE, f"Couvercle {b.reference}",
-                   b.largeur, boite(x0, x1, y_couvercle, y_couvercle + BOITE_EP, z0, z1))
+                   b.largeur, couvercle)
     pieces.ajouter("Boîtier", "Joint à lèvre", NBR, f"Joint à lèvre {ARBRE}×{JOINT_DIAMETRE}×{JOINT_EP}",
                    JOINT_EP, _cylindre_y(imp.x_axe, imp.z_axe, y_fond, y_fond + JOINT_EP, JOINT_DIAMETRE)
                    .cut(_cylindre_y(imp.x_axe, imp.z_axe, y_fond - 1, y_fond + JOINT_EP + 1, ARBRE)))
 
     # Commandes sur la face avant du couvercle : levier devant le contact
     # « débrayée », bouton et LED en haut.
-    u_contact = u0 + MOTEUR_LONGUEUR + M
-    x_levier = u(u_contact + CONTACT[0] / 2)
     pieces.ajouter("Boîtier", "Levier de débrayage", ALU_TOLE,
                    f"Levier à ressort, débattement {DEBATTEMENT_DEBRAYAGE} mm", LEVIER[1],
                    boite(x_levier - LEVIER[0] / 2, x_levier + LEVIER[0] / 2,
                          y_couvercle - LEVIER[2], y_couvercle, w(M), w(M) + LEVIER[1]))
-    z_commandes = z1 - BOITE_EP - 25
-    x_milieu = (x0 + x1) / 2
     pieces.ajouter("Boîtier", "Bouton local", ABS, f"Bouton étanche Ø {BOUTON_DIAMETRE}",
                    BOUTON_SAILLIE, _cylindre_y(x_milieu - 20, z_commandes, y_couvercle - BOUTON_SAILLIE,
                                                y_couvercle, BOUTON_DIAMETRE))
     pieces.ajouter("Boîtier", "LED tricolore", POLYCARBONATE, f"LED tricolore Ø {LED_DIAMETRE}, rouge-vert-bleu",
                    LED_SAILLIE, _cylindre_y(x_milieu + 20, z_commandes, y_couvercle - LED_SAILLIE,
                                             y_couvercle, LED_DIAMETRE))
+    for lieu, y in presses:
+        pieces.ajouter("Boîtier", "Presse-étoupe", POLYAMIDE, f"Presse-étoupe {PRESSE_ETOUPE}, IP68",
+                       PRESSE_ETOUPE_SAILLIE,
+                       Part.makeCylinder(PRESSE_ETOUPE_DIAMETRE / 2, PRESSE_ETOUPE_SAILLIE,
+                                         FreeCAD.Vector(x_presse, y, z0 - PRESSE_ETOUPE_SAILLIE)),
+                       lieu=lieu)
 
     # Motorisation : platine, motoréducteur, arbre, pignon.
     platine = boite(xi0 + 2, x1 - BOITE_EP - 2, y_platine, y_platine + PLATINE_EP,
@@ -279,4 +347,4 @@ def ajouter(pieces: Collecte, imp: Implantation) -> Boite:
                    boite(imp.x_aimant - AIMANT[0] / 2, imp.x_aimant + AIMANT[0] / 2,
                          imp.y_vantail_avant - AIMANT[1], imp.y_vantail_avant,
                          imp.hauteur - 2 - AIMANT[2], imp.hauteur - 2))
-    return b
+    return Boitier(b, tuple(percages))

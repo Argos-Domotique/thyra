@@ -1,0 +1,46 @@
+---
+sidebar_position: 3
+title: Plans
+---
+
+# Plans
+
+Les plans A3 de fabrication de chaque préréglage, à imprimer pour découper et percer les pièces. Le modèle paramétrique (`modele/`) les génère : TechDraw calcule les vues, un écrivain PDF minimal les met en page. Toutes les vues sont prises du côté protégé, porte rangée à droite ; cotes en millimètres.
+
+| Planche | Ce qu’elle montre |
+| --- | --- |
+| 1/4 Ensemble | La porte fermée et ouverte, vue de face et de droite ; cotes hors tout, passage, caractéristiques. |
+| 2/4 Vantail | La découpe de la tôle (cotes, angles R 6), le vantail équipé (crémaillère, boudin, aimant) et la coupe du chant haut. |
+| 3/4 Cadre | Le cadre et le guidage, les trous de fixation (l’interface de montage, cotés depuis l’angle bas gauche du cadre), la lumière du U pour le pignon, celle du capot pour l’arbre, la coupe du guidage et le débit des profilés. |
+| 4/4 Perçages du boîtier | Le passage de l’arbre dans le fond, le bouton, la LED et l’axe du levier dans le couvercle, les deux presse-étoupes dessous, cotés depuis les bords de la boîte. |
+
+## 350 × 450
+
+- [1/4 Ensemble (PDF)](pathname:///porte/plan-350x450-1-ensemble.pdf)
+- [2/4 Vantail (PDF)](pathname:///porte/plan-350x450-2-vantail.pdf)
+- [3/4 Cadre (PDF)](pathname:///porte/plan-350x450-3-cadre.pdf)
+- [4/4 Perçages du boîtier (PDF)](pathname:///porte/plan-350x450-4-boitier.pdf)
+
+## 400 × 500
+
+- [1/4 Ensemble (PDF)](pathname:///porte/plan-400x500-1-ensemble.pdf)
+- [2/4 Vantail (PDF)](pathname:///porte/plan-400x500-2-vantail.pdf)
+- [3/4 Cadre (PDF)](pathname:///porte/plan-400x500-3-cadre.pdf)
+- [4/4 Perçages du boîtier (PDF)](pathname:///porte/plan-400x500-4-boitier.pdf)
+
+## Ce que les plans ne disent pas encore
+
+- **Aucun perçage dans le vantail** : la crémaillère se pose sur un chant de 3 ou 4 mm, trop mince pour y tarauder ; collage structural ou équerre vissée se choisira à l’essai.
+- **L’axe du levier de débrayage** est placé en attendant la cinématique du débrayage (pivot de la platine ou du boîtier).
+- **La fixation de la boîte sur le cadre** et celle de la platine dans la boîte ne sont pas encore cotées, ni la visserie.
+- Les cotes du moteur et des modules viennent des fiches des vendeurs : à relever à l’essai.
+
+## Régénérer
+
+Change `modele/parametres.py`, puis :
+
+```bash
+freecadcmd modele/generer.py
+```
+
+Le script réécrit les PDF sous `docs-site/static/porte/`, sans date ni métadonnée : la CI les régénère à chaque PR et les compare octet pour octet à ceux commités.

@@ -7,14 +7,17 @@ Le modèle paramétrique de la porte, en Python, piloté par FreeCAD (sur le mod
 | `parametres.py` | **Le seul fichier de paramètres** : les préréglages (« 350 × 450 », « 400 × 500 »), la plage du passage (250–600 × 300–700 mm, cotes hors plage refusées), le côté de rangement (gauche ou droite, vu du côté protégé) l’épaisseur du vantail et la marge libre dans le boîtier (`MARGE_BOITIER`). |
 | `generer.py` | Script `freecadcmd` : régénère les livrables. |
 | `porte/modele.py` | Construit la porte (cadre, guidage, vantail, capot, puis le boîtier), fermée ou ouverte, rangée à droite ou en miroir à gauche ; ses cotes de dessin et les trous de fixation. |
-| `porte/boitier.py` | Le boîtier (boîte Gewiss 44 choisie une taille au-dessus du besoin), la motorisation (platine, JGY-370, arbre, joint à lèvre, pignon), le débrayage, la carte, les capteurs reed et l’aimant ; l’engrenage module 1. |
+| `porte/boitier.py` | Le boîtier (boîte Gewiss 44 choisie une taille au-dessus du besoin, presse-étoupes, perçages `Percage`), la motorisation (platine, JGY-370, arbre, joint à lèvre, pignon), le débrayage, la carte, les capteurs reed et l’aimant ; l’engrenage module 1. |
 | `porte/piece.py` | Une pièce : forme FreeCAD et débit ; `Collecte` les range par groupe et les nomme. |
 | `porte/export.py` | La vue 3D glTF binaire, un matériau par matériau réel, déterministe. |
 | `prix.csv` | La table de prix, **tenue à la main** : référence, article, mesure du besoin (u, m, m²), conditionnement, unité d’achat, prix TTC, date du relevé, type de fournisseur. |
 | `porte/prix.py` | Copié d’alektor : lit et valide `prix.csv` (colonnes, mesure, prix, conditionnement, date, référence en double refusée). |
 | `porte/chiffrage.py` | La liste des pièces chiffrée : relie chaque pièce du modèle à ses références (`REGLES`) ; une pièce sans prix est signalée, jamais comptée à zéro ; le total est daté du relevé le plus ancien. |
-| `porte/livrables.py` | Écrit, par préréglage, un `.glb` et la liste chiffrée `pieces-<préréglage>.csv` dans un dossier. |
-| `comparer_livrables.py` | Copié d’alektor : compare les livrables commités à une régénération (les `.glb` par ce qu’ils disent du modèle, à 2 mm près). |
+| `porte/pdf.py` | Copié d’alektor : écrivain PDF vectoriel minimal, A3 paysage, déterministe octet pour octet (aucune date, aucune métadonnée). |
+| `porte/dessin.py` | Copié d’alektor (sans les repères de niveau) : vues calculées par TechDraw (`projectEx`, lignes cachées retirées), coupes, mise en page sur une planche A3 (échelle normalisée, cotes, cartouche, tableaux). |
+| `porte/planches.py` | Les quatre plans A3 d’un préréglage : ensemble, vantail (découpe), cadre (profilés, trous de fixation, lumières du U et du capot), perçages du boîtier (`Percage` de `porte/boitier.py`). |
+| `porte/livrables.py` | Écrit, par préréglage, un `.glb`, la liste chiffrée `pieces-<préréglage>.csv` et les plans `plan-<préréglage>-<n>-<planche>.pdf` dans un dossier. |
+| `comparer_livrables.py` | Copié d’alektor : compare les livrables commités à une régénération (CSV et PDF octet pour octet, les `.glb` par ce qu’ils disent du modèle, à 2 mm près). |
 
 ## Changer un prix
 

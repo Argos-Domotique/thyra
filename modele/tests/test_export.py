@@ -36,12 +36,8 @@ def test_un_materiau_3d_par_materiau_reel(modele, document):
 def test_un_materiau_sans_rendu_est_refuse(modele):
     from dataclasses import replace
 
-    from porte.modele import Modele
-
     piece = replace(modele.pieces[0], materiau="Bois flotté")
-    autre = Modele(modele.parametres, modele.position, [piece, *modele.pieces[1:]],
-                   modele.trous_fixation, modele.longueur_cadre, modele.course,
-                   modele.dents_cremaillere, modele.boite)
+    autre = replace(modele, pieces=[piece, *modele.pieces[1:]])
     with pytest.raises(KeyError, match="MATERIAUX"):
         glb(autre, "350 × 450")
 

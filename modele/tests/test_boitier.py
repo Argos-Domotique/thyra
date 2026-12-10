@@ -9,6 +9,7 @@ from dataclasses import replace
 from pathlib import Path
 
 import FreeCAD
+import Part
 import pytest
 
 from lecture_glb import lire
@@ -34,6 +35,7 @@ PIECES_NOMMEES = [
     "Joint à lèvre 1", "Pignon 1", "Levier de débrayage 1", "Contact débrayée 1",
     "Carte à pastilles 1", "Capteur reed fermée 1", "Capteur reed ouverte 1",
     "Aimant 1", "LED tricolore 1", "Bouton local 1",
+    "Presse-étoupe câble 1", "Presse-étoupe capteurs 1",
 ]
 NOUVEAUX_GROUPES = ("Boîtier", "Motorisation", "Électronique", "Capteurs")
 
@@ -184,3 +186,70 @@ def test_boitier_motorisation_et_capteurs_ne_heurtent_rien(nom, position):
                 if not piece.forme.BoundBox.intersect(autre.forme.BoundBox):
                     continue
                 assert piece.forme.common(autre.forme).Volume < 1e-3, (piece.nom, autre.nom)
+
+
+
+NOMS_PERCAGES = {"Passage de l’arbre", "Bouton local", "LED tricolore",
+                 "Axe du levier", "Presse-étoupe câble", "Presse-étoupe capteurs"}
+
+
+def _paroi(percage) -> str:
+    return "Couvercle 1" if percage.face == "couvercle" else "Boîte étanche 1"
+
+
+def _traverse(percage, modele) -> Part.Shape:
+    """Un cylindre un peu plus fin que le perçage, qui traverse sa paroi."""
+    rayon = (percage.diametre_mm - 0.2) / 2
+    b = _bb(modele, _paroi(percage))
+    if percage.face == "dessous":
+        return Part.makeCylinder(rayon, BOITE_EP + 2, FreeCAD.Vector(percage.x_mm, percage.h_mm, b.ZMin - 1),
+                                 FreeCAD.Vector(0, 0, 1))
+    y = b.YMax - BOITE_EP if percage.face == "fond" else b.YMin
+    return Part.makeCylinder(rayon, BOITE_EP + 2, FreeCAD.Vector(percage.x_mm, y - 1, percage.h_mm),
+                             FreeCAD.Vector(0, 1, 0))
+
+
+@pytest.mark.parametrize("cote", ["droite", "gauche"])
+def test_chaque_percage_du_boitier_est_un_trou_dans_sa_paroi(nom, cote):
+    modele = construire(replace(PREREGLAGES[nom], cote_rangement=cote))
+    assert {p.nom for p in modele.percages_boitier} == NOMS_PERCAGES
+    for percage in modele.percages_boitier:
+        paroi = modele.piece(_paroi(percage)).forme
+        trou = _traverse(percage, modele)
+        assert paroi.common(trou).Volume < VIDE, percage
+        # Le perçage est bien dans la paroi : un cylindre plus large la touche.
+        plus_large = _traverse(replace(percage, diametre_mm=percage.diametre_mm + 4), modele)
+        assert paroi.common(plus_large).Volume > 1, percage
+
+
+def test_les_percages_sont_en_miroir_a_gauche(nom):
+    droite = construire(PREREGLAGES[nom])
+    gauche = construire(replace(PREREGLAGES[nom], cote_rangement="gauche"))
+    largeur = droite.parametres.largeur
+    assert sorted((p.nom, p.face, round(largeur - p.x_mm, 3), p.h_mm, p.diametre_mm)
+                  for p in droite.percages_boitier) == \
+        sorted((p.nom, p.face, round(p.x_mm, 3), p.h_mm, p.diametre_mm)
+               for p in gauche.percages_boitier)
+
+
+def test_les_percages_tombent_sur_leurs_pieces(fermee):
+    par_nom = {p.nom: p for p in fermee.percages_boitier}
+    pignon = _bb(fermee, "Pignon 1")
+    arbre = par_nom["Passage de l’arbre"]
+    assert arbre.face == "fond"
+    assert (arbre.x_mm, arbre.h_mm) == pytest.approx(
+        (_centre_x(pignon), (pignon.ZMin + pignon.ZMax) / 2), abs=0.05)
+    for nom_piece in ("Bouton local", "LED tricolore"):
+        b, p = _bb(fermee, f"{nom_piece} 1"), par_nom[nom_piece]
+        assert p.face == "couvercle"
+        assert (p.x_mm, p.h_mm) == pytest.approx((_centre_x(b), (b.ZMin + b.ZMax) / 2), abs=0.05)
+        assert p.diametre_mm == pytest.approx(b.XLength, abs=0.05)
+    levier = _bb(fermee, "Levier de débrayage 1")
+    axe = par_nom["Axe du levier"]
+    assert axe.face == "couvercle"
+    assert levier.XMin < axe.x_mm < levier.XMax and levier.ZMin < axe.h_mm < levier.ZMax
+    for lieu in ("câble", "capteurs"):
+        p, pe = par_nom[f"Presse-étoupe {lieu}"], _bb(fermee, f"Presse-étoupe {lieu} 1")
+        assert p.face == "dessous"
+        assert (p.x_mm, p.h_mm) == pytest.approx((_centre_x(pe), (pe.YMin + pe.YMax) / 2), abs=0.05)
+        assert pe.ZMax == pytest.approx(_bb(fermee, "Boîte étanche 1").ZMin)

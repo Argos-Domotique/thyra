@@ -1,22 +1,27 @@
 from pathlib import Path
 
 from comparer_livrables import comparer_dossiers
-from porte.livrables import ecrire_livrables, nom_csv, nom_fichier
+from porte.livrables import ecrire_livrables, nom_csv, nom_fichier, nom_plan
+from porte.planches import PLANCHES
 
 RACINE = Path(__file__).resolve().parents[2]
 COMMITES = RACINE / "docs-site" / "static" / "porte"
 
 
-LIVRABLES = ["pieces-350x450.csv", "pieces-400x500.csv",
-             "porte-350x450.glb", "porte-400x500.glb"]
+LIVRABLES = sorted(["pieces-350x450.csv", "pieces-400x500.csv",
+                    "porte-350x450.glb", "porte-400x500.glb"]
+                   + [f"plan-{p}-{planche}.pdf" for p in ("350x450", "400x500")
+                      for planche in ("1-ensemble", "2-vantail", "3-cadre", "4-boitier")])
 
 
-def test_un_glb_et_un_csv_chiffre_par_prereglage(tmp_path):
+def test_un_glb_un_csv_chiffre_et_quatre_plans_par_prereglage(tmp_path):
     ecrits = ecrire_livrables(tmp_path)
     assert sorted(c.name for c in ecrits) == LIVRABLES
     assert sorted(c.name for c in tmp_path.iterdir()) == LIVRABLES
     assert nom_fichier("350 × 450") == "porte-350x450.glb"
     assert nom_csv("350 × 450") == "pieces-350x450.csv"
+    assert nom_plan("350 × 450", "1-ensemble") == "plan-350x450-1-ensemble.pdf"
+    assert len(PLANCHES) == 4
 
 
 def test_deux_generations_donnent_les_memes_octets(tmp_path):

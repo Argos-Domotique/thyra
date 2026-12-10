@@ -15,7 +15,7 @@ U au-dessus, cornières en dessous) et le vantail ouvert est rangé au-delà.
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import FreeCAD
 import Part
@@ -33,6 +33,7 @@ from porte.boitier import (
     RAYON_PRIMITIF,
     RAYON_TETE,
     Boite,
+    Percage,
 )
 from porte.piece import Collecte, Piece, boite, depuis_forme
 
@@ -102,6 +103,7 @@ class Modele:
     course: float  # déplacement du vantail de fermé à rangé
     dents_cremaillere: int
     boite: Boite  # la boîte étanche du boîtier
+    percages_boitier: tuple[Percage, ...]  # les trous à percer dans la boîte
 
     def groupes(self) -> list[str]:
         return [g for g in GROUPES if any(p.groupe == g for p in self.pieces)]
@@ -274,17 +276,20 @@ def construire(parametres: Parametres, position: str = "fermee") -> Modele:
     pas = math.pi * MODULE
     dent = debut + round((x_pignon - debut) / pas) * pas
     x_aimant_ferme = x_vantail_ferme + largeur_vantail - boitier.AIMANT_DEPUIS_BORD
-    boite_choisie = boitier.ajouter(pieces, boitier.Implantation(
+    choisi = boitier.ajouter(pieces, boitier.Implantation(
         largeur=L, hauteur=H, y_avant=-CAPOT_EP, x_axe=x_pignon, z_axe=z_pignon,
         y_pignon=Y_VANTAIL, ecart_dent=dent - x_pignon, y_capteurs=y0 + U_EP,
         y_vantail_avant=face_vantail[0], x_aimant=x_aimant_ferme + decalage,
         x_aimant_ferme=x_aimant_ferme, course=course))
 
     liste = pieces.liste()
+    percages = choisi.percages
     if parametres.cote_rangement == "gauche":
         liste = [_miroir(p, L) for p in liste]
         trous = [Trou(round(L - t.x_mm, 1) + 0.0, t.z_mm, t.diametre_mm) for t in trous]
-    return Modele(parametres, position, liste, trous, longueur_cadre, course, dents, boite_choisie)
+        percages = tuple(replace(p, x_mm=L - p.x_mm) for p in percages)
+    return Modele(parametres, position, liste, trous, longueur_cadre, course, dents,
+                  choisi.boite, percages)
 
 
 def _miroir(piece: Piece, largeur: float) -> Piece:
