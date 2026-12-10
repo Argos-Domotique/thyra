@@ -1,0 +1,81 @@
+name: Modèle
+
+# Régénère les livrables du modèle FreeCAD (modele/generer.py), lance les tests
+# pytest sous freecadcmd, puis échoue si les livrables ne correspondent plus à
+# ceux commités sous docs-site/static/porte/ (modele/comparer_livrables.py). FreeCAD vient de l’AppImage officielle,
+# même version que celle qui génère en local.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: modele-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  FREECAD_VERSION: "26.3"
+
+jobs:
+  modele:
+    name: modele
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Cache FreeCAD
+        id: cache-freecad
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/freecad
+          key: freecad-appimage-${{ env.FREECAD_VERSION }}-x86_64
+
+      - name: Installer FreeCAD ${{ env.FREECAD_VERSION }}
+        if: steps.cache-freecad.outputs.cache-hit != 'true'
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL -o FreeCAD.AppImage \
+            "https://github.com/FreeCAD/FreeCAD/releases/download/${FREECAD_VERSION}/FreeCAD_${FREECAD_VERSION}-Linux-x86_64.AppImage"
+          chmod +x FreeCAD.AppImage
+          ./FreeCAD.AppImage --appimage-extract > /dev/null
+          mv squashfs-root freecad
+          rm FreeCAD.AppImage
+
+      - name: Régénérer les livrables
+        run: |
+          cp -R docs-site/static/porte "$RUNNER_TEMP/livrables-commites"
+          "$RUNNER_TEMP/freecad/AppRun" freecadcmd modele/generer.py
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Tests pytest sous freecadcmd
+        working-directory: modele
+        run: |
+          python -m pip install --quiet --target "$RUNNER_TEMP/pytest" pytest
+          # setup-python exporte LD_LIBRARY_PATH vers son Python : le Python de
+          # l’AppImage y chargerait une libpython qui n’est pas la sienne.
+          env -u LD_LIBRARY_PATH "$RUNNER_TEMP/freecad/AppRun" freecadcmd -c "import os, sys; sys.path.insert(0, '$RUNNER_TEMP/pytest'); import pytest; code = pytest.main(['-q', '-p', 'no:cacheprovider']); sys.stdout.flush(); os._exit(int(code))"
+
+      # Les CSV et les PDF octet pour octet ; les .glb par ce qu’ils disent du
+      # modèle, car OCC ne triangule pas pareil sous macOS et sous Linux
+      # (modele/comparer_livrables.py).
+      - name: Comparer avec les livrables commités
+        run: |
+          if ! python modele/comparer_livrables.py "$RUNNER_TEMP/livrables-commites" docs-site/static/porte; then
+            echo "::error::Les livrables commités ne correspondent plus au modèle : lance « freecadcmd modele/generer.py » et commite docs-site/static/porte/."
+            exit 1
+          fi
+
+      - name: Garder les livrables régénérés
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: livrables-regeneres
+          path: docs-site/static/porte

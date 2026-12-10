@@ -1,0 +1,42 @@
+---
+sidebar_position: 2
+title: Vue 3D
+---
+
+import Vue3D from '@site/src/components/Vue3D';
+
+# Vue 3D
+
+La porte telle que la dessine le modèle paramétrique (`modele/`, FreeCAD piloté par Python), vantail fermé, vue du côté protégé, rangée à droite.
+
+- **Préréglage** : choisis « 350 × 450 » ou « 400 × 500 » au-dessus de la vue.
+- **Tourner** : glisser. **Zoomer** : molette. **Déplacer** : clic droit.
+- **Cases** : elles affichent ou masquent chaque groupe (cadre, guidage, vantail, capot). Masque le capot pour voir la zone de rangement.
+
+<Vue3D
+  prereglages={[
+    {nom: '350 × 450', src: '/porte/porte-350x450.glb'},
+    {nom: '400 × 500', src: '/porte/porte-400x500.glb'},
+  ]}
+/>
+
+## Ce que montre le modèle
+
+- **Cadre** : deux montants en tube d’aluminium 40 × 80 × 2, percés des trous de fixation (Ø 7 mm) qui le fixent au mur ou à la clôture. Le cadre mesure deux fois la largeur du passage plus 184 mm : 884 mm pour le 350 × 450, 984 mm pour le 400 × 500.
+- **Guidage** :
+  - en haut, un U en aluminium 40 × 40 × 3, ouvert vers le bas, garni de deux patins PEHD entre lesquels le vantail glisse ;
+  - en bas, une fente formée de deux cornières 30 × 30 × 3 écartées, **ouverte en dessous** : la litière et la saleté tombent au lieu de s’accumuler.
+- **Vantail** : tôle d’aluminium (4 mm pour le 350 × 450, 3 mm pour le 400 × 500), angles arrondis R 6. Il dépasse le passage de 20 mm de chaque côté et entre de 20 mm dans le U et dans la fente (10 mm au moins). Une crémaillère module 1 est vissée sur son chant haut, un boudin EPDM borde son bord de fermeture.
+- **Capot** : tôle d’aluminium pliée sur la zone de rangement, qui couvre la crémaillère et le vantail rangé.
+
+Rangée à gauche, la porte est le miroir exact de celle-ci. Le boîtier, le moteur, le débrayage et les capteurs ne sont pas encore dessinés.
+
+## Changer les cotes
+
+Le seul fichier de paramètres est `modele/parametres.py` : la largeur et la hauteur du passage (250 à 600 × 300 à 700 mm ; des cotes hors de cette plage sont refusées), le côté de rangement (gauche ou droite) et l’épaisseur du vantail. Puis :
+
+```bash
+freecadcmd modele/generer.py
+```
+
+Le script réécrit les `.glb` sous `docs-site/static/porte/`. La CI les régénère à chaque PR et échoue s’ils ne correspondent plus au modèle.

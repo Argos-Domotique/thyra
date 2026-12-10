@@ -78,6 +78,12 @@ const config: Config = {
         },
         {
           type: 'docSidebar',
+          sidebarId: 'porteSidebar',
+          position: 'left',
+          label: 'La porte',
+        },
+        {
+          type: 'docSidebar',
           sidebarId: 'featuresSidebar',
           position: 'left',
           label: 'Features',

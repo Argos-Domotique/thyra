@@ -1,0 +1,44 @@
+"""Régénère les livrables du modèle depuis parametres.py.
+
+    freecadcmd modele/generer.py
+
+Écrit dans docs-site/static/porte/ (publié avec la documentation) une vue 3D
+glTF binaire (.glb) par préréglage. Ces fichiers sont commités ; la CI relance
+ce script et échoue s’ils ne correspondent plus au modèle.
+
+freecadcmd importe ce fichier comme un module (pas en __main__) et rend 0 même
+sur une exception : on sort donc explicitement avec un code d’erreur.
+"""
+
+import os
+import sys
+import traceback
+from pathlib import Path
+
+ICI = Path(__file__).resolve().parent
+SORTIE = ICI.parent / "docs-site" / "static" / "porte"
+
+sys.path.insert(0, str(ICI))
+
+
+def main() -> int:
+    try:
+        from parametres import PREREGLAGES
+    except ValueError as erreur:  # un préréglage hors plage est refusé dès l’import
+        sys.stderr.write(f"parametres.py : {erreur}\n")
+        return 2
+    from porte.livrables import ecrire_livrables
+
+    for chemin in ecrire_livrables(SORTIE, PREREGLAGES):
+        sys.stderr.write(f"écrit {chemin.relative_to(ICI.parent)}\n")
+    return 0
+
+
+try:
+    code = main()
+except Exception:
+    traceback.print_exc()
+    code = 1
+sys.stderr.flush()
+sys.stdout.flush()
+os._exit(code)
