@@ -1,0 +1,91 @@
+---
+sidebar_position: 5
+title: Schéma électronique
+---
+
+import {BrochesEsp32, Bornier, Consommation12V, LimiteDeForce, ListeModules, Reserve} from '@site/src/components/CarteElectronique';
+
+# Schéma électronique
+
+La carte du boîtier : des modules du commerce sur une carte à pastilles, sans circuit imprimé sur mesure. Le schéma est un projet KiCad (`electronique/`), généré depuis un seul fichier Python, `electronique/carte.py`, qui écrit chaque composant, chaque broche et son réseau.
+
+![Le schéma électronique de la carte](/electronique/schema-electronique.svg)
+
+[Télécharger le schéma (PDF, A3)](pathname:///electronique/schema-electronique.pdf) · [Ouvrir le SVG](pathname:///electronique/schema-electronique.svg) · [La liste des modules (JSON)](pathname:///electronique/modules.json)
+
+Sur le schéma, chaque broche porte une étiquette au nom de son réseau : deux étiquettes de même nom sont reliées. Une croix marque une broche libre.
+
+## Comment l’énergie circule
+
+- **Tout passe par la réserve.** Le 12 V du bornier traverse un fusible réarmable (F1) et une diode contre l’inversion (D1), puis le chargeur (U7) charge les supercondensateurs (U8) à 15 V, à 0,5 A au plus. La carte, moteur compris, tire sur la réserve : l’abaisseur (U6) en fait le 5 V de la DevKitC-1, dont le régulateur donne le 3,3 V des autres modules.
+- **Le courant pris au 12 V ne dépasse jamais celui du chargeur.** Un moteur qui démarre tire sur les supercondensateurs, pas sur le câble.
+- **Une coupure ne change rien au circuit.** La carte la voit par le diviseur R1–R2 (12 V → ≈ 2,1 V sur GPIO2), et continue sur la réserve.
+- **Le moteur reçoit 12 V moyens.** La réserve monte à 15 V : la carte pilote le DRV8871 en MLI d’après la tension que mesure l’INA219.
+- **En veille sur réserve, la carte dort.** L’ESP32-S3 passe en sommeil profond, Q1 coupe le 3,3 V du codeur et du RS-485 ; l’alarme du DS3231 (GPIO10) la réveille au crépuscule, le retour du 12 V (GPIO2) ou le bouton (GPIO7) plus tôt.
+- Au premier branchement, la réserve vide se charge en un peu plus de 8 minutes avant que la porte bouge.
+
+## La liste des modules
+
+Les consommations sont **annoncées** par les vendeurs (ordres de grandeur) : elles seront mesurées à la version `essai-porte`. Le rail dit où le courant est tiré : « 3,3 V » passe par le régulateur de la DevKitC-1, donc compte autant sur le 5 V.
+
+<ListeModules />
+
+Les composants passifs (résistances, condensateurs, diodes), les capteurs, le bouton, la LED et les micro-interrupteurs sont aussi dans la liste lisible par machine (`composants` de `modules.json`).
+
+## Le bornier
+
+Un seul câble à 4 conducteurs relie la porte au coffret : l’alimentation et le bus Modbus RTU, partagé par plusieurs portes.
+
+<Bornier />
+
+- **Bus RS-485** : relier les A entre eux et les B entre eux, d’une porte à l’autre. La terminaison 120 Ω du module RS-485 reste seulement sur la dernière porte du bus ; on la retire sur les autres.
+- **Adresse Modbus** : les quatre micro-interrupteurs (S5) donnent une valeur binaire de 0 à 15 ; l’adresse est cette valeur plus 1 (1 à 16).
+- **Alimentation** : 12 V continu. Ce que la porte tire, calculé depuis la liste des modules :
+
+<Consommation12V />
+
+## Les broches de l’ESP32-S3
+
+Les entrées qui réveillent la carte (alarme, retour du 12 V, bouton) sont sur des broches RTC (GPIO0 à GPIO21), la mesure du 12 V sur l’ADC1 (l’ADC2 est pris par le Wi-Fi). Les capteurs, le contact « débrayée » et le bouton ont un rappel de 100 kΩ côté câble et un filtre de 10 kΩ / 100 nF côté broche (≈ 1 ms) ; leur contact se ferme au 0 V.
+
+<BrochesEsp32 />
+
+## La réserve
+
+La réserve doit fermer la porte une fois après 24 h de veille, avec une marge de 2 : le cas d’une coupure en plein jour, quand la carte dort jusqu’au crépuscule puis ferme. Le calcul (`electronique/bilan.py`) est vérifié par un test ; il prend la course la plus longue (passage de 600 mm, 642 mm de course, 1,5 fois sa durée normale) et la consommation en mouvement au pire cas.
+
+<Reserve />
+
+Le banc est chargé à 2,5 V par cellule, sous les 2,7 V annoncés, pour la durée de vie et le froid ; sous 7 V, le DRV8871 et l’abaisseur ne tiennent plus.
+
+## La limite de force
+
+On ne force jamais : la résistance R3 fixe la limite de courant du DRV8871 (64 / R3 en kΩ, en ampères). Elle est choisie dans la série E24 pour que le moteur, au calage, ne pousse pas le bord du vantail à plus de 50 N, d’après les données annoncées du JGY-370 (à vide 0,08 A, calage 1 A et 20 kg·cm) et le rayon primitif du pignon (10 mm).
+
+<LimiteDeForce />
+
+Ce plafond se calibre à l’essai : la détection d’obstacle par le courant et la vitesse, elle, est logicielle (`firmware-porte`).
+
+## À faire au montage
+
+- **DRV8871** : retirer la résistance de limite soudée sur le module ; R3 la remplace.
+- **DS3231** : avec une pile CR2032, retirer la diode de charge du module (prévue pour une LIR2032).
+- **DevKitC-1** : retirer la LED d’alimentation, qui tirerait plus que toute la carte endormie.
+- **RS-485** : terminaison sur la dernière porte du bus seulement.
+
+## Ce que le schéma ne dit pas encore
+
+- Les consommations, le courant de fuite des supercondensateurs et les données du moteur sont des annonces de vendeurs, à mesurer à `essai-porte` ; la valeur de R3 se calibre alors.
+- Le banc de supercondensateurs et le chargeur ne sont pas encore placés dans le modèle 3D ni chiffrés.
+- Les connecteurs de la carte (moteur, capteurs, couvercle) et le plan de la carte à pastilles viendront avec la construction.
+
+## Régénérer
+
+Change `electronique/carte.py`, puis :
+
+```bash
+python3 electronique/generer.py   # projet KiCad et modules.json
+python3 electronique/exporter.py  # PDF et SVG, par kicad-cli
+```
+
+`exporter.py` prend `kicad-cli` s’il est installé, sinon l’image Docker `kicad/kicad` de la même version que la CI. La CI (`.github/workflows/electronique.yml`) lance les tests, régénère le projet, vérifie les règles électriques de KiCad, réexporte le schéma et échoue si un fichier commité ne correspond plus.

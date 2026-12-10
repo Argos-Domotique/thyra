@@ -44,6 +44,7 @@ roles:
   test-roots:
     paths:
       - modele/
+      - electronique/
   agent-adapter:
     paths:
       - AGENTS.md

@@ -18,3 +18,6 @@
 - **Liste des pièces chiffrée** — le CSV d’un préréglage qui relie chaque pièce du modèle à ses références et à leur prix ; une pièce sans prix y est signalée, le total est daté du relevé le plus ancien.
 - **Plans** — les quatre planches A3 PDF d’un préréglage (ensemble, vantail, cadre, perçages du boîtier), générées par le modèle.
 - **Perçage** — un trou rond à faire dans la boîte du boîtier ou son couvercle (passage de l’arbre, bouton, LED, axe du levier, presse-étoupes), coté sur la planche « Perçages du boîtier ».
+- **Carte** — la carte à pastilles du boîtier et ses modules du commerce ; son schéma KiCad est généré depuis `electronique/carte.py`.
+- **Liste des modules** — `docs-site/static/electronique/modules.json` : chaque module de la carte, son rôle et sa consommation annoncée, le bornier, les broches de l’ESP32-S3 et le dimensionnement de la réserve.
+- **Bornier** — les quatre bornes du câble de la porte : 12 V, 0 V, A et B (bus RS-485).

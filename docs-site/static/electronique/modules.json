@@ -1,0 +1,615 @@
+{
+  "source": "electronique/carte.py",
+  "avertissement": "Consommations et données du moteur annoncées par les vendeurs (ordres de grandeur), à mesurer à la version essai-porte.",
+  "modules": [
+    {
+      "reference": "U7",
+      "module": "Chargeur des supercondensateurs",
+      "role": "Chargeur des supercondensateurs : élévateur à courant et tension constants, 15 V, recharge limitée à 0,5 A",
+      "consommation_annoncee": {
+        "rail": "12 V",
+        "repos_mA": 5,
+        "mouvement_mA": 5,
+        "veille_mA": 0,
+        "note": "à vide ; rendement ≈ 90 % ; sans 12 V il ne tire rien"
+      },
+      "note": ""
+    },
+    {
+      "reference": "U8",
+      "module": "Banc de supercondensateurs 6 × 100 F",
+      "role": "Réserve : 6 × 100 F (2,7 V) en série avec carte d’équilibrage, chargés à 15 V",
+      "consommation_annoncee": {
+        "rail": "réserve",
+        "repos_mA": 0.1,
+        "mouvement_mA": 0.1,
+        "veille_mA": 0.1,
+        "note": "fuite des cellules et de l’équilibrage"
+      },
+      "note": ""
+    },
+    {
+      "reference": "U6",
+      "module": "Abaisseur 12 → 5 V",
+      "role": "Abaisseur 12 → 5 V à faible courant de repos : alimente la DevKitC-1 (sa broche 5V)",
+      "consommation_annoncee": {
+        "rail": "réserve",
+        "repos_mA": 0.1,
+        "mouvement_mA": 0.1,
+        "veille_mA": 0.1,
+        "note": "courant de repos ; rendement ≈ 85 %"
+      },
+      "note": ""
+    },
+    {
+      "reference": "U1",
+      "module": "ESP32-S3 DevKitC-1",
+      "role": "Microcontrôleur : logique de la porte, Modbus, Wi-Fi (HTTP local)",
+      "consommation_annoncee": {
+        "rail": "5 V",
+        "repos_mA": 120,
+        "mouvement_mA": 120,
+        "veille_mA": 0.25,
+        "note": "Wi-Fi allumé au repos (pire cas) ; sommeil profond en veille, LED d’alimentation de la carte retirée"
+      },
+      "note": "retirer la LED d’alimentation, qui tirerait plus que toute la carte endormie"
+    },
+    {
+      "reference": "U3",
+      "module": "INA219",
+      "role": "Mesure du courant du moteur (shunt 0,1 Ω) et de la tension de la réserve",
+      "consommation_annoncee": {
+        "rail": "3,3 V",
+        "repos_mA": 1,
+        "mouvement_mA": 1,
+        "veille_mA": 0.015,
+        "note": "mis hors tension (power-down) en veille"
+      },
+      "note": ""
+    },
+    {
+      "reference": "U2",
+      "module": "DRV8871",
+      "role": "Pilote du moteur, courant limité par R3",
+      "consommation_annoncee": {
+        "rail": "réserve",
+        "repos_mA": 0.01,
+        "mouvement_mA": 5,
+        "veille_mA": 0.01,
+        "note": "sommeil quand IN1 = IN2 = 0"
+      },
+      "note": "retirer la résistance ILIM soudée sur le module"
+    },
+    {
+      "reference": "M1",
+      "module": "JGY-370 12 V 10 tr/min",
+      "role": "Motoréducteur à vis sans fin et son codeur à effet Hall",
+      "consommation_annoncee": {
+        "rail": "moteur",
+        "repos_mA": 0,
+        "mouvement_mA": 150,
+        "veille_mA": 0,
+        "note": "en course ; calage ≈ 1 A, borné par R3"
+      },
+      "note": ""
+    },
+    {
+      "reference": "U4",
+      "module": "RS-485 3,3 V",
+      "role": "Émetteur-récepteur RS-485 en 3,3 V (MAX3485) : Modbus RTU",
+      "consommation_annoncee": {
+        "rail": "3,3 V",
+        "repos_mA": 0.5,
+        "mouvement_mA": 0.5,
+        "veille_mA": 0,
+        "note": "récepteur à l’écoute ; rail coupé en veille"
+      },
+      "note": "garder la terminaison 120 Ω du module sur la dernière porte du bus seulement"
+    },
+    {
+      "reference": "U5",
+      "module": "DS3231",
+      "role": "Horloge DS3231 sur pile CR2032 : heure et alarme du crépuscule",
+      "consommation_annoncee": {
+        "rail": "3,3 V",
+        "repos_mA": 0.12,
+        "mouvement_mA": 0.12,
+        "veille_mA": 0.11,
+        "note": ""
+      },
+      "note": "avec une pile CR2032, retirer la diode de charge du module (prévue pour une LIR2032)"
+    }
+  ],
+  "composants": [
+    {
+      "reference": "J1",
+      "valeur": "Bornier 4 conducteurs",
+      "role": "Bornier : 12 V, 0 V et bus RS-485 (A, B)"
+    },
+    {
+      "reference": "F1",
+      "valeur": "Fusible réarmable 1,5 A",
+      "role": "Protège le câble et la carte"
+    },
+    {
+      "reference": "D1",
+      "valeur": "Diode Schottky 3 A",
+      "role": "Protège d’une inversion du 12 V"
+    },
+    {
+      "reference": "U7",
+      "valeur": "Chargeur des supercondensateurs",
+      "role": "Chargeur des supercondensateurs : élévateur à courant et tension constants, 15 V, recharge limitée à 0,5 A"
+    },
+    {
+      "reference": "U8",
+      "valeur": "Banc de supercondensateurs 6 × 100 F",
+      "role": "Réserve : 6 × 100 F (2,7 V) en série avec carte d’équilibrage, chargés à 15 V"
+    },
+    {
+      "reference": "U6",
+      "valeur": "Abaisseur 12 → 5 V",
+      "role": "Abaisseur 12 → 5 V à faible courant de repos : alimente la DevKitC-1 (sa broche 5V)"
+    },
+    {
+      "reference": "R1",
+      "valeur": "47k",
+      "role": "Détection de coupure du 12 V : diviseur, haut"
+    },
+    {
+      "reference": "R2",
+      "valeur": "10k",
+      "role": "Détection de coupure du 12 V : diviseur, bas"
+    },
+    {
+      "reference": "C1",
+      "valeur": "100n",
+      "role": "Détection de coupure du 12 V : filtre"
+    },
+    {
+      "reference": "U1",
+      "valeur": "ESP32-S3 DevKitC-1",
+      "role": "Microcontrôleur : logique de la porte, Modbus, Wi-Fi (HTTP local)"
+    },
+    {
+      "reference": "U3",
+      "valeur": "INA219",
+      "role": "Mesure du courant du moteur (shunt 0,1 Ω) et de la tension de la réserve"
+    },
+    {
+      "reference": "U2",
+      "valeur": "DRV8871",
+      "role": "Pilote du moteur, courant limité par R3"
+    },
+    {
+      "reference": "R3",
+      "valeur": "220k",
+      "role": "Limite de courant du DRV8871 : plafond de force ≈ 50 N au calage (à calibrer à l’essai)"
+    },
+    {
+      "reference": "C2",
+      "valeur": "100µ 25V",
+      "role": "Réserve locale du pilote du moteur"
+    },
+    {
+      "reference": "M1",
+      "valeur": "JGY-370 12 V 10 tr/min",
+      "role": "Motoréducteur à vis sans fin et son codeur à effet Hall"
+    },
+    {
+      "reference": "R4",
+      "valeur": "10k",
+      "role": "Codeur, voie A : rappel"
+    },
+    {
+      "reference": "R5",
+      "valeur": "10k",
+      "role": "Codeur, voie B : rappel"
+    },
+    {
+      "reference": "Q1",
+      "valeur": "AO3401",
+      "role": "Coupe le 3,3 V des périphériques (codeur, RS-485) en veille"
+    },
+    {
+      "reference": "R6",
+      "valeur": "100k",
+      "role": "Garde Q1 bloqué tant que GPIO1 flotte"
+    },
+    {
+      "reference": "U4",
+      "valeur": "RS-485 3,3 V",
+      "role": "Émetteur-récepteur RS-485 en 3,3 V (MAX3485) : Modbus RTU"
+    },
+    {
+      "reference": "U5",
+      "valeur": "DS3231",
+      "role": "Horloge DS3231 sur pile CR2032 : heure et alarme du crépuscule"
+    },
+    {
+      "reference": "S1",
+      "valeur": "Capteur reed « fermée »",
+      "role": "Capteur reed « fermée » : sous le U, face à l’aimant du vantail fermé"
+    },
+    {
+      "reference": "R7",
+      "valeur": "100k",
+      "role": "Capteur « fermée » : rappel"
+    },
+    {
+      "reference": "R8",
+      "valeur": "10k",
+      "role": "Capteur « fermée » : filtre"
+    },
+    {
+      "reference": "C3",
+      "valeur": "100n",
+      "role": "Capteur « fermée » : filtre"
+    },
+    {
+      "reference": "S2",
+      "valeur": "Capteur reed « ouverte »",
+      "role": "Capteur reed « ouverte » : sous le U, face à l’aimant du vantail rangé"
+    },
+    {
+      "reference": "R9",
+      "valeur": "100k",
+      "role": "Capteur « ouverte » : rappel"
+    },
+    {
+      "reference": "R10",
+      "valeur": "10k",
+      "role": "Capteur « ouverte » : filtre"
+    },
+    {
+      "reference": "C4",
+      "valeur": "100n",
+      "role": "Capteur « ouverte » : filtre"
+    },
+    {
+      "reference": "S3",
+      "valeur": "Contact « débrayée »",
+      "role": "Contact « débrayée » : fermé quand le levier sort le pignon"
+    },
+    {
+      "reference": "R11",
+      "valeur": "100k",
+      "role": "Contact « débrayée » : rappel"
+    },
+    {
+      "reference": "R12",
+      "valeur": "10k",
+      "role": "Contact « débrayée » : filtre"
+    },
+    {
+      "reference": "C5",
+      "valeur": "100n",
+      "role": "Contact « débrayée » : filtre"
+    },
+    {
+      "reference": "S4",
+      "valeur": "Bouton local",
+      "role": "Bouton local étanche : court, ouvre, ferme ou arrête ; long, acquitte"
+    },
+    {
+      "reference": "R13",
+      "valeur": "100k",
+      "role": "Bouton : rappel"
+    },
+    {
+      "reference": "R14",
+      "valeur": "10k",
+      "role": "Bouton : filtre"
+    },
+    {
+      "reference": "C6",
+      "valeur": "100n",
+      "role": "Bouton : filtre"
+    },
+    {
+      "reference": "D2",
+      "valeur": "LED tricolore",
+      "role": "LED tricolore à cathode commune : vert au repos, rouge en alarme, orange sur réserve"
+    },
+    {
+      "reference": "R15",
+      "valeur": "330",
+      "role": "LED rouge : courant"
+    },
+    {
+      "reference": "R16",
+      "valeur": "330",
+      "role": "LED verte : courant"
+    },
+    {
+      "reference": "R17",
+      "valeur": "330",
+      "role": "LED bleue : courant"
+    },
+    {
+      "reference": "S5",
+      "valeur": "Micro-interrupteurs d’adresse ×4",
+      "role": "Micro-interrupteurs d’adresse Modbus : adresse = valeur binaire + 1 (1 à 16)"
+    }
+  ],
+  "bornier": [
+    {
+      "borne": 1,
+      "signal": "12 V",
+      "role": "Alimentation 12 V continu, depuis le coffret"
+    },
+    {
+      "borne": 2,
+      "signal": "0 V",
+      "role": "Retour d’alimentation et référence du bus"
+    },
+    {
+      "borne": 3,
+      "signal": "A",
+      "role": "Bus RS-485, ligne A (non inversée)"
+    },
+    {
+      "borne": 4,
+      "signal": "B",
+      "role": "Bus RS-485, ligne B (inversée)"
+    }
+  ],
+  "broches_esp32": [
+    {
+      "broche": "GPIO4",
+      "connecteur": "J1-4",
+      "signal": "CAPTEUR_FERMEE",
+      "usage": "Capteur reed « fermée » (rappel et filtre)"
+    },
+    {
+      "broche": "GPIO5",
+      "connecteur": "J1-5",
+      "signal": "CAPTEUR_OUVERTE",
+      "usage": "Capteur reed « ouverte » (rappel et filtre)"
+    },
+    {
+      "broche": "GPIO6",
+      "connecteur": "J1-6",
+      "signal": "DEBRAYEE",
+      "usage": "Contact « débrayée » (rappel et filtre)"
+    },
+    {
+      "broche": "GPIO7",
+      "connecteur": "J1-7",
+      "signal": "BOUTON",
+      "usage": "Bouton local (rappel et filtre, réveil)"
+    },
+    {
+      "broche": "GPIO15",
+      "connecteur": "J1-8",
+      "signal": "LED_ROUGE",
+      "usage": "LED tricolore, rouge"
+    },
+    {
+      "broche": "GPIO16",
+      "connecteur": "J1-9",
+      "signal": "LED_VERTE",
+      "usage": "LED tricolore, verte"
+    },
+    {
+      "broche": "GPIO17",
+      "connecteur": "J1-10",
+      "signal": "RS485_DI",
+      "usage": "UART1 TX vers le RS-485 (DI)"
+    },
+    {
+      "broche": "GPIO18",
+      "connecteur": "J1-11",
+      "signal": "RS485_RO",
+      "usage": "UART1 RX depuis le RS-485 (RO)"
+    },
+    {
+      "broche": "GPIO8",
+      "connecteur": "J1-12",
+      "signal": "I2C_SDA",
+      "usage": "I²C : INA219 (0x40) et DS3231 (0x68)"
+    },
+    {
+      "broche": "GPIO3",
+      "connecteur": "J1-13",
+      "signal": null,
+      "usage": "broche de démarrage (strapping)"
+    },
+    {
+      "broche": "GPIO46",
+      "connecteur": "J1-14",
+      "signal": null,
+      "usage": "broche de démarrage (strapping)"
+    },
+    {
+      "broche": "GPIO9",
+      "connecteur": "J1-15",
+      "signal": "I2C_SCL",
+      "usage": "I²C : horloge du bus"
+    },
+    {
+      "broche": "GPIO10",
+      "connecteur": "J1-16",
+      "signal": "RTC_ALARME",
+      "usage": "Alarme du DS3231 (SQW, réveil au crépuscule)"
+    },
+    {
+      "broche": "GPIO11",
+      "connecteur": "J1-17",
+      "signal": "CODEUR_A",
+      "usage": "Codeur à effet Hall, voie A (compteur PCNT)"
+    },
+    {
+      "broche": "GPIO12",
+      "connecteur": "J1-18",
+      "signal": "CODEUR_B",
+      "usage": "Codeur à effet Hall, voie B"
+    },
+    {
+      "broche": "GPIO13",
+      "connecteur": "J1-19",
+      "signal": "MOTEUR_IN1",
+      "usage": "DRV8871 IN1 (MLI)"
+    },
+    {
+      "broche": "GPIO14",
+      "connecteur": "J1-20",
+      "signal": "MOTEUR_IN2",
+      "usage": "DRV8871 IN2 (MLI)"
+    },
+    {
+      "broche": "GPIO43",
+      "connecteur": "J3-2",
+      "signal": null,
+      "usage": "UART0 (console et programmation)"
+    },
+    {
+      "broche": "GPIO44",
+      "connecteur": "J3-3",
+      "signal": null,
+      "usage": "UART0 (console et programmation)"
+    },
+    {
+      "broche": "GPIO1",
+      "connecteur": "J3-4",
+      "signal": "ALIM_PERIPH",
+      "usage": "Coupe le 3,3 V du codeur et du RS-485 pendant la veille (actif bas)"
+    },
+    {
+      "broche": "GPIO2",
+      "connecteur": "J3-5",
+      "signal": "PRESENCE_12V",
+      "usage": "Détection de coupure du 12 V (ADC1, réveil au retour du courant)"
+    },
+    {
+      "broche": "GPIO42",
+      "connecteur": "J3-6",
+      "signal": "ADRESSE_3",
+      "usage": "Micro-interrupteur d’adresse 4 (rappel interne)"
+    },
+    {
+      "broche": "GPIO41",
+      "connecteur": "J3-7",
+      "signal": "ADRESSE_2",
+      "usage": "Micro-interrupteur d’adresse 3 (rappel interne)"
+    },
+    {
+      "broche": "GPIO40",
+      "connecteur": "J3-8",
+      "signal": "ADRESSE_1",
+      "usage": "Micro-interrupteur d’adresse 2 (rappel interne)"
+    },
+    {
+      "broche": "GPIO39",
+      "connecteur": "J3-9",
+      "signal": "ADRESSE_0",
+      "usage": "Micro-interrupteur d’adresse 1 (rappel interne)"
+    },
+    {
+      "broche": "GPIO38",
+      "connecteur": "J3-10",
+      "signal": null,
+      "usage": "LED RGB de la DevKitC-1 v1.1"
+    },
+    {
+      "broche": "GPIO37",
+      "connecteur": "J3-11",
+      "signal": null,
+      "usage": "PSRAM octale des modules N8R8"
+    },
+    {
+      "broche": "GPIO36",
+      "connecteur": "J3-12",
+      "signal": null,
+      "usage": "PSRAM octale des modules N8R8"
+    },
+    {
+      "broche": "GPIO35",
+      "connecteur": "J3-13",
+      "signal": null,
+      "usage": "PSRAM octale des modules N8R8"
+    },
+    {
+      "broche": "GPIO0",
+      "connecteur": "J3-14",
+      "signal": null,
+      "usage": "broche de démarrage (strapping)"
+    },
+    {
+      "broche": "GPIO45",
+      "connecteur": "J3-15",
+      "signal": null,
+      "usage": "broche de démarrage (strapping)"
+    },
+    {
+      "broche": "GPIO48",
+      "connecteur": "J3-16",
+      "signal": null,
+      "usage": "LED RGB de la DevKitC-1 v1.0"
+    },
+    {
+      "broche": "GPIO47",
+      "connecteur": "J3-17",
+      "signal": "RS485_DE_RE",
+      "usage": "Sens du RS-485 (DE et /RE)"
+    },
+    {
+      "broche": "GPIO21",
+      "connecteur": "J3-18",
+      "signal": "LED_BLEUE",
+      "usage": "LED tricolore, bleue"
+    },
+    {
+      "broche": "GPIO20",
+      "connecteur": "J3-19",
+      "signal": null,
+      "usage": "USB natif (D+)"
+    },
+    {
+      "broche": "GPIO19",
+      "connecteur": "J3-20",
+      "signal": null,
+      "usage": "USB natif (D−)"
+    }
+  ],
+  "consommation_12V": {
+    "repos": {
+      "puissance_W": 0.924,
+      "courant_A": 0.077
+    },
+    "mouvement": {
+      "puissance_W": 3.007,
+      "courant_A": 0.251
+    },
+    "recharge": {
+      "puissance_W": 8.393,
+      "courant_A": 0.699
+    },
+    "pic": {
+      "puissance_W": 8.393,
+      "courant_A": 0.699
+    }
+  },
+  "reserve": {
+    "banc": "6 × 100 F en série",
+    "capacite_F": 16.667,
+    "tension_charge_V": 15.0,
+    "tension_min_V": 7.0,
+    "courant_recharge_A": 0.5,
+    "duree_recharge_s": 500,
+    "puissance_mouvement_W": 2.632,
+    "puissance_veille_mW": 4.72,
+    "duree_course_max_s": 92.0,
+    "energie_fermeture_J": 242,
+    "energie_veille_24h_J": 408,
+    "marge": 2,
+    "energie_besoin_J": 1300,
+    "energie_utile_J": 1467
+  },
+  "limite_de_force": {
+    "plafond_N": 50,
+    "r_ilim_kohm": 220.0,
+    "courant_limite_A": 0.291,
+    "force_au_calage_N": 45.0
+  }
+}
