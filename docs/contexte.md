@@ -51,14 +51,25 @@ Autres contraintes :
 - **Sens de coulissement** : à trancher dans `conception-porte`. La recherche sur les composants recommande le **latéral côté intérieur** pour la porte des poules (crémaillère et moteur à vis sans fin, verrouillé, hors d’atteinte des prédateurs, mais force à limiter électroniquement) et le **vertical à fermeture par gravité** pour les trappes de parc (force limitée au poids du vantail ≈ 20 N, mais il faut un loquet passif contre le soulèvement). Le propriétaire penchait pour étudier le latéral.
 - Les portes complètes du commerce restent la référence et la solution de repli (AXT VSF/r, ≈ 121 € le moteur seul).
 
+## Décisions du 10 décembre 2026 (grilling de `conception-porte`)
+
+Spec : [`specs/conception-porte.md`](specs/conception-porte.md). ADR : [0001](adr/0001-porte-parametrique-horizontale-sur-cadre.md), [0002](adr/0002-contrat-unique-deux-transports.md), [0003](adr/0003-reserve-supercondensateurs-comportements-reglables.md).
+
+- **Produit complet et autonome** : rien dans le dépôt n’est propre au poulailler. Ce qu’on a pensé pour alektor devient des réglages génériques ; alektor est un exemple, sur une page à part (« Exemple : le poulailler alektor »). Ce fichier seul raconte l’origine.
+- **Une porte paramétrique à coulissement horizontal** (remplace la question du sens de coulissement ci-dessus) : passage de 250 à 600 × 300 à 700 mm, préréglages « 350 × 450 » et « 400 × 500 », côté de rangement gauche ou droite. Le vertical à gravité (recommandé par la recherche pour les trappes) est écarté de cette version : un seul mécanisme, un seul firmware ; possible plus tard.
+- **Ensemble sur cadre** en aluminium, fixé par des trous cotés (interface de montage). Vantail suspendu en haut dans un U sur patins PEHD ; en bas, fente de deux cornières **ouverte en dessous** ; engagement ≥ 10 mm ; capot, angles R ≥ 5 mm, boudin EPDM.
+- **Entraînement** : JGY-370 12 V à vis sans fin, 10 tr/min, avec codeur à effet Hall ; pignon module 1 de 20 dents sur crémaillère (≈ 35 à 40 s par course).
+- **Boîtier** : boîte étanche du commerce (série Gewiss 44, taille au-dessus du nécessaire), platine moteur adaptatrice ; aucune pièce imprimée obligatoire. **Levier de débrayage** du pignon, côté protégé, avec contact « débrayée ».
+- **Électronique** : modules du commerce sur carte à pastilles (ESP32-S3, DRV8871, INA219, RS-485, DS3231, abaisseur, chargeur), LED tricolore et bouton local ; schéma KiCad exporté par la CI. **Réserve** en supercondensateurs (≈ 1 500 J : une fermeture plus 24 h de veille, ×2), recharge ≈ 0,5 A.
+- **Force** : on ne force jamais. Plafond matériel ≈ 50 N au calage (à calibrer), détection par courant et vitesse ; obstacle en fermeture : recul, 3 essais espacés d’1 min, puis la porte reste où elle est, défaut verrouillé et alarme.
+- **Comportements réglables** : en coupure (fermer à la tombée de la nuit par défaut, fermer tout de suite, rester) ; en perte de contact (fermer jamais, au crépuscule ou tout de suite ; ouvrir au lever, oui ou non ; usine : rien). Heures du soleil facultatives (DS3231 + éphémérides, coordonnées écrites à l’installation, jamais dans le dépôt).
+- **API** : un contrat unique `api/contrat.yaml`, servi en **Modbus RTU sur RS-485** (bus, adresses par micro-interrupteurs, interrogation ≤ 5 s) et en **HTTP local** sur Wi-Fi (coupé par défaut, clé, SSE et webhook). État principal à quatre valeurs : ouverte, fermée, en mouvement, alarme ; le détail du défaut est secondaire. Alektor utilisera probablement le câble.
+- **Outils** : FreeCAD 26.3 piloté par Python, livrables vérifiés par la CI comme dans alektor ; prix dans `prix.csv` tenu à la main. Livrables par préréglage : `.glb`, plans A3, pièces chiffrées, **fiche d’intégration** JSON (sans zones RFID : alektor les réserve).
+
 ## Ouvert à ce jour
 
-- Sens de coulissement de chaque porte, entraînement (treuil, crémaillère), moteur exact (couples annoncés seulement par les vendeurs : à mesurer).
-- Liaison avec le poulailler (filaire, Wi-Fi, autre) et forme de l’API.
-- Comportement sans le poulailler : se ferme-t-elle seule au crépuscule (capteur de lumière, horloge) ?
-- Comportement en coupure de courant : un moteur à vis sans fin fige le vantail là où il est ; batterie dans la porte ou fermeture garantie ?
-- Outil de conception 3D (alektor modélise en FreeCAD piloté par Python, paramétrique, avec livrables vérifiés par la CI) et fabrication du boîtier (boîte étanche du commerce ou impression 3D).
-- Seuils de force et de courant (aucune norme pour les volailles ; les normes de portails motorisés visent l’humain).
+- Couples et courants réels du moteur, seuils de force et de courant : à mesurer à `essai-porte` (aucune norme pour les volailles ; les normes de portails motorisés visent l’humain).
+- Référence exacte du boîtier Gewiss et prix non relevés (crémaillère, patins, supercondensateurs, EPDM…) : relevés pendant `conception-porte`.
 
 ## Sources
 
