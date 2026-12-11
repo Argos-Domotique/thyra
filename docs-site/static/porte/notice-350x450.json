@@ -7,6 +7,44 @@
   },
   "cote_rangement": "droite",
   "avant_le_montage": {
+    "ouverture": {
+      "image": "notice-350x450-mur.svg",
+      "largeur_mm": 350,
+      "hauteur_mm": 450,
+      "mur_plein_mm": {
+        "gauche": 72,
+        "droite": 494,
+        "dessous": 30,
+        "dessus": 59
+      },
+      "retrait_montant_mm": 32,
+      "trous_fixation": [
+        {
+          "x_mm": -52,
+          "z_mm": 10
+        },
+        {
+          "x_mm": -52,
+          "z_mm": 230
+        },
+        {
+          "x_mm": -52,
+          "z_mm": 450
+        },
+        {
+          "x_mm": 824,
+          "z_mm": 10
+        },
+        {
+          "x_mm": 824,
+          "z_mm": 230
+        },
+        {
+          "x_mm": 824,
+          "z_mm": 450
+        }
+      ]
+    },
     "debit": [
       {
         "designation": "Montant",
@@ -554,8 +592,9 @@
       "titre": "Fixer le cadre au mur",
       "image": "notice-350x450-09.svg",
       "consignes": [
-        "Présenter le cadre, côté protégé vers soi, et le mettre de niveau.",
-        "Pointer les trous des montants sur le mur, percer à Ø 10 et poser les chevilles.",
+        "Partir du mur percé : vérifier l’ouverture, 350 × 450 mm d’équerre, et le mur plein autour (voir « Avant le montage »).",
+        "Présenter le cadre contre le mur, côté protégé vers soi, le passage en face de l’ouverture : le dessus des cornières de la fente basse au ras du bas de l’ouverture, le dessous du U au ras de son haut, la face intérieure du montant côté fermeture à 32 mm de son bord. Le mettre de niveau.",
+        "Pointer les trous des montants sur le mur (ou les tracer depuis le coin bas de l’ouverture, cotes sur le dessin du mur), percer à Ø 10 et poser les chevilles.",
         "Visser un tire-fond avec sa rondelle dans chaque trou, sans déformer les montants."
       ],
       "pieces": [],

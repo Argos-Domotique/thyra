@@ -1,7 +1,7 @@
 """Écrit les livrables du modèle dans un dossier, par préréglage : une vue 3D
 .glb, vantail fermé, la liste des pièces chiffrée en CSV, les quatre plans A3
 de fabrication en PDF, la fiche d’intégration en JSON et la notice de montage
-(JSON, et une image SVG par étape)."""
+(JSON, une image SVG par étape et le dessin coté du mur percé)."""
 
 from __future__ import annotations
 
@@ -12,7 +12,8 @@ from porte.chiffrage import chiffrer, csv_chiffrage
 from porte.export import glb
 from porte.fiche import fiche, json_fiche, lire_modules
 from porte.modele import construire
-from porte.notice import image, json_notice, nom_image, notice, poser
+from porte.notice import (image, image_mur, json_notice, nom_image, nom_image_mur, notice,
+                          ouverture, poser)
 from porte.planches import planches
 from porte.prix import table_versionnee
 
@@ -69,6 +70,9 @@ def ecrire_livrables(dossier: Path,
         posees = poser(modele)
         chemin = dossier / nom_notice(nom)
         chemin.write_text(json_notice(notice(nom, modele, chiffrage, modules, posees)), "utf-8")
+        ecrits.append(chemin)
+        chemin = dossier / nom_image_mur(nom)
+        chemin.write_text(image_mur(nom, ouverture(modele)), "utf-8")
         ecrits.append(chemin)
         for posee in posees:
             chemin = dossier / nom_image(nom, posee.numero)

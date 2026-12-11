@@ -153,6 +153,26 @@ def test_la_page_monter_la_porte_donne_la_notice_de_chaque_prereglage():
     assert pages[-2] == page  # juste avant l’exemple
 
 
+def test_la_page_monter_la_porte_part_d_un_mur_deja_perce():
+    """La notice donne la cote de l’ouverture à préparer dans le mur, avec son
+    dessin coté, avant les découpes ; la pose part de ce mur."""
+    from porte.notice import nom_image_mur
+
+    texte = (PORTE / "monter-la-porte.mdx").read_text("utf-8")
+    assert "### L’ouverture du mur" in texte
+    assert texte.index("### L’ouverture du mur") < texte.index("### Découpes et débits")
+    assert "<Ouverture />" in texte
+    assert "mur déjà percé" in texte
+    composant = (DEPOT / "docs-site" / "src" / "components" / "NoticeMontage.tsx").read_text("utf-8")
+    assert "export function Ouverture()" in composant
+    assert "/porte/${o.image}" in composant
+    for cle in ("largeur_mm", "hauteur_mm", "mur_plein_mm", "retrait_montant_mm", "trous_fixation"):
+        assert cle in composant, cle
+    statique = DEPOT / "docs-site" / "static" / "porte"
+    for nom in PREREGLAGES:
+        assert (statique / nom_image_mur(nom)).is_file()
+
+
 def test_la_notice_se_suit_une_etape_a_la_fois_avec_des_boutons():
     """Comme le guide de montage d’alektor : une seule étape à l’écran par
     préréglage, et des boutons Précédent / Suivant au-dessus de l’étape, qui

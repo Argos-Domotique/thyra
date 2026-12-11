@@ -18,6 +18,11 @@ d’achat :
   celles de l’étape. Une étape qui en réunit un autre (le vantail équipé glissé
   dans le guidage) met ses pièces en valeur.
 
+La porte se pose sur un mur déjà percé : l’ouverture du mur est le passage,
+le mur reste plein partout où le cadre s’appuie (ouverture()). La notice en
+donne les cotes et un dessin coté (image_mur) ; dès l’étape qui pose le cadre
+sur le mur (au_mur), les images de la porte dessinent ce mur derrière elle.
+
 L’image est une projection orthogonale, lignes cachées retirées par TechDraw
 (porte.dessin.projeter) : la scène entière est projetée, puis chaque trait vu
 est classé selon qu’il appartient aux pièces mises en valeur (projetées
@@ -30,6 +35,9 @@ import json
 import math
 from dataclasses import dataclass
 from fractions import Fraction
+
+import FreeCAD
+import Part
 
 from porte.boitier import (
     DEBATTEMENT_DEBRAYAGE,
@@ -47,8 +55,8 @@ from porte.chiffrage import (
     RegleQuincaillerie,
 )
 from porte.dessin import Polyligne, formes, projeter
-from porte.modele import Modele
-from porte.piece import Piece
+from porte.modele import MONTANT_Y, Modele
+from porte.piece import Piece, boite
 
 FORMAT = 1  # version du format de la notice : change si un champ change de sens
 
@@ -56,7 +64,8 @@ FORMAT = 1  # version du format de la notice : change si un champ change de sens
 # à gauche, x change de signe. Côté protégé : y < 0.
 DEVANT = (1, -2, 1.2)  # côté protégé, au-dessus, du côté du rangement
 DESSOUS = (1, -2, -1.2)  # côté protégé, par en dessous (l’intérieur du U)
-DERRIERE = (1, 2, 1.2)  # côté du mur, au-dessus
+DERRIERE = (1, 2, 1.2)  # côté du mur, au-dessus (avant la pose : le mur cacherait tout)
+DESSUS = (1, -1, 2.5)  # côté protégé, de haut (la porte posée, mur derrière)
 
 PORTE, VANTAIL, PLATINE, BOITIER, COUVERCLE = (
     "porte", "vantail", "platine", "boîtier", "couvercle")
@@ -78,6 +87,7 @@ class Etape:
     reunit: tuple[str, ...] = ()  # ensembles montés à part, apportés ici
     montre: tuple[str, ...] = ()  # pièces déjà posées, mises en valeur
     vue: tuple[float, float, float] = DEVANT
+    au_mur: bool = False  # pose l’ensemble sur le mur percé : les images le dessinent dès lors
 
 
 def _q(designation: str, part: Fraction = TOUT) -> tuple[str, Fraction]:
@@ -151,10 +161,16 @@ ETAPES: list[Etape] = [
     ), pieces=("Support du boîtier",),
         quincaillerie=(_q("Support du boîtier riveté sur le U (4 rivets)"),)),
     Etape("Fixer le cadre au mur", PORTE, (
-        "Présenter le cadre, côté protégé vers soi, et le mettre de niveau.",
-        "Pointer les trous des montants sur le mur, percer à Ø 10 et poser les chevilles.",
+        "Partir du mur percé : vérifier l’ouverture, {largeur} × {hauteur} mm d’équerre, et le "
+        "mur plein autour (voir « Avant le montage »).",
+        "Présenter le cadre contre le mur, côté protégé vers soi, le passage en face de "
+        "l’ouverture : le dessus des cornières de la fente basse au ras du bas de l’ouverture, le "
+        "dessous du U au ras de son haut, la face intérieure du montant côté fermeture à "
+        "{retrait} mm de son bord. Le mettre de niveau.",
+        "Pointer les trous des montants sur le mur (ou les tracer depuis le coin bas de "
+        "l’ouverture, cotes sur le dessin du mur), percer à Ø 10 et poser les chevilles.",
         "Visser un tire-fond avec sa rondelle dans chaque trou, sans déformer les montants.",
-    ), montre=("Montant",),
+    ), montre=("Montant",), au_mur=True,
         quincaillerie=(_q("Fixation au mur : un tire-fond par trou des montants"),
                        _q("Fixation au mur : une rondelle par tire-fond"),
                        _q("Fixation au mur : une cheville par tire-fond (mur en maçonnerie)"))),
@@ -199,7 +215,7 @@ ETAPES: list[Etape] = [
     Etape("Monter le pignon", PORTE, (
         "Enfiler le pignon sur l’arbre dans la lumière du U, centré sur la crémaillère.",
         "Serrer sa vis de pression ; régler l’engrènement (voir « Réglages au premier essai »).",
-    ), pieces=("Pignon",), vue=DERRIERE),
+    ), pieces=("Pignon",), vue=DESSUS),
     Etape("Poser le capot", PORTE, (
         "Plier le capot (voir « Avant le montage »).",
         "Le poser sur la zone de rangement, l’arbre dans sa lumière ; le visser sur le "
@@ -229,6 +245,7 @@ class Posee:
     en_valeur: tuple[Piece, ...]  # nouvelles, réunies et montrées
     deja_posees: tuple[Piece, ...]  # le reste de la scène, en gris
     vue: tuple[float, float, float]
+    mur: Ouverture | None = None  # le mur percé derrière l’ensemble, une fois posé
 
     @property
     def titre(self) -> str:
@@ -245,6 +262,8 @@ def poser(modele: Modele, etapes: list[Etape] | None = None) -> list[Posee]:
     etapes = ETAPES if etapes is None else etapes
     restantes = list(modele.pieces)
     ensembles: dict[str, list[Piece]] = {}
+    au_mur: set[str] = set()
+    mur = None
     gauche = modele.parametres.cote_rangement == "gauche"
     posees = []
     for numero, etape in enumerate(etapes, 1):
@@ -259,20 +278,86 @@ def poser(modele: Modele, etapes: list[Etape] | None = None) -> list[Posee]:
         scene = ensembles.setdefault(etape.ensemble, [])
         montrees = [p for p in scene if _designe(p, etape.montre)]
         deja = [p for p in scene if not _designe(p, etape.montre)]
+        if etape.au_mur:
+            au_mur.add(etape.ensemble)
+            mur = ouverture(modele)
         x, y, z = etape.vue
         posees.append(Posee(numero, etape, tuple(nouvelles),
                             tuple(nouvelles + reunies + montrees), tuple(deja),
-                            (-x if gauche else x, y, z)))
+                            (-x if gauche else x, y, z),
+                            mur if etape.ensemble in au_mur else None))
         scene += reunies + nouvelles
     if restantes:
         raise ValueError(f"pièces posées par aucune étape : {[p.nom for p in restantes]}")
     return posees
 
 
+# --- Le mur percé --------------------------------------------------------------
+
+EPAISSEUR_MUR = 60  # mm, pour le dessin seulement : la notice ne dépend pas du mur
+MUR_AUTOUR = 60  # mm de mur dessinés au-delà du mur plein
+
+
+@dataclass(frozen=True)
+class Ouverture:
+    """L’ouverture à préparer dans le mur, dans le repère du modèle (son coin
+    bas à gauche, vu du côté protégé, en x = 0, z = 0) : le passage. Le mur
+    reste plein autour, de quoi porter tout ce qui s’appuie contre lui (le
+    cadre, le couvre-joint, la cloison arrière)."""
+
+    largeur: int
+    hauteur: int
+    gauche: int  # mur plein, de chaque côté de l’ouverture (mm)
+    droite: int
+    dessous: int
+    dessus: int
+    retrait_montant: int  # du bord de l’ouverture à la face intérieure du montant côté fermeture
+    trous: tuple[tuple[float, float], ...]  # (x, z) des trous de fixation
+
+
+def ouverture(modele: Modele) -> Ouverture:
+    p = modele.parametres
+    au_mur = [x.forme.BoundBox for x in modele.pieces
+              if x.forme.BoundBox.YMax >= MONTANT_Y - 0.01]
+    montants = [x.forme.BoundBox for x in modele.pieces if x.designation == "Montant"]
+    retrait = min(max(-b.XMax, b.XMin - p.largeur) for b in montants)
+    return Ouverture(
+        largeur=p.largeur, hauteur=p.hauteur,
+        gauche=math.ceil(-min(b.XMin for b in au_mur) - 0.001),
+        droite=math.ceil(max(b.XMax for b in au_mur) - p.largeur - 0.001),
+        dessous=math.ceil(-min(b.ZMin for b in au_mur) - 0.001),
+        dessus=math.ceil(max(b.ZMax for b in au_mur) - p.hauteur - 0.001),
+        retrait_montant=round(retrait),
+        trous=tuple((t.x_mm, t.z_mm) for t in modele.trous_fixation))
+
+
+def forme_mur(o: Ouverture) -> Part.Shape:
+    """Le mur percé, derrière le cadre : son ouverture, le mur plein autour et
+    MUR_AUTOUR de plus."""
+    y0, y1 = MONTANT_Y, MONTANT_Y + EPAISSEUR_MUR
+    plein = boite(-o.gauche - MUR_AUTOUR, o.largeur + o.droite + MUR_AUTOUR, y0, y1,
+                  -o.dessous - MUR_AUTOUR, o.hauteur + o.dessus + MUR_AUTOUR)
+    return plein.cut(boite(0, o.largeur, y0 - 1, y1 + 1, 0, o.hauteur))
+
+
+def bord_ouverture(o: Ouverture) -> list[Part.Edge]:
+    """Le bord de l’ouverture sur la face du mur, que le vantail fermé cache :
+    l’image le trace en tirets."""
+    coins = [(0, 0), (o.largeur, 0), (o.largeur, o.hauteur), (0, o.hauteur), (0, 0)]
+    return [Part.LineSegment(FreeCAD.Vector(x0, MONTANT_Y, z0),
+                             FreeCAD.Vector(x1, MONTANT_Y, z1)).toShape()
+            for (x0, z0), (x1, z1) in zip(coins, coins[1:])]
+
+
+def nom_image_mur(prereglage: str) -> str:
+    """« 350 × 450 » → « notice-350x450-mur.svg »."""
+    return f"notice-{prereglage.replace(' × ', 'x')}-mur.svg"
+
+
 # --- Image -------------------------------------------------------------------
 
 LARGEUR_IMAGE, HAUTEUR_IMAGE, MARGE_IMAGE = 800, 560, 20
-GRIS, COULEUR = "#8a9099", "#d9480f"
+GRIS, COULEUR, MUR = "#8a9099", "#d9480f", "#a0785a"
 TOLERANCE = 0.2  # mm du modèle : un trait vu est sur un trait de l’étape
 CASE = 5.0  # mm : la grille qui range les segments de l’étape
 
@@ -332,16 +417,9 @@ def _chemin(traits, place) -> str:
     return "".join(morceaux)
 
 
-def image(posee: Posee) -> str:
-    """L’image d’une étape en SVG : les pièces déjà posées en gris, celles de
-    l’étape en couleur, lignes cachées retirées."""
-    scene = projeter(formes(posee.deja_posees + posee.en_valeur), posee.vue)
-    etape = projeter(formes(posee.en_valeur), posee.vue)
-    grille = _Grille(etape.traits)
-    a_l_etape = [all(grille.contient(p) for p in _temoins(t)) for t in scene.traits]
-    en_valeur = [t for t, oui in zip(scene.traits, a_l_etape) if oui]
-    gris = [t for t, oui in zip(scene.traits, a_l_etape) if not oui]
-    u0, v0, u1, v1 = scene.boite()
+def _cadrage(boite_uv):
+    """La mise à l’échelle qui centre la boîte (u0, v0, u1, v1) dans l’image."""
+    u0, v0, u1, v1 = boite_uv
     echelle = min((LARGEUR_IMAGE - 2 * MARGE_IMAGE) / max(u1 - u0, 1),
                   (HAUTEUR_IMAGE - 2 * MARGE_IMAGE) / max(v1 - v0, 1))
     dx = (LARGEUR_IMAGE - (u1 - u0) * echelle) / 2
@@ -350,20 +428,114 @@ def image(posee: Posee) -> str:
     def place(u, v):
         return dx + (u - u0) * echelle, dy + (v1 - v) * echelle
 
-    lignes = [
+    return place, echelle
+
+
+def _entete(titre: str) -> list[str]:
+    return [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {LARGEUR_IMAGE} {HAUTEUR_IMAGE}" '
         f'width="{LARGEUR_IMAGE}" height="{HAUTEUR_IMAGE}">',
-        f"<title>Étape {posee.numero} : {posee.titre}</title>",
+        f"<title>{titre}</title>",
         f'<rect width="{LARGEUR_IMAGE}" height="{HAUTEUR_IMAGE}" fill="#ffffff"/>',
-        '<g fill="none" stroke-linecap="round" stroke-linejoin="round">',
     ]
-    if gris:
+
+
+def image(posee: Posee) -> str:
+    """L’image d’une étape en SVG : les pièces déjà posées en gris, celles de
+    l’étape en couleur, le mur percé (une fois l’ensemble posé) en trait fin,
+    lignes cachées retirées."""
+    murs = [forme_mur(posee.mur)] if posee.mur is not None else []
+    bord = projeter([], posee.vue, bord_ouverture(posee.mur)).coupes if murs else ()
+    scene = projeter(formes(posee.deja_posees + posee.en_valeur) + murs, posee.vue)
+    etape = projeter(formes(posee.en_valeur), posee.vue)
+    grille = _Grille(etape.traits)
+    a_l_etape = [all(grille.contient(p) for p in _temoins(t)) for t in scene.traits]
+    en_valeur = [t for t, oui in zip(scene.traits, a_l_etape) if oui]
+    reste = [t for t, oui in zip(scene.traits, a_l_etape) if not oui]
+    mur = []
+    if murs:
+        grille_mur = _Grille(projeter(murs, posee.vue).traits)
+        au_mur = [all(grille_mur.contient(p) for p in _temoins(t)) for t in reste]
+        mur = [t for t, oui in zip(reste, au_mur) if oui]
+        reste = [t for t, oui in zip(reste, au_mur) if not oui]
+    place, _ = _cadrage(scene.boite())
+
+    lignes = _entete(f"Étape {posee.numero} : {posee.titre}")
+    lignes.append('<g fill="none" stroke-linecap="round" stroke-linejoin="round">')
+    if bord:
+        lignes.append(f'<path class="ouverture" stroke="{MUR}" stroke-width="1" '
+                      f'stroke-dasharray="6 4" d="{_chemin(bord, place)}"/>')
+    if mur:
+        lignes.append(f'<path class="mur" stroke="{MUR}" stroke-width="0.8" '
+                      f'd="{_chemin(mur, place)}"/>')
+    if reste:
         lignes.append(f'<path class="posee" stroke="{GRIS}" stroke-width="0.8" '
-                      f'd="{_chemin(gris, place)}"/>')
+                      f'd="{_chemin(reste, place)}"/>')
     if en_valeur:
         lignes.append(f'<path class="etape" stroke="{COULEUR}" stroke-width="1.6" '
                       f'd="{_chemin(en_valeur, place)}"/>')
     lignes += ["</g>", "</svg>", ""]
+    return "\n".join(lignes)
+
+
+COTE_TEXTE = 14  # px
+
+
+def _cote(lignes, a, b, texte, decale):
+    """Une cote entre deux points de l’image (déjà placés) : trait, flèches
+    en butée, texte au milieu, décalé de `decale` (px) perpendiculairement."""
+    (ax, ay), (bx, by) = a, b
+    lignes.append(f'<path class="cote" d="M{_n(ax)} {_n(ay)} L{_n(bx)} {_n(by)}" '
+                  f'marker-start="url(#fleche)" marker-end="url(#fleche)"/>')
+    mx, my = (ax + bx) / 2 + decale[0], (ay + by) / 2 + decale[1]
+    lignes.append(f'<text x="{_n(mx)}" y="{_n(my)}">{texte}</text>')
+
+
+def image_mur(prereglage: str, o: Ouverture) -> str:
+    """Le mur percé vu du côté protégé, en SVG : l’ouverture et ses cotes, le
+    mur plein à garder autour et les trous de fixation, cotés en mm."""
+    x0, x1 = -o.gauche - MUR_AUTOUR, o.largeur + o.droite + MUR_AUTOUR
+    z0, z1 = -o.dessous - MUR_AUTOUR, o.hauteur + o.dessus + MUR_AUTOUR
+    place, echelle = _cadrage((x0, z0, x1, z1))
+
+    def rect(classe, u0, v0, u1, v1, extra=""):
+        (a, b), (c, d) = place(u0, v1), place(u1, v0)
+        return (f'<rect class="{classe}" x="{_n(a)}" y="{_n(b)}" width="{_n(c - a)}" '
+                f'height="{_n(d - b)}"{extra}/>')
+
+    lignes = _entete(f"Ouverture du mur : {prereglage}, vue du côté protégé")
+    lignes += [
+        '<defs><marker id="fleche" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" '
+        'markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" '
+        f'fill="{COULEUR}"/></marker></defs>',
+        f'<g stroke-linejoin="round" font-family="sans-serif" font-size="{COTE_TEXTE}" '
+        'text-anchor="middle" dominant-baseline="middle">',
+        rect("mur", x0, z0, x1, z1, f' fill="#f1ebe4" stroke="{MUR}" stroke-width="0.8"'),
+        rect("plein", -o.gauche, -o.dessous, o.largeur + o.droite, o.hauteur + o.dessus,
+             f' fill="none" stroke="{GRIS}" stroke-width="0.8" stroke-dasharray="6 4"'),
+        rect("ouverture", 0, 0, o.largeur, o.hauteur,
+             f' fill="#ffffff" stroke="{COULEUR}" stroke-width="1.6"'),
+    ]
+    rayon = max(2.0, 5 * echelle)  # le trou de la cheville, Ø 10
+    for x, z in o.trous:
+        u, v = place(x, z)
+        lignes.append(f'<circle class="trou" cx="{_n(u)}" cy="{_n(v)}" r="{_n(rayon)}" '
+                      f'fill="none" stroke="{GRIS}" stroke-width="1"/>')
+    lignes.append(f'<g class="cotes" stroke="{COULEUR}" stroke-width="1" fill="{COULEUR}">')
+    milieu_x = o.largeur / 2
+    _cote(lignes, place(0, o.hauteur * 0.3), place(o.largeur, o.hauteur * 0.3), o.largeur,
+          (0, -COTE_TEXTE))
+    _cote(lignes, place(o.largeur * 0.25, 0), place(o.largeur * 0.25, o.hauteur), o.hauteur,
+          (COTE_TEXTE * 1.8, 0))
+    haut = o.hauteur * 0.8
+    _cote(lignes, place(-o.gauche, haut), place(0, haut), o.gauche, (0, -COTE_TEXTE))
+    _cote(lignes, place(o.largeur, haut), place(o.largeur + o.droite, haut), o.droite,
+          (0, -COTE_TEXTE))
+    _cote(lignes, place(milieu_x, -o.dessous), place(milieu_x, 0), o.dessous,
+          (COTE_TEXTE * 1.8, 0))
+    _cote(lignes, place(milieu_x, o.hauteur), place(milieu_x, o.hauteur + o.dessus), o.dessus,
+          (COTE_TEXTE * 1.8, 0))
+    lignes += ["</g>", "</g>", "</svg>", ""]
     return "\n".join(lignes)
 
 
@@ -510,12 +682,22 @@ def notice(prereglage: str, modele: Modele, chiffrage: Chiffrage, modules: dict 
     articles = _articles(chiffrage)
     p = modele.parametres
     trous = modele.trous_fixation
+    o = ouverture(modele)
+    cotes = {"largeur": o.largeur, "hauteur": o.hauteur, "retrait": o.retrait_montant}
     return {
         "format": FORMAT,
         "prereglage": prereglage,
         "passage_mm": {"largeur": p.largeur, "hauteur": p.hauteur},
         "cote_rangement": p.cote_rangement,
         "avant_le_montage": {
+            "ouverture": {
+                "image": nom_image_mur(prereglage),
+                "largeur_mm": o.largeur, "hauteur_mm": o.hauteur,
+                "mur_plein_mm": {"gauche": o.gauche, "droite": o.droite,
+                                 "dessous": o.dessous, "dessus": o.dessus},
+                "retrait_montant_mm": o.retrait_montant,
+                "trous_fixation": [{"x_mm": _nombre(x), "z_mm": _nombre(z)} for x, z in o.trous],
+            },
             "debit": _debit(modele, chiffrage),
             "trous_fixation": {"nombre": len(trous), "diametre_mm": _nombre(trous[0].diametre_mm)},
             "percages_boitier": [{"nom": x.nom, "face": x.face, "diametre_mm": _nombre(x.diametre_mm)}
@@ -526,7 +708,7 @@ def notice(prereglage: str, modele: Modele, chiffrage: Chiffrage, modules: dict 
             "numero": x.numero,
             "titre": x.titre,
             "image": nom_image(prereglage, x.numero),
-            "consignes": list(x.etape.consignes),
+            "consignes": [c.format(**cotes) for c in x.etape.consignes],
             "pieces": _pieces(x, chiffrage),
             "reprend": _reprend(x, posees),
             "quincaillerie": _quincaillerie(x, modele, articles),

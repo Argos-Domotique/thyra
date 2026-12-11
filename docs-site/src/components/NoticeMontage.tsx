@@ -180,6 +180,41 @@ export function Etapes(): ReactNode {
   return <Onglets contenu={(n) => <PasAPas notice={n} />} />;
 }
 
+function DessinMur({notice}: {notice: Notice}): ReactNode {
+  const o = notice.avant_le_montage.ouverture;
+  const src = useBaseUrl(`/porte/${o.image}`);
+  const plein = o.mur_plein_mm;
+  return (
+    <>
+      <p>
+        Ouverture : <strong>
+          {nombre(o.largeur_mm)} × {nombre(o.hauteur_mm)} mm
+        </strong>{' '}
+        (largeur × hauteur), d’équerre : c’est le passage de la porte. Mur plein autour, où le cadre
+        s’appuie : {nombre(plein.gauche)} mm à gauche, {nombre(plein.droite)} mm à droite,{' '}
+        {nombre(plein.dessous)} mm dessous et {nombre(plein.dessus)} mm dessus (vu du côté protégé,
+        porte rangée à {notice.cote_rangement}).
+      </p>
+      <img
+        className={styles.image}
+        src={src}
+        alt={`Le mur percé, ${notice.prereglage} : l’ouverture et le mur plein autour, cotés`}
+      />
+      <p>
+        Le montant côté fermeture se pose à {nombre(o.retrait_montant_mm)} mm du bord de l’ouverture.
+        Trous de fixation ({o.trous_fixation.length}), depuis le coin bas à gauche de l’ouverture
+        (x vers la droite, z vers le haut, en mm) :{' '}
+        {o.trous_fixation.map((t) => `(${nombre(t.x_mm)} ; ${nombre(t.z_mm)})`).join(', ')}.
+      </p>
+    </>
+  );
+}
+
+/** L’ouverture à préparer dans le mur de chaque préréglage, avec son dessin coté. */
+export function Ouverture(): ReactNode {
+  return <Onglets contenu={(n) => <DessinMur notice={n} />} />;
+}
+
 /** Le débit des profilés, des tôles et des équerres de chaque préréglage. */
 export function Debit(): ReactNode {
   return (

@@ -15,6 +15,7 @@ LIVRABLES = sorted(["pieces-350x450.csv", "pieces-400x500.csv",
                    + [f"plan-{p}-{planche}.pdf" for p in ("350x450", "400x500")
                       for planche in ("1-ensemble", "2-vantail", "3-cadre", "4-boitier")]
                    + [f"notice-{p}.json" for p in ("350x450", "400x500")]
+                   + [f"notice-{p}-mur.svg" for p in ("350x450", "400x500")]
                    + [f"notice-{p}-{n:02d}.svg" for p in ("350x450", "400x500")
                       for n in range(1, len(ETAPES) + 1)])
 

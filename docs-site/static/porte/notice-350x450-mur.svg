@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560">
+<title>Ouverture du mur : 350 × 450, vue du côté protégé</title>
+<rect width="800" height="560" fill="#ffffff"/>
+<defs><marker id="fleche" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d9480f"/></marker></defs>
+<g stroke-linejoin="round" font-family="sans-serif" font-size="14" text-anchor="middle" dominant-baseline="middle">
+<rect class="mur" x="20" y="38.3" width="760" height="483.4" fill="#f1ebe4" stroke="#a0785a" stroke-width="0.8"/>
+<rect class="plein" x="64" y="82.3" width="672" height="395.4" fill="none" stroke="#8a9099" stroke-width="0.8" stroke-dasharray="6 4"/>
+<rect class="ouverture" x="116.8" y="125.6" width="256.8" height="330.1" fill="#ffffff" stroke="#d9480f" stroke-width="1.6"/>
+<circle class="trou" cx="78.7" cy="448.4" r="3.7" fill="none" stroke="#8a9099" stroke-width="1"/>
+<circle class="trou" cx="78.7" cy="287" r="3.7" fill="none" stroke="#8a9099" stroke-width="1"/>
+<circle class="trou" cx="78.7" cy="125.6" r="3.7" fill="none" stroke="#8a9099" stroke-width="1"/>
+<circle class="trou" cx="721.3" cy="448.4" r="3.7" fill="none" stroke="#8a9099" stroke-width="1"/>
+<circle class="trou" cx="721.3" cy="287" r="3.7" fill="none" stroke="#8a9099" stroke-width="1"/>
+<circle class="trou" cx="721.3" cy="125.6" r="3.7" fill="none" stroke="#8a9099" stroke-width="1"/>
+<g class="cotes" stroke="#d9480f" stroke-width="1" fill="#d9480f">
+<path class="cote" d="M116.8 356.7 L373.6 356.7" marker-start="url(#fleche)" marker-end="url(#fleche)"/>
+<text x="245.2" y="342.7">350</text>
+<path class="cote" d="M181 455.7 L181 125.6" marker-start="url(#fleche)" marker-end="url(#fleche)"/>
+<text x="206.2" y="290.6">450</text>
+<path class="cote" d="M64 191.6 L116.8 191.6" marker-start="url(#fleche)" marker-end="url(#fleche)"/>
+<text x="90.4" y="177.6">72</text>
+<path class="cote" d="M373.6 191.6 L736 191.6" marker-start="url(#fleche)" marker-end="url(#fleche)"/>
+<text x="554.8" y="177.6">494</text>
+<path class="cote" d="M245.2 477.7 L245.2 455.7" marker-start="url(#fleche)" marker-end="url(#fleche)"/>
+<text x="270.4" y="466.7">30</text>
+<path class="cote" d="M245.2 125.6 L245.2 82.3" marker-start="url(#fleche)" marker-end="url(#fleche)"/>
+<text x="270.4" y="103.9">59</text>
+</g>
+</g>
+</svg>

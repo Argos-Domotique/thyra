@@ -11,8 +11,9 @@ import pytest
 
 from parametres import PREREGLAGES
 from porte.chiffrage import FOURNIES_AVEC, PIECES, QUINCAILLERIE, REGLES_QUINCAILLERIE, chiffrer
-from porte.modele import construire
-from porte.notice import ETAPES, image, json_notice, nom_image, notice, poser
+from porte.modele import MONTANT_Y, construire
+from porte.notice import (ETAPES, image, image_mur, json_notice, nom_image, nom_image_mur,
+                          notice, ouverture, poser)
 from porte.prix import table_versionnee
 
 CAS = [(nom, cote) for nom in PREREGLAGES for cote in ("droite", "gauche")]
@@ -142,3 +143,72 @@ def test_la_notice_json_est_stable_et_ne_nomme_aucun_usage():
     for mot in ("poulailler", "poule", "préau", "trappe", "alektor"):
         assert mot not in texte.lower()
     assert not re.search(r"\d\.\d{4,}", texte)  # aucun flottant à rallonge
+
+
+# --- Le mur déjà percé ---------------------------------------------------------
+
+FIXATION = "Fixer le cadre au mur"
+
+
+@pytest.mark.parametrize("nom,cote", CAS)
+def test_la_notice_donne_la_cote_de_l_ouverture_a_preparer_dans_le_mur(nom, cote):
+    """L’ouverture du mur est le passage ; le mur reste plein partout où le
+    cadre s’appuie, et les trous de fixation se tracent depuis son coin bas."""
+    modele = _modele(nom, cote)
+    p = modele.parametres
+    contenu = _notice(nom, cote)["avant_le_montage"]["ouverture"]
+    assert (contenu["largeur_mm"], contenu["hauteur_mm"]) == (p.largeur, p.hauteur)
+    assert contenu["image"] == nom_image_mur(nom)
+    plein = contenu["mur_plein_mm"]
+    au_mur = [x for x in modele.pieces if x.forme.BoundBox.YMax >= MONTANT_Y - 0.01]
+    assert {x.designation for x in au_mur} >= {"Montant", "Couvre-joint", "Cloison arrière"}
+    for x in au_mur:
+        b = x.forme.BoundBox
+        assert -plein["gauche"] <= b.XMin and b.XMax <= p.largeur + plein["droite"], x.nom
+        assert -plein["dessous"] <= b.ZMin and b.ZMax <= p.hauteur + plein["dessus"], x.nom
+    assert plein["dessous"] == 30
+    assert min(plein["gauche"], plein["droite"]) == 72  # côté fermeture : montant et son retrait
+    assert (plein["droite"] > plein["gauche"]) == (cote == "droite")  # le rangement, plus large
+    assert contenu["retrait_montant_mm"] == 32
+    assert [(t["x_mm"], t["z_mm"]) for t in contenu["trous_fixation"]] == [
+        (t.x_mm, t.z_mm) for t in modele.trous_fixation]
+
+
+@pytest.mark.parametrize("nom", PREREGLAGES)
+def test_l_image_du_mur_perce_porte_les_cotes_de_l_ouverture(nom):
+    contenu = _notice(nom)["avant_le_montage"]["ouverture"]
+    svg = image_mur(nom, ouverture(_modele(nom)))
+    assert svg.startswith("<svg ")
+    assert 'class="mur"' in svg and 'class="ouverture"' in svg
+    for valeur in (contenu["largeur_mm"], contenu["hauteur_mm"], *contenu["mur_plein_mm"].values()):
+        assert f">{valeur}<" in svg, valeur
+    assert svg.count('class="trou"') == len(contenu["trous_fixation"])
+    assert image_mur(nom, ouverture(_modele(nom))) == svg
+
+
+@pytest.mark.parametrize("nom,cote", CAS)
+def test_les_images_dessinent_le_mur_perce_des_la_pose(nom, cote):
+    """Le cadre se monte sur l’établi, puis se pose sur le mur : dès cette
+    étape, les images de la porte dessinent le mur percé derrière elle."""
+    pose = None
+    for etape in poser(_modele(nom, cote)):
+        if etape.titre == FIXATION:
+            pose = etape.numero
+        au_mur = pose is not None and etape.etape.ensemble == "porte"
+        assert (etape.mur is not None) == au_mur, (etape.numero, etape.titre)
+        if au_mur:
+            svg = image(etape)
+            assert 'class="mur"' in svg, (nom, cote, etape.numero, etape.titre)
+            assert 'class="ouverture"' in svg, (nom, cote, etape.numero)  # en tirets
+            assert 'class="etape"' in svg, (nom, cote, etape.numero, etape.titre)
+    assert pose is not None
+
+
+@pytest.mark.parametrize("nom", PREREGLAGES)
+def test_l_etape_de_pose_part_du_mur_deja_perce(nom):
+    contenu = _notice(nom)
+    etape = next(e for e in contenu["etapes"] if e["titre"] == FIXATION)
+    texte = " ".join(etape["consignes"])
+    assert f"{nom} mm" in texte  # la cote de l’ouverture
+    assert "ouverture" in texte and "32 mm" in texte  # le retrait du montant
+    assert "{" not in texte and "}" not in texte
