@@ -9,7 +9,8 @@ RACINE = Path(__file__).resolve().parents[2]
 COMMITES = RACINE / "docs-site" / "static" / "porte"
 
 
-LIVRABLES = sorted(["pieces-350x450.csv", "pieces-400x500.csv",
+LIVRABLES = sorted(["catalogue.glb", "catalogue.json",
+                    "pieces-350x450.csv", "pieces-400x500.csv",
                     "porte-350x450.glb", "porte-400x500.glb",
                     "integration-350x450.json", "integration-400x500.json"]
                    + [f"plan-{p}-{planche}.pdf" for p in ("350x450", "400x500")
@@ -20,7 +21,7 @@ LIVRABLES = sorted(["pieces-350x450.csv", "pieces-400x500.csv",
                       for n in range(1, len(ETAPES) + 1)])
 
 
-def test_un_glb_un_csv_chiffre_quatre_plans_une_fiche_et_une_notice_par_prereglage(tmp_path):
+def test_un_glb_un_csv_chiffre_quatre_plans_une_fiche_et_une_notice_par_prereglage_et_le_catalogue(tmp_path):
     ecrits = ecrire_livrables(tmp_path)
     assert sorted(c.name for c in ecrits) == LIVRABLES
     assert sorted(c.name for c in tmp_path.iterdir()) == LIVRABLES

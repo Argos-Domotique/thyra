@@ -1,10 +1,16 @@
-import type {ReactNode} from 'react';
+import {useState, type ReactNode} from 'react';
+import Link from '@docusaurus/Link';
+import Apercu3D, {type Donnees} from './Apercu3D';
 import {useCsv, type Ligne} from './csv';
 import styles from './tableauPieces.module.css';
+import stylesApercu from './apercu3D.module.css';
 
 type Props = {
   /** Chemin du CSV sous static/, ex. « /porte/pieces-350x450.csv ». */
   src: string;
+  /** La vue 3D du même préréglage, ex. « /porte/porte-350x450.glb » : chaque
+   *  pièce s’y voit seule. */
+  modele?: string;
 };
 
 // Valeurs du CSV (modele/porte/chiffrage.py).
@@ -33,6 +39,15 @@ function vendeur(l: Ligne): ReactNode {
 const ARTICLE: Colonne = {cle: 'article', titre: 'Article'};
 // Le repère d’une ligne : sa référence, que cite la notice « Monter la porte ».
 const REPERE: Colonne = {cle: 'reference', titre: 'Repère', rendu: (l) => <code>{l.reference}</code>};
+// En quincaillerie, le repère mène à la fiche de l’article dans le catalogue.
+const REPERE_FICHE: Colonne = {
+  ...REPERE,
+  rendu: (l) => (
+    <Link to={`/docs/porte/catalogue-de-quincaillerie#fiche-${l.reference}`} title="Sa fiche dans le catalogue">
+      <code>{l.reference}</code>
+    </Link>
+  ),
+};
 const ACHAT: Colonne = {cle: 'achat', titre: 'Achat', nombre: true, rendu: achat};
 const PU: Colonne = {cle: 'prix', titre: 'P.U.', nombre: true, rendu: (l) => euros(l.prix_unitaire_eur)};
 const MONTANT: Colonne = {cle: 'montant', titre: 'Montant', nombre: true, rendu: (l) => euros(l.montant_eur)};
@@ -53,7 +68,7 @@ const COLONNES: Record<string, Colonne[]> = {
     LIEN,
   ],
   [QUINCAILLERIE]: [
-    REPERE,
+    REPERE_FICHE,
     {cle: 'groupe', titre: 'Assemblages'},
     {cle: 'designation', titre: 'Usage'},
     ARTICLE,
@@ -76,6 +91,17 @@ const TITRES: Record<string, string> = {
   [QUINCAILLERIE]: 'Quincaillerie',
   [OUTILLAGE]: 'Outillage, à part (hors du prix d’une porte)',
 };
+
+/** La colonne qui ouvre la pièce d’une ligne, seule, dans la vue 3D. */
+const voirEn3D = (ouvrir: (l: Ligne) => void): Colonne => ({
+  cle: 'vue',
+  titre: '3D',
+  rendu: (l) => (
+    <button type="button" className={stylesApercu.bouton} onClick={() => ouvrir(l)}>
+      Voir en 3D
+    </button>
+  ),
+});
 
 function date(iso: string): string {
   const [a, m, j] = iso.split('-');
@@ -116,8 +142,34 @@ function Tableau({lignes, colonnes}: {lignes: Ligne[]; colonnes: Colonne[]}): Re
  * catégorie, chaque ligne avec le lien vers son vendeur. Une ligne sans prix ou
  * sans lien est surlignée ; le total se dit alors partiel ou le signale.
  */
-export default function TableauPieces({src}: Props): ReactNode {
+/** Les nœuds de la vue 3D qui sont la pièce d’une ligne : même désignation,
+ *  section, matériau et longueur (les extras de modele/porte/export.py). */
+const estLaPiece = (l: Ligne) => (d: Donnees) =>
+  d.designation === l.designation &&
+  d.section === l.section &&
+  d.materiau === l.materiau &&
+  String(d.longueur_mm) === l.longueur_mm;
+
+function FichePiece({l}: {l: Ligne}): ReactNode {
+  return (
+    <dl className={stylesApercu.fiche}>
+      <dt>Groupe</dt>
+      <dd>{l.groupe}</dd>
+      <dt>Section</dt>
+      <dd>{l.section}</dd>
+      <dt>Matériau</dt>
+      <dd>{l.materiau}</dd>
+      <dt>Longueur</dt>
+      <dd>{l.longueur_mm} mm</dd>
+      <dt>Quantité</dt>
+      <dd>{l.quantite}</dd>
+    </dl>
+  );
+}
+
+export default function TableauPieces({src, modele}: Props): ReactNode {
   const lignes = useCsv(src);
+  const [piece, setPiece] = useState<Ligne | null>(null);
   if (lignes === 'erreur') return <p>La liste d’achat n’a pas pu être chargée.</p>;
   if (!lignes) return <p>Chargement de la liste d’achat…</p>;
   const total = lignes.find((l) => l.categorie === TOTAL);
@@ -143,10 +195,18 @@ export default function TableauPieces({src}: Props): ReactNode {
               {TITRES[categorie]} : {partie.length} ligne{partie.length > 1 ? 's' : ''}
               {somme && <>, {euros(somme.montant_eur)}</>}
             </summary>
-            <Tableau lignes={partie} colonnes={COLONNES[categorie]} />
+            <Tableau
+              lignes={partie}
+              colonnes={categorie === PIECES && modele ? [...COLONNES[PIECES], voirEn3D(setPiece)] : COLONNES[categorie]}
+            />
           </details>
         );
       })}
+      {piece && modele && (
+        <Apercu3D src={modele} titre={piece.designation} garder={estLaPiece(piece)} onFermer={() => setPiece(null)}>
+          <FichePiece l={piece} />
+        </Apercu3D>
+      )}
     </>
   );
 }

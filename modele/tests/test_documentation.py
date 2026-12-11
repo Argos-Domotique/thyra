@@ -14,7 +14,7 @@ def test_la_page_montre_la_liste_chiffree_de_chaque_prereglage():
     for nom in PREREGLAGES:
         csv = nom_csv(nom)
         assert f"## {nom}" in texte
-        assert f'<TableauPieces src="/porte/{csv}" />' in texte
+        assert f'<TableauPieces src="/porte/{csv}" ' in texte
         assert f"(pathname:///porte/{csv})" in texte
         assert (DEPOT / "docs-site" / "static" / "porte" / csv).is_file()
     assert "modele/prix.csv" in texte
@@ -238,3 +238,41 @@ def test_les_pages_de_la_porte_restent_courtes_a_lire():
         assert total <= MOTS_VISIBLES_MAX, f"{page.name} : {total} mots visibles"
         for bloc in blocs:
             assert _mots(bloc) <= MOTS_PAR_BLOC_MAX, f"{page.name} : bloc trop long : {bloc[:80]}…"
+
+
+# Ticket #19 (user story 18) : chaque pièce en 3D, un catalogue de quincaillerie.
+CATALOGUE = PORTE / "catalogue-de-quincaillerie.mdx"
+
+
+def test_la_liste_des_pieces_ouvre_chaque_piece_en_3d():
+    """Chaque ligne Pièces a un bouton qui isole sa pièce dans la vue 3D du
+    préréglage ; chaque repère de quincaillerie mène à sa fiche."""
+    from porte.livrables import nom_fichier
+
+    texte = PAGE.read_text("utf-8")
+    for nom in PREREGLAGES:
+        assert f'<TableauPieces src="/porte/{nom_csv(nom)}" modele="/porte/{nom_fichier(nom)}" />' in texte
+    assert "Voir en 3D" in texte and "](./catalogue-de-quincaillerie)" in texte
+    composant = (DEPOT / "docs-site" / "src" / "components" / "TableauPieces.tsx").read_text("utf-8")
+    assert "Voir en 3D" in composant and "<Apercu3D" in composant
+    for cle in ("designation", "section", "materiau", "longueur_mm"):
+        assert f"d.{cle}" in composant, cle
+    assert "/docs/porte/catalogue-de-quincaillerie#fiche-" in composant
+
+
+def test_le_catalogue_de_quincaillerie_donne_une_fiche_par_article():
+    texte = CATALOGUE.read_text("utf-8")
+    assert "title: Catalogue de quincaillerie" in texte
+    assert "<CatalogueQuincaillerie />" in texte
+    for sujet in ("cotes", "matière", "norme", "à l’unité"):
+        assert sujet in texte.lower(), sujet
+    assert "(pathname:///porte/catalogue.json)" in texte
+    assert (DEPOT / "docs-site" / "static" / "porte" / "catalogue.json").is_file()
+    composant = (DEPOT / "docs-site" / "src" / "components" / "CatalogueQuincaillerie.tsx").read_text("utf-8")
+    assert "@site/static/porte/catalogue.json" in composant
+    assert "/porte/catalogue.glb" in composant
+    for cle in ("f.cotes", "f.matiere", "f.norme", "f.recherche", "f.lien", "`fiche-${f.reference}`"):
+        assert cle in composant, cle
+    assert "<Apercu3D" in composant
+    pages = sorted(PORTE.glob("*.mdx"), key=_position)
+    assert pages.index(CATALOGUE) == pages.index(PAGE) + 1  # juste après la liste des pièces

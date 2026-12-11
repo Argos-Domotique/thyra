@@ -1,13 +1,15 @@
 """Écrit les livrables du modèle dans un dossier, par préréglage : une vue 3D
 .glb, vantail fermé, la liste des pièces chiffrée en CSV, les quatre plans A3
 de fabrication en PDF, la fiche d’intégration en JSON et la notice de montage
-(JSON, une image SVG par étape et le dessin coté du mur percé)."""
+(JSON, une image SVG par étape et le dessin coté du mur percé) ; une fois
+pour tous, le catalogue de quincaillerie (catalogue.glb et catalogue.json)."""
 
 from __future__ import annotations
 
 from pathlib import Path
 
 from parametres import PREREGLAGES, Parametres
+from porte import catalogue
 from porte.chiffrage import chiffrer, csv_chiffrage
 from porte.export import glb
 from porte.fiche import fiche, json_fiche, lire_modules
@@ -47,13 +49,19 @@ def nom_notice(prereglage: str) -> str:
     return f"notice-{_suffixe(prereglage)}.json"
 
 
+NOM_CATALOGUE_GLB = "catalogue.glb"
+NOM_CATALOGUE_JSON = "catalogue.json"
+
+
 def ecrire_livrables(dossier: Path,
                      prereglages: dict[str, Parametres] | None = None) -> list[Path]:
     prereglages = PREREGLAGES if prereglages is None else prereglages
     prix = table_versionnee()
     modules = lire_modules()
     dossier.mkdir(parents=True, exist_ok=True)
-    ecrits = []
+    ecrits = [dossier / NOM_CATALOGUE_GLB, dossier / NOM_CATALOGUE_JSON]
+    ecrits[0].write_bytes(catalogue.glb(prix))
+    ecrits[1].write_text(catalogue.json_catalogue(prix), "utf-8")
     for nom, parametres in prereglages.items():
         modele = construire(parametres)
         chemin = dossier / nom_fichier(nom)

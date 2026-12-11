@@ -7,7 +7,8 @@ préréglage, une vue 3D glTF binaire (.glb), la liste des pièces chiffrée
 (.csv, au prix de modele/prix.csv), les plans A3 de fabrication (.pdf), la
 fiche d’intégration (.json, consommation lue dans
 docs-site/static/electronique/modules.json) et la notice de montage (.json et
-une image .svg par étape). Ces fichiers sont commités ; la CI
+une image .svg par étape), et une fois le catalogue de quincaillerie
+(catalogue.glb, catalogue.json). Ces fichiers sont commités ; la CI
 relance ce script et échoue s’ils ne correspondent plus au modèle.
 
 freecadcmd importe ce fichier comme un module (pas en __main__) et rend 0 même
