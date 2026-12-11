@@ -35,26 +35,13 @@ Les câbles, les connecteurs, les supercondensateurs de la réserve et leur char
 :::
 
 <details>
-<summary>D’où viennent les prix et les quantités</summary>
+<summary>Lire les quantités et les prix</summary>
 
-- **La table de prix** est `modele/prix.csv`, tenue à la main : une ligne par article, avec son prix TTC, la date du relevé, le vendeur et le lien vers l’article. Rien n’est récupéré automatiquement.
 - **Les quantités** : profilés au mètre, tôles à la surface (10 % de chutes), le reste à la pièce ; une barre ou un jeu s’achète entier. La quincaillerie suit le modèle (un trou, une vis), additionnée puis arrondie à la boîte.
 - **L’outillage** est compté une fois, et chiffré à part : on l’a souvent déjà.
+- **Les prix** sont relevés à la main chez les vendeurs, à la date de chaque ligne : ils peuvent avoir changé depuis.
 - **Une ligne sans prix** reste surlignée, jamais comptée à zéro : le total se dit « partiel ». **Une ligne sans lien** est comptée et signalée « sans lien ».
 - **Le total est daté** du relevé le plus ancien.
 - La colonne « Article » dit ce qu’on achète vraiment, parfois un peu différent de la pièce dessinée.
-
-</details>
-
-<details>
-<summary>Changer un prix</summary>
-
-Corrige la ligne de `modele/prix.csv`, sa date et son lien, puis :
-
-```bash
-freecadcmd modele/generer.py
-```
-
-Le script réécrit les CSV et les fiches d’intégration ; la CI les compare octet pour octet à ceux commités.
 
 </details>

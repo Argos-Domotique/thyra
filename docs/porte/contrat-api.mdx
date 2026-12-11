@@ -48,7 +48,7 @@ Un choix lié au soleil demande les coordonnées, écrites à l’installation, 
 
 - **Liaison** : {transports.modbus.vitesse_bauds} bauds, {transports.modbus.format} ; adresses {transports.modbus.adresses}.
 - **Interroger** chaque porte au moins toutes les {transports.modbus.interrogation_max_s} s.
-- Les registres 0 et 1 donnent la version du contrat.
+- Les registres 0 et 1 donnent la version du contrat. Une adresse publiée ne change plus ; la version augmente : mineure pour un ajout, majeure si un contrôleur doit changer.
 
 <details>
 <summary>Valeurs 32 bits, valeurs absentes et refus</summary>
@@ -83,18 +83,5 @@ data: {"type": "etat", "compteur": 42, "date": "2026-12-11T17:02:11Z", "etat": {
 `etat` reprend tout l’état (`GET /etat`). {transports.http.sse_clients_max} clients au plus ; le suivant reçoit 503.
 
 Le **webhook**, facultatif : une adresse écrite par `PUT /webhook` reçoit chaque événement en `POST`, avec le même corps. L’en-tête `X-Thyra-Signature` vaut `sha256=` suivi du HMAC-SHA256 du corps avec la clé, en hexadécimal. Sans réponse 2xx, la porte réessaie toutes les {transports.http.webhook_intervalle_s} s, {transports.http.webhook_essais} fois au plus. Toute requête authentifiée remet à zéro le délai de perte de contact.
-
-</details>
-
-<details>
-<summary>Changer le contrat</summary>
-
-La source unique est `api/contrat.yaml`. Change-le, puis :
-
-```bash
-python3 api/generer.py
-```
-
-Une adresse Modbus publiée ne change plus ; la version augmente (mineure pour un ajout, majeure pour un changement qui casse un contrôleur). La CI (`.github/workflows/contrat.yml`) refuse un élément absent d’un transport ou une forme générée pas à jour.
 
 </details>

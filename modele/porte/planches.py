@@ -1,5 +1,6 @@
-"""Les plans A3 de fabrication d’un préréglage : quatre planches, une par PDF,
-vues calculées par TechDraw (voir porte.dessin).
+"""Les plans A3 de fabrication d’un préréglage : quatre planches, une par PDF
+(et son aperçu SVG, la même page, pour le site), vues calculées par TechDraw
+(voir porte.dessin).
 
 1. Ensemble : la porte fermée et ouverte vue du côté protégé, de droite, ses
    cotes hors tout et ses caractéristiques.
@@ -422,7 +423,13 @@ _CONSTRUCTEURS = {
 }
 
 
+def dessiner_planches(modele: Modele, prereglage: str) -> dict[str, Planche]:
+    """Les quatre planches du préréglage, dans l’ordre de PLANCHES : chacune
+    s’écrit en PDF (octets) et en aperçu SVG (svg), que montre la page Plans."""
+    contexte = Contexte(modele, prereglage)
+    return {cle: _CONSTRUCTEURS[cle](contexte) for cle in PLANCHES}
+
+
 def planches(modele: Modele, prereglage: str) -> dict[str, bytes]:
     """Les PDF des quatre planches du préréglage, dans l’ordre de PLANCHES."""
-    contexte = Contexte(modele, prereglage)
-    return {cle: _CONSTRUCTEURS[cle](contexte).octets() for cle in PLANCHES}
+    return {cle: p.octets() for cle, p in dessiner_planches(modele, prereglage).items()}

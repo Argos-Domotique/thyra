@@ -17,7 +17,7 @@ def test_la_page_montre_la_liste_chiffree_de_chaque_prereglage():
         assert f'<TableauPieces src="/porte/{csv}" ' in texte
         assert f"(pathname:///porte/{csv})" in texte
         assert (DEPOT / "docs-site" / "static" / "porte" / csv).is_file()
-    assert "modele/prix.csv" in texte
+    assert "relevés à la main" in texte and "Le total est daté" in texte
 
 
 def test_la_page_dit_que_tout_s_achete_quincaillerie_et_outillage_compris():
@@ -31,18 +31,54 @@ def test_la_page_dit_que_tout_s_achete_quincaillerie_et_outillage_compris():
         assert colonne in composant
 
 
-def test_la_page_plans_donne_les_planches_de_chaque_prereglage():
-    from porte.livrables import nom_plan
+def test_la_page_plans_montre_un_apercu_de_chaque_planche_et_son_pdf():
+    """Retour des tests humains (#10, ticket #22) : chaque plan se voit dans la
+    page (son aperçu SVG, la même page que le PDF), s’agrandit, et mène à son
+    PDF ; plus seulement des liens."""
+    from porte.livrables import nom_apercu_plan, nom_plan
     from porte.planches import PLANCHES
 
     texte = (DEPOT / "docs" / "porte" / "plans.mdx").read_text("utf-8")
     assert "title: Plans" in texte
+    assert "import ApercusPlans from '@site/src/components/ApercusPlans';" in texte
+    statique = DEPOT / "docs-site" / "static" / "porte"
     for nom in PREREGLAGES:
+        suffixe = nom.replace(" × ", "x")
         assert f"## {nom}" in texte
-        for cle, (titre, reference) in PLANCHES.items():
-            pdf = nom_plan(nom, cle)
-            assert f"[{reference} {titre} (PDF)](pathname:///porte/{pdf})" in texte
-            assert (DEPOT / "docs-site" / "static" / "porte" / pdf).is_file()
+        assert f'<ApercusPlans prereglage="{suffixe}" nom="{nom}" />' in texte
+        for cle in PLANCHES:
+            for fichier in (nom_plan(nom, cle), nom_apercu_plan(nom, cle)):
+                assert fichier.startswith(f"plan-{suffixe}-{cle}.")
+                assert (statique / fichier).is_file(), fichier
+    composant = (DEPOT / "docs-site" / "src" / "components" / "ApercusPlans.tsx").read_text("utf-8")
+    for cle, (titre, reference) in PLANCHES.items():
+        assert f"{{cle: '{cle}', reference: '{reference}', titre: '{titre}'}}" in composant
+    assert "plan-${prereglage}-${p.cle}.svg" in composant
+    assert "plan-${prereglage}-${p.cle}.pdf" in composant
+    for libelle in ("Agrandir", "Ouvrir le PDF", "showModal"):
+        assert libelle in composant, libelle
+
+
+# Retour des tests humains (#10, ticket #22) : le site s’adresse au
+# propriétaire. Aucune page de « La porte » ne garde de bloc pour le
+# développeur (régénérer un livrable, d’où viennent les données, fichiers
+# source, CI) ; cette information vit dans les README du dépôt. Intégrer la
+# porte et l’exemple, supprimés au ticket suivant, ne sont pas visés.
+PAGES_SANS_DEVELOPPEUR = ("presentation", "vue-3d", "plans", "liste-des-pieces",
+                          "catalogue-de-quincaillerie", "schema-electronique",
+                          "contrat-api", "monter-la-porte")
+
+
+def test_aucune_page_de_la_porte_n_a_de_bloc_pour_le_developpeur():
+    for nom in PAGES_SANS_DEVELOPPEUR:
+        texte = (PORTE / f"{nom}.mdx").read_text("utf-8")
+        corps = texte.split("---", 2)[2]
+        corps = "\n".join(l for l in corps.splitlines() if not l.startswith("import "))
+        for motif in (r"<summary>[^<]*(Régénérer|régénérer|D’où vien|Changer)",
+                      r"```(bash|sh)", r"freecadcmd", r"generer\.py", r"\.py\b", r"\.yaml\b",
+                      r"(?<![/\w-])(modele|electronique|api|docs-site)/", r"\bCI\b",
+                      r"`(essai|firmware|conception)-porte`"):
+            assert not re.search(motif, corps), f"{nom}.mdx : « {motif} »"
 
 
 def test_la_page_integrer_la_porte_donne_la_fiche_de_chaque_prereglage():

@@ -419,3 +419,7 @@ class Planche:
 
     def octets(self) -> bytes:
         return self.document.octets()
+
+    def svg(self) -> str:
+        """L’aperçu de la planche en SVG : la même page que le PDF."""
+        return self.page.svg()

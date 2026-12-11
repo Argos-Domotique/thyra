@@ -1,6 +1,6 @@
 """Écrit les livrables du modèle dans un dossier, par préréglage : une vue 3D
 .glb, vantail fermé, la liste des pièces chiffrée en CSV, les quatre plans A3
-de fabrication en PDF, la fiche d’intégration en JSON et la notice de montage
+de fabrication en PDF et leurs aperçus SVG, la fiche d’intégration en JSON et la notice de montage
 (JSON, une image SVG par sous-étape et le dessin coté du mur percé) ; une fois
 pour tous, le catalogue de quincaillerie (catalogue.glb et catalogue.json)."""
 
@@ -16,7 +16,7 @@ from porte.fiche import fiche, json_fiche, lire_modules
 from porte.modele import construire
 from porte.notice import (image, image_mur, json_notice, nom_image, nom_image_mur, notice,
                           ouverture, poser)
-from porte.planches import planches
+from porte.planches import dessiner_planches
 from porte.prix import table_versionnee
 
 
@@ -37,6 +37,12 @@ def nom_csv(prereglage: str) -> str:
 def nom_plan(prereglage: str, planche: str) -> str:
     """(« 350 × 450 », « 1-ensemble ») → « plan-350x450-1-ensemble.pdf »."""
     return f"plan-{_suffixe(prereglage)}-{planche}.pdf"
+
+
+def nom_apercu_plan(prereglage: str, planche: str) -> str:
+    """(« 350 × 450 », « 1-ensemble ») → « plan-350x450-1-ensemble.svg » :
+    l’aperçu du plan que montre la page Plans, la même page que le PDF."""
+    return f"plan-{_suffixe(prereglage)}-{planche}.svg"
 
 
 def nom_fiche(prereglage: str) -> str:
@@ -86,8 +92,11 @@ def ecrire_livrables(dossier: Path,
             chemin = dossier / nom_image(nom, posee.numero, posee.sous)
             chemin.write_text(image(posee), "utf-8")
             ecrits.append(chemin)
-        for planche, octets in planches(modele, nom).items():
-            chemin = dossier / nom_plan(nom, planche)
-            chemin.write_bytes(octets)
+        for cle, planche in dessiner_planches(modele, nom).items():
+            chemin = dossier / nom_plan(nom, cle)
+            chemin.write_bytes(planche.octets())
+            ecrits.append(chemin)
+            chemin = dossier / nom_apercu_plan(nom, cle)
+            chemin.write_text(planche.svg(), "utf-8")
             ecrits.append(chemin)
     return ecrits

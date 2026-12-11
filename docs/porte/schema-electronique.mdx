@@ -67,7 +67,7 @@ Les réveils sont sur des broches RTC (GPIO0 à GPIO21), la mesure du 12 V sur l
 <details>
 <summary>La réserve</summary>
 
-Elle doit fermer la porte après 24 h de veille, avec une marge de 2 : une coupure en plein jour, la carte dort jusqu’au crépuscule puis ferme. Le calcul (`electronique/bilan.py`, vérifié par un test) prend la course la plus longue (642 mm, 1,5 fois sa durée) au pire cas.
+Elle doit fermer la porte après 24 h de veille, avec une marge de 2 : une coupure en plein jour, la carte dort jusqu’au crépuscule puis ferme. Le calcul prend la course la plus longue (642 mm, 1,5 fois sa durée) au pire cas.
 
 <Reserve />
 
@@ -82,30 +82,16 @@ On ne force jamais : R3 fixe la limite de courant du DRV8871 (64 / R3 en kΩ, en
 
 <LimiteDeForce />
 
-Ce plafond se calibre à l’essai ; la détection d’obstacle est logicielle (`firmware-porte`).
+Ce plafond se calibre à l’essai ; la détection d’obstacle est logicielle, dans le micrologiciel de la carte.
 
 </details>
 
 <details>
 <summary>Ce que le schéma ne dit pas encore</summary>
 
-- Consommations, fuite des supercondensateurs et données du moteur sont des annonces, à mesurer à `essai-porte` ; R3 se calibre alors.
+- Consommations, fuite des supercondensateurs et données du moteur sont des annonces, à mesurer au premier essai ; R3 se calibre alors.
 - La réserve et le chargeur ne sont pas encore dans le modèle 3D ni chiffrés.
 - Les connecteurs et le plan de la carte à pastilles viendront avec la construction.
-- Passifs, capteurs, bouton, LED et micro-interrupteurs sont dans `composants` de `modules.json`.
-
-</details>
-
-<details>
-<summary>Régénérer le schéma</summary>
-
-Le projet KiCad (`electronique/`) est généré depuis `electronique/carte.py`. Change ce fichier, puis :
-
-```bash
-python3 electronique/generer.py   # projet KiCad et modules.json
-python3 electronique/exporter.py  # PDF et SVG, par kicad-cli
-```
-
-`exporter.py` prend `kicad-cli` s’il est installé, sinon l’image Docker `kicad/kicad` de la CI. La CI vérifie les règles électriques et échoue si un fichier commité ne correspond plus.
+- Passifs, capteurs, bouton, LED et micro-interrupteurs sont dans la liste des modules (JSON), rubrique « composants ».
 
 </details>

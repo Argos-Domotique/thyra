@@ -69,17 +69,9 @@ Boîte et platine se préparent sur l’établi, puis se posent sur la porte. C�
 </details>
 
 <details>
-<summary>Les notices en JSON, et les régénérer</summary>
+<summary>Télécharger la notice (JSON)</summary>
 
 - [La notice du 350 × 450 (JSON)](pathname:///porte/notice-350x450.json)
 - [La notice du 400 × 500 (JSON)](pathname:///porte/notice-400x500.json)
-
-Le modèle (`modele/`) dessine chaque image depuis le modèle 3D et tire les listes de chaque étape de la liste d’achat : toute la liste sert, rien n’en sort. Change `modele/parametres.py`, puis :
-
-```bash
-freecadcmd modele/generer.py
-```
-
-La CI régénère les notices et leurs images et les compare octet pour octet à celles commitées.
 
 </details>

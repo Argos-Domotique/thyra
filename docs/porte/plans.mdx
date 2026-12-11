@@ -3,9 +3,14 @@ sidebar_position: 3
 title: Plans
 ---
 
+import ApercusPlans from '@site/src/components/ApercusPlans';
+
 # Plans
 
 Les plans A3 de fabrication, à imprimer pour découper et percer. Vues du côté protégé, porte rangée à droite, cotes en millimètres.
+
+- **Cliquer sur un plan** l’agrandit, jusqu’à trois fois la largeur de l’écran.
+- **Ouvrir le PDF** pour l’imprimer en A3 paysage, à l’échelle.
 
 | Planche | Ce qu’elle montre |
 | --- | --- |
@@ -16,17 +21,11 @@ Les plans A3 de fabrication, à imprimer pour découper et percer. Vues du côt�
 
 ## 350 × 450
 
-- [1/4 Ensemble (PDF)](pathname:///porte/plan-350x450-1-ensemble.pdf)
-- [2/4 Vantail (PDF)](pathname:///porte/plan-350x450-2-vantail.pdf)
-- [3/4 Cadre (PDF)](pathname:///porte/plan-350x450-3-cadre.pdf)
-- [4/4 Perçages du boîtier (PDF)](pathname:///porte/plan-350x450-4-boitier.pdf)
+<ApercusPlans prereglage="350x450" nom="350 × 450" />
 
 ## 400 × 500
 
-- [1/4 Ensemble (PDF)](pathname:///porte/plan-400x500-1-ensemble.pdf)
-- [2/4 Vantail (PDF)](pathname:///porte/plan-400x500-2-vantail.pdf)
-- [3/4 Cadre (PDF)](pathname:///porte/plan-400x500-3-cadre.pdf)
-- [4/4 Perçages du boîtier (PDF)](pathname:///porte/plan-400x500-4-boitier.pdf)
+<ApercusPlans prereglage="400x500" nom="400 × 500" />
 
 <details>
 <summary>Ce que les plans ne disent pas encore</summary>
@@ -35,18 +34,5 @@ Les plans A3 de fabrication, à imprimer pour découper et percer. Vues du côt�
 - **L’axe du levier de débrayage** est provisoire, en attendant la cinématique du débrayage.
 - **Les vis** du support du boîtier, de la cloison arrière, du couvre-joint et de la platine ne sont pas encore cotées.
 - Les cotes du moteur et des modules viennent des vendeurs, à relever à l’essai.
-
-</details>
-
-<details>
-<summary>Régénérer les plans</summary>
-
-TechDraw calcule les vues depuis le modèle paramétrique (`modele/`), un écrivain PDF minimal les met en page. Change `modele/parametres.py`, puis :
-
-```bash
-freecadcmd modele/generer.py
-```
-
-Le script réécrit les PDF sous `docs-site/static/porte/`, sans date ni métadonnée ; la CI les compare octet pour octet à ceux commités.
 
 </details>

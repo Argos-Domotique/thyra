@@ -38,22 +38,9 @@ La porte fermée, vue du côté protégé, rangée à droite.
 - **Guidage** : U 40 × 40 × 3 ouvert vers le bas, deux patins PEHD ; fente de deux cornières 30 × 30 × 3 ; couvre-joint (plat 30 × 3) du dos du U jusqu’au mur, sur toute la longueur.
 - **Vantail** : 4 mm (350 × 450) ou 3 mm (400 × 500), angles R 6. Fermé, il dépasse le passage de 20 mm côté fermeture et de 52 mm côté rangement : la crémaillère reste sous le pignon sur toute la course. Il entre de 20 mm dans le U et dans la fente.
 - **Cloison arrière** : tôle d’alu 1,5 mm, du dessous du cadre au couvre-joint, à 2 mm du dos du vantail. Porte fermée, aucun animal ne contourne le bord du vantail sous le capot.
-- **Boîtier** : Gewiss GW 44 207 (190 × 140 × 70 mm), la taille au-dessus du nécessaire (`MARGE_BOITIER` dans `modele/parametres.py`) pour accepter un autre moteur. Le support du boîtier est une équerre en tôle de 3 mm vissée sur le U.
+- **Boîtier** : Gewiss GW 44 207 (190 × 140 × 70 mm), la taille au-dessus du nécessaire pour accepter un autre moteur. Le support du boîtier est une équerre en tôle de 3 mm vissée sur le U.
 - **Motorisation** : JGY-370 12 V, 10 tr/min, codeur à effet Hall, sur une platine ; arbre par un joint à lèvre ; pignon module 1 de 20 dents. Le levier soulève le pignon de 4 mm ; un contact signale « débrayée ».
 - **Capteurs** : reed étanches, aimant collé sur le vantail.
 - Rangée à gauche, la porte est le miroir exact. Les cotes du moteur et des modules viennent des vendeurs, à relever à l’essai.
-
-</details>
-
-<details>
-<summary>Changer les cotes</summary>
-
-Le seul fichier de paramètres est `modele/parametres.py` : largeur et hauteur du passage (250 à 600 × 300 à 700 mm), côté de rangement, épaisseur du vantail. Puis :
-
-```bash
-freecadcmd modele/generer.py
-```
-
-Le script réécrit les `.glb` sous `docs-site/static/porte/` ; la CI échoue s’ils ne correspondent plus au modèle.
 
 </details>

@@ -8,6 +8,11 @@ compare avec les PDF commités. Le texte utilise les polices standard Helvetica
 (aucune police embarquée) en WinAnsiEncoding : les caractères hors de ce jeu
 sont remplacés par un équivalent lisible.
 
+Chaque page s’écrit aussi en SVG (Page.svg), avec les mêmes nombres, en
+points : l’aperçu d’un plan que montre le site, aussi déterministe que le PDF.
+Le texte y garde ses caractères (UTF-8) et la police Helvetica (ou une
+sans empattement voisine).
+
 Pourquoi pas l’export PDF de TechDraw : il demande l’interface graphique de
 FreeCAD (absente de freecadcmd et de la CI) et date chaque fichier. TechDraw
 calcule les vues (voir porte.dessin) ; ce module ne fait que les écrire.
@@ -69,11 +74,28 @@ def _chaine(texte: str) -> bytes:
         b")", b"\\)") + b")"
 
 
+def _xml(texte: str) -> str:
+    return texte.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def _gris_svg(gris: float) -> str:
+    """Un niveau de gris PDF (0 noir, 1 blanc) en couleur SVG."""
+    niveau = round(min(max(gris, 0.0), 1.0) * 255)
+    return "#000" if niveau == 0 else f"#{niveau:02x}{niveau:02x}{niveau:02x}"
+
+
+def _points_svg(points) -> str:
+    """(x, y) en mm du papier, origine en bas → points SVG, origine en haut."""
+    hauteur = A3_PAYSAGE[1]
+    return " ".join(f"{_n(x * POINT)},{_n(hauteur - y * POINT)}" for x, y in points)
+
+
 class Page:
     """Une page A3 paysage ; coordonnées en millimètres sur le papier."""
 
     def __init__(self) -> None:
         self._operations: list[bytes] = []
+        self._svg: list[str] = []
 
     def trait(self, points, epaisseur: float = 0.25, tirets=None,
               ferme: bool = False, gris: float = 0.0) -> None:
@@ -92,6 +114,11 @@ class Page:
             morceaux.append(f"{_n(x * POINT)} {_n(y * POINT)} l")
         morceaux.append("s" if ferme else "S")
         self._operations.append(" ".join(morceaux).encode("ascii"))
+        balise = "polygon" if ferme else "polyline"
+        style = f'stroke="{_gris_svg(gris)}" stroke-width="{_n(epaisseur * POINT)}"'
+        if tirets:
+            style += ' stroke-dasharray="' + " ".join(_n(t * POINT) for t in tirets) + '"'
+        self._svg.append(f'<{balise} points="{_points_svg(points)}" {style}/>')
 
     def plein(self, points, gris: float = 0.0) -> None:
         """Un polygone rempli (flèches, repères de niveau)."""
@@ -103,6 +130,8 @@ class Page:
             morceaux.append(f"{_n(x * POINT)} {_n(y * POINT)} l")
         morceaux.append("f")
         self._operations.append(" ".join(morceaux).encode("ascii"))
+        self._svg.append(f'<polygon points="{_points_svg(points)}" '
+                         f'fill="{_gris_svg(gris)}" stroke="none"/>')
 
     def rectangle(self, x, y, largeur, hauteur, epaisseur: float = 0.25) -> None:
         self.trait([(x, y), (x + largeur, y), (x + largeur, y + hauteur),
@@ -123,9 +152,33 @@ class Page:
             f"{_n(cos)} {_n(sin)} {_n(-sin)} {_n(cos)} {_n(x0 * POINT)} {_n(y0 * POINT)} Tm "
         ).encode("ascii") + _chaine(texte) + b" Tj ET"
         self._operations.append(operation)
+        x_svg, y_svg = _points_svg([(x0, y0)]).split(",")
+        attributs = f'x="{x_svg}" y="{y_svg}" font-size="{_n(taille * POINT)}" fill="#000"'
+        if gras:
+            attributs += ' font-weight="bold"'
+        if rotation:
+            attributs += f' transform="rotate({_n(-rotation)} {x_svg} {y_svg})"'
+        self._svg.append(f"<text {attributs}>{_xml(texte)}</text>")
 
     def contenu(self) -> bytes:
         return b"0 g 0 G 1 J 1 j\n" + b"\n".join(self._operations) + b"\n"
+
+    def svg(self) -> str:
+        """La page en SVG, en points comme le PDF (même cadrage, mêmes traits,
+        même ordre), fond blanc ; texte placé comme dans le PDF, par la chasse
+        Helvetica."""
+        largeur, hauteur = (_n(v) for v in A3_PAYSAGE)
+        return "\n".join([
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {largeur} {hauteur}" '
+            f'width="420mm" height="297mm">',
+            f'<rect width="{largeur}" height="{hauteur}" fill="#fff"/>',
+            '<g fill="none" stroke-linecap="round" stroke-linejoin="round" '
+            'font-family="Helvetica, Arial, \'Liberation Sans\', sans-serif">',
+            *self._svg,
+            "</g>",
+            "</svg>",
+            "",
+        ])
 
 
 class Document:

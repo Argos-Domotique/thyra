@@ -19,6 +19,8 @@ python3 api/generer.py
 
 Demande PyYAML. La CI (`.github/workflows/contrat.yml`) lance les tests, régénère et échoue si un fichier ne correspond plus.
 
+Une adresse Modbus publiée ne change plus ; la version du contrat augmente : mineure pour un ajout, majeure pour un changement qui casse un contrôleur.
+
 ## Tests
 
 Python 3.11 ou plus. Une fois :

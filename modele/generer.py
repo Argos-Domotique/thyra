@@ -4,8 +4,8 @@
 
 Écrit dans docs-site/static/porte/ (publié avec la documentation), par
 préréglage, une vue 3D glTF binaire (.glb), la liste des pièces chiffrée
-(.csv, au prix de modele/prix.csv), les plans A3 de fabrication (.pdf), la
-fiche d’intégration (.json, consommation lue dans
+(.csv, au prix de modele/prix.csv), les plans A3 de fabrication (.pdf, et leur
+aperçu .svg pour le site), la fiche d’intégration (.json, consommation lue dans
 docs-site/static/electronique/modules.json) et la notice de montage (.json et
 une image .svg par sous-étape), et une fois le catalogue de quincaillerie
 (catalogue.glb, catalogue.json). Ces fichiers sont commités ; la CI
