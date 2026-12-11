@@ -209,7 +209,7 @@ export function PercagesEtPliages(): ReactNode {
 /** Les valeurs des réglages au premier essai (les mêmes pour chaque préréglage). */
 export function Reglages(): ReactNode {
   const r = notice350.reglages;
-  const ecarts = [...new Set(NOTICES.map((n) => `${nombre(n.reglages.capteurs.ecart_mm)} mm (${n.prereglage})`))];
+  const ecarts = Array.from(new Set(NOTICES.map((n) => `${nombre(n.reglages.capteurs.ecart_mm)} mm (${n.prereglage})`)));
   return (
     <ul>
       <li>

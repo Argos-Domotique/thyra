@@ -1,17 +1,8 @@
 import {useEffect, useState} from 'react';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import {lireCsv, type Ligne} from './lireCsv.mjs';
 
-export type Ligne = Record<string, string>;
-
-/** Un CSV à séparateur « ; » sans guillemets, tel que l’écrit modele/porte/chiffrage.py. */
-export function lireCsv(texte: string): Ligne[] {
-  const [entete, ...lignes] = texte.trim().split('\n');
-  const noms = entete.split(';');
-  return lignes.map((ligne) => {
-    const valeurs = ligne.split(';');
-    return Object.fromEntries(noms.map((nom, i) => [nom, valeurs[i] ?? '']));
-  });
-}
+export type {Ligne};
 
 /** Charge un CSV sous static/ : null pendant le chargement, 'erreur' en échec. */
 export function useCsv(src: string): Ligne[] | null | 'erreur' {

@@ -86,7 +86,7 @@ function valeur(r: Reglage, v: unknown): ReactNode {
 
 /** Les réglages de chaque porte, nommés comme dans le contrat. */
 export function TableauReglages(): ReactNode {
-  const noms = [...new Set(PORTES.flatMap((p) => Object.keys(p.reglages)))];
+  const noms = Array.from(new Set(PORTES.flatMap((p) => Object.keys(p.reglages))));
   return (
     <Defilement>
       <table>
