@@ -1,7 +1,7 @@
 from pathlib import Path
 
 from parametres import PREREGLAGES
-from porte.livrables import nom_csv
+from porte.livrables import nom_csv, nom_fiche
 
 DEPOT = Path(__file__).resolve().parents[2]
 PAGE = DEPOT / "docs" / "porte" / "liste-des-pieces.mdx"
@@ -48,3 +48,58 @@ def test_la_page_integrer_la_porte_donne_la_fiche_de_chaque_prereglage():
     composant = (DEPOT / "docs-site" / "src" / "components" / "FicheIntegration.tsx").read_text("utf-8")
     for nom in PREREGLAGES:
         assert f"@site/static/porte/{nom_fiche(nom)}" in composant
+
+
+PORTE = DEPOT / "docs" / "porte"
+EXEMPLE = PORTE / "exemple-alektor.mdx"
+
+
+def _position(page: Path) -> int:
+    for ligne in page.read_text("utf-8").splitlines():
+        if ligne.startswith("sidebar_position:"):
+            return int(ligne.split(":")[1])
+    raise AssertionError(f"{page.name} n’a pas de sidebar_position")
+
+
+def test_la_presentation_ouvre_la_section_la_porte():
+    pages = sorted(PORTE.glob("*.mdx"), key=_position)
+    assert pages[0].name == "presentation.mdx"
+    texte = pages[0].read_text("utf-8")
+    assert "title: Présentation" in texte
+    assert "autonome" in texte
+    for autre in pages[1:]:
+        assert f"](./{autre.stem})" in texte, f"la présentation ne mène pas à {autre.stem}"
+    sidebars = (DEPOT / "docs-site" / "sidebars.ts").read_text("utf-8")
+    assert "dirName: 'porte'" in sidebars
+    config = (DEPOT / "docs-site" / "docusaurus.config.ts").read_text("utf-8")
+    assert "label: 'La porte'" in config
+
+
+def test_l_exemple_alektor_est_la_derniere_page_et_lit_contrat_et_fiches():
+    pages = sorted(PORTE.glob("*.mdx"), key=_position)
+    assert pages[-1] == EXEMPLE
+    texte = EXEMPLE.read_text("utf-8")
+    assert 'title: "Exemple : le poulailler alektor"' in texte
+    for sujet in ("## Les trois portes", "## Les réglages", "## Le câblage", "toutes les {interrogation} s", "## La consommation"):
+        assert sujet in texte
+    composant = (DEPOT / "docs-site" / "src" / "components" / "ExempleAlektor.tsx").read_text("utf-8")
+    assert "@site/static/api/contrat.json" in composant
+    assert "@site/src/data/exemple-alektor.json" in composant
+    for nom in PREREGLAGES:
+        assert f"@site/static/porte/{nom_fiche(nom)}" in composant
+
+
+def test_aucune_autre_page_de_la_porte_ne_parle_du_poulailler():
+    """Le produit est générique : seul l’exemple nomme le poulailler (et l’accueil non plus)."""
+    sources = [p for p in PORTE.glob("*.mdx") if p != EXEMPLE]
+    sources += [DEPOT / "docs-site" / "src" / "pages" / "index.tsx"]
+    composants = DEPOT / "docs-site" / "src" / "components"
+    sources += [p for p in composants.glob("*.tsx") if p.name != "ExempleAlektor.tsx"]
+    for page in sources:
+        # Un lien vers l’exemple porte son titre : ce n’est pas en parler.
+        lignes = [l for l in page.read_text("utf-8").lower().splitlines() if "](./exemple-alektor)" not in l]
+        texte = "\n".join(lignes)
+        for mot in ("poulailler", "poule", "préau", "trappe"):
+            assert mot not in texte, f"{page.name} parle de « {mot} »"
+        if page.suffix == ".mdx":
+            assert "alektor" not in texte, page.name

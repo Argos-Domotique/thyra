@@ -102,6 +102,10 @@ Spec : [`specs/conception-porte.md`](specs/conception-porte.md). ADR : [0001](ad
   - Consommation lue dans `docs-site/static/electronique/modules.json` (le modèle n’importe pas `electronique/`) : pic, mouvement, recharge au 12 V tels quels ; **veille = repos au 12 V** (porte immobile, réserve pleine, Wi-Fi allumé) ; durée de la première charge. Après une régénération du schéma, régénérer le modèle.
   - Prix : total du chiffrage, date du relevé le plus ancien, nombre de lignes sans prix, et son périmètre (ni visserie, ni câbles, ni réserve).
   - Un dépôt l’épingle par SHA de commit (URL `raw.githubusercontent.com`), jamais par branche.
+- **Présentation et exemple alektor** (ticket #9) : la page « Présentation » ouvre la section « La porte » et mène à chaque page ; « Exemple : le poulailler alektor » est la seule page du site qui parle du poulailler (un test refuse « poulailler », « poule », « préau » et « trappe » dans les autres pages de la porte, leurs composants et l’accueil, hors lien vers l’exemple). Ses données sont dans `docs-site/src/data/exemple-alektor.json`, vérifiées contre le contrat par `api/tests/test_exemple_alektor.py` ; titres des réglages et consommation sont lus dans `contrat.json` et les fiches. Choix, à confirmer par alektor :
+  - Adresses **1** (porte abri → préau), **2** (trappe du parc A), **3** (trappe du parc B).
+  - Côtés des trappes déduits du modèle d’alektor (parc A dans la clôture gauche, parc B dans la droite, vantail rangé vers l’abri) : vu du préau, **parc A rangée à droite, parc B à gauche**.
+  - En coupure, les trois portes gardent la valeur d’usine (fermer à la tombée de la nuit) ; délai de perte de contact et décalages à leur valeur d’usine.
 - **Outils** : FreeCAD 26.3 piloté par Python, livrables vérifiés par la CI comme dans alektor ; prix dans `prix.csv` tenu à la main. Livrables par préréglage : `.glb`, plans A3, pièces chiffrées, **fiche d’intégration** JSON (sans zones RFID : alektor les réserve).
 
 ## Ouvert à ce jour

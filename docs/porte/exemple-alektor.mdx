@@ -1,0 +1,48 @@
+---
+sidebar_position: 8
+title: "Exemple : le poulailler alektor"
+---
+
+import {NoteConsommation, TableauConsommation, TableauPortes, TableauReglages, interrogation} from '@site/src/components/ExempleAlektor';
+
+# Exemple : le poulailler alektor
+
+Une installation réelle, pour voir comment on passe de la porte générique à des portes posées : [alektor](https://github.com/Argos-Domotique/alektor), le poulailler connecté d’ArgOS, pose **trois portes Thyra**. C’est la seule page de ce site qui parle du poulailler : le reste décrit la porte pour n’importe quelle installation.
+
+Le poulailler a un **abri** (où les poules dorment), un **préau** couvert devant lui (le sas, et le lieu de confinement), et deux **parcs**, A et B, de part et d’autre du préau. Ses règles (heures du soleil, alternance des parcs une semaine sur deux, confinement) vivent dans le boîtier du poulailler, qui commande les portes par le [contrat d’API](./contrat-api) : les portes, elles, ne connaissent que leurs réglages de repli.
+
+## Les trois portes
+
+Chaque porte prend un **préréglage** publié, tel quel ; le côté de rangement se lit **vu du côté protégé**, celui du mécanisme, comme dans la [fiche d’intégration](./integrer-la-porte#le-repère). L’adresse se règle sur les quatre micro-interrupteurs de la carte : l’adresse est leur valeur binaire plus 1 (voir le [schéma électronique](./schema-electronique)).
+
+<TableauPortes />
+
+- La **porte abri → préau** est la porte des poules : son mécanisme ne peut pas aller côté préau, où les garde-corps de la rampe touchent le bardage ; il va à l’intérieur de l’abri, hors d’atteinte du renard et de la fouine.
+- Les **trappes de parc** ont leur mécanisme côté préau, couvert et fermé la nuit. Le vantail se range vers l’abri, la seule direction où la clôture laisse assez de place : c’est pourquoi les deux trappes, dans des clôtures qui se font face, sont rangées de côtés opposés.
+
+## Les réglages
+
+Les noms sont ceux du contrat (registres de maintien en Modbus, `PATCH /reglages` en HTTP). Les autres réglages gardent leur valeur d’usine, en particulier le délai de perte de contact (10 min) et le décalage du crépuscule (30 min).
+
+<TableauReglages />
+
+- **En coupure**, les trois portes gardent la valeur d’usine : elles restent où elles sont le jour, et se ferment à la tombée de la nuit si le courant n’est pas revenu. Aucune porte ne reste ouverte la nuit parce que le courant manque.
+- **En perte de contact** (le boîtier du poulailler ne parle plus aux portes), toutes se ferment au crépuscule. Au lever, seule la porte abri → préau s’ouvre : les poules restent dans le préau, couvert et fermé, sans qu’aucun parc soit ouvert au hasard de l’alternance ou pendant un confinement.
+- Les choix liés au soleil exigent des coordonnées : la latitude et la longitude sont écrites dans chaque porte à l’installation, et **jamais** dans ce dépôt. L’heure se met à jour par le registre `heure`.
+
+## Le câblage
+
+- Les trois portes sont en **bus** : un seul câble à 4 conducteurs (12 V, 0 V, A, B) part du **coffret technique** du poulailler, au-dessus de la cote des plus hautes eaux, et passe de porte en porte. Il entre dans chaque porte par le presse-étoupe sous son boîtier.
+- Le coffret porte l’alimentation 12 V et le maître Modbus (le boîtier du poulailler). La terminaison 120 Ω du module RS-485 reste seulement sur la dernière porte du bus.
+- Le maître interroge chaque porte **toutes les {interrogation} s**, l’intervalle le plus long que permet le contrat : l’état principal, les défauts et le compteur d’événements. Une porte qu’on n’interroge plus passe en perte de contact au bout de 10 min, et applique ses réglages de repli.
+
+## La consommation
+
+Reprise telle quelle des fiches d’intégration des deux préréglages ; la colonne « Les trois portes » en fait la somme.
+
+<TableauConsommation />
+
+- Pour **dimensionner l’alimentation** du coffret, c’est le pic des trois portes qui compte : au retour du courant, ou au premier branchement, elles rechargent leur réserve en même temps.
+- En temps normal, le bus ne porte que la veille des trois portes : le mouvement d’une porte tire sur sa réserve, et le courant pris au 12 V reste borné par son chargeur.
+
+<NoteConsommation />
