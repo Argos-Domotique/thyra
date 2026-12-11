@@ -1,13 +1,16 @@
 groupe;designation;section;materiau;longueur_mm;quantite;mesure;besoin;reference;article;quantite_achat;unite_achat;prix_unitaire_eur;montant_eur;date_releve;type_fournisseur
 Cadre;Montant;Tube 40×80×2, 3 trous Ø 7;Aluminium 6060, profilé;570;2;m;1,140;ALU-TR-40x80x2;Tube rectangulaire aluminium 6060 40×80×2;1,26;m;14,00;17,64;2026-12-11;vente en ligne de profilés
 Guidage;U du haut;U 40×40×3;Aluminium 6060, profilé;936;1;m;0,936;ALU-U-40x40x3;Profilé U aluminium 6060 40×40×3;1,03;m;9,00;9,27;2026-12-11;vente en ligne de profilés
+Guidage;Couvre-joint;Plat 30×3;Aluminium 6060, profilé;936;1;m;0,936;ALU-PLAT-30x3;Plat aluminium 6060 30×3;1,03;m;4,00;4,12;2026-12-11;vente en ligne de profilés
 Guidage;Patin PEHD;Plat 15×15;PEHD;936;2;m;1,872;PEHD-PLAT-15;Plat PEHD 15×15;2,06;m;4,00;8,24;2026-12-11;vente en ligne de plastiques
 Guidage;Cornière de la fente basse;Cornière 30×30×3;Aluminium 6060, profilé;936;2;m;1,872;ALU-CORNIERE-30x30x3;Cornière aluminium 6060 30×30×3;2,06;m;5,00;10,30;2026-12-11;vente en ligne de profilés
 Vantail;Vantail;Tôle aluminium 3 mm, angles R 6;Aluminium 5754, tôle;472;1;m²;0,258;ALU-TOLE-3;Tôle aluminium 5754 3 mm, découpe sur mesure;0,29;m²;100,00;29,00;2026-12-11;métallerie
 Vantail;Crémaillère;Crémaillère module 1, 10×10, 150 dents;Polyacétal (POM);472;1;m;0,472;CREMAILLERE-M1-POM;Crémaillère module 1 POM 10×10, barre de 1 m;1;barre de 1 m;15,00;15,00;2026-12-11;transmission mécanique
 Vantail;Boudin EPDM;Boudin Ø 12;EPDM;500;1;m;0,500;EPDM-BOUDIN-12;Boudin EPDM cellulaire Ø 12;0,55;m;3,00;1,65;2026-12-11;quincaillerie
 Capot;Capot;Tôle aluminium 1,5 mm pliée;Aluminium 5754, tôle;499;1;m²;0,335;ALU-TOLE-1,5;Tôle aluminium 5754 1,5 mm, découpe et pliage sur mesure;0,37;m²;60,00;22,20;2026-12-11;métallerie
+Capot;Cloison arrière;Tôle aluminium 1,5 mm découpée;Aluminium 5754, tôle;570;1;m²;0,021;ALU-TOLE-1,5;Tôle aluminium 5754 1,5 mm, découpe et pliage sur mesure;0,03;m²;60,00;1,80;2026-12-11;métallerie
 Boîtier;Boîte étanche;Gewiss GW 44 207, 190×140×70;Technopolymère gris (boîte Gewiss);190;1;u;1;GEWISS-GW44207;Boîte étanche Gewiss GW 44 207, 190×140×70, IP56;1;pièce;25,00;25,00;2026-12-11;distributeur électrique
+Boîtier;Support du boîtier;Équerre pliée 60×60, tôle 3 mm;Aluminium 5754, tôle;60;1;m²;0,007;ALU-TOLE-3;Tôle aluminium 5754 3 mm, découpe sur mesure;0,01;m²;100,00;1,00;2026-12-11;métallerie
 Boîtier;Joint à lèvre;Joint à lèvre 8×22×7;NBR;7;1;u;1;JOINT-LEVRE-8x22x7;Joint à lèvre NBR 8×22×7;1;pièce;2,00;2,00;2026-12-11;transmission mécanique
 Boîtier;Levier de débrayage;Levier à ressort, débattement 4 mm;Aluminium 5754, tôle;45;1;u;1;RESSORT-LEVIER;Ressort de traction et axe du levier de débrayage;1;jeu;3,00;3,00;2026-12-11;quincaillerie
 Boîtier;Bouton local;Bouton étanche Ø 16;ABS;10;1;u;1;BOUTON-ETANCHE-16;Bouton poussoir étanche Ø 16, IP67;1;pièce;4,00;4,00;2026-12-11;électronique en ligne
@@ -27,4 +30,4 @@ Motorisation;Pignon;Pignon module 1, 20 dents;Acier;8;1;u;1;PIGNON-M1-Z20;Pignon
 Électronique;Contact débrayée;Micro-rupteur « débrayée »;ABS;20;1;u;1;MICRO-RUPTEUR;Micro-rupteur à levier;1;pièce;2,00;2,00;2026-12-11;électronique en ligne
 Capteurs;Capteur reed;Capteur reed étanche, contact sec;ABS;28;2;u;2;REED-ETANCHE;Capteur reed étanche, contact sec;2;pièces;5,00;10,00;2026-12-11;électronique en ligne
 Capteurs;Aimant;Aimant néodyme sous capuchon;Aimant néodyme;20;1;u;1;AIMANT-NEODYME;Aimant néodyme sous capuchon;1;pièce;2,00;2,00;2026-12-11;quincaillerie
-Total;Total;;;;;;;;;;;;248,30;2026-12-11;
+Total;Total;;;;;;;;;;;;255,22;2026-12-11;

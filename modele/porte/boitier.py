@@ -15,7 +15,8 @@ pignon qui engrène la crémaillère du vantail. Le levier de débrayage soulèv
 l’ensemble de DEBATTEMENT_DEBRAYAGE : le pignon sort de la crémaillère. Deux
 capteurs reed tiennent sous le U, l’aimant est collé sur le vantail. Deux
 presse-étoupes sous la boîte font entrer le câble du bus (12 V, 0 V, A, B) et
-les câbles des capteurs.
+les câbles des capteurs. Une équerre, le support du boîtier, porte la boîte sur
+le dessus du U.
 
 Chaque trou à percer dans la boîte ou son couvercle est un Percage : les plans
 (porte/planches.py) les cotent.
@@ -70,6 +71,14 @@ BOITE_EP = 3
 ECART_BOITE = 8
 JOINT_DIAMETRE, JOINT_EP = 22, 7
 PLATINE_EP = 3
+# Le support du boîtier : équerre en tôle d’aluminium pliée, son aile basse
+# vissée sur le dessus du U, son aile haute contre le fond de la boîte (vissée
+# par les trous de fixation du fond). Il tient au-dessus du passage, à
+# SUPPORT_BORD du bord de la boîte, et s’arrête avant le capot.
+SUPPORT_EP = 3
+SUPPORT_LARGEUR = 60
+SUPPORT_HAUTEUR = 60  # de l’aile haute, depuis le dessus du U
+SUPPORT_BORD = 10
 
 # Motoréducteur JGY-370, couché le long du passage : codeur, moteur, réducteur ;
 # l’arbre de sortie sort du réducteur vers le mur.
@@ -214,6 +223,8 @@ class Implantation:
     x_aimant: float  # milieu de l’aimant, à la position dessinée
     x_aimant_ferme: float
     course: float
+    z_appui: float  # dessus du U : l’aile basse du support s’y pose
+    y_appui: float  # où s’arrête l’aile basse, du côté du mur (couvre-joint)
 
 
 def ajouter(pieces: Collecte, imp: Implantation) -> Boitier:
@@ -281,6 +292,16 @@ def ajouter(pieces: Collecte, imp: Implantation) -> Boitier:
         couvercle = couvercle.cut(trou)
     pieces.ajouter("Boîtier", "Couvercle", TECHNOPOLYMERE, f"Couvercle {b.reference}",
                    b.largeur, couvercle)
+    # Le support : aile haute contre le fond, aile basse sur le U.
+    xs0 = x0 + SUPPORT_BORD
+    xs1 = xs0 + SUPPORT_LARGEUR
+    support = boite(xs0, xs1, y_fond, y_fond + SUPPORT_EP,
+                    imp.z_appui, imp.z_appui + SUPPORT_HAUTEUR).fuse(
+        boite(xs0, xs1, y_fond, imp.y_appui, imp.z_appui, imp.z_appui + SUPPORT_EP)
+    ).removeSplitter()
+    pieces.ajouter("Boîtier", "Support du boîtier", ALU_TOLE,
+                   f"Équerre pliée {round(imp.y_appui - y_fond):g}×{SUPPORT_HAUTEUR}, "
+                   f"tôle {SUPPORT_EP} mm", SUPPORT_LARGEUR, support)
     pieces.ajouter("Boîtier", "Joint à lèvre", NBR, f"Joint à lèvre {ARBRE}×{JOINT_DIAMETRE}×{JOINT_EP}",
                    JOINT_EP, _cylindre_y(imp.x_axe, imp.z_axe, y_fond, y_fond + JOINT_EP, JOINT_DIAMETRE)
                    .cut(_cylindre_y(imp.x_axe, imp.z_axe, y_fond - 1, y_fond + JOINT_EP + 1, ARBRE)))

@@ -16,7 +16,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 1190.55 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
 endobj
 6 0 obj
-<< /Length 11596 >>
+<< /Length 11725 >>
 stream
 0 g 0 G 1 J 1 j
 1.42 w 0 G [] 0 d 42.52 28.35 m 1162.2 28.35 l 1162.2 813.54 l 42.52 813.54 l s
@@ -180,7 +180,8 @@ BT /F2 7.37 Tf 1 0 0 1 53.86 138.9 Tm (Notes) Tj ET
 BT /F1 5.95 Tf 1 0 0 1 53.86 126.14 Tm (Boîte Gewiss GW 44 207 \(190 × 140 × 70 mm\) et son couvercle.) Tj ET
 BT /F1 5.95 Tf 1 0 0 1 53.86 116.91 Tm (x depuis le bord gauche de la boîte vu du côté protégé ; sur le fond et le couvercle, z depuis le dessous de la boîte ; sur le dessous, y depuis la face avant du couvercle.) Tj ET
 BT /F1 5.95 Tf 1 0 0 1 53.86 107.69 Tm (Presse-étoupes M16 : le câble du bus \(12 V, 0 V, A, B\) et les câbles des capteurs.) Tj ET
-BT /F1 5.95 Tf 1 0 0 1 53.86 98.46 Tm (L’axe du levier est à revoir avec la cinématique du débrayage. La fixation de la boîte sur le cadre et de la platine dans la boîte n’est pas encore cotée.) Tj ET
+BT /F1 5.95 Tf 1 0 0 1 53.86 98.46 Tm (L’axe du levier est à revoir avec la cinématique du débrayage. La boîte tient au U du haut par le support du boîtier \(planche 3/4\), vissé contre son fond ; ces vis, et la fixation de la platine dans la boîte, ne sont pas encore) Tj ET
+BT /F1 5.95 Tf 1 0 0 1 53.86 89.23 Tm (cotées.) Tj ET
 endstream
 endobj
 xref
@@ -195,5 +196,5 @@ xref
 trailer
 << /Size 7 /Root 1 0 R >>
 startxref
-12111
+12240
 %%EOF

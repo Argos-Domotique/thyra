@@ -35,7 +35,7 @@ PIECES_NOMMEES = [
     "Joint à lèvre 1", "Pignon 1", "Levier de débrayage 1", "Contact débrayée 1",
     "Carte à pastilles 1", "Capteur reed fermée 1", "Capteur reed ouverte 1",
     "Aimant 1", "LED tricolore 1", "Bouton local 1",
-    "Presse-étoupe câble 1", "Presse-étoupe capteurs 1",
+    "Presse-étoupe câble 1", "Presse-étoupe capteurs 1", "Support du boîtier 1",
 ]
 NOUVEAUX_GROUPES = ("Boîtier", "Motorisation", "Électronique", "Capteurs")
 
@@ -133,6 +133,29 @@ def test_levier_bouton_et_led_sont_du_cote_protege_en_miroir(nom, cote):
     # Le boîtier est à la limite entre le passage et la zone de rangement.
     limite = largeur if cote == "droite" else 0
     assert boite.XMin < limite < boite.XMax
+
+
+@pytest.mark.parametrize("cote", ["droite", "gauche"])
+def test_le_boitier_est_fixe_au_cadre_par_son_support(nom, cote):
+    """Une équerre en tôle d’aluminium pliée, vissée sur le U du haut (la
+    traverse du cadre) et contre le fond de la boîte : la seule pièce qui relie
+    la boîte au cadre, à part l’arbre."""
+    modele = construire(replace(PREREGLAGES[nom], cote_rangement=cote))
+    support = modele.piece("Support du boîtier 1")
+    assert support.groupe == "Boîtier"
+    assert "Aluminium" in support.materiau
+    assert support.forme.distToShape(modele.piece("Boîte étanche 1").forme)[0] == \
+        pytest.approx(0, abs=1e-6)
+    assert support.forme.distToShape(modele.piece("U du haut 1").forme)[0] == \
+        pytest.approx(0, abs=1e-6)
+    # Il porte la boîte par son fond : appui sur une vraie surface, pas une arête.
+    fond = _bb(modele, "Boîte étanche 1").YMax
+    contact = support.forme.common(_boite_y(support.forme.BoundBox, fond, fond + 0.1))
+    assert contact.Volume > 0.1 * 1000  # plus de 10 cm² sur 0,1 mm
+
+
+def _boite_y(b, y0, y1):
+    return Part.makeBox(b.XLength, y1 - y0, b.ZLength, FreeCAD.Vector(b.XMin, y0, b.ZMin))
 
 
 def test_le_boitier_garde_la_marge_autour_du_moteur_et_des_modules(fermee):

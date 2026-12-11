@@ -106,6 +106,13 @@ Spec : [`specs/conception-porte.md`](specs/conception-porte.md). ADR : [0001](ad
   - Adresses **1** (porte abri → préau), **2** (trappe du parc A), **3** (trappe du parc B).
   - Côtés des trappes déduits du modèle d’alektor (parc A dans la clôture gauche, parc B dans la droite, vantail rangé vers l’abri) : vu du préau, **parc A rangée à droite, parc B à gauche**.
   - En coupure, les trois portes gardent la valeur d’usine (fermer à la tombée de la nuit) ; délai de perte de contact et décalages à leur valeur d’usine.
+- **Zone de rangement fermée et boîtier fixé** (ticket #12, retour des tests humains #10). Choix de dessin, à revoir à l’essai :
+  - Porte fermée, un animal passait du côté du mur au côté protégé par les 38 mm libres derrière le vantail, en contournant son bord sous le capot (ouvert du côté du passage). La fermeture est **derrière** le vantail, pas au bout du capot : le boudin (Ø 12, plus épais que le vantail) croise tout plan entre le passage et le vantail rangé, une joue au bout du capot ne pourrait pas garder le jeu de la fente basse. Une **cloison arrière** (tôle d’aluminium 1,5 mm) ferme la zone de rangement à 2 mm (`JEU_FENTE`) au-delà du boudin du vantail rangé et à 2 mm de son dos, du dessous du cadre au dessus du U.
+  - Un **couvre-joint** (plat d’aluminium 30 × 3, sur toute la longueur) ferme le dessus de la fente de 20 mm entre le dos du U et le mur : sans lui, le chemin passait par cette fente puis par-dessus le U, dans le capot.
+  - Un test du modèle cherche le chemin : le vide autour du vantail fermé, vantail épaissi du jeu de la fente basse, doit former deux poches séparées (côté mur, côté protégé), sur les deux préréglages, rangés à droite et à gauche.
+  - Le boîtier tient au cadre par un **support du boîtier** : équerre en tôle d’aluminium 3 mm pliée, aile basse vissée sur le dessus du U (la traverse du cadre), aile haute contre le fond de la boîte, au-dessus du passage (avant le capot). Perçages et vis de ces pièces à coter avec la visserie.
+  - Prix estimés : ≈ 249 € pour le 350 × 450, ≈ 255 € pour le 400 × 500 ; masse majorée ≈ 8,28 et ≈ 8,75 kg.
+  - Restent ouvertes, hors de la zone de rangement : une fente de 6 mm entre la cornière arrière de la fente basse et le mur, sous tout le cadre, et la fente basse elle-même (2 mm de chaque côté du vantail, ouverte en dessous).
 - **Outils** : FreeCAD 26.3 piloté par Python, livrables vérifiés par la CI comme dans alektor ; prix dans `prix.csv` tenu à la main. Livrables par préréglage : `.glb`, plans A3, pièces chiffrées, **fiche d’intégration** JSON (sans zones RFID : alektor les réserve).
 
 ## Ouvert à ce jour

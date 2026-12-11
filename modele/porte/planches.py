@@ -7,7 +7,7 @@ vues calculées par TechDraw (voir porte.dessin).
    boudin, aimant).
 3. Cadre : les profilés, leurs longueurs, les trous de fixation (l’interface
    de montage), la lumière du U pour le pignon, celle du capot pour l’arbre,
-   et la coupe du guidage.
+   la coupe du guidage, la cloison arrière et le support du boîtier.
 4. Perçages du boîtier : passage de l’arbre, presse-étoupes, LED, bouton et
    axe du levier, cotés depuis les bords de la boîte.
 
@@ -262,10 +262,22 @@ def _cadre(c: Contexte) -> Planche:
     capot = m.piece("Capot 1")
     bc = capot.forme.BoundBox
     rayon = ARBRE / 2 + 1
-    r = planche.placer(projeter([capot.forme], FACE), capot_case, marges=(20, 24, 22, 4))
+    capot_haut, capot_bas = (ligne[0] for ligne in capot_case.grille(2, 1))
+    r = planche.placer(projeter([capot.forme], FACE), capot_haut, marges=(20, 24, 22, 4))
     r.chaine([bc.XMin, pignon.Center.x - rayon, pignon.Center.x + rayon, bc.XMax], r.v0, -6)
     r.cote((r.u1, bc.ZMin), (r.u1, bc.ZMax), 6)
     r.titre("Capot, vu de face", f"1:{r.echelle} ; lumière de l’arbre", ecart=17)
+
+    # Vues de droite (u vers le mur, v vers le haut) : la cloison arrière, qui
+    # ferme la zone de rangement derrière le vantail, et l’équerre du boîtier.
+    for nom, case, titre in (("Cloison arrière 1", capot_bas.grille(1, 2)[0][0], "Cloison arrière"),
+                             ("Support du boîtier 1", capot_bas.grille(1, 2)[0][1],
+                              "Support du boîtier")):
+        b = m.piece(nom).forme.BoundBox
+        r = planche.placer(projeter([m.piece(nom).forme], DROITE), case, marges=(14, 24, 14, 4))
+        r.cote((b.YMin, r.v0), (b.YMax, r.v0), -6)
+        r.cote((r.u1, b.ZMin), (r.u1, b.ZMax), 6)
+        r.titre(titre, f"vue de droite, 1:{r.echelle}", ecart=17)
 
     lignes = []
     for i, x in enumerate(xs):
@@ -280,7 +292,7 @@ def _cadre(c: Contexte) -> Planche:
         "x et z depuis l’angle bas gauche du cadre, vu du côté protégé : c’est "
         "l’interface de montage."], taille=1.9)
 
-    debit = _debit(guidage + m.groupe("Capot"))
+    debit = _debit(guidage + m.groupe("Capot") + [m.piece("Support du boîtier 1")])
     bandeau = planche.bandeau()
     planche.page.texte(bandeau.x0, bandeau.y1 - 3, "Débit", taille=2.6, gras=True)
     planche.tableau(bandeau.x0, bandeau.y1 - 5, ("Pièce", "Section", "Long.", "Qté", "Matière"),
@@ -345,8 +357,9 @@ def _boitier(c: Contexte) -> Planche:
         "couvercle, z depuis le dessous de la boîte ; sur le dessous, y depuis la face "
         "avant du couvercle.",
         "Presse-étoupes M16 : le câble du bus (12 V, 0 V, A, B) et les câbles des capteurs.",
-        "L’axe du levier est à revoir avec la cinématique du débrayage. La fixation de la "
-        "boîte sur le cadre et de la platine dans la boîte n’est pas encore cotée.",
+        "L’axe du levier est à revoir avec la cinématique du débrayage. La boîte tient au "
+        "U du haut par le support du boîtier (planche 3/4), vissé contre son fond ; ces vis, "
+        "et la fixation de la platine dans la boîte, ne sont pas encore cotées.",
     ], titre="Notes", taille=2.1)
     return planche
 

@@ -82,6 +82,8 @@ CREMAILLERE_LARGEUR = 10
 CREMAILLERE_HAUTEUR = 10
 
 CAPOT_EP = 1.5
+# Le plat posé sur le U, qui ferme la fente entre le dos du U et le mur.
+COUVRE_JOINT_LARGEUR, COUVRE_JOINT_EP = 30, 3
 
 
 @dataclass(frozen=True)
@@ -222,6 +224,14 @@ def construire(parametres: Parametres, position: str = "fermee") -> Modele:
                      z_pignon - ecart, H + U_HAUTEUR + 1))
     pieces.ajouter("Guidage", "U du haut", ALU_PROFILE, f"U {U_LARGEUR}×{U_HAUTEUR}×{U_EP}",
                    longueur_guides, u)
+    # Le couvre-joint, posé sur le dos du U jusqu’au mur : sans lui, une fente
+    # de MONTANT_Y − y1 monte du côté du mur sur toute la longueur du cadre, et
+    # passe dans le capot par-dessus le U.
+    y_couvre_joint = MONTANT_Y - COUVRE_JOINT_LARGEUR
+    pieces.ajouter("Guidage", "Couvre-joint", ALU_PROFILE,
+                   f"Plat {COUVRE_JOINT_LARGEUR}×{COUVRE_JOINT_EP}", longueur_guides,
+                   _boite(x_gauche, x_droite, y_couvre_joint, MONTANT_Y,
+                          z_haut, z_haut + COUVRE_JOINT_EP))
     face_vantail = (Y_VANTAIL - ep / 2, Y_VANTAIL + ep / 2)
     for ya, yb in ((y0 + U_EP, face_vantail[0] - JEU_PATIN), (face_vantail[1] + JEU_PATIN, y1 - U_EP)):
         pieces.ajouter("Guidage", "Patin PEHD", PEHD,
@@ -237,6 +247,7 @@ def construire(parametres: Parametres, position: str = "fermee") -> Modele:
             _boite(x_gauche, x_droite, *couchee, z_bas, z_bas + CORNIERE_EP)).removeSplitter()
         pieces.ajouter("Guidage", "Cornière de la fente basse", ALU_PROFILE,
                        f"Cornière {CORNIERE}×{CORNIERE}×{CORNIERE_EP}", longueur_guides, corniere)
+        corniere_arriere = corniere  # la seconde, du côté du mur
 
     # Le vantail, sa crémaillère sur le chant haut et le boudin du bord de
     # fermeture (à gauche quand il se range à droite).
@@ -271,6 +282,21 @@ def construire(parametres: Parametres, position: str = "fermee") -> Modele:
     pieces.ajouter("Capot", "Capot", ALU_TOLE, f"Tôle aluminium {CAPOT_EP:g} mm pliée".replace(".", ","),
                    x_droite - x_capot, capot)
 
+    # La cloison arrière ferme la zone de rangement derrière le vantail, du
+    # dessous du cadre au couvre-joint : sans elle, un animal passe du côté du
+    # mur au côté protégé en contournant le bord du vantail sous le capot. Elle
+    # est au-delà du boudin du vantail rangé (le boudin, plus épais que le
+    # vantail, ne la croise jamais) et à JEU_FENTE du dos du vantail, comme
+    # les cornières de la fente basse.
+    x_cloison = x_vantail_range + JEU_FENTE
+    cloison = _boite(x_cloison, x_cloison + CAPOT_EP, face_vantail[1] + JEU_FENTE, MONTANT_Y,
+                     z_bas, z_haut).cut([
+                         _boite(x_cloison - 1, x_cloison + CAPOT_EP + 1, y0, y1, H, z_haut + 1),
+                         corniere_arriere])
+    pieces.ajouter("Capot", "Cloison arrière", ALU_TOLE,
+                   f"Tôle aluminium {CAPOT_EP:g} mm découpée".replace(".", ","),
+                   z_haut - z_bas, cloison)
+
     # Le boîtier, la motorisation et les capteurs.
     debut = _debut_dents(xv, largeur_vantail)
     pas = math.pi * MODULE
@@ -280,7 +306,8 @@ def construire(parametres: Parametres, position: str = "fermee") -> Modele:
         largeur=L, hauteur=H, y_avant=-CAPOT_EP, x_axe=x_pignon, z_axe=z_pignon,
         y_pignon=Y_VANTAIL, ecart_dent=dent - x_pignon, y_capteurs=y0 + U_EP,
         y_vantail_avant=face_vantail[0], x_aimant=x_aimant_ferme + decalage,
-        x_aimant_ferme=x_aimant_ferme, course=course))
+        x_aimant_ferme=x_aimant_ferme, course=course, z_appui=z_haut,
+        y_appui=y_couvre_joint))
 
     liste = pieces.liste()
     percages = choisi.percages

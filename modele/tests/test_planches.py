@@ -87,10 +87,18 @@ def test_le_cadre_cote_ses_trous_de_fixation_et_ses_profiles(modele, pdf):
         assert mm(trou.z_mm - cadre.ZMin) in t
     assert f"Ø {mm(modele.trous_fixation[0].diametre_mm)}" in tout
     assert mm(modele.longueur_cadre) in t
-    for designation in ("Montant", "U du haut", "Patin PEHD", "Cornière de la fente basse", "Capot"):
+    for designation in ("Montant", "U du haut", "Patin PEHD", "Cornière de la fente basse", "Capot",
+                        "Couvre-joint", "Cloison arrière", "Support du boîtier"):
         piece = next(x for x in modele.pieces if x.designation == designation)
         assert designation in t
         assert mm(piece.longueur_mm) in t
+
+
+def test_le_cadre_cote_la_cloison_arriere_et_le_support_du_boitier(modele, pdf):
+    t = textes(pdf["3-cadre"])
+    for nom in ("Cloison arrière 1", "Support du boîtier 1"):
+        b = modele.piece(nom).forme.BoundBox
+        assert mm(b.YLength) in t and mm(b.ZLength) in t, nom
 
 
 def test_les_percages_du_boitier_sont_cotes(modele, pdf):

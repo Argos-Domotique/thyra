@@ -103,3 +103,12 @@ def test_aucune_autre_page_de_la_porte_ne_parle_du_poulailler():
             assert mot not in texte, f"{page.name} parle de « {mot} »"
         if page.suffix == ".mdx":
             assert "alektor" not in texte, page.name
+
+
+def test_les_pages_decrivent_la_fermeture_du_rangement_et_le_support_du_boitier():
+    """Vue 3D, Plans et Intégrer la porte nomment les pièces qui ferment la zone
+    de rangement derrière le vantail et celle qui fixe le boîtier au cadre."""
+    for page in ("vue-3d.mdx", "plans.mdx", "integrer-la-porte.mdx"):
+        texte = (PORTE / page).read_text("utf-8")
+        for piece in ("cloison arrière", "couvre-joint", "support du boîtier"):
+            assert piece in texte.lower(), (page, piece)

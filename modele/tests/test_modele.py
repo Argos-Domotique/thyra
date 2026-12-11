@@ -13,7 +13,7 @@ import Part
 import pytest
 
 from parametres import PREREGLAGES
-from porte.modele import ENGAGEMENT_MIN, construire
+from porte.modele import CAPOT_EP, ENGAGEMENT_MIN, JEU_FENTE, construire
 
 NOMS = list(PREREGLAGES)
 VIDE = 1e-6  # mm³ : en dessous, deux formes ne se touchent pas
@@ -203,3 +203,111 @@ def test_le_cote_gauche_est_le_miroir_exact_du_cote_droit(nom, position):
         assert miroir.common(g.forme).Volume == pytest.approx(g.forme.Volume, rel=1e-6), d.nom
     assert sorted((largeur - t.x_mm, t.z_mm) for t in droite.trous_fixation) == \
         sorted((t.x_mm, t.z_mm) for t in gauche.trous_fixation)
+
+
+# --- La zone de rangement fermée ---------------------------------------------
+
+COTES = ["droite", "gauche"]
+# Ce qui coulisse avec le vantail.
+MOBILES = ("Vantail 1", "Crémaillère 1", "Boudin EPDM 1", "Aimant 1")
+
+
+def _boite_x(largeur, cote, x0, x1, y0, y1, z0, z1) -> Part.Shape:
+    """Un pavé donné en x comme si la porte était rangée à droite : rangée à
+    gauche, x devient largeur − x."""
+    if cote == "gauche":
+        x0, x1 = largeur - x1, largeur - x0
+    return _boite(x0, x1, y0, y1, z0, z1)
+
+
+def _x_droite(largeur, cote, b) -> tuple[float, float]:
+    """XMin et XMax d’une boîte englobante, ramenés au côté droit."""
+    return (b.XMin, b.XMax) if cote == "droite" else (largeur - b.XMax, largeur - b.XMin)
+
+
+@pytest.mark.parametrize("cote", COTES)
+def test_porte_fermee_aucun_chemin_ne_contourne_le_vantail_par_la_zone_de_rangement(nom, cote):
+    """Le vide autour du vantail fermé, de part et d’autre de la limite entre le
+    passage et la zone de rangement, du dessous du cadre au toit du capot.
+
+    Le vantail est épaissi du jeu de la fente basse de chaque côté : les fentes
+    de ce jeu le long du vantail sont admises (ce sont celles du guidage), tout
+    jour plus large ouvrirait un chemin. Le côté du mur (derrière le vantail,
+    dans le passage) et le côté protégé (devant) doivent être deux vides
+    séparés. Au-dessus du passage, le vide s’arrête au dos du U : la fente
+    entre le U et le mur se vérifie dans la zone de rangement."""
+    modele = construire(replace(PREREGLAGES[nom], cote_rangement=cote), position="fermee")
+    p = modele.parametres
+    L, H = p.largeur, p.hauteur
+    v = _vantail(modele)
+    capot = modele.piece("Capot 1").forme.BoundBox
+    u = modele.piece("U du haut 1").forme.BoundBox
+    cadre = _boite_englobante(modele.groupe("Cadre"))
+    debut_capot, _ = _x_droite(L, cote, capot)
+    montant = next(m for m in modele.groupe("Cadre")
+                   if _x_droite(L, cote, m.forme.BoundBox)[0] > L).forme.BoundBox
+    fin_rangement, _ = _x_droite(L, cote, montant)
+    toit = capot.ZMax - CAPOT_EP
+    mur = cadre.YMax
+    avant = L - 15
+
+    zone = _boite_x(L, cote, debut_capot, fin_rangement, 0, mur, cadre.ZMin, toit).fuse([
+        _boite_x(L, cote, avant, debut_capot, 0, mur, cadre.ZMin, H),
+        _boite_x(L, cote, avant, debut_capot, 0, u.YMax, H, toit),
+    ])
+    epaissi = _boite(v.XMin, v.XMax, v.YMin - JEU_FENTE - 0.01, v.YMax + JEU_FENTE + 0.01,
+                     v.ZMin, v.ZMax)
+    pleins = [x.forme for x in modele.pieces if x.forme.BoundBox.intersect(zone.BoundBox)]
+    vide = zone.cut(pleins + [epaissi])
+
+    x = L - 10 if cote == "droite" else 10
+    mur_cote = FreeCAD.Vector(x, (v.YMax + mur) / 2, H / 2)
+    protege = FreeCAD.Vector(x, v.YMin / 2, H / 2)
+
+    def poche(point):
+        return next(i for i, s in enumerate(vide.Solids) if s.isInside(point, 1e-6, False))
+
+    assert poche(mur_cote) != poche(protege)
+
+
+@pytest.mark.parametrize("cote", COTES)
+def test_le_vantail_coulisse_le_long_de_la_cloison_au_jeu_de_la_fente_basse(nom, cote):
+    """Ce qui ferme la zone de rangement derrière le vantail : la cloison arrière
+    et le couvre-joint. Le vantail et ce qu’il porte ne coulissent que le long
+    de x : leur volume balayé est la boîte de leurs deux positions extrêmes."""
+    parametres = replace(PREREGLAGES[nom], cote_rangement=cote)
+    fermee = construire(parametres, position="fermee")
+    ouverte = construire(parametres, position="ouverte")
+    for nom_piece in ("Cloison arrière 1", "Couvre-joint 1"):
+        fixe = fermee.piece(nom_piece).forme
+        assert fixe.BoundBox.isInside(ouverte.piece(nom_piece).forme.BoundBox)  # fixe
+        for mobile in MOBILES:
+            b = fermee.piece(mobile).forme.BoundBox
+            b.add(ouverte.piece(mobile).forme.BoundBox)
+            balaye = _boite(b.XMin, b.XMax, b.YMin, b.YMax, b.ZMin, b.ZMax)
+            assert fixe.distToShape(balaye)[0] >= JEU_FENTE - 1e-6, (nom_piece, mobile)
+    # Le jeu entre le vantail et la cloison est celui de la fente basse.
+    cloison = fermee.piece("Cloison arrière 1").forme
+    for modele in (fermee, ouverte):
+        assert cloison.distToShape(modele.piece("Vantail 1").forme)[0] == \
+            pytest.approx(JEU_FENTE, abs=1e-6)
+
+
+def test_le_couvre_joint_ferme_le_dessus_entre_le_u_et_le_mur(fermee):
+    """Sans lui, une fente de 20 mm monte du côté du mur, entre le dos du U et
+    le mur, sur toute la longueur du cadre."""
+    u = fermee.piece("U du haut 1").forme.BoundBox
+    c = fermee.piece("Couvre-joint 1").forme.BoundBox
+    cadre = _boite_englobante(fermee.groupe("Cadre"))
+    assert c.ZMin == pytest.approx(u.ZMax)
+    assert c.YMin < u.YMax and c.YMax == pytest.approx(cadre.YMax)
+    assert c.XMin == pytest.approx(u.XMin) and c.XMax == pytest.approx(u.XMax)
+    assert fermee.piece("Couvre-joint 1").forme.distToShape(fermee.piece("U du haut 1").forme)[0] \
+        == pytest.approx(0, abs=1e-6)
+
+
+def _boite_englobante(pieces) -> FreeCAD.BoundBox:
+    b = FreeCAD.BoundBox()
+    for piece in pieces:
+        b.add(piece.forme.BoundBox)
+    return b

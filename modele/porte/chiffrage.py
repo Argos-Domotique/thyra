@@ -60,11 +60,14 @@ REGLES: list[Regle] = [
     R("ALU-U-40x40x3", "m", "U du haut", r"U 40×40×3"),
     R("PEHD-PLAT-15", "m", "Patin PEHD"),
     R("ALU-CORNIERE-30x30x3", "m", "Cornière de la fente basse", r"Cornière 30×30×3"),
+    R("ALU-PLAT-30x3", "m", "Couvre-joint", r"Plat 30×3"),
     # Tôles à la surface
     R("ALU-TOLE-4", "m²", "Vantail", r"Tôle aluminium 4 mm.*"),
     R("ALU-TOLE-3", "m²", "Vantail", r"Tôle aluminium 3 mm.*"),
     R("ALU-TOLE-1,5", "m²", "Capot", r"Tôle aluminium 1,5 mm.*"),
+    R("ALU-TOLE-1,5", "m²", "Cloison arrière", r"Tôle aluminium 1,5 mm.*"),
     R("ALU-TOLE-3", "m²", "Platine moteur", r".*tôle 3 mm"),
+    R("ALU-TOLE-3", "m²", "Support du boîtier", r".*tôle 3 mm"),
     # Vantail
     R("CREMAILLERE-M1-POM", "m", "Crémaillère", r"Crémaillère module 1, 10×10.*"),
     R("EPDM-BOUDIN-12", "m", "Boudin EPDM", r"Boudin Ø 12"),

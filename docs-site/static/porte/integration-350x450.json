@@ -79,7 +79,7 @@
       "B"
     ]
   },
-  "masse_kg": 7.95,
+  "masse_kg": 8.28,
   "masse_note": "majorée : chaque pièce est comptée pleine dans son enveloppe du modèle (le moteur et la carte surtout)",
   "consommation": {
     "tension_V": 12,
@@ -103,7 +103,7 @@
     "note": "Consommations et données du moteur annoncées par les vendeurs (ordres de grandeur), à mesurer à la version essai-porte. Veille : porte immobile, réserve pleine, Wi-Fi allumé (pire cas). Pic : le plus fort des trois, borné par le courant du chargeur."
   },
   "prix": {
-    "total_eur": 242.24,
+    "total_eur": 248.72,
     "date_releve": "2026-12-11",
     "lignes_sans_prix": 0,
     "perimetre": "pièces du modèle seulement : ni visserie, ni câbles, ni la réserve (supercondensateurs) et son chargeur"
