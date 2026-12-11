@@ -32,6 +32,7 @@ Les pages de « La porte » (`docs/porte/`) s’adressent au propriétaire : ell
 - **Catalogue** : les fiches sont dans `porte/catalogue.py` ; cotes de la norme quand l’article en suit une, sinon de la page du vendeur cité (relevée le 11 décembre 2026), pas des mesures ; filet figuré par des nervures au pas réel, pas par une hélice.
 - **Plans** : la page montre l’aperçu SVG de chaque PDF (`docs-site/src/components/ApercusPlans.tsx`).
 - **Cotes** : `parametres.py` (passage, côté de rangement, épaisseur du vantail, `MARGE_BOITIER`), puis régénérer.
+- **Fiche d’intégration** : publiée sous `docs-site/static/porte/integration-<préréglage>.json`, sans page du site à elle (page retirée au ticket #23). Cotes en millimètres dans le repère du modèle, vu du côté protégé : x le long du passage depuis son bord gauche, y vers le mur (appui en y = 80), z depuis le seuil ; rangée à gauche, x devient `largeur − x`. Un dépôt qui l’utilise l’épingle par le SHA d’un commit de `main` (`https://raw.githubusercontent.com/Argos-Domotique/thyra/<SHA>/docs-site/static/porte/integration-350x450.json`), jamais par une branche, et relit ses champs quand `format` change.
 
 ## Changer un prix
 

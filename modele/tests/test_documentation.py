@@ -6,6 +6,7 @@ from porte.livrables import nom_csv, nom_fiche
 
 DEPOT = Path(__file__).resolve().parents[2]
 PAGE = DEPOT / "docs" / "porte" / "liste-des-pieces.mdx"
+PORTE = DEPOT / "docs" / "porte"
 
 
 def test_la_page_montre_la_liste_chiffree_de_chaque_prereglage():
@@ -62,16 +63,13 @@ def test_la_page_plans_montre_un_apercu_de_chaque_planche_et_son_pdf():
 # Retour des tests humains (#10, ticket #22) : le site s’adresse au
 # propriétaire. Aucune page de « La porte » ne garde de bloc pour le
 # développeur (régénérer un livrable, d’où viennent les données, fichiers
-# source, CI) ; cette information vit dans les README du dépôt. Intégrer la
-# porte et l’exemple, supprimés au ticket suivant, ne sont pas visés.
-PAGES_SANS_DEVELOPPEUR = ("presentation", "vue-3d", "plans", "liste-des-pieces",
-                          "catalogue-de-quincaillerie", "schema-electronique",
-                          "contrat-api", "monter-la-porte")
+# source, CI) ; cette information vit dans les README du dépôt.
 
 
 def test_aucune_page_de_la_porte_n_a_de_bloc_pour_le_developpeur():
-    for nom in PAGES_SANS_DEVELOPPEUR:
-        texte = (PORTE / f"{nom}.mdx").read_text("utf-8")
+    for page in PORTE.glob("*.mdx"):
+        nom = page.stem
+        texte = page.read_text("utf-8")
         corps = texte.split("---", 2)[2]
         corps = "\n".join(l for l in corps.splitlines() if not l.startswith("import "))
         for motif in (r"<summary>[^<]*(Régénérer|régénérer|D’où vien|Changer)",
@@ -81,25 +79,19 @@ def test_aucune_page_de_la_porte_n_a_de_bloc_pour_le_developpeur():
             assert not re.search(motif, corps), f"{nom}.mdx : « {motif} »"
 
 
-def test_la_page_integrer_la_porte_donne_la_fiche_de_chaque_prereglage():
-    from porte.livrables import nom_fiche
-
-    texte = (DEPOT / "docs" / "porte" / "integrer-la-porte.mdx").read_text("utf-8")
-    assert "title: Intégrer la porte" in texte
+def test_les_fiches_d_integration_sont_publiees_sans_page_a_elles():
+    """Ticket #23 : la fiche d’intégration de chaque préréglage reste publiée
+    sous docs-site/static/porte/ pour les dépôts qui l’épinglent, mais aucune
+    page du site ne lui est consacrée (« Intégrer la porte » est retirée)."""
     for nom in PREREGLAGES:
-        json_ = nom_fiche(nom)
-        assert f"(pathname:///porte/{json_})" in texte
-        assert (DEPOT / "docs-site" / "static" / "porte" / json_).is_file()
-    for sujet in ("## Le montage", "côté protégé", "12 V", "4 conducteurs", "## La consommation",
-                  "## Le choix du transport", "SHA"):
-        assert sujet in texte
-    composant = (DEPOT / "docs-site" / "src" / "components" / "FicheIntegration.tsx").read_text("utf-8")
-    for nom in PREREGLAGES:
-        assert f"@site/static/porte/{nom_fiche(nom)}" in composant
+        assert (DEPOT / "docs-site" / "static" / "porte" / nom_fiche(nom)).is_file()
+    pages = {p.stem for p in PORTE.glob("*.mdx")}
+    assert not pages & {"integrer-la-porte", "exemple-alektor"}
+    for page in [*PORTE.glob("*.mdx"), DEPOT / "docs-site" / "src" / "pages" / "index.tsx"]:
+        texte = page.read_text("utf-8")
+        for cible in ("integrer-la-porte", "exemple-alektor"):
+            assert cible not in texte, (page.name, cible)
 
-
-PORTE = DEPOT / "docs" / "porte"
-EXEMPLE = PORTE / "exemple-alektor.mdx"
 
 
 def _position(page: Path) -> int:
@@ -123,40 +115,27 @@ def test_la_presentation_ouvre_la_section_la_porte():
     assert "label: 'La porte'" in config
 
 
-def test_l_exemple_alektor_est_la_derniere_page_et_lit_contrat_et_fiches():
-    pages = sorted(PORTE.glob("*.mdx"), key=_position)
-    assert pages[-1] == EXEMPLE
-    texte = EXEMPLE.read_text("utf-8")
-    assert 'title: "Exemple : le poulailler alektor"' in texte
-    for sujet in ("## Les trois portes", "## Les réglages", "## Le câblage", "toutes les {interrogation} s", "## La consommation"):
-        assert sujet in texte
-    composant = (DEPOT / "docs-site" / "src" / "components" / "ExempleAlektor.tsx").read_text("utf-8")
-    assert "@site/static/api/contrat.json" in composant
-    assert "@site/src/data/exemple-alektor.json" in composant
-    for nom in PREREGLAGES:
-        assert f"@site/static/porte/{nom_fiche(nom)}" in composant
-
-
-def test_aucune_autre_page_de_la_porte_ne_parle_du_poulailler():
-    """Le produit est générique : seul l’exemple nomme le poulailler (et l’accueil non plus)."""
-    sources = [p for p in PORTE.glob("*.mdx") if p != EXEMPLE]
-    sources += [DEPOT / "docs-site" / "src" / "pages" / "index.tsx"]
+def test_aucune_page_du_site_ne_parle_du_poulailler():
+    """Le produit est générique (ticket #23) : aucune page de la porte, aucun
+    composant du site ni l’accueil ne nomme le poulailler ni alektor. Les
+    composants peuvent citer alektor en commentaire (code copié de lui)."""
     composants = DEPOT / "docs-site" / "src" / "components"
-    sources += [p for p in composants.glob("*.tsx") if p.name != "ExempleAlektor.tsx"]
+    sources = [*PORTE.glob("*.mdx"), DEPOT / "docs-site" / "src" / "pages" / "index.tsx",
+               *composants.glob("*.tsx"), *composants.glob("*.ts"), *composants.glob("*.mjs")]
     for page in sources:
-        # Un lien vers l’exemple porte son titre : ce n’est pas en parler.
-        lignes = [l for l in page.read_text("utf-8").lower().splitlines() if "](./exemple-alektor)" not in l]
-        texte = "\n".join(lignes)
-        for mot in ("poulailler", "poule", "préau", "trappe"):
+        texte = page.read_text("utf-8").lower()
+        if page.suffix != ".mdx":
+            # Hors commentaires : ce que le site affiche.
+            texte = re.sub(r"/\*.*?\*/", "", texte, flags=re.S)
+            texte = re.sub(r"(?m)^\s*//.*$", "", texte)
+        for mot in ("poulailler", "poule", "préau", "trappe", "alektor"):
             assert mot not in texte, f"{page.name} parle de « {mot} »"
-        if page.suffix == ".mdx":
-            assert "alektor" not in texte, page.name
 
 
 def test_les_pages_decrivent_la_fermeture_du_rangement_et_le_support_du_boitier():
-    """Vue 3D, Plans et Intégrer la porte nomment les pièces qui ferment la zone
-    de rangement derrière le vantail et celle qui fixe le boîtier au cadre."""
-    for page in ("vue-3d.mdx", "plans.mdx", "integrer-la-porte.mdx"):
+    """Vue 3D et Plans nomment les pièces qui ferment la zone de rangement
+    derrière le vantail et celle qui fixe le boîtier au cadre."""
+    for page in ("vue-3d.mdx", "plans.mdx"):
         texte = (PORTE / page).read_text("utf-8")
         for piece in ("cloison arrière", "couvre-joint", "support du boîtier"):
             assert piece in texte.lower(), (page, piece)
@@ -187,7 +166,7 @@ def test_la_page_monter_la_porte_donne_la_notice_de_chaque_prereglage():
                 assert (statique / nom_image(nom, numero, sous)).is_file()
     assert "/porte/${sous.image}" in composant
     pages = sorted(PORTE.glob("*.mdx"), key=_position)
-    assert pages[-2] == page  # juste avant l’exemple
+    assert pages[-1] == page  # la dernière page
 
 
 def test_la_page_monter_la_porte_part_d_un_mur_deja_perce():
