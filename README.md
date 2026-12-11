@@ -2,7 +2,7 @@
 
 **La porte automatique d’ArgOS.**
 
-Thyra est une porte coulissante motorisée pour poulailler, conçue de bout en bout comme un objet à part entière : sa mécanique, son boîtier, son électronique, ses matériaux et son programme. Elle s’ouvre et se ferme sur commande, s’arrête devant une poule, sait si elle est vraiment fermée ou bloquée, et publie une API pour que d’autres la pilotent. Elle est née pour [alektor](https://github.com/Argos-Domotique/alektor), le poulailler connecté d’[ArgOS](https://github.com/UlyssouLV/ArgOS), qui en pose trois et les commande par cette API.
+Thyra est une porte coulissante motorisée conçue de bout en bout comme un objet à part entière : sa mécanique, son boîtier, son électronique, ses matériaux et son programme. Elle s’ouvre et se ferme sur commande, s’arrête devant un objet bloquant, sait si elle est vraiment fermée ou bloquée, et publie une API pour que d’autres la pilotent. Elle est née pour [alektor](https://github.com/Argos-Domotique/alektor), le poulailler connecté d’[ArgOS](https://github.com/UlyssouLV/ArgOS), qui en pose et les commande par cette API.
 
 Le nom vient du grec ancien *θύρα*, « porte ».
 
@@ -41,10 +41,4 @@ Le nom vient du grec ancien *θύρα*, « porte ».
 
 Le détail des choix et leurs raisons : [`docs/contexte.md`](docs/contexte.md).
 
-## Démarrer
 
-Le dépôt suit le cycle du pack `agents/` (voir [`AGENTS.md`](AGENTS.md)) :
-
-1. **« Augmente la feuille de route de dev »** (`/afr`) pour planifier une version.
-2. **« Ouvre la version »** pour la spécifier et créer ses tickets.
-3. `/implement` sur chaque ticket, puis **« Finalise la version »**.
