@@ -74,6 +74,22 @@ export async function chargerGlb(src: string): Promise<GLTF> {
   return new GLTFLoader().loadAsync(src);
 }
 
+// Un .glb n’est lu qu’une fois par page, quelle que soit la vue qui le
+// demande : les vues en copient les nœuds (géométrie et matériaux partagés)
+// sans toucher au fichier chargé.
+const fichiers = new Map<string, Promise<GLTF>>();
+
+/** Le .glb lu une seule fois par page (relu après un échec). */
+export function chargerGlbUneFois(url: string): Promise<GLTF> {
+  let promesse = fichiers.get(url);
+  if (!promesse) {
+    promesse = chargerGlb(url);
+    promesse.catch(() => fichiers.delete(url));
+    fichiers.set(url, promesse);
+  }
+  return promesse;
+}
+
 /** Vise le centre de l’objet et recule la caméra de `recul` fois sa taille
  *  dans la direction donnée (depuis le centre). Rend le centre et la taille
  *  (diagonale de la boîte englobante). */

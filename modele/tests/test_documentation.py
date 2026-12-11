@@ -1,6 +1,8 @@
 import re
 from pathlib import Path
 
+import pytest
+
 from parametres import PREREGLAGES
 from porte.livrables import nom_csv, nom_fiche
 
@@ -309,3 +311,84 @@ def test_le_catalogue_de_quincaillerie_donne_une_fiche_par_article():
     assert "<Apercu3D" in composant
     pages = sorted(PORTE.glob("*.mdx"), key=_position)
     assert pages.index(CATALOGUE) == pages.index(PAGE) + 1  # juste après la liste des pièces
+
+
+# Ticket #26 (retour des tests humains #10) : sous l’image de chaque sous-étape,
+# chaque pièce et chaque article de visserie cités se voient en 3D, d’emblée,
+# et leur nom mène à leur page d’achat.
+COMPOSANTS = DEPOT / "docs-site" / "src" / "components"
+STATIQUE = DEPOT / "docs-site" / "static" / "porte"
+
+
+def _sous_etapes(nom):
+    import json
+
+    from porte.livrables import nom_notice
+
+    notice = json.loads((STATIQUE / nom_notice(nom)).read_text("utf-8"))
+    return [s for e in notice["etapes"] for s in e["sous_etapes"]]
+
+
+def _extras_des_noeuds(fichier):
+    from lecture_glb import lire
+
+    document = lire((STATIQUE / fichier).read_bytes())[0]
+    return [n["extras"] for n in document["nodes"] if "mesh" in n and "extras" in n]
+
+
+@pytest.mark.parametrize("nom", list(PREREGLAGES))
+def test_chaque_piece_et_article_cites_par_la_notice_ont_leur_vue_3d_et_leur_achat(nom):
+    """Le site trouve la pièce d’une sous-étape dans la vue 3D du préréglage
+    par sa désignation et sa section, l’article de visserie dans le catalogue
+    3D par son repère ; il trouve leur lien d’achat dans la liste d’achat par
+    leur repère (une équerre, découpée dans la cornière : celui de la
+    cornière ; le couvercle, fourni avec la boîte : celui de la boîte). Une
+    ligne sans lien le signale, son nom reste du texte."""
+    import csv
+
+    from porte.livrables import nom_fichier
+
+    pieces_3d = {(d["designation"], d["section"]) for d in _extras_des_noeuds(nom_fichier(nom))}
+    articles_3d = {d["reference"] for d in _extras_des_noeuds("catalogue.glb")}
+    with (STATIQUE / nom_csv(nom)).open(encoding="utf-8", newline="") as f:
+        lignes = list(csv.DictReader(f, delimiter=";"))
+    par_reference = {}
+    for l in lignes:
+        if l["reference"]:
+            par_reference.setdefault(l["reference"], []).append(l)
+    designations = {l["designation"] for l in lignes}
+    citees = 0
+    for sous in _sous_etapes(nom):
+        for p in sous["pieces"]:
+            citees += 1
+            assert (p["designation"], p["section"]) in pieces_3d, p["designation"]
+            if p.get("fournie_avec"):
+                assert p["fournie_avec"] in designations, p["designation"]
+            for r in p.get("references", []):
+                assert r in par_reference, (p["designation"], r)
+                assert all(l["lien"] or l["signalement"] for l in par_reference[r]), r
+        for q in sous["quincaillerie"]:
+            citees += 1
+            assert q["reference"] in articles_3d, q["reference"]
+            assert any(l["lien"] for l in par_reference[q["reference"]]), q["reference"]
+    assert citees > 40
+
+
+def test_la_notice_montre_chaque_piece_citee_en_3d_d_emblee_et_lie_son_achat():
+    """Les vues sont affichées sans clic (pas de bouton « Voir en 3D »), la
+    pièce seule, tournées à la souris ; elles partagent un seul contexte WebGL
+    et chaque .glb est lu une fois ; rien ne tourne seul."""
+    notice = (COMPOSANTS / "NoticeMontage.tsx").read_text("utf-8")
+    assert "<VuePiece" in notice and "Voir en 3D" not in notice
+    assert "d.designation === p.designation && d.section === p.section" in notice
+    assert "d.reference === q.reference" in notice
+    assert "/porte/catalogue.glb" in notice and "/porte/porte-${suffixe(notice)}.glb" in notice
+    assert "/porte/pieces-${suffixe(notice)}.csv" in notice and "ligne.lien" in notice
+    assert "fournie_avec" in notice
+    vue = (COMPOSANTS / "VuePiece.tsx").read_text("utf-8")
+    assert vue.count("new THREE.WebGLRenderer") == 1 and "renduPartage" in vue
+    assert "drawImage" in vue and "chargerGlbUneFois" in vue
+    for anime in ("setAnimationLoop", "autoRotate", "requestAnimationFrame"):
+        assert anime not in vue, anime
+    assert "enableZoom = false" in vue  # la molette fait défiler la page
+    assert "Pas de vue 3D pour cette pièce." in vue

@@ -66,6 +66,44 @@
   white-space: nowrap;
 }
 
-.defilement {
-  overflow-x: auto;
+/* Sous l’image, une carte par pièce et par article cités : sa vue 3D, son
+   nom (lien d’achat), sa quantité et son repère. */
+.titreListe {
+  margin: 1.25rem 0 0.5rem;
+}
+
+.cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 0.75rem;
+  max-width: 1000px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.carte {
+  margin: 0;
+  padding: 0.5rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 6px;
+}
+
+.legende {
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.legende code {
+  display: inline-block;
+}
+
+.nom {
+  font-weight: 600;
+}
+
+.quantite {
+  white-space: nowrap;
+  font-weight: 600;
 }

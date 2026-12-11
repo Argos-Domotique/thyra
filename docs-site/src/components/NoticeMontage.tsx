@@ -1,9 +1,12 @@
-import {useState, type ReactNode} from 'react';
+import {createContext, useContext, useState, type ReactNode} from 'react';
+import Link from '@docusaurus/Link';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import notice350 from '@site/static/porte/notice-350x450.json';
 import notice400 from '@site/static/porte/notice-400x500.json';
+import {useCsv, type Ligne} from './csv';
+import VuePiece from './VuePiece';
 import styles from './noticeMontage.module.css';
 
 // Les notices sont écrites par modele/generer.py (modele/porte/notice.py), avec
@@ -47,68 +50,122 @@ function quantite(q: Quincaillerie): string {
   return metres < 1 ? `${nombre(Math.round(metres * 1000))} mm` : `${nombre(metres)} m`;
 }
 
-function PiecesEtape({pieces}: {pieces: PieceEtape[]}): ReactNode {
-  if (!pieces.length) return null;
+/** Ce que la notice d’un préréglage lit à côté d’elle : la liste d’achat (les
+ *  liens « Où l’acheter ») et la vue 3D du préréglage. */
+type Achats = {lignes: Ligne[]; modele: string};
+const ContexteAchats = createContext<Achats>({lignes: [], modele: ''});
+
+// Les modèles 3D des articles de visserie : un nœud par repère (extras « reference »).
+const CATALOGUE_3D = '/porte/catalogue.glb';
+
+/** La ligne de la liste d’achat d’un repère, avec son lien vers le vendeur :
+ *  d’abord celle de la même pièce, sinon une autre ligne du même repère (une
+ *  équerre est découpée dans la cornière : le lien de la cornière). */
+function ligneAchat(lignes: Ligne[], reference: string, designation?: string): Ligne | undefined {
+  const candidates = lignes.filter((l) => l.reference === reference && l.lien);
+  return candidates.find((l) => l.designation === designation) ?? candidates[0];
+}
+
+/** Le nom d’une pièce ou d’un article : un lien vers sa page d’achat chez le
+ *  vendeur (le même que « Où l’acheter » de la liste d’achat), sinon du texte. */
+function NomAchat({nom, ligne}: {nom: string; ligne?: Ligne}): ReactNode {
+  if (!ligne?.lien) return <strong>{nom}</strong>;
   return (
-    <table>
-      <thead>
-        <tr>
-          <th>Pièce</th>
-          <th>Qté</th>
-          <th>Repère</th>
-        </tr>
-      </thead>
-      <tbody>
-        {pieces.map((p) => (
-          <tr key={`${p.designation} ${p.section}`}>
-            <td>
-              {p.designation} <span className={styles.section}>({p.section})</span>
-            </td>
-            <td className={styles.nombre}>{p.quantite}</td>
-            <td>
-              {p.fournie_avec ? (
-                <>fourni avec « {p.fournie_avec} »</>
-              ) : (
-                (p.references ?? []).map((r, i) => (
-                  <span key={r}>
-                    {i > 0 && ', '}
-                    <Repere reference={r} />
-                  </span>
-                ))
-              )}
-            </td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <a
+      className={styles.nom}
+      href={ligne.lien}
+      target="_blank"
+      rel="noopener noreferrer"
+      title={`L’acheter${ligne.type_fournisseur ? ` (${ligne.type_fournisseur})` : ''}`}>
+      {nom}
+    </a>
   );
 }
 
-function QuincaillerieEtape({lignes}: {lignes: Quincaillerie[]}): ReactNode {
-  if (!lignes.length) return null;
+function PiecesEtape({pieces}: {pieces: PieceEtape[]}): ReactNode {
+  const {lignes, modele} = useContext(ContexteAchats);
+  if (!pieces.length) return null;
   return (
-    <table>
-      <thead>
-        <tr>
-          <th>Visserie et collage</th>
-          <th>Qté</th>
-          <th>Repère</th>
-        </tr>
-      </thead>
-      <tbody>
-        {lignes.map((q) => (
-          <tr key={q.designation}>
-            <td>
-              {q.designation} <span className={styles.section}>— {q.article}</span>
-            </td>
-            <td className={styles.nombre}>{quantite(q)}</td>
-            <td>
-              <Repere reference={q.reference} />
-            </td>
-          </tr>
+    <>
+      <h4 className={styles.titreListe}>Pièces</h4>
+      <ul className={styles.cartes}>
+        {pieces.map((p) => {
+          const references = p.references ?? [];
+          // Une pièce fournie avec une autre s’achète avec elle (le couvercle avec sa boîte).
+          const ligne = p.fournie_avec
+            ? lignes.find((l) => l.designation === p.fournie_avec && l.lien)
+            : references[0] && ligneAchat(lignes, references[0], p.designation);
+          return (
+            <li key={`${p.designation} ${p.section}`} className={styles.carte}>
+              <VuePiece
+                src={modele}
+                titre={p.designation}
+                garder={(d) => d.designation === p.designation && d.section === p.section}
+              />
+              <div className={styles.legende}>
+                <NomAchat nom={p.designation} ligne={ligne || undefined} />{' '}
+                <span className={styles.quantite}>× {p.quantite}</span>
+                <div className={styles.section}>{p.section}</div>
+                <div>
+                  {p.fournie_avec ? (
+                    <>fourni avec « {p.fournie_avec} »</>
+                  ) : (
+                    <>
+                      Repère{' '}
+                      {references.map((r, i) => {
+                        // Les repères suivants (modules de la carte, support de la
+                        // LED) mènent chacun à leur propre page d’achat.
+                        const autre = i > 0 ? ligneAchat(lignes, r) : undefined;
+                        return (
+                          <span key={r}>
+                            {i > 0 && ', '}
+                            {autre ? (
+                              <a href={autre.lien} target="_blank" rel="noopener noreferrer" title={autre.article}>
+                                <Repere reference={r} />
+                              </a>
+                            ) : (
+                              <Repere reference={r} />
+                            )}
+                          </span>
+                        );
+                      })}
+                    </>
+                  )}
+                </div>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </>
+  );
+}
+
+function QuincaillerieEtape({lignes: articles}: {lignes: Quincaillerie[]}): ReactNode {
+  const {lignes} = useContext(ContexteAchats);
+  if (!articles.length) return null;
+  return (
+    <>
+      <h4 className={styles.titreListe}>Visserie et collage</h4>
+      <ul className={styles.cartes}>
+        {articles.map((q) => (
+          <li key={q.designation} className={styles.carte}>
+            <VuePiece src={CATALOGUE_3D} titre={q.article} garder={(d) => d.reference === q.reference} />
+            <div className={styles.legende}>
+              <NomAchat nom={q.article} ligne={ligneAchat(lignes, q.reference)} />{' '}
+              <span className={styles.quantite}>× {quantite(q)}</span>
+              <div className={styles.section}>{q.designation}</div>
+              <div>
+                Repère{' '}
+                <Link to={`/docs/porte/catalogue-de-quincaillerie#fiche-${q.reference}`} title="Sa fiche dans le catalogue">
+                  <Repere reference={q.reference} />
+                </Link>
+              </div>
+            </div>
+          </li>
         ))}
-      </tbody>
-    </table>
+      </ul>
+    </>
   );
 }
 
@@ -140,10 +197,8 @@ function EtapeNotice({etape, sous}: {etape: Etape; sous: SousEtape}): ReactNode 
           <li key={c}>{c}</li>
         ))}
       </ol>
-      <div className={styles.defilement}>
-        <PiecesEtape pieces={sous.pieces as PieceEtape[]} />
-        <QuincaillerieEtape lignes={sous.quincaillerie} />
-      </div>
+      <PiecesEtape pieces={sous.pieces as PieceEtape[]} />
+      <QuincaillerieEtape lignes={sous.quincaillerie} />
     </section>
   );
 }
@@ -156,6 +211,8 @@ function EtapeNotice({etape, sous}: {etape: Etape; sous: SousEtape}): ReactNode 
  * garde sa position (un état par préréglage).
  */
 function PasAPas({notice}: {notice: Notice}): ReactNode {
+  const csv = useCsv(`/porte/pieces-${suffixe(notice)}.csv`);
+  const achats = {lignes: Array.isArray(csv) ? csv : [], modele: `/porte/porte-${suffixe(notice)}.glb`};
   const pages = notice.etapes.flatMap((e) => e.sous_etapes.map((s) => ({etape: e, sous: s})));
   const [indice, setIndice] = useState(0);
   const derniere = pages.length - 1;
@@ -184,7 +241,9 @@ function PasAPas({notice}: {notice: Notice}): ReactNode {
           Suivant ›
         </button>
       </nav>
-      <EtapeNotice etape={etape} sous={sous} />
+      <ContexteAchats.Provider value={achats}>
+        <EtapeNotice etape={etape} sous={sous} />
+      </ContexteAchats.Provider>
     </div>
   );
 }

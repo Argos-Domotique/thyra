@@ -2,9 +2,8 @@ import {useEffect, useRef, useState, type ReactNode} from 'react';
 import BrowserOnly from '@docusaurus/BrowserOnly';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import type {Object3D} from 'three';
-import type {GLTF} from 'three/examples/jsm/loaders/GLTFLoader.js';
 
-import {cadrer, chargerGlb, ouvrirScene} from './scene3D';
+import {cadrer, chargerGlbUneFois as charger, ouvrirScene} from './scene3D';
 import styles from './apercu3D.module.css';
 
 /** Les extras glTF d’un nœud (userData de three.js). */
@@ -20,18 +19,6 @@ type Props = {
   /** La fiche, à côté de la vue. */
   children?: ReactNode;
 };
-
-// Un .glb n’est lu qu’une fois par page, quel que soit l’aperçu ouvert.
-const fichiers = new Map<string, Promise<GLTF>>();
-function charger(url: string): Promise<GLTF> {
-  let promesse = fichiers.get(url);
-  if (!promesse) {
-    promesse = chargerGlb(url);
-    promesse.catch(() => fichiers.delete(url));
-    fichiers.set(url, promesse);
-  }
-  return promesse;
-}
 
 /** La vue tournante des nœuds gardés, seuls, à leur place relative. Elle
  *  tourne seule jusqu’au premier geste ; ensuite on la tourne (glisser), la
