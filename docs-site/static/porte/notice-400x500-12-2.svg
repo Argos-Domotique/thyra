@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="1000" height="600">
+<title>Étape 12.2 : Fixer la boîte sur son support</title>
+<rect width="1000" height="600" fill="#ffffff"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path class="ouverture" stroke="#a0785a" stroke-width="1" stroke-dasharray="6 4" d="M279.5 383.9 L475 430.2M279.5 143.1 L279.5 383.9M475 430.2 L475 189.4M475 189.4 L279.5 143.1"/>
+<path class="mur" stroke="#a0785a" stroke-width="0.8" d="M215 412 L215 70.5M215 412 L770.4 543.3M215 70.5 L229.6 56.7M215 70.5 L770.4 201.9M229.6 56.7 L785 188M770.4 543.3 L770.4 201.9M770.4 543.3 L785 529.4M770.4 201.9 L785 188M785 529.4 L785 188"/>
+<path class="posee" stroke="#8a9099" stroke-width="0.8" d="M224.8 408.5 L224.8 134M224.8 408.5 L244.3 413.2M224.8 134 L244.3 138.6M224.8 134 L244.3 115.5M226.3 133.8 L244.8 116.2M233.3 390.2 L233.6 389.9 L234.2 389.8 L234.3 389.8 L234.6 389.9M233.3 272.2 L233.6 271.9 L234.2 271.8 L234.3 271.9 L234.6 271.9M233.3 154.2 L233.6 153.9 L234.2 153.9 L234.3 153.9 L234.6 153.9M234.6 389.9 L235.2 390.1 L235.7 390.5 L236 391.1 L236.3 391.7 L236.3 392.3 L236.1 392.7 L235.9 392.9M234.6 271.9 L235.2 272.2 L235.7 272.6 L236 273.1 L236.3 273.7 L236.3 274.3 L236.1 274.7 L235.9 275M234.6 153.9 L235.2 154.2 L235.7 154.6 L236 155.1 L236.3 155.7 L236.3 156.3 L236.1 156.7 L235.9 157M235.9 392.9 L235.4 393.2 L234.9 393.3 L234.3 393.2 L233.8 392.9 L233.3 392.4 L233 391.8 L232.9 391.2 L232.9 390.6 L233 390.4 L233.3 390.2M235.9 275 L235.4 275.2 L234.9 275.3 L234.3 275.2 L233.8 274.9 L233.3 274.4 L233 273.8 L232.9 273.2 L232.9 272.7 L233 272.4 L233.3 272.2M235.9 157 L235.4 157.2 L234.9 157.3 L234.3 157.2 L233.8 156.9 L233.3 156.4 L233 155.8 L232.9 155.2 L232.9 154.7 L233 154.4 L233.3 154.2M236.1 392.7 L235.6 392.8 L235.1 392.8 L234.5 392.6 L233.9 392.1 L233.5 391.5 L233.4 390.9 L233.4 390.4 L233.5 390M236.1 274.7 L235.6 274.8 L235.1 274.8 L234.5 274.6 L233.9 274.1 L233.5 273.6 L233.4 272.9 L233.4 272.4 L233.5 272M236.1 156.7 L235.6 156.8 L235.1 156.8 L234.5 156.6 L233.9 156.1 L233.5 155.6 L233.4 155 L233.4 154.4 L233.5 154M243.9 138 L226.3 133.8M243.9 138 L256.5 126M244.3 413.2 L244.3 138.6M244.3 413.2 L245.9 411.6M244.3 138.6 L256.5 127.1M244.3 115.5 L262.7 119.9M244.8 137 L244.8 116.2M245.9 411.6 L245.9 410.2M245.9 411.6 L701.9 519.5M245.9 410.2 L252.5 404M245.9 410.2 L701.9 518M249.2 153.3 L249.2 134M249.2 153.3 L399.2 188.7M249.2 134 L256.5 127.1M249.2 134 L399.2 169.5M252.5 404 L252.5 391M252.5 404 L701.9 510.2M252.5 391 L253.3 390.3M252.5 391 L701.9 497.2M253.3 390.3 L253.8 390.4M253.8 390.2 L253.8 154.4M253.8 390.2 L253.9 390.5 L254.2 390.9 L254.7 391.2 L255.6 391.5 L256.6 391.7 L257.8 391.6 L258.9 391.4 L259.6 391.1M256.5 127.1 L256.5 125.6M256.5 127.1 L399.2 160.8M256.5 125.6 L263.9 118.7M256.5 125.6 L399.2 159.3M258.6 391.5 L701.9 496.3M259.6 391.7 L259.6 155.7M262.2 120.3 L244.8 116.2M263.9 118.7 L399.2 150.7M472.5 195.6 L471.9 195.3 L471.4 194.7 L471.3 194.5 L471.2 194.3M472.7 197.2 L472.3 197.4 L471.7 197.5 L471.1 197.4 L470.5 197.1 L469.9 196.6 L469.5 196 L469.4 195.3 L469.4 194.7 L469.5 194.3 L469.7 194M480.2 234.4 L480.2 228.5M480.2 234.4 L480.3 234.9 L480.6 235.4 L481.1 235.9 L481.9 236.4 L483 236.8 L484.4 237.1 L485.9 237.2 L487.5 237.2 L489 236.9 L490.2 236.5 L491.2 236 L491.4 235.9 L491.6 235.7M490.4 446.3 L490.4 236.5M491.1 446.5 L491.1 236.1M491.1 444.5 L701.9 494.3M491.1 443.6 L701.9 493.5M491.6 235.7 L492 235.1 L492.2 234.4M492.2 234.4 L492.2 231.2M492.7 230.8 L494.3 230.7 L495.8 230.5 L497 230.1 L498 229.6 L498.4 229.2M498.4 229.2 L498.9 228.6 L499 227.9M499 227.9 L499 224.8M508.4 214.5 L701.9 260.3M508.4 195.3 L706.8 242.2M508.4 186.6 L714.1 235.3M508.4 185.2 L714.1 233.8M508.4 176.5 L721.4 226.9M686 265.3 L686 258.6M686 265.3 L699.7 268.5M686 258.6 L687.7 257M686 258.6 L699.7 261.8M699.7 268.5 L699.7 261.8M699.7 268.5 L701.9 266.5M699.7 261.8 L701.4 260.2M701.9 521.3 L701.9 246.8M701.9 521.3 L721.4 526M701.9 246.8 L721.4 251.4M701.9 246.8 L721.4 228.3M703.3 246.6 L721.9 229M706.8 242.2 L716.6 233M710.3 503 L710.8 502.7 L711.3 502.6 L711.5 502.6 L711.7 502.7M710.3 385 L710.8 384.7 L711.3 384.6 L711.5 384.7 L711.7 384.7M710.3 267 L710.8 266.7 L711.3 266.7 L711.5 266.7 L711.7 266.7M711.7 502.7 L712.3 502.9 L712.8 503.3 L713.2 503.9 L713.3 504.5 L713.3 505.1 L713.2 505.5 L713 505.7M711.7 384.7 L712.3 385 L712.8 385.3 L713.2 385.9 L713.3 386.5 L713.3 387.1 L713.2 387.5 L713 387.8M711.7 266.7 L712.3 267 L712.8 267.4 L713.2 267.9 L713.3 268.5 L713.3 269.1 L713.2 269.5 L713 269.8M713 505.7 L712.6 506 L712.1 506.1 L711.5 506 L710.9 505.7 L710.4 505.2 L710.1 504.7 L710 504 L710.1 503.5 L710.2 503.2 L710.3 503M713 387.8 L712.6 388 L712.1 388.1 L711.5 388 L710.9 387.7 L710.4 387.3 L710.1 386.7 L710 386.1 L710.1 385.5 L710.2 385.2 L710.3 385M713 269.8 L712.6 270 L712.1 270.1 L711.5 270 L710.9 269.7 L710.4 269.3 L710.1 268.7 L710 268.1 L710.1 267.5 L710.2 267.2 L710.3 267M713.2 505.5 L712.7 505.6 L712.1 505.6 L711.6 505.4 L711.1 504.9 L710.7 504.3 L710.5 503.7 L710.5 503.2 L710.7 502.8M713.2 387.5 L712.7 387.6 L712.1 387.6 L711.6 387.4 L711.1 386.9 L710.7 386.4 L710.5 385.7 L710.5 385.2 L710.7 384.8M713.2 269.5 L712.7 269.6 L712.1 269.6 L711.6 269.4 L711.1 268.9 L710.7 268.4 L710.5 267.8 L710.5 267.2 L710.7 266.8M714.1 235.3 L714.1 233.8M714.1 235.3 L721.4 228.3M714.1 233.8 L721.4 226.9M720.9 250.7 L703.3 246.6M720.9 250.7 L739.5 233.2M721.4 526 L721.4 251.4M721.4 526 L741 507.4M721.4 251.4 L741 233M721.4 228.3 L721.4 226.9M721.4 228.3 L741 233M721.9 249.9 L721.9 229M739.5 233.2 L721.9 229M741 507.4 L741 233"/>
+<path class="etape" stroke="#d9480f" stroke-width="1.6" d="M399.2 209.4 L399.2 142M399.2 209.4 L492 231.4M399.2 142 L415.6 126.5M399.2 142 L492 163.9M400.7 208.3 L416.3 193.5M400.7 208.3 L490.6 229.6M400.7 143.8 L400.7 208.3M400.7 143.8 L490.6 165M415.6 126.5 L508.4 148.5M416.3 193.5 L416.3 147.5M416.3 193.5 L490.6 211M468.9 194.4 L469.3 194.1 L469.9 194 L470.2 194 L470.6 194.1M470.6 194.1 L471.2 194.3 L471.8 194.8 L472.3 195.4 L472.6 196.1 L472.8 196.7 L472.6 197.4 L472.5 197.7 L472.3 198M472.3 198 L471.8 198.3 L471.2 198.4 L470.6 198.4 L469.9 198.1 L469.3 197.7 L468.8 197.1 L468.5 196.4 L468.3 195.7 L468.4 195.1 L468.6 194.7 L468.9 194.4M472.5 197.6 L472 197.8 L471.3 197.7 L470.7 197.5 L470.1 197.1 L469.5 196.5 L469.2 195.7 L469.1 195.1 L469.1 194.4 L469.2 194.3 L469.3 194.2M481.7 223.3 L481.8 223.8 L482.1 224.2 L482.6 224.7 L483.5 225 L484.6 225.3 L485.9 225.5 L487.2 225.4 L488.5 225.1 L489.5 224.8 L490.2 224.3M488.5 216.8 L488.6 217.3 L488.9 217.7 L489.5 218.2 L490.6 218.6M490.2 224.3 L490.6 223.8M490.5 224.1 L490 223.6 L489.3 223.2 L488.3 222.9 L487 222.7 L485.7 222.6 L484.3 222.9 L483.2 223.2 L482.4 223.6 L482.2 223.8 L481.9 224.1M490.6 222.9 L490.3 222.4 L489.7 222 L488.9 221.6 L487.7 221.3 L486.4 221.2 L485.1 221.3 L483.8 221.5 L482.9 221.9 L482.2 222.4 L481.8 222.9 L481.7 223.3M490.6 216.5 L489.6 216.9 L488.8 217.6M490.6 215 L489.6 215.5 L489 215.9 L488.7 216.4 L488.5 216.8M490.6 165 L490.6 229.6M492 231.4 L492 163.9M492 231.4 L508.4 215.9M492 163.9 L508.4 148.5M508.4 215.9 L508.4 148.5"/>
+</g>
+<g class="loupe">
+<clipPath id="loupe"><circle cx="672" cy="467" r="105"/></clipPath>
+<circle cx="435.1" cy="170.6" r="21" fill="none" stroke="#1864ab" stroke-width="1"/>
+<path d="M448.2 187 L606.4 385" stroke="#1864ab" stroke-width="1"/>
+<circle cx="672" cy="467" r="105" fill="#ffffff"/>
+<g clip-path="url(#loupe)">
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path class="ouverture" stroke="#a0785a" stroke-width="1" stroke-dasharray="6 4" d="M871.7 560.8 L-105.8 329.6"/>
+<path class="mur" stroke="#a0785a" stroke-width="0.8" d="M-428.6 -33.3 L2348.2 623.3M-355.3 -102.5 L2421.4 553.9"/>
+<path class="etape" stroke="#d9480f" stroke-width="1.6" d="M492.4 323.8 L956.7 433.7M499.8 332.8 L949.3 439.1M577.9 581.5 L577.9 351.4"/>
+</g>
+<g class="visserie" stroke="#1864ab" fill="none" stroke-linecap="round">
+<g class="fixation" data-repere="VIS-INOX-M4x16">
+<path class="axe" d="M612.8 520.6 L631.7 502.7" stroke-width="0.7" stroke-dasharray="2 2"/>
+<path d="M612.8 520.6 L621.5 512.4" stroke-width="2"/>
+<circle cx="612.8" cy="520.6" r="3.5" fill="#1864ab"/>
+</g>
+<g class="fixation" data-repere="VIS-INOX-M4x16">
+<path class="axe" d="M612.8 438.7 L631.7 420.9" stroke-width="0.7" stroke-dasharray="2 2"/>
+<path d="M612.8 438.7 L621.5 430.5" stroke-width="2"/>
+<circle cx="612.8" cy="438.7" r="3.5" fill="#1864ab"/>
+</g>
+<g class="fixation" data-repere="VIS-INOX-M4x16">
+<path class="axe" d="M686.1 537.9 L705 520.1" stroke-width="0.7" stroke-dasharray="2 2"/>
+<path d="M686.1 537.9 L694.8 529.7" stroke-width="2"/>
+<circle cx="686.1" cy="537.9" r="3.5" fill="#1864ab"/>
+</g>
+<g class="fixation" data-repere="VIS-INOX-M4x16">
+<path class="axe" d="M686.1 456.1 L705 438.2" stroke-width="0.7" stroke-dasharray="2 2"/>
+<path d="M686.1 456.1 L694.8 447.8" stroke-width="2"/>
+<circle cx="686.1" cy="456.1" r="3.5" fill="#1864ab"/>
+</g>
+<g class="fixation" data-repere="ECROU-FREIN-M4">
+<path class="axe" d="M649.2 486.2 L639 495.8" stroke-width="0.7" stroke-dasharray="2 2"/>
+<polygon points="653.8,486.2 651.5,490.2 646.9,490.2 644.6,486.2 646.9,482.2 651.5,482.2" fill="#ffffff" stroke-width="1.4"/>
+<circle cx="649.2" cy="486.2" r="1.6" fill="none" stroke-width="1"/>
+</g>
+<g class="fixation" data-repere="ECROU-FREIN-M4">
+<path class="axe" d="M649.2 404.3 L639 413.9" stroke-width="0.7" stroke-dasharray="2 2"/>
+<polygon points="653.8,404.3 651.5,408.3 646.9,408.3 644.6,404.3 646.9,400.3 651.5,400.3" fill="#ffffff" stroke-width="1.4"/>
+<circle cx="649.2" cy="404.3" r="1.6" fill="none" stroke-width="1"/>
+</g>
+<g class="fixation" data-repere="ECROU-FREIN-M4">
+<path class="axe" d="M722.5 503.5 L712.3 513.1" stroke-width="0.7" stroke-dasharray="2 2"/>
+<polygon points="727.1,503.5 724.8,507.5 720.2,507.5 717.9,503.5 720.2,499.5 724.8,499.5" fill="#ffffff" stroke-width="1.4"/>
+<circle cx="722.5" cy="503.5" r="1.6" fill="none" stroke-width="1"/>
+</g>
+<g class="fixation" data-repere="ECROU-FREIN-M4">
+<path class="axe" d="M722.5 421.6 L712.3 431.3" stroke-width="0.7" stroke-dasharray="2 2"/>
+<polygon points="727.1,421.6 724.8,425.6 720.2,425.6 717.9,421.6 720.2,417.7 724.8,417.7" fill="#ffffff" stroke-width="1.4"/>
+<circle cx="722.5" cy="421.6" r="1.6" fill="none" stroke-width="1"/>
+</g>
+<g class="fixation" data-repere="RONDELLE-INOX-M4">
+<path class="axe" d="M623 511 L631.7 502.7" stroke-width="0.7" stroke-dasharray="2 2"/>
+<circle cx="623" cy="511" r="4.2" fill="#ffffff" stroke-width="1.4"/>
+<circle cx="623" cy="511" r="1.5" fill="none" stroke-width="1"/>
+</g>
+<g class="fixation" data-repere="RONDELLE-INOX-M4">
+<path class="axe" d="M623 429.1 L631.7 420.9" stroke-width="0.7" stroke-dasharray="2 2"/>
+<circle cx="623" cy="429.1" r="4.2" fill="#ffffff" stroke-width="1.4"/>
+<circle cx="623" cy="429.1" r="1.5" fill="none" stroke-width="1"/>
+</g>
+<g class="fixation" data-repere="RONDELLE-INOX-M4">
+<path class="axe" d="M696.3 528.3 L705 520.1" stroke-width="0.7" stroke-dasharray="2 2"/>
+<circle cx="696.3" cy="528.3" r="4.2" fill="#ffffff" stroke-width="1.4"/>
+<circle cx="696.3" cy="528.3" r="1.5" fill="none" stroke-width="1"/>
+</g>
+<g class="fixation" data-repere="RONDELLE-INOX-M4">
+<path class="axe" d="M696.3 446.4 L705 438.2" stroke-width="0.7" stroke-dasharray="2 2"/>
+<circle cx="696.3" cy="446.4" r="4.2" fill="#ffffff" stroke-width="1.4"/>
+<circle cx="696.3" cy="446.4" r="1.5" fill="none" stroke-width="1"/>
+</g>
+<g class="fixation" data-repere="RONDELLE-INOX-M4">
+<path class="axe" d="M647.7 487.6 L639 495.8" stroke-width="0.7" stroke-dasharray="2 2"/>
+<circle cx="647.7" cy="487.6" r="4.2" fill="#ffffff" stroke-width="1.4"/>
+<circle cx="647.7" cy="487.6" r="1.5" fill="none" stroke-width="1"/>
+</g>
+<g class="fixation" data-repere="RONDELLE-INOX-M4">
+<path class="axe" d="M647.7 405.7 L639 413.9" stroke-width="0.7" stroke-dasharray="2 2"/>
+<circle cx="647.7" cy="405.7" r="4.2" fill="#ffffff" stroke-width="1.4"/>
+<circle cx="647.7" cy="405.7" r="1.5" fill="none" stroke-width="1"/>
+</g>
+<g class="fixation" data-repere="RONDELLE-INOX-M4">
+<path class="axe" d="M721 504.9 L712.3 513.1" stroke-width="0.7" stroke-dasharray="2 2"/>
+<circle cx="721" cy="504.9" r="4.2" fill="#ffffff" stroke-width="1.4"/>
+<circle cx="721" cy="504.9" r="1.5" fill="none" stroke-width="1"/>
+</g>
+<g class="fixation" data-repere="RONDELLE-INOX-M4">
+<path class="axe" d="M721 423 L712.3 431.3" stroke-width="0.7" stroke-dasharray="2 2"/>
+<circle cx="721" cy="423" r="4.2" fill="#ffffff" stroke-width="1.4"/>
+<circle cx="721" cy="423" r="1.5" fill="none" stroke-width="1"/>
+</g>
+</g>
+</g>
+<circle cx="672" cy="467" r="105" fill="none" stroke="#1864ab" stroke-width="1.5"/>
+</g>
+<g class="reperes" font-family="sans-serif" font-size="12" font-weight="600" fill="#1864ab" dominant-baseline="middle">
+<path class="renvoi" d="M791 453.9 L649.2 486.2M791 453.9 L649.2 404.3M791 453.9 L722.5 503.5M791 453.9 L722.5 421.6" stroke="#1864ab" stroke-width="0.5" stroke-opacity="0.6" fill="none"/>
+<text class="repere" data-repere="ECROU-FREIN-M4" x="795" y="453.9" text-anchor="start">4 × ECROU-FREIN-M4</text>
+<path class="renvoi" d="M791 477.9 L623 511M791 477.9 L623 429.1M791 477.9 L696.3 528.3M791 477.9 L696.3 446.4M791 477.9 L647.7 487.6M791 477.9 L647.7 405.7M791 477.9 L721 504.9M791 477.9 L721 423" stroke="#1864ab" stroke-width="0.5" stroke-opacity="0.6" fill="none"/>
+<text class="repere" data-repere="RONDELLE-INOX-M4" x="795" y="477.9" text-anchor="start">8 × RONDELLE-INOX-M4</text>
+<path class="renvoi" d="M791 501.9 L612.8 520.6M791 501.9 L612.8 438.7M791 501.9 L686.1 537.9M791 501.9 L686.1 456.1" stroke="#1864ab" stroke-width="0.5" stroke-opacity="0.6" fill="none"/>
+<text class="repere" data-repere="VIS-INOX-M4x16" x="795" y="501.9" text-anchor="start">4 × VIS-INOX-M4x16</text>
+</g>
+</svg>

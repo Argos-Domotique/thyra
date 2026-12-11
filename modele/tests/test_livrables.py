@@ -17,8 +17,9 @@ LIVRABLES = sorted(["catalogue.glb", "catalogue.json",
                       for planche in ("1-ensemble", "2-vantail", "3-cadre", "4-boitier")]
                    + [f"notice-{p}.json" for p in ("350x450", "400x500")]
                    + [f"notice-{p}-mur.svg" for p in ("350x450", "400x500")]
-                   + [f"notice-{p}-{n:02d}.svg" for p in ("350x450", "400x500")
-                      for n in range(1, len(ETAPES) + 1)])
+                   + [f"notice-{p}-{n:02d}-{k}.svg" for p in ("350x450", "400x500")
+                      for n, etape in enumerate(ETAPES, 1)
+                      for k in range(1, len(etape.sous_etapes) + 1)])
 
 
 def test_un_glb_un_csv_chiffre_quatre_plans_une_fiche_et_une_notice_par_prereglage_et_le_catalogue(tmp_path):

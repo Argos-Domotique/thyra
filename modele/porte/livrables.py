@@ -1,7 +1,7 @@
 """Écrit les livrables du modèle dans un dossier, par préréglage : une vue 3D
 .glb, vantail fermé, la liste des pièces chiffrée en CSV, les quatre plans A3
 de fabrication en PDF, la fiche d’intégration en JSON et la notice de montage
-(JSON, une image SVG par étape et le dessin coté du mur percé) ; une fois
+(JSON, une image SVG par sous-étape et le dessin coté du mur percé) ; une fois
 pour tous, le catalogue de quincaillerie (catalogue.glb et catalogue.json)."""
 
 from __future__ import annotations
@@ -83,7 +83,7 @@ def ecrire_livrables(dossier: Path,
         chemin.write_text(image_mur(nom, ouverture(modele)), "utf-8")
         ecrits.append(chemin)
         for posee in posees:
-            chemin = dossier / nom_image(nom, posee.numero)
+            chemin = dossier / nom_image(nom, posee.numero, posee.sous)
             chemin.write_text(image(posee), "utf-8")
             ecrits.append(chemin)
         for planche, octets in planches(modele, nom).items():

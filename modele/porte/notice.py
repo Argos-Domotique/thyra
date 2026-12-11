@@ -1,32 +1,43 @@
-"""La notice de montage d’un préréglage : des étapes numérotées dans l’ordre du
-montage, chacune avec son image dessinée depuis le modèle, les pièces qu’elle
-pose et la visserie qu’elle utilise ; ce qu’il faut préparer avant (débit,
-perçages, pliages) et les réglages du premier essai.
+"""La notice de montage d’un préréglage, comme une notice de meuble en kit :
+une première étape montre la porte finie sur le mur percé, puis des étapes
+numérotées dans l’ordre du montage, chacune découpée en sous-étapes ; chaque
+sous-étape a son image dessinée depuis le modèle, les pièces qu’elle pose et
+la visserie qu’elle utilise. S’y ajoutent ce qu’il faut préparer avant
+(débit, perçages, pliages) et les réglages du premier essai.
 
 ETAPES dit l’ordre du montage ; tout le reste vient du modèle et de la liste
 d’achat :
 
-- une étape pose des pièces du modèle, désignées par leur nom (« Montant 1 »)
-  ou leur désignation (« Patin PEHD » : toutes celles qui restent). Chaque
-  pièce est posée par une seule étape ;
+- une sous-étape pose des pièces du modèle, désignées par leur nom
+  (« Montant 1 ») ou leur désignation (« Patin PEHD » : toutes celles qui
+  restent). Chaque pièce est posée par une seule sous-étape ;
 - elle prend une part de règles de quincaillerie (porte/chiffrage.py,
-  REGLES_QUINCAILLERIE), désignées par leur désignation : la moitié des
-  équerres à un montant, l’autre moitié à l’autre. La somme des parts d’une
-  règle fait 1 : toute la visserie de la liste d’achat sert, une fois ;
-- elle se monte dans un ensemble (la porte, le vantail, la platine…) : son
-  image montre en gris les pièces déjà posées dans cet ensemble, et en couleur
-  celles de l’étape. Une étape qui en réunit un autre (le vantail équipé glissé
-  dans le guidage) met ses pièces en valeur.
+  REGLES_QUINCAILLERIE), désignées par leur désignation. La somme des parts
+  d’une règle fait 1 : toute la visserie de la liste d’achat sert, une fois.
+  Chaque vis, écrou, rivet, rondelle, cheville ou entretoise a un emplacement
+  dans le modèle (porte/fixations.py) : la sous-étape prend les suivants dans
+  l’ordre du montage, et son image les dessine à leur place, en vue éclatée,
+  avec leur repère et leur nombre (« 4 × VIS-INOX-M3x10 ») ;
+- l’étape se monte dans un ensemble (la porte, le vantail, la platine…) :
+  l’image montre en gris les pièces déjà posées dans cet ensemble (et, en
+  points, la visserie posée aux sous-étapes précédentes de l’étape), en
+  couleur celles de la sous-étape. Ce qui
+  est déjà monté ailleurs (un ensemble monté à part, ou la porte pendant qu’on
+  monte un ensemble à part) est dessiné dans une vignette : chaque image
+  reprend tout ce qui est déjà monté, donc l’image précédente.
 
 La porte se pose sur un mur déjà percé : l’ouverture du mur est le passage,
 le mur reste plein partout où le cadre s’appuie (ouverture()). La notice en
-donne les cotes et un dessin coté (image_mur) ; dès l’étape qui pose le cadre
-sur le mur (au_mur), les images de la porte dessinent ce mur derrière elle.
+donne les cotes et un dessin coté (image_mur) ; la première étape montre la
+porte finie sur ce mur, puis le mur seul, la porte à assembler d’abord sur
+l’établi (en vignette) ; dès l’étape qui pose le cadre sur le mur (au_mur),
+les images de la porte dessinent ce mur derrière elle.
 
 L’image est une projection orthogonale, lignes cachées retirées par TechDraw
 (porte.dessin.projeter) : la scène entière est projetée, puis chaque trait vu
 est classé selon qu’il appartient aux pièces mises en valeur (projetées
-seules). Sortie SVG déterministe, au dixième de pixel.
+seules). La visserie est dessinée par-dessus, en symboles. Sortie SVG
+déterministe, au dixième de pixel.
 """
 
 from __future__ import annotations
@@ -54,11 +65,12 @@ from porte.chiffrage import (
     Chiffrage,
     RegleQuincaillerie,
 )
-from porte.dessin import Polyligne, formes, projeter
+from porte.dessin import Polyligne, axes, formes, projeter
+from porte.fixations import Emplacement, emplacements
 from porte.modele import MONTANT_Y, Modele
 from porte.piece import Piece, boite
 
-FORMAT = 1  # version du format de la notice : change si un champ change de sens
+FORMAT = 2  # version du format de la notice : change si un champ change de sens (2 : sous-étapes)
 
 # Directions d’où l’on regarde (depuis le modèle), porte rangée à droite ; rangée
 # à gauche, x change de signe. Côté protégé : y < 0.
@@ -70,22 +82,35 @@ DESSUS = (1, -1, 2.5)  # côté protégé, de haut (la porte posée, mur derriè
 PORTE, VANTAIL, PLATINE, BOITIER, COUVERCLE = (
     "porte", "vantail", "platine", "boîtier", "couvercle")
 
+# Les deux images de la première étape, qui ne pose rien.
+FINIE = "finie"  # la porte finie sur le mur percé
+MUR_SEUL = "mur"  # le mur percé seul ; la porte, à assembler sur l’établi, en vignette
+
 TOUT = Fraction(1)
 MOITIE = Fraction(1, 2)
+SIXIEME = Fraction(1, 6)
+TIERS = Fraction(1, 3)
 
 # Les pièces de tôle pliées : leur débit est un flan, longueur × somme des ailes.
 PLIEES = ("Capot", "Support du boîtier")
 
 
 @dataclass(frozen=True)
-class Etape:
-    titre: str
-    ensemble: str  # où elle se monte ; l’image en montre les pièces déjà posées
+class SousEtape:
     consignes: tuple[str, ...]
     pieces: tuple[str, ...] = ()  # noms ou désignations des pièces qu’elle pose
     quincaillerie: tuple[tuple[str, Fraction], ...] = ()  # (désignation de la règle, part)
     reunit: tuple[str, ...] = ()  # ensembles montés à part, apportés ici
     montre: tuple[str, ...] = ()  # pièces déjà posées, mises en valeur
+    vue: tuple[float, float, float] | None = None  # celle de l’étape si None
+    apercu: str | None = None  # FINIE ou MUR_SEUL : une image de la première étape
+
+
+@dataclass(frozen=True)
+class Etape:
+    titre: str
+    ensemble: str  # où elle se monte ; l’image en montre les pièces déjà posées
+    sous_etapes: tuple[SousEtape, ...]
     vue: tuple[float, float, float] = DEVANT
     au_mur: bool = False  # pose l’ensemble sur le mur percé : les images le dessinent dès lors
 
@@ -94,162 +119,256 @@ def _q(designation: str, part: Fraction = TOUT) -> tuple[str, Fraction]:
     return designation, part
 
 
+S = SousEtape
+
+# Les règles de quincaillerie, par leur désignation (porte/chiffrage.py).
+EQUERRES_GUIDAGE = "Équerres du U et des cornières sur les montants (30 mm de cornière à chaque bout)"
+RIVETS_GUIDAGE = "Rivets des équerres du U et des cornières (4 par équerre)"
+VIS_CAPTEURS = "Capteurs reed vissés sous le U (2 vis M3 par capteur)"
+ECROUS_CAPTEURS = "Écrous des vis des capteurs (2 par capteur)"
+RIVETS_CLOISON = "Rivets des équerres de la cloison arrière (4 par équerre)"
+VIS_ENTRETOISES = "Vis des entretoises de la carte (2 par entretoise)"
+
 ETAPES: list[Etape] = [
+    Etape("La porte finie, sur le mur percé", PORTE, (
+        S(("Voici la porte finie, fixée sur le mur déjà percé, vue du côté protégé : le cadre, "
+           "le vantail qui coulisse dans son guidage, le capot sur la zone de rangement et le "
+           "boîtier au-dessus.",), apercu=FINIE),
+        S(("On assemble d’abord la porte sur l’établi (étapes 2 à {avant_fixation}), puis on la "
+           "fixe à ce mur, à l’étape {fixation}.",
+           "Le boîtier se monte ensuite, morceau par morceau, sur la porte fixée au mur. "
+           "Préparer l’ouverture du mur avant de commencer (voir « Avant le montage »)."),
+          apercu=MUR_SEUL),
+    )),
     Etape("Coller les patins dans le U", PORTE, (
-        "Poser le U du haut à l’envers, ouverture vers le haut.",
-        "Coller un patin PEHD contre chaque aile, sur toute la longueur, au mastic-colle ; "
-        "laisser sécher selon la cartouche.",
-        "Le vantail doit glisser entre les deux patins sans forcer : vérifier avec une chute de tôle.",
-    ), pieces=("U du haut", "Patin PEHD"),
-        quincaillerie=(_q("Patins PEHD collés dans le U (un cordon par patin)"),), vue=DESSOUS),
+        S(("Poser le U du haut à l’envers sur l’établi, ouverture vers le haut.",),
+          pieces=("U du haut",)),
+        S(("Coller un patin PEHD contre chaque aile, sur toute la longueur, au mastic-colle ; "
+           "laisser sécher selon la cartouche.",
+           "Le vantail doit glisser entre les deux patins sans forcer : vérifier avec une chute de tôle."),
+          pieces=("Patin PEHD",),
+          quincaillerie=(_q("Patins PEHD collés dans le U (un cordon par patin)"),)),
+    ), vue=DESSOUS),
     Etape("Équiper le vantail", VANTAIL, (
-        "Dégraisser le chant haut du vantail ; y coller la crémaillère à l’époxy, dents vers le "
-        "haut, bout à bout avec le vantail. La tenir aux serre-joints le temps de la prise.",
-        "Coller le boudin EPDM sur le bord de fermeture, au mastic-colle.",
-        "Coller l’aimant sur la face protégée du vantail, à son bord arrière, à l’époxy "
-        "(position sur la planche 2/4).",
-    ), pieces=("Vantail", "Crémaillère", "Boudin EPDM", "Aimant"),
-        quincaillerie=(_q("Crémaillère collée sur le chant haut du vantail"),
-                       _q("Boudin EPDM collé sur le bord de fermeture"),
-                       _q("Aimant collé sur le vantail"))),
+        S(("Poser le vantail à plat sur l’établi, face protégée vers soi.",
+           "Dégraisser son chant haut et son bord de fermeture."),
+          pieces=("Vantail",)),
+        S(("Coller la crémaillère sur le chant haut à l’époxy, dents vers le haut, bout à bout "
+           "avec le vantail. La tenir aux serre-joints le temps de la prise.",),
+          pieces=("Crémaillère",),
+          quincaillerie=(_q("Crémaillère collée sur le chant haut du vantail"),)),
+        S(("Coller le boudin EPDM sur le bord de fermeture, au mastic-colle.",),
+          pieces=("Boudin EPDM",),
+          quincaillerie=(_q("Boudin EPDM collé sur le bord de fermeture"),)),
+        S(("Coller l’aimant sur la face protégée du vantail, à son bord arrière, à l’époxy "
+           "(position sur la planche 2/4).",),
+          pieces=("Aimant",),
+          quincaillerie=(_q("Aimant collé sur le vantail"),)),
+    )),
     Etape("Assembler le guidage sur le montant côté fermeture", PORTE, (
-        "Couper les équerres dans la cornière 30 × 30 × 3 (voir le débit).",
-        "Riveter une équerre au bout du U et de chaque cornière de la fente basse, puis chaque "
-        "équerre sur le montant côté fermeture : le U en haut, les cornières en bas, ailes debout "
-        "face à face, à 2 mm du vantail de chaque côté.",
-        "Percer les trous des rivets à Ø 4,9 en place, à travers l’équerre.",
-    ), pieces=("Montant 1", "Cornière de la fente basse"),
-        quincaillerie=(_q("Équerres du U et des cornières sur les montants "
-                          "(30 mm de cornière à chaque bout)", MOITIE),
-                       _q("Rivets des équerres du U et des cornières (4 par équerre)", MOITIE))),
+        S(("Couper les équerres dans la cornière 30 × 30 × 3 (voir le débit).",
+           "Poser le montant côté fermeture debout, contre le bout du U."),
+          pieces=("Montant 1",),
+          quincaillerie=(_q(EQUERRES_GUIDAGE, MOITIE),)),
+        S(("Riveter une équerre au bout du U et sur le montant : percer à Ø 4,9 en place, à "
+           "travers l’équerre, puis poser les rivets.",),
+          montre=("U du haut",),
+          quincaillerie=(_q(RIVETS_GUIDAGE, SIXIEME),)),
+        S(("Poser les deux cornières de la fente basse, ailes debout face à face, à 2 mm du "
+           "vantail de chaque côté.",
+           "Riveter de même une équerre au bout de chaque cornière et sur le montant."),
+          pieces=("Cornière de la fente basse",),
+          quincaillerie=(_q(RIVETS_GUIDAGE, TIERS),)),
+    )),
     Etape("Glisser le vantail et fermer le cadre", PORTE, (
-        "Glisser le vantail équipé par le bout ouvert du guidage : en haut entre les patins, en bas "
-        "dans la fente, crémaillère vers le haut, boudin du côté fermeture.",
-        "Riveter le montant côté rangement comme le premier.",
-        "Faire courir le vantail à la main d’un bout à l’autre : il ne doit ni frotter ni coincer.",
-    ), pieces=("Montant 2",), reunit=(VANTAIL,),
-        quincaillerie=(_q("Équerres du U et des cornières sur les montants "
-                          "(30 mm de cornière à chaque bout)", MOITIE),
-                       _q("Rivets des équerres du U et des cornières (4 par équerre)", MOITIE))),
+        S(("Glisser le vantail équipé par le bout ouvert du guidage : en haut entre les patins, "
+           "en bas dans la fente, crémaillère vers le haut, boudin du côté fermeture.",),
+          reunit=(VANTAIL,)),
+        S(("Poser le montant côté rangement et le riveter comme le premier : une équerre au bout "
+           "du U et de chaque cornière.",),
+          pieces=("Montant 2",),
+          quincaillerie=(_q(EQUERRES_GUIDAGE, MOITIE), _q(RIVETS_GUIDAGE, MOITIE))),
+        S(("Faire courir le vantail à la main d’un bout à l’autre : il ne doit ni frotter ni coincer.",),
+          montre=("Vantail",)),
+    )),
     Etape("Poser le couvre-joint", PORTE, (
-        "Poser le couvre-joint sur le dessus du U, contre le côté du mur, d’un montant à l’autre.",
-        "Le riveter sur le U tous les 200 mm.",
-    ), pieces=("Couvre-joint",),
-        quincaillerie=(_q("Rivets du couvre-joint sur le U (tous les 200 mm)"),)),
+        S(("Poser le couvre-joint sur le dessus du U, contre le côté du mur, d’un montant à l’autre.",),
+          pieces=("Couvre-joint",)),
+        S(("Le riveter sur le U tous les 200 mm : percer à Ø 4,9 à travers le plat et le U.",),
+          montre=("Couvre-joint",),
+          quincaillerie=(_q("Rivets du couvre-joint sur le U (tous les 200 mm)"),)),
+    )),
     Etape("Poser les capteurs", PORTE, (
-        "Visser un capteur reed sous le U, contre son aile côté protégé, en face de l’aimant à "
-        "chaque bout de course : vantail fermé, puis vantail ouvert.",
-        "Percer à Ø 3,5 à travers l’aile ; écrous frein côté U. Laisser les câbles libres "
-        "jusqu’au câblage du boîtier.",
-    ), pieces=("Capteur reed",),
-        quincaillerie=(_q("Capteurs reed vissés sous le U (2 vis M3 par capteur)"),
-                       _q("Écrous des vis des capteurs (2 par capteur)")), vue=DESSOUS),
+        S(("Vantail fermé, présenter le capteur « fermée » sous le U, contre son aile côté "
+           "protégé, en face de l’aimant.",
+           "Percer à Ø 3,5 à travers l’aile ; visser, écrous frein côté U."),
+          pieces=("Capteur reed fermée 1",),
+          quincaillerie=(_q(VIS_CAPTEURS, MOITIE), _q(ECROUS_CAPTEURS, MOITIE))),
+        S(("Faire de même avec le capteur « ouverte », en face de l’aimant du vantail ouvert.",
+           "Laisser les câbles libres jusqu’au câblage du boîtier."),
+          pieces=("Capteur reed ouverte 1",),
+          quincaillerie=(_q(VIS_CAPTEURS, MOITIE), _q(ECROUS_CAPTEURS, MOITIE))),
+    ), vue=DESSOUS),
     Etape("Fermer la zone de rangement", PORTE, (
-        "Riveter une équerre en haut et en bas de la cloison arrière.",
-        "Poser la cloison derrière le vantail, côté mur, à 2 mm du dos du vantail et au-delà de "
-        "son boudin quand il est rangé ; la riveter sous le U et sur la cornière côté mur.",
-        "Vérifier à la main que le vantail passe sans toucher la cloison.",
-    ), pieces=("Cloison arrière",),
-        quincaillerie=(_q("Équerres de la cloison arrière, en haut et en bas "
-                          "(30 mm de cornière chacune)"),
-                       _q("Rivets des équerres de la cloison arrière (4 par équerre)")),
-        vue=DERRIERE),
+        S(("Couper deux équerres dans la cornière.",
+           "Poser la cloison derrière le vantail, côté mur, à 2 mm du dos du vantail et au-delà "
+           "de son boudin quand il est rangé."),
+          pieces=("Cloison arrière",),
+          quincaillerie=(_q("Équerres de la cloison arrière, en haut et en bas "
+                            "(30 mm de cornière chacune)"),)),
+        S(("Riveter l’équerre du haut sur la cloison et sous le U.",),
+          montre=("Cloison arrière",),
+          quincaillerie=(_q(RIVETS_CLOISON, MOITIE),)),
+        S(("Riveter l’équerre du bas sur la cloison et sur la cornière côté mur.",
+           "Vérifier à la main que le vantail passe sans toucher la cloison."),
+          montre=("Cloison arrière",),
+          quincaillerie=(_q(RIVETS_CLOISON, MOITIE),)),
+    ), vue=DERRIERE),
     Etape("Poser le support du boîtier", PORTE, (
-        "Poser l’aile basse du support sur le dessus du U, au-dessus du passage, aile haute côté "
-        "protégé (position sur la planche 3/4).",
-        "La riveter sur le U (4 rivets).",
-    ), pieces=("Support du boîtier",),
-        quincaillerie=(_q("Support du boîtier riveté sur le U (4 rivets)"),)),
+        S(("Poser l’aile basse du support sur le dessus du U, au-dessus du passage, aile haute "
+           "côté protégé (position sur la planche 3/4).",),
+          pieces=("Support du boîtier",)),
+        S(("La riveter sur le U (4 rivets).",),
+          montre=("Support du boîtier",),
+          quincaillerie=(_q("Support du boîtier riveté sur le U (4 rivets)"),)),
+    )),
     Etape("Fixer le cadre au mur", PORTE, (
-        "Partir du mur percé : vérifier l’ouverture, {largeur} × {hauteur} mm d’équerre, et le "
-        "mur plein autour (voir « Avant le montage »).",
-        "Présenter le cadre contre le mur, côté protégé vers soi, le passage en face de "
-        "l’ouverture : le dessus des cornières de la fente basse au ras du bas de l’ouverture, le "
-        "dessous du U au ras de son haut, la face intérieure du montant côté fermeture à "
-        "{retrait} mm de son bord. Le mettre de niveau.",
-        "Pointer les trous des montants sur le mur (ou les tracer depuis le coin bas de "
-        "l’ouverture, cotes sur le dessin du mur), percer à Ø 10 et poser les chevilles.",
-        "Visser un tire-fond avec sa rondelle dans chaque trou, sans déformer les montants.",
-    ), montre=("Montant",), au_mur=True,
-        quincaillerie=(_q("Fixation au mur : un tire-fond par trou des montants"),
-                       _q("Fixation au mur : une rondelle par tire-fond"),
-                       _q("Fixation au mur : une cheville par tire-fond (mur en maçonnerie)"))),
+        S(("Partir du mur percé : vérifier l’ouverture, {largeur} × {hauteur} mm d’équerre, et le "
+           "mur plein autour (voir « Avant le montage »).",
+           "Présenter le cadre contre le mur, côté protégé vers soi, le passage en face de "
+           "l’ouverture : le dessus des cornières de la fente basse au ras du bas de l’ouverture, "
+           "le dessous du U au ras de son haut, la face intérieure du montant côté fermeture à "
+           "{retrait} mm de son bord. Le mettre de niveau."),
+          montre=("Montant",)),
+        S(("Pointer les trous des montants sur le mur (ou les tracer depuis le coin bas de "
+           "l’ouverture, cotes sur le dessin du mur) ; retirer le cadre, percer à Ø 10 et poser "
+           "les chevilles.",),
+          montre=("Montant",),
+          quincaillerie=(_q("Fixation au mur : une cheville par tire-fond (mur en maçonnerie)"),)),
+        S(("Remettre le cadre en place ; visser un tire-fond avec sa rondelle dans chaque trou, "
+           "sans déformer les montants.",),
+          montre=("Montant",),
+          quincaillerie=(_q("Fixation au mur : un tire-fond par trou des montants"),
+                         _q("Fixation au mur : une rondelle par tire-fond"))),
+    ), au_mur=True),
     Etape("Préparer la boîte", BOITIER, (
-        "Percer la boîte et son couvercle selon la planche 4/4 (foret étagé), ébavurer.",
-        "Visser les deux presse-étoupes dessous ; enfoncer le joint à lèvre dans le passage de "
-        "l’arbre, au fond.",
-    ), pieces=("Boîte étanche", "Presse-étoupe", "Joint à lèvre")),
+        S(("Sur l’établi, percer la boîte et son couvercle selon la planche 4/4 (foret étagé), "
+           "ébavurer.",),
+          pieces=("Boîte étanche",)),
+        S(("Visser les deux presse-étoupes dessous.",),
+          pieces=("Presse-étoupe",), vue=DESSOUS),
+        S(("Enfoncer le joint à lèvre dans le passage de l’arbre, au fond.",),
+          pieces=("Joint à lèvre",)),
+    )),
+    Etape("Fixer la boîte sur son support", PORTE, (
+        S(("Adosser le fond de la boîte à l’aile haute du support, le passage de l’arbre en face "
+           "de la lumière du U.",),
+          reunit=(BOITIER,)),
+        S(("Visser la boîte sur le support par les trous du fond : vis par l’intérieur, une "
+           "rondelle de chaque côté, écrou frein derrière l’aile.",
+           "Un cordon de mastic autour de chaque vis, côté intérieur."),
+          montre=("Boîte étanche", "Support du boîtier"),
+          quincaillerie=(_q("Boîte vissée sur le support par les trous du fond (4 vis M4)"),
+                         _q("Écrous des vis du support (4)"),
+                         _q("Rondelles des vis du support (2 par vis)"),
+                         _q("Étanchéité des vis du support dans le fond de la boîte"))),
+    )),
     Etape("Monter le moteur sur la platine", PLATINE, (
-        "Percer la platine (passage de l’arbre, vis du moteur, des entretoises et du contact) en "
-        "la présentant dans la boîte.",
-        "Visser le motoréducteur sur la platine, sortie du réducteur vers l’arrière.",
-        "Emmancher l’arbre dans l’accouplement et l’accouplement sur la sortie du réducteur ; "
-        "serrer les vis de pression.",
-    ), pieces=("Platine moteur", "Moteur", "Arbre"),
-        quincaillerie=(_q("Moteur vissé sur la platine (4 vis M3)"),
-                       _q("Accouplement de l’arbre sur la sortie du réducteur"))),
+        S(("Sur l’établi, percer la platine (passage de l’arbre, vis du moteur, des entretoises "
+           "et du contact) en la présentant dans la boîte.",),
+          pieces=("Platine moteur",)),
+        S(("Visser le motoréducteur sur la platine, par le dos de la platine, sortie du "
+           "réducteur vers l’arrière.",),
+          pieces=("Moteur",),
+          quincaillerie=(_q("Moteur vissé sur la platine (4 vis M3)"),)),
+        S(("Emmancher l’arbre dans l’accouplement et l’accouplement sur la sortie du réducteur ; "
+           "serrer les vis de pression.",),
+          pieces=("Arbre",), vue=DERRIERE,
+          quincaillerie=(_q("Accouplement de l’arbre sur la sortie du réducteur"),)),
+    )),
     Etape("Monter la carte et le contact « débrayée »", PLATINE, (
-        "Souder les modules sur la carte à pastilles et la câbler selon le schéma électronique.",
-        "Visser la carte sur ses quatre entretoises, au-dessus du moteur.",
-        "Visser le contact « débrayée » à côté du réducteur, sous le levier.",
-    ), pieces=("Carte à pastilles", "Contact débrayée"),
-        quincaillerie=(_q("Entretoises de la carte sur la platine (4)"),
-                       _q("Vis des entretoises de la carte (2 par entretoise)"),
-                       _q("Contact « débrayée » vissé sur la platine (2 vis M2)"),
-                       _q("Écrous du contact « débrayée » (2)"))),
-    Etape("Poser la platine dans la boîte", BOITIER, (
-        "Glisser l’arbre dans le joint à lèvre et poser la platine équipée au fond de la boîte.",
-        "La visser dans les plots de la boîte (4 vis).",
-    ), reunit=(PLATINE,),
-        quincaillerie=(_q("Platine vissée dans les plots de la boîte (4 vis)"),)),
-    Etape("Fixer le boîtier sur son support", PORTE, (
-        "Engager l’arbre dans la lumière du U et adosser le fond de la boîte à l’aile haute du "
-        "support.",
-        "Visser la boîte sur le support par les trous du fond : un cordon de mastic autour de "
-        "chaque vis, côté intérieur, une rondelle de chaque côté, écrou frein.",
-    ), reunit=(BOITIER,),
-        quincaillerie=(_q("Boîte vissée sur le support par les trous du fond (4 vis M4)"),
-                       _q("Écrous des vis du support (4)"),
-                       _q("Rondelles des vis du support (2 par vis)"),
-                       _q("Étanchéité des vis du support dans le fond de la boîte"))),
+        S(("Visser les quatre entretoises sur la platine, au-dessus du moteur, vis par le dos "
+           "de la platine.",),
+          montre=("Platine moteur",),
+          quincaillerie=(_q("Entretoises de la carte sur la platine (4)"),
+                         _q(VIS_ENTRETOISES, MOITIE))),
+        S(("Souder les modules sur la carte à pastilles et la câbler selon le schéma électronique.",
+           "Visser la carte sur ses entretoises."),
+          pieces=("Carte à pastilles",),
+          quincaillerie=(_q(VIS_ENTRETOISES, MOITIE),)),
+        S(("Visser le contact « débrayée » à côté du réducteur, sous le levier, écrous derrière "
+           "la platine.",),
+          pieces=("Contact débrayée",),
+          quincaillerie=(_q("Contact « débrayée » vissé sur la platine (2 vis M2)"),
+                         _q("Écrous du contact « débrayée » (2)"))),
+    )),
+    Etape("Poser la platine dans la boîte", PORTE, (
+        S(("Glisser l’arbre dans le joint à lèvre et dans la lumière du U ; poser la platine "
+           "équipée au fond de la boîte.",),
+          reunit=(PLATINE,)),
+        S(("La visser dans les plots de la boîte (4 vis).",),
+          montre=("Platine moteur",),
+          quincaillerie=(_q("Platine vissée dans les plots de la boîte (4 vis)"),)),
+    )),
     Etape("Monter le pignon", PORTE, (
-        "Enfiler le pignon sur l’arbre dans la lumière du U, centré sur la crémaillère.",
-        "Serrer sa vis de pression ; régler l’engrènement (voir « Réglages au premier essai »).",
-    ), pieces=("Pignon",), vue=DESSUS),
+        S(("Enfiler le pignon sur l’arbre dans la lumière du U, centré sur la crémaillère.",),
+          pieces=("Pignon",)),
+        S(("Serrer sa vis de pression ; régler l’engrènement (voir « Réglages au premier essai »).",),
+          montre=("Pignon", "Crémaillère")),
+    ), vue=DESSUS),
     Etape("Poser le capot", PORTE, (
-        "Plier le capot (voir « Avant le montage »).",
-        "Le poser sur la zone de rangement, l’arbre dans sa lumière ; le visser sur le "
-        "couvre-joint tous les 150 mm et sur le montant côté rangement (2 vis).",
-    ), pieces=("Capot",),
-        quincaillerie=(_q("Vis du capot sur le couvre-joint (tous les 150 mm) et sur le montant (2)"),)),
+        S(("Plier le capot (voir « Avant le montage »).",
+           "Le poser sur la zone de rangement, l’arbre dans sa lumière."),
+          pieces=("Capot",)),
+        S(("Le visser sur le couvre-joint tous les 150 mm et sur le montant côté rangement (2 vis).",),
+          montre=("Capot",),
+          quincaillerie=(_q("Vis du capot sur le couvre-joint (tous les 150 mm) et sur le montant (2)"),)),
+    )),
     Etape("Équiper le couvercle", COUVERCLE, (
-        "Monter le bouton local et la LED tricolore dans leurs trous du couvercle.",
-        "Monter le levier de débrayage sur son axe, ressort en place.",
-    ), pieces=("Couvercle", "Bouton local", "LED tricolore", "Levier de débrayage")),
+        S(("Sur l’établi, monter le bouton local dans son trou du couvercle.",),
+          pieces=("Couvercle", "Bouton local")),
+        S(("Monter la LED tricolore dans son support, puis dans son trou.",),
+          pieces=("LED tricolore",)),
+        S(("Monter le levier de débrayage sur son axe, ressort en place.",),
+          pieces=("Levier de débrayage",)),
+    )),
     Etape("Câbler et fermer le boîtier", PORTE, (
-        "Passer le câble du bus et les câbles des capteurs par leurs presse-étoupes ; les "
-        "brancher selon le schéma électronique (bornier, capteurs).",
-        "Brancher le bouton, la LED ; régler l’adresse Modbus (voir « Réglages au premier essai »).",
-        "Fermer le couvercle : le levier doit appuyer sur l’ensemble moteur.",
-    ), reunit=(COUVERCLE,)),
+        S(("Passer le câble du bus et les câbles des capteurs par leurs presse-étoupes ; les "
+           "brancher selon le schéma électronique (bornier, capteurs).",
+           "Brancher le bouton, la LED ; régler l’adresse Modbus (voir « Réglages au premier essai »)."),
+          montre=("Presse-étoupe", "Carte à pastilles")),
+        S(("Fermer le couvercle : le levier doit appuyer sur l’ensemble moteur.",),
+          reunit=(COUVERCLE,)),
+    )),
 ]
 
 
 @dataclass(frozen=True)
 class Posee:
-    """Une étape posée sur un modèle : ses pièces et sa scène."""
+    """Une sous-étape posée sur un modèle : ses pièces, sa visserie et sa scène."""
 
-    numero: int
+    numero: int  # de l’étape
+    sous: int  # de la sous-étape dans l’étape, depuis 1
     etape: Etape
+    sous_etape: SousEtape
     nouvelles: tuple[Piece, ...]  # les pièces qu’elle pose
     en_valeur: tuple[Piece, ...]  # nouvelles, réunies et montrées
     deja_posees: tuple[Piece, ...]  # le reste de la scène, en gris
     vue: tuple[float, float, float]
     mur: Ouverture | None = None  # le mur percé derrière l’ensemble, une fois posé
+    reunies: tuple[Piece, ...] = ()  # apportées d’un ensemble monté à part
+    autres: tuple[Piece, ...] = ()  # déjà montées ailleurs : la vignette
+    mur_vignette: Ouverture | None = None  # le mur, derrière la porte de la vignette
+    fixations: tuple[tuple[str, Emplacement], ...] = ()  # (repère, emplacement) qu’elle pose
+    fixations_posees: tuple[Emplacement, ...] = ()  # posée aux sous-étapes précédentes de l’étape
 
     @property
     def titre(self) -> str:
         return self.etape.titre
+
+    @property
+    def apercu(self) -> str | None:
+        return self.sous_etape.apercu
 
 
 def _designe(piece: Piece, cles) -> bool:
@@ -257,9 +376,12 @@ def _designe(piece: Piece, cles) -> bool:
 
 
 def poser(modele: Modele, etapes: list[Etape] | None = None) -> list[Posee]:
-    """Les étapes sur le modèle, dans l’ordre ; refuse une pièce posée deux
-    fois, une désignation qui ne pose rien et une pièce jamais posée."""
+    """Les sous-étapes sur le modèle, dans l’ordre ; refuse une pièce posée
+    deux fois, une désignation qui ne pose rien, une pièce jamais posée et une
+    part de visserie qui ne fait pas un nombre entier d’articles."""
     etapes = ETAPES if etapes is None else etapes
+    places = emplacements(modele)
+    prises: dict[str, int] = {}
     restantes = list(modele.pieces)
     ensembles: dict[str, list[Piece]] = {}
     au_mur: set[str] = set()
@@ -267,26 +389,56 @@ def poser(modele: Modele, etapes: list[Etape] | None = None) -> list[Posee]:
     gauche = modele.parametres.cote_rangement == "gauche"
     posees = []
     for numero, etape in enumerate(etapes, 1):
-        nouvelles = []
-        for cle in etape.pieces:
-            trouvees = [p for p in restantes if _designe(p, (cle,))]
-            if not trouvees:
-                raise ValueError(f"étape {numero} « {etape.titre} » : aucune pièce {cle!r} à poser")
-            nouvelles += trouvees
-            restantes = [p for p in restantes if not _designe(p, (cle,))]
-        reunies = [p for e in etape.reunit for p in ensembles.pop(e)]
-        scene = ensembles.setdefault(etape.ensemble, [])
-        montrees = [p for p in scene if _designe(p, etape.montre)]
-        deja = [p for p in scene if not _designe(p, etape.montre)]
         if etape.au_mur:
             au_mur.add(etape.ensemble)
             mur = ouverture(modele)
-        x, y, z = etape.vue
-        posees.append(Posee(numero, etape, tuple(nouvelles),
-                            tuple(nouvelles + reunies + montrees), tuple(deja),
-                            (-x if gauche else x, y, z),
-                            mur if etape.ensemble in au_mur else None))
-        scene += reunies + nouvelles
+        visserie_etape: list[Emplacement] = []  # posée aux sous-étapes précédentes
+        for sous, se in enumerate(etape.sous_etapes, 1):
+            x, y, z = se.vue or etape.vue
+            vue = (-x if gauche else x, y, z)
+            if se.apercu == FINIE:
+                posees.append(Posee(numero, sous, etape, se, (), tuple(modele.pieces), (), vue,
+                                    ouverture(modele)))
+                continue
+            if se.apercu == MUR_SEUL:
+                posees.append(Posee(numero, sous, etape, se, (), (), (), vue, ouverture(modele),
+                                    autres=tuple(modele.pieces)))
+                continue
+            nouvelles = []
+            for cle in se.pieces:
+                trouvees = [p for p in restantes if _designe(p, (cle,))]
+                if not trouvees:
+                    raise ValueError(f"étape {numero}.{sous} « {etape.titre} » : "
+                                     f"aucune pièce {cle!r} à poser")
+                nouvelles += trouvees
+                restantes = [p for p in restantes if not _designe(p, (cle,))]
+            reunies = [p for e in se.reunit for p in ensembles.pop(e)]
+            scene = ensembles.setdefault(etape.ensemble, [])
+            montrees = [p for p in scene if _designe(p, se.montre)]
+            deja = [p for p in scene if not _designe(p, se.montre)]
+            fixations = []
+            for designation, part in se.quincaillerie:
+                if designation not in places:
+                    continue  # colle, mastic, équerres : au mètre, pas dessinés
+                liste = places[designation]
+                nombre = len(liste) * part
+                if nombre.denominator != 1:
+                    raise ValueError(f"étape {numero}.{sous} : {designation!r} × {part} = {nombre}, "
+                                     "pas un nombre entier d’articles")
+                debut = prises.get(designation, 0)
+                prises[designation] = debut + int(nombre)
+                reference = _regle(designation).reference
+                fixations += [(reference, e) for e in liste[debut:debut + int(nombre)]]
+            autres = [p for e, ps in ensembles.items() if e != etape.ensemble for p in ps]
+            porte_ailleurs = etape.ensemble != PORTE and bool(ensembles.get(PORTE))
+            posees.append(Posee(
+                numero, sous, etape, se, tuple(nouvelles), tuple(nouvelles + reunies + montrees),
+                tuple(deja), vue, mur if etape.ensemble in au_mur else None,
+                reunies=tuple(reunies), autres=tuple(autres),
+                mur_vignette=mur if porte_ailleurs and PORTE in au_mur else None,
+                fixations=tuple(fixations), fixations_posees=tuple(visserie_etape)))
+            scene += reunies + nouvelles
+            visserie_etape += [e for _, e in fixations]
     if restantes:
         raise ValueError(f"pièces posées par aucune étape : {[p.nom for p in restantes]}")
     return posees
@@ -417,13 +569,16 @@ def _chemin(traits, place) -> str:
     return "".join(morceaux)
 
 
-def _cadrage(boite_uv):
-    """La mise à l’échelle qui centre la boîte (u0, v0, u1, v1) dans l’image."""
+def _cadrage(boite_uv, cadre=None):
+    """La mise à l’échelle qui centre la boîte (u0, v0, u1, v1) dans le cadre
+    (x0, y0, x1, y1, en pixels ; par défaut le dessin du mur percé)."""
+    if cadre is None:
+        cadre = (MARGE_IMAGE, MARGE_IMAGE, LARGEUR_IMAGE - MARGE_IMAGE, HAUTEUR_IMAGE - MARGE_IMAGE)
+    x0, y0, x1, y1 = cadre
     u0, v0, u1, v1 = boite_uv
-    echelle = min((LARGEUR_IMAGE - 2 * MARGE_IMAGE) / max(u1 - u0, 1),
-                  (HAUTEUR_IMAGE - 2 * MARGE_IMAGE) / max(v1 - v0, 1))
-    dx = (LARGEUR_IMAGE - (u1 - u0) * echelle) / 2
-    dy = (HAUTEUR_IMAGE - (v1 - v0) * echelle) / 2
+    echelle = min((x1 - x0) / max(u1 - u0, 1), (y1 - y0) / max(v1 - v0, 1))
+    dx = x0 + ((x1 - x0) - (u1 - u0) * echelle) / 2
+    dy = y0 + ((y1 - y0) - (v1 - v0) * echelle) / 2
 
     def place(u, v):
         return dx + (u - u0) * echelle, dy + (v1 - v) * echelle
@@ -431,50 +586,333 @@ def _cadrage(boite_uv):
     return place, echelle
 
 
-def _entete(titre: str) -> list[str]:
+def _entete(titre: str, largeur: int = LARGEUR_IMAGE, hauteur: int = HAUTEUR_IMAGE) -> list[str]:
     return [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {LARGEUR_IMAGE} {HAUTEUR_IMAGE}" '
-        f'width="{LARGEUR_IMAGE}" height="{HAUTEUR_IMAGE}">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {largeur} {hauteur}" '
+        f'width="{largeur}" height="{hauteur}">',
         f"<title>{titre}</title>",
-        f'<rect width="{LARGEUR_IMAGE}" height="{HAUTEUR_IMAGE}" fill="#ffffff"/>',
+        f'<rect width="{largeur}" height="{hauteur}" fill="#ffffff"/>',
     ]
 
 
-def image(posee: Posee) -> str:
-    """L’image d’une étape en SVG : les pièces déjà posées en gris, celles de
-    l’étape en couleur, le mur percé (une fois l’ensemble posé) en trait fin,
-    lignes cachées retirées."""
-    murs = [forme_mur(posee.mur)] if posee.mur is not None else []
-    bord = projeter([], posee.vue, bord_ouverture(posee.mur)).coupes if murs else ()
-    scene = projeter(formes(posee.deja_posees + posee.en_valeur) + murs, posee.vue)
-    etape = projeter(formes(posee.en_valeur), posee.vue)
-    grille = _Grille(etape.traits)
-    a_l_etape = [all(grille.contient(p) for p in _temoins(t)) for t in scene.traits]
-    en_valeur = [t for t, oui in zip(scene.traits, a_l_etape) if oui]
+# L’image d’une sous-étape : le dessin au milieu, une colonne de chaque côté
+# pour les repères de la visserie, la vignette en bas à droite.
+LARGEUR_SOUS, HAUTEUR_SOUS = 1000, 600
+COLONNE = 215  # px : la colonne des repères, de chaque côté
+VIGNETTE = (LARGEUR_SOUS - COLONNE + 8, HAUTEUR_SOUS - MARGE_IMAGE - 150,
+            LARGEUR_SOUS - 8, HAUTEUR_SOUS - MARGE_IMAGE)
+VISSERIE, FINIE_TRAIT = "#1864ab", "#343a40"
+REPERE_TEXTE = 12  # px
+INTERLIGNE_REPERES = 24  # px
+
+# Le symbole de chaque article, par le début de son repère, et de combien de
+# pixels il attend hors de la matière (vue éclatée) : la rondelle entre la
+# tête et la pièce, la vis plus loin.
+GENRES = (("TIRE-FOND", "vis"), ("VIS", "vis"), ("RIVET", "rivet"), ("RONDELLE", "rondelle"),
+          ("ECROU", "écrou"), ("CHEVILLE", "cheville"), ("ENTRETOISE", "entretoise"),
+          ("ACCOUPLEMENT", "manchon"))
+RECUL_PX = {"vis": 26, "rivet": 20, "rondelle": 12, "écrou": 14, "cheville": 16,
+            "entretoise": 14, "manchon": 0}
+
+
+def genre(reference: str) -> str:
+    """Le symbole dessiné pour un article de visserie, par son repère."""
+    for debut, nom in GENRES:
+        if reference.startswith(debut):
+            return nom
+    raise KeyError(f"aucun symbole pour le repère {reference!r}")
+
+
+def _classer(en_valeur, grises, murs, vue):
+    """Les traits vus de la scène, classés : ceux des pièces mises en valeur,
+    ceux du mur et le reste ; et la boîte de la scène."""
+    scene = projeter(formes(grises + en_valeur) + murs, vue)
+    etape = projeter(formes(en_valeur), vue) if en_valeur else None
+    if etape is not None:
+        grille = _Grille(etape.traits)
+        a_l_etape = [all(grille.contient(p) for p in _temoins(t)) for t in scene.traits]
+    else:
+        a_l_etape = [False] * len(scene.traits)
+    valeur = [t for t, oui in zip(scene.traits, a_l_etape) if oui]
     reste = [t for t, oui in zip(scene.traits, a_l_etape) if not oui]
     mur = []
     if murs:
-        grille_mur = _Grille(projeter(murs, posee.vue).traits)
+        grille_mur = _Grille(projeter(murs, vue).traits)
         au_mur = [all(grille_mur.contient(p) for p in _temoins(t)) for t in reste]
         mur = [t for t, oui in zip(reste, au_mur) if oui]
         reste = [t for t, oui in zip(reste, au_mur) if not oui]
-    place, _ = _cadrage(scene.boite())
+    return valeur, reste, mur, scene
 
-    lignes = _entete(f"Étape {posee.numero} : {posee.titre}")
-    lignes.append('<g fill="none" stroke-linecap="round" stroke-linejoin="round">')
-    if bord:
-        lignes.append(f'<path class="ouverture" stroke="{MUR}" stroke-width="1" '
-                      f'stroke-dasharray="6 4" d="{_chemin(bord, place)}"/>')
+
+def _projete(vue):
+    """Le point du modèle → le point de l’écran (mm), comme projeter."""
+    u, v, _ = axes(vue)
+
+    def ecran(p):
+        q = FreeCAD.Vector(*p)
+        return q.dot(u), q.dot(v)
+
+    return ecran
+
+
+def _symbole(type_: str, e, t) -> list[str]:
+    """Le symbole d’un article en e (pixels), t : le sens où il entre."""
+    ex, ey = e
+    tx, ty = t
+
+    def bout(k):
+        return f"{_n(ex + tx * k)} {_n(ey + ty * k)}"
+
+    centre = f'cx="{_n(ex)}" cy="{_n(ey)}"'
+    if type_ == "vis":
+        return [f'<path d="M{_n(ex)} {_n(ey)} L{bout(12)}" stroke-width="2"/>',
+                f'<circle {centre} r="3.5" fill="{VISSERIE}"/>']
+    if type_ == "rivet":
+        return [f'<path d="M{_n(ex)} {_n(ey)} L{bout(7)}" stroke-width="1.6"/>',
+                f'<circle {centre} r="2.6" fill="{VISSERIE}"/>']
+    if type_ == "rondelle":
+        return [f'<circle {centre} r="4.2" fill="#ffffff" stroke-width="1.4"/>',
+                f'<circle {centre} r="1.5" fill="none" stroke-width="1"/>']
+    if type_ == "écrou":
+        points = " ".join(f"{_n(ex + 4.6 * math.cos(math.pi / 3 * i))},"
+                          f"{_n(ey + 4.6 * math.sin(math.pi / 3 * i))}" for i in range(6))
+        return [f'<polygon points="{points}" fill="#ffffff" stroke-width="1.4"/>',
+                f'<circle {centre} r="1.6" fill="none" stroke-width="1"/>']
+    if type_ == "cheville":
+        return [f'<path d="M{_n(ex)} {_n(ey)} L{bout(14)}" stroke-width="4" stroke-linecap="butt"/>']
+    if type_ == "entretoise":
+        return [f'<path d="M{_n(ex)} {_n(ey)} L{bout(10)}" stroke-width="3.2" stroke-linecap="butt"/>']
+    return [f'<path d="M{bout(-5)} L{bout(5)}" stroke-width="6" stroke-linecap="butt"/>']  # manchon
+
+
+def _visserie(posee: Posee, place, echelle, ecran, nouvelle: bool = True
+              ) -> tuple[list[str], dict[str, list]]:
+    """Les symboles de la visserie de la sous-étape (si `nouvelle`), en vue
+    éclatée (chacun hors de la matière, son axe en tirets jusqu’à son
+    emplacement), et la visserie déjà posée, en points gris. Rend aussi, par
+    repère, les positions dessinées (pour les renvois des repères)."""
+    lignes = []
+    if posee.fixations_posees:
+        lignes.append(f'<g class="visserie-posee" fill="{GRIS}">')
+        for f in posee.fixations_posees:
+            x, y = place(*ecran(f.point))
+            lignes.append(f'<circle cx="{_n(x)}" cy="{_n(y)}" r="1.5"/>')
+        lignes.append("</g>")
+    positions: dict[str, list] = {}
+    if not posee.fixations or not nouvelle:
+        return lignes, positions
+    lignes.append(f'<g class="visserie" stroke="{VISSERIE}" fill="none" stroke-linecap="round">')
+    for reference, f in posee.fixations:
+        type_ = genre(reference)
+        p = place(*ecran(f.point))
+        dehors = place(*ecran(tuple(c - s for c, s in zip(f.point, f.sens))))
+        dx, dy = dehors[0] - p[0], dehors[1] - p[1]
+        longueur = math.hypot(dx, dy)
+        if longueur > 0.25 * echelle:  # l’axe se voit : l’article attend hors de la matière
+            nx, ny = dx / longueur, dy / longueur
+        else:  # l’axe file vers l’observateur : l’article est dessiné sur place
+            nx, ny = 0.0, 0.0
+        recul = RECUL_PX[type_] if (nx or ny) else 0
+        e = (p[0] + nx * recul, p[1] + ny * recul)
+        t = (-nx, -ny) if (nx or ny) else (0.0, 1.0)
+        lignes.append(f'<g class="fixation" data-repere="{reference}">')
+        if recul:
+            lignes.append(f'<path class="axe" d="M{_n(e[0])} {_n(e[1])} L{_n(p[0])} {_n(p[1])}" '
+                          'stroke-width="0.7" stroke-dasharray="2 2"/>')
+        lignes += _symbole(type_, e, t)
+        lignes.append("</g>")
+        positions.setdefault(reference, []).append(e)
+    lignes.append("</g>")
+    return lignes, positions
+
+
+def _reperes(positions: dict[str, list], vignette: bool) -> list[str]:
+    """Le repère et le nombre de chaque article (« 4 × VIS-INOX-M3x10 ») dans
+    la colonne de son côté (un repère par côté si l’article est des deux),
+    et un renvoi vers chacun de ses symboles."""
+    if not positions:
+        return []
+    cotes: dict[str, list] = {"gauche": [], "droite": []}
+    for reference, tous in positions.items():
+        for cote in cotes:  # un repère de chaque côté, pour les articles de ce côté
+            points = [p for p in tous if (p[0] < LARGEUR_SOUS / 2) == (cote == "gauche")]
+            if points:
+                cy = sum(p[1] for p in points) / len(points)
+                cotes[cote].append((cy, reference, points))
+    lignes = [f'<g class="reperes" font-family="sans-serif" font-size="{REPERE_TEXTE}" '
+              f'font-weight="600" fill="{VISSERIE}" dominant-baseline="middle">']
+    for cote, groupes in cotes.items():
+        haut = MARGE_IMAGE + 10
+        bas = (VIGNETTE[1] - 14 if vignette and cote == "droite" else HAUTEUR_SOUS - MARGE_IMAGE - 10)
+        ys = []
+        for cy, _, _ in sorted(groupes):
+            y = max(haut, min(bas, cy))
+            if ys:
+                y = max(y, ys[-1] + INTERLIGNE_REPERES)
+            ys.append(y)
+        if ys and ys[-1] > bas:  # remonter la pile
+            decalage = ys[-1] - bas
+            ys = [max(haut, y - decalage) for y in ys]
+        for y, (_, reference, points) in zip(ys, sorted(groupes)):
+            if cote == "gauche":
+                x_texte, ancre, x_renvoi = COLONNE - 10, "end", COLONNE - 6
+            else:
+                x_texte, ancre, x_renvoi = LARGEUR_SOUS - COLONNE + 10, "start", LARGEUR_SOUS - COLONNE + 6
+            renvois = "".join(f"M{_n(x_renvoi)} {_n(y)} L{_n(px)} {_n(py)}" for px, py in points)
+            lignes.append(f'<path class="renvoi" d="{renvois}" stroke="{VISSERIE}" '
+                          'stroke-width="0.5" stroke-opacity="0.6" fill="none"/>')
+            lignes.append(f'<text class="repere" data-repere="{reference}" x="{_n(x_texte)}" '
+                          f'y="{_n(y)}" text-anchor="{ancre}">{len(points)} × {reference}</text>')
+    lignes.append("</g>")
+    return lignes
+
+
+TITRE_VIGNETTE = {MUR_SEUL: "À assembler d’abord sur l’établi"}
+
+
+def _vignette(posee: Posee) -> list[str]:
+    """Ce qui est déjà monté hors du dessin principal, en petit et en gris (le
+    mur derrière la porte, une fois posée)."""
+    if not posee.autres:
+        return []
+    murs = [forme_mur(posee.mur_vignette)] if posee.mur_vignette is not None else []
+    vue = posee.vue if posee.etape.ensemble == PORTE else (
+        (math.copysign(DEVANT[0], posee.vue[0]),) + DEVANT[1:])
+    _, reste, mur, scene = _classer([], list(posee.autres), murs, vue)
+    x0, y0, x1, y1 = VIGNETTE
+    place, _ = _cadrage(scene.boite(), (x0 + 6, y0 + 22, x1 - 6, y1 - 6))
+    titre = TITRE_VIGNETTE.get(posee.apercu, "Déjà monté")
+    lignes = [f'<g class="vignette">',
+              f'<rect x="{_n(x0)}" y="{_n(y0)}" width="{_n(x1 - x0)}" height="{_n(y1 - y0)}" '
+              f'rx="4" fill="#f8f9fa" stroke="{GRIS}" stroke-width="0.8"/>',
+              f'<text x="{_n(x0 + 8)}" y="{_n(y0 + 13)}" font-family="sans-serif" font-size="11" '
+              f'fill="#495057">{titre}</text>',
+              '<g fill="none" stroke-linecap="round" stroke-linejoin="round">']
     if mur:
-        lignes.append(f'<path class="mur" stroke="{MUR}" stroke-width="0.8" '
-                      f'd="{_chemin(mur, place)}"/>')
+        lignes.append(f'<path stroke="{MUR}" stroke-width="0.5" d="{_chemin(mur, place)}"/>')
     if reste:
-        lignes.append(f'<path class="posee" stroke="{GRIS}" stroke-width="0.8" '
+        lignes.append(f'<path stroke="{FINIE_TRAIT if posee.apercu else GRIS}" stroke-width="0.6" '
                       f'd="{_chemin(reste, place)}"/>')
-    if en_valeur:
-        lignes.append(f'<path class="etape" stroke="{COULEUR}" stroke-width="1.6" '
-                      f'd="{_chemin(en_valeur, place)}"/>')
-    lignes += ["</g>", "</svg>", ""]
+    lignes += ["</g>", "</g>"]
+    return lignes
+
+
+LOUPE_SEUIL = 90  # px : visserie plus serrée que ça, dessinée dans une loupe
+LOUPE_RAYON = 105  # px
+LOUPE_FACTEUR = (1.8, 5.0)  # grossissement : moins, pas de loupe ; au plus
+
+
+def _traits(classes, place, garder=None) -> list[str]:
+    """Les traits classés (bord de l’ouverture, mur, posés, mis en valeur)."""
+    bord, mur, reste, valeur, apercu = classes
+
+    def chemin(traits):
+        if garder is not None:
+            traits = [t for t in traits if garder([place(*p) for p in t])]
+        return _chemin(traits, place) if traits else ""
+
+    lignes = []
+    if bord and (d := chemin(bord)):
+        if apercu == MUR_SEUL:  # le mur seul : l’ouverture se voit, en couleur
+            trait = f'stroke="{COULEUR}" stroke-width="1.6"'
+        else:  # derrière le vantail : en tirets
+            trait = f'stroke="{MUR}" stroke-width="1" stroke-dasharray="6 4"'
+        lignes.append(f'<path class="ouverture" {trait} d="{d}"/>')
+    if mur and (d := chemin(mur)):
+        lignes.append(f'<path class="mur" stroke="{MUR}" stroke-width="0.8" d="{d}"/>')
+    if reste and (d := chemin(reste)):
+        lignes.append(f'<path class="posee" stroke="{GRIS}" stroke-width="0.8" d="{d}"/>')
+    if valeur and (d := chemin(valeur)):
+        classe, couleur = ("finie", FINIE_TRAIT) if apercu == FINIE else ("etape", COULEUR)
+        lignes.append(f'<path class="{classe}" stroke="{couleur}" stroke-width="1.6" d="{d}"/>')
+    return lignes
+
+
+def _loupe(posee: Posee, place, ecran):
+    """Si la visserie de la sous-étape tient dans un petit coin du dessin :
+    le centre de ce coin, le grossissement et le centre de la loupe (le coin
+    du dessin le plus loin de lui) ; sinon None."""
+    points = [place(*ecran(f.point)) for _, f in posee.fixations]
+    if len(points) < 2:
+        return None
+    xs, ys = [p[0] for p in points], [p[1] for p in points]
+    etendue = max(max(xs) - min(xs), max(ys) - min(ys))
+    if etendue >= LOUPE_SEUIL:
+        return None
+    centre = ((max(xs) + min(xs)) / 2, (max(ys) + min(ys)) / 2)
+    # Toute la visserie, symboles compris (leur recul ne grossit pas), tient
+    # dans la loupe.
+    loin = max(max(math.dist(p, centre) for p in points), 1)
+    facteur = min(LOUPE_FACTEUR[1], (LOUPE_RAYON - max(RECUL_PX.values()) - 12) / loin)
+    if facteur < LOUPE_FACTEUR[0]:
+        return None
+    r = LOUPE_RAYON + 8
+    coins = [(x, y) for x in (COLONNE + r, LARGEUR_SOUS - COLONNE - r)
+             for y in (MARGE_IMAGE + r, HAUTEUR_SOUS - MARGE_IMAGE - r)]
+    position = max(coins, key=lambda c: (round(math.dist(c, centre), 1), c))
+    return centre, facteur, position
+
+
+def image(posee: Posee) -> str:
+    """L’image d’une sous-étape en SVG : les pièces déjà posées en gris,
+    celles de la sous-étape en couleur, sa visserie à sa place avec son repère
+    et son nombre (dans une loupe si elle est serrée), le mur percé (une fois
+    l’ensemble posé) en trait fin, lignes cachées retirées ; et, en vignette,
+    ce qui est déjà monté ailleurs."""
+    murs = [forme_mur(posee.mur)] if posee.mur is not None else []
+    bord = projeter([], posee.vue, bord_ouverture(posee.mur)).coupes if murs else ()
+    valeur, reste, mur, scene = _classer(list(posee.en_valeur), list(posee.deja_posees), murs,
+                                         posee.vue)
+    classes = (bord, mur, reste, valeur, posee.apercu)
+    cadre = (COLONNE, MARGE_IMAGE, LARGEUR_SOUS - COLONNE, HAUTEUR_SOUS - MARGE_IMAGE)
+    place, echelle = _cadrage(scene.boite(), cadre)
+    ecran = _projete(posee.vue)
+    loupe = _loupe(posee, place, ecran)
+
+    lignes = _entete(f"Étape {posee.numero}.{posee.sous} : {posee.titre}", LARGEUR_SOUS, HAUTEUR_SOUS)
+    lignes.append('<g fill="none" stroke-linecap="round" stroke-linejoin="round">')
+    lignes += _traits(classes, place)
+    lignes.append("</g>")
+    visserie, positions = _visserie(posee, place, echelle, ecran, nouvelle=loupe is None)
+    lignes += visserie
+    if loupe is not None:
+        (cx, cy), facteur, (lx, ly) = loupe
+
+        def place_loupe(u, v):
+            x, y = place(u, v)
+            return lx + (x - cx) * facteur, ly + (y - cy) * facteur
+
+        def dans_la_loupe(points):
+            xs, ys = [p[0] for p in points], [p[1] for p in points]
+            return (min(xs) <= lx + LOUPE_RAYON and max(xs) >= lx - LOUPE_RAYON
+                    and min(ys) <= ly + LOUPE_RAYON and max(ys) >= ly - LOUPE_RAYON)
+
+        petit = LOUPE_RAYON / facteur
+        distance = math.dist((cx, cy), (lx, ly))
+        ux, uy = (lx - cx) / distance, (ly - cy) / distance
+        lignes += [
+            f'<g class="loupe">',
+            f'<clipPath id="loupe"><circle cx="{_n(lx)}" cy="{_n(ly)}" r="{LOUPE_RAYON}"/></clipPath>',
+            f'<circle cx="{_n(cx)}" cy="{_n(cy)}" r="{_n(petit)}" fill="none" stroke="{VISSERIE}" '
+            'stroke-width="1"/>',
+            f'<path d="M{_n(cx + ux * petit)} {_n(cy + uy * petit)} '
+            f'L{_n(lx - ux * LOUPE_RAYON)} {_n(ly - uy * LOUPE_RAYON)}" stroke="{VISSERIE}" '
+            'stroke-width="1"/>',
+            f'<circle cx="{_n(lx)}" cy="{_n(ly)}" r="{LOUPE_RAYON}" fill="#ffffff"/>',
+            '<g clip-path="url(#loupe)">',
+            '<g fill="none" stroke-linecap="round" stroke-linejoin="round">',
+        ]
+        lignes += _traits(classes, place_loupe, dans_la_loupe)
+        lignes.append("</g>")
+        visserie, positions = _visserie(posee, place_loupe, echelle * facteur, ecran)
+        lignes += visserie
+        lignes += ["</g>",
+                   f'<circle cx="{_n(lx)}" cy="{_n(ly)}" r="{LOUPE_RAYON}" fill="none" '
+                   f'stroke="{VISSERIE}" stroke-width="1.5"/>',
+                   "</g>"]
+    lignes += _reperes(positions, bool(posee.autres))
+    lignes += _vignette(posee)
+    lignes += ["</svg>", ""]
     return "\n".join(lignes)
 
 
@@ -539,9 +977,10 @@ def image_mur(prereglage: str, o: Ouverture) -> str:
     return "\n".join(lignes)
 
 
-def nom_image(prereglage: str, numero: int) -> str:
-    """(« 350 × 450 », 3) → « notice-350x450-03.svg »."""
-    return f"notice-{prereglage.replace(' × ', 'x')}-{numero:02d}.svg"
+def nom_image(prereglage: str, numero: int, sous: int) -> str:
+    """(« 350 × 450 », 3, 2) → « notice-350x450-03-2.svg » : l’étape 3, sa
+    deuxième sous-étape."""
+    return f"notice-{prereglage.replace(' × ', 'x')}-{numero:02d}-{sous}.svg"
 
 
 # --- Notice ------------------------------------------------------------------
@@ -584,22 +1023,21 @@ def _pieces(posee: Posee, chiffrage: Chiffrage) -> list[dict]:
     return list(sortie.values())
 
 
-def _reprend(posee: Posee, posees: list[Posee]) -> list[int]:
+def _reprend(numero: int, posees: list[Posee]) -> list[int]:
     """Les étapes dont l’étape apporte les pièces (un ensemble monté à part)."""
-    noms = {p.nom for p in posee.en_valeur} - {p.nom for p in posee.nouvelles}
-    return [x.numero for x in posees if x.numero < posee.numero
-            and x.etape.ensemble != posee.etape.ensemble
-            and any(p.nom in noms for p in x.nouvelles)]
+    noms = {p.nom for x in posees if x.numero == numero for p in x.reunies}
+    return sorted({x.numero for x in posees if x.numero < numero
+                   and any(p.nom in noms for p in x.nouvelles)})
 
 
 def _quincaillerie(posee: Posee, modele: Modele, articles: dict[str, str]) -> list[dict]:
     sortie = []
-    for designation, part in posee.etape.quincaillerie:
+    for designation, part in posee.sous_etape.quincaillerie:
         regle = _regle(designation)
         besoin = Fraction(regle.compte(modele.pieces)).limit_denominator(1000) * part
         if regle.mesure == "u":
             if besoin.denominator != 1:
-                raise ValueError(f"étape {posee.numero} : {designation!r} × {part} = {besoin}, "
+                raise ValueError(f"étape {posee.numero}.{posee.sous} : {designation!r} × {part} = {besoin}, "
                                  "pas un nombre entier de pièces")
             quantite = int(besoin)
         else:
@@ -674,7 +1112,8 @@ def _reglages(modele: Modele, modules: dict) -> dict:
 def notice(prereglage: str, modele: Modele, chiffrage: Chiffrage, modules: dict | None = None,
            posees: list[Posee] | None = None) -> dict:
     """La notice d’un préréglage, porte fermée : avant le montage, les étapes
-    (une image chacune, nommée par nom_image) et les réglages du premier essai."""
+    et leurs sous-étapes (une image chacune, nommée par nom_image) et les
+    réglages du premier essai."""
     if modules is None:
         from porte.fiche import lire_modules
         modules = lire_modules()
@@ -683,7 +1122,10 @@ def notice(prereglage: str, modele: Modele, chiffrage: Chiffrage, modules: dict 
     p = modele.parametres
     trous = modele.trous_fixation
     o = ouverture(modele)
-    cotes = {"largeur": o.largeur, "hauteur": o.hauteur, "retrait": o.retrait_montant}
+    fixation = next(x.numero for x in posees if x.etape.au_mur)
+    cotes = {"largeur": o.largeur, "hauteur": o.hauteur, "retrait": o.retrait_montant,
+             "fixation": fixation, "avant_fixation": fixation - 1}
+    numeros = list(dict.fromkeys(x.numero for x in posees))
     return {
         "format": FORMAT,
         "prereglage": prereglage,
@@ -705,14 +1147,17 @@ def notice(prereglage: str, modele: Modele, chiffrage: Chiffrage, modules: dict 
             "pliages": _pliages(modele),
         },
         "etapes": [{
-            "numero": x.numero,
-            "titre": x.titre,
-            "image": nom_image(prereglage, x.numero),
-            "consignes": [c.format(**cotes) for c in x.etape.consignes],
-            "pieces": _pieces(x, chiffrage),
-            "reprend": _reprend(x, posees),
-            "quincaillerie": _quincaillerie(x, modele, articles),
-        } for x in posees],
+            "numero": numero,
+            "titre": next(x.titre for x in posees if x.numero == numero),
+            "reprend": _reprend(numero, posees),
+            "sous_etapes": [{
+                "numero": x.sous,
+                "image": nom_image(prereglage, x.numero, x.sous),
+                "consignes": [c.format(**cotes) for c in x.sous_etape.consignes],
+                "pieces": _pieces(x, chiffrage),
+                "quincaillerie": _quincaillerie(x, modele, articles),
+            } for x in posees if x.numero == numero],
+        } for numero in numeros],
         "reglages": _reglages(modele, modules),
     }
 

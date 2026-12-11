@@ -7,11 +7,12 @@ import notice400 from '@site/static/porte/notice-400x500.json';
 import styles from './noticeMontage.module.css';
 
 // Les notices sont écrites par modele/generer.py (modele/porte/notice.py), avec
-// une image SVG par étape à côté d’elles sous static/porte/.
+// une image SVG par sous-étape à côté d’elles sous static/porte/.
 const NOTICES = [notice350, notice400];
 type Notice = (typeof NOTICES)[number];
 type Etape = Notice['etapes'][number];
-type Quincaillerie = Etape['quincaillerie'][number];
+type SousEtape = Etape['sous_etapes'][number];
+type Quincaillerie = SousEtape['quincaillerie'][number];
 type PieceEtape = {
   designation: string;
   section: string;
@@ -110,14 +111,23 @@ function QuincaillerieEtape({lignes}: {lignes: Quincaillerie[]}): ReactNode {
   );
 }
 
-function EtapeNotice({etape}: {etape: Etape}): ReactNode {
-  const src = useBaseUrl(`/porte/${etape.image}`);
+/** Une sous-étape : son image, ses consignes, ses pièces et sa visserie. */
+function EtapeNotice({etape, sous}: {etape: Etape; sous: SousEtape}): ReactNode {
+  const src = useBaseUrl(`/porte/${sous.image}`);
+  const total = etape.sous_etapes.length;
   return (
     <section className={styles.etape}>
       <h3 className={styles.titre}>
         <span className={styles.numero}>{etape.numero}</span> {etape.titre}
       </h3>
-      <img className={styles.image} src={src} alt={`Étape ${etape.numero} : ${etape.titre}`} />
+      <p className={styles.sousTitre}>
+        {etape.numero}.{sous.numero} — sous-étape {sous.numero} sur {total}
+      </p>
+      <img
+        className={styles.image}
+        src={src}
+        alt={`Étape ${etape.numero}.${sous.numero} : ${etape.titre}`}
+      />
       {etape.reprend.length > 0 && (
         <p>
           Reprend l’ensemble monté {etape.reprend.length > 1 ? 'aux étapes' : 'à l’étape'}{' '}
@@ -125,27 +135,30 @@ function EtapeNotice({etape}: {etape: Etape}): ReactNode {
         </p>
       )}
       <ol className={styles.consignes}>
-        {etape.consignes.map((c) => (
+        {sous.consignes.map((c) => (
           <li key={c}>{c}</li>
         ))}
       </ol>
       <div className={styles.defilement}>
-        <PiecesEtape pieces={etape.pieces as PieceEtape[]} />
-        <QuincaillerieEtape lignes={etape.quincaillerie} />
+        <PiecesEtape pieces={sous.pieces as PieceEtape[]} />
+        <QuincaillerieEtape lignes={sous.quincaillerie} />
       </div>
     </section>
   );
 }
 
 /**
- * Les étapes d’un préréglage, une à la fois, comme le guide de montage
- * d’alektor. Les boutons sont au-dessus de l’étape : ils restent à la même
- * place d’une étape à l’autre, et la page ne défile pas.
+ * Les sous-étapes d’un préréglage, une à la fois, comme le guide de montage
+ * d’alektor : Suivant passe à la sous-étape suivante, puis à l’étape
+ * suivante. Les boutons sont au-dessus de l’image : ils restent à la même
+ * place d’une sous-étape à l’autre, et la page ne défile pas. Chaque onglet
+ * garde sa position (un état par préréglage).
  */
 function PasAPas({notice}: {notice: Notice}): ReactNode {
+  const pages = notice.etapes.flatMap((e) => e.sous_etapes.map((s) => ({etape: e, sous: s})));
   const [indice, setIndice] = useState(0);
-  const derniere = notice.etapes.length - 1;
-  const etape = notice.etapes[indice];
+  const derniere = pages.length - 1;
+  const {etape, sous} = pages[indice];
   const aller = (pas: number) => setIndice((i) => Math.min(derniere, Math.max(0, i + pas)));
   return (
     <div className={styles.pasAPas}>
@@ -159,7 +172,7 @@ function PasAPas({notice}: {notice: Notice}): ReactNode {
           ‹ Précédent
         </button>
         <span className={styles.position} aria-live="polite">
-          Étape {etape.numero} sur {notice.etapes.length}
+          Étape {etape.numero} sur {notice.etapes.length} · {sous.numero}/{etape.sous_etapes.length}
         </span>
         <button
           type="button"
@@ -170,12 +183,12 @@ function PasAPas({notice}: {notice: Notice}): ReactNode {
           Suivant ›
         </button>
       </nav>
-      <EtapeNotice etape={etape} />
+      <EtapeNotice etape={etape} sous={sous} />
     </div>
   );
 }
 
-/** Les étapes numérotées de chaque préréglage, une image et ses listes chacune. */
+/** Les étapes numérotées de chaque préréglage, en sous-étapes : une image et ses listes chacune. */
 export function Etapes(): ReactNode {
   return <Onglets contenu={(n) => <PasAPas notice={n} />} />;
 }

@@ -1,5 +1,8 @@
-"""La notice de montage : chaque pièce posée une fois, toute la liste d’achat
-utilisée, rien hors de la liste, une image par étape où l’étape se voit."""
+"""La notice de montage : la porte finie sur le mur d’abord, chaque étape en
+sous-étapes, chaque pièce posée une fois, toute la liste d’achat utilisée,
+rien hors de la liste, une image par sous-étape où la sous-étape se voit, sa
+visserie dessinée à sa place avec son repère et son nombre, et tout ce qui
+est déjà monté repris d’une image à l’autre."""
 
 import functools
 import json
@@ -11,9 +14,10 @@ import pytest
 
 from parametres import PREREGLAGES
 from porte.chiffrage import FOURNIES_AVEC, PIECES, QUINCAILLERIE, REGLES_QUINCAILLERIE, chiffrer
+from porte.fixations import emplacements
 from porte.modele import MONTANT_Y, construire
-from porte.notice import (ETAPES, image, image_mur, json_notice, nom_image, nom_image_mur,
-                          notice, ouverture, poser)
+from porte.notice import (ETAPES, FINIE, MUR_SEUL, genre, image, image_mur, json_notice,
+                          nom_image, nom_image_mur, notice, ouverture, poser)
 from porte.prix import table_versionnee
 
 CAS = [(nom, cote) for nom in PREREGLAGES for cote in ("droite", "gauche")]
@@ -28,6 +32,16 @@ def _modele(nom, cote="droite"):
 def _notice(nom, cote="droite"):
     modele = _modele(nom, cote)
     return notice(nom, modele, chiffrer(modele.pieces, table_versionnee()))
+
+
+@functools.cache
+def _images(nom, cote="droite"):
+    """Les sous-étapes posées et leurs images, calculées une fois."""
+    return [(x, image(x)) for x in poser(_modele(nom, cote))]
+
+
+def _sous_etapes(contenu):
+    return [se for etape in contenu["etapes"] for se in etape["sous_etapes"]]
 
 
 @pytest.mark.parametrize("nom,cote", CAS)
@@ -46,7 +60,7 @@ def test_toute_la_liste_d_achat_sert_et_rien_n_en_sort(nom):
     references = {l.reference for l in chiffrage.lignes}
     quincaillerie = {l.reference for l in chiffrage.lignes if l.categorie == QUINCAILLERIE}
     utilisees, visserie = set(), set()
-    for etape in contenu["etapes"]:
+    for etape in _sous_etapes(contenu):
         for p in etape["pieces"]:
             utilisees.add(p["designation"])
             if p["designation"] in FOURNIES_AVEC:
@@ -66,42 +80,50 @@ def test_toute_la_liste_d_achat_sert_et_rien_n_en_sort(nom):
 def test_chaque_regle_de_quincaillerie_est_partagee_entierement_entre_les_etapes():
     parts: dict[str, Fraction] = {}
     for etape in ETAPES:
-        for designation, part in etape.quincaillerie:
-            parts[designation] = parts.get(designation, Fraction(0)) + part
+        for sous_etape in etape.sous_etapes:
+            for designation, part in sous_etape.quincaillerie:
+                parts[designation] = parts.get(designation, Fraction(0)) + part
     assert parts == {r.designation: 1 for r in REGLES_QUINCAILLERIE}
 
 
 @pytest.mark.parametrize("nom", PREREGLAGES)
 def test_la_visserie_d_une_etape_se_compte_en_pieces_entieres(nom):
-    for etape in _notice(nom)["etapes"]:
+    for etape in _sous_etapes(_notice(nom)):
         for q in etape["quincaillerie"]:
             if q["mesure"] == "u":
-                assert isinstance(q["quantite"], int) and q["quantite"] > 0, (etape["titre"], q)
+                assert isinstance(q["quantite"], int) and q["quantite"] > 0, (etape["image"], q)
             else:
                 assert q["quantite"] > 0
 
 
 @pytest.mark.parametrize("nom", PREREGLAGES)
-def test_les_etapes_sont_numerotees_et_ont_chacune_une_image_et_des_consignes(nom):
+def test_chaque_etape_est_decoupee_en_sous_etapes_chacune_avec_son_image(nom):
     contenu = _notice(nom)
     assert [e["numero"] for e in contenu["etapes"]] == list(range(1, len(ETAPES) + 1))
     for etape in contenu["etapes"]:
-        assert etape["image"] == nom_image(nom, etape["numero"])
-        assert etape["consignes"]
-        assert etape["pieces"] or etape["quincaillerie"] or etape["reprend"]
+        assert len(etape["sous_etapes"]) >= 2, etape["titre"]
+        assert [se["numero"] for se in etape["sous_etapes"]] == list(
+            range(1, len(etape["sous_etapes"]) + 1))
+        for se in etape["sous_etapes"]:
+            assert se["image"] == nom_image(nom, etape["numero"], se["numero"])
+            assert se["consignes"]
     reprend = {e["titre"]: e["reprend"] for e in contenu["etapes"]}
-    assert reprend["Glisser le vantail et fermer le cadre"] == [2]
-    assert reprend["Fixer le boîtier sur son support"] == [10, 11, 12]
+    assert reprend["Glisser le vantail et fermer le cadre"] == [3]
+    assert reprend["Fixer la boîte sur son support"] == [11]
+    assert reprend["Poser la platine dans la boîte"] == [13, 14]
+    assert reprend["Câbler et fermer le boîtier"] == [18]
+    assert nom_image(nom, 3, 2) == f"notice-{nom.replace(' × ', 'x')}-03-2.svg"
 
 
 @pytest.mark.parametrize("nom,cote", CAS)
-def test_l_image_montre_les_pieces_de_l_etape_mises_en_valeur(nom, cote):
-    for etape in poser(_modele(nom, cote)):
-        svg = image(etape)
+def test_l_image_montre_les_pieces_de_la_sous_etape_mises_en_valeur(nom, cote):
+    for etape, svg in _images(nom, cote):
         assert svg.startswith("<svg ")
-        assert 'class="etape"' in svg, (nom, cote, etape.numero, etape.titre)
-        if etape.numero > 1 and etape.deja_posees:
-            assert 'class="posee"' in svg, (nom, etape.numero)
+        if etape.apercu:
+            continue
+        assert 'class="etape"' in svg, (nom, cote, etape.numero, etape.sous, etape.titre)
+        if etape.deja_posees:
+            assert 'class="posee"' in svg, (nom, etape.numero, etape.sous)
 
 
 def test_une_image_est_deterministe():
@@ -191,13 +213,14 @@ def test_les_images_dessinent_le_mur_perce_des_la_pose(nom, cote):
     """Le cadre se monte sur l’établi, puis se pose sur le mur : dès cette
     étape, les images de la porte dessinent le mur percé derrière elle."""
     pose = None
-    for etape in poser(_modele(nom, cote)):
+    for etape, svg in _images(nom, cote):
+        if etape.apercu:
+            continue  # la première étape : la porte finie, le mur seul
         if etape.titre == FIXATION:
             pose = etape.numero
         au_mur = pose is not None and etape.etape.ensemble == "porte"
         assert (etape.mur is not None) == au_mur, (etape.numero, etape.titre)
         if au_mur:
-            svg = image(etape)
             assert 'class="mur"' in svg, (nom, cote, etape.numero, etape.titre)
             assert 'class="ouverture"' in svg, (nom, cote, etape.numero)  # en tirets
             assert 'class="etape"' in svg, (nom, cote, etape.numero, etape.titre)
@@ -208,7 +231,102 @@ def test_les_images_dessinent_le_mur_perce_des_la_pose(nom, cote):
 def test_l_etape_de_pose_part_du_mur_deja_perce(nom):
     contenu = _notice(nom)
     etape = next(e for e in contenu["etapes"] if e["titre"] == FIXATION)
-    texte = " ".join(etape["consignes"])
+    texte = " ".join(c for se in etape["sous_etapes"] for c in se["consignes"])
     assert f"{nom} mm" in texte  # la cote de l’ouverture
     assert "ouverture" in texte and "32 mm" in texte  # le retrait du montant
     assert "{" not in texte and "}" not in texte
+
+
+# --- Une notice de meuble en kit (ticket #20) ----------------------------------
+
+
+@pytest.mark.parametrize("nom,cote", CAS)
+def test_la_notice_commence_par_la_porte_finie_sur_le_mur_perce(nom, cote):
+    """La première étape ne pose rien : elle montre la porte finie sur le mur
+    percé, puis le mur seul, et dit qu’on assemble d’abord la porte sur
+    l’établi avant de la fixer à ce mur."""
+    images = _images(nom, cote)
+    premiere = [(x, svg) for x, svg in images if x.numero == 1]
+    assert [x.apercu for x, _ in premiere] == [FINIE, MUR_SEUL]
+    (finie, svg_finie), (mur, svg_mur) = premiere
+    modele = _modele(nom, cote)
+    assert {p.nom for p in finie.en_valeur} == {p.nom for p in modele.pieces}
+    assert finie.mur is not None and mur.mur is not None
+    assert 'class="finie"' in svg_finie and 'class="mur"' in svg_finie
+    assert 'class="ouverture"' in svg_mur and 'class="vignette"' in svg_mur
+    assert "sur l’établi" in svg_mur  # la porte de la vignette, à assembler d’abord
+    contenu = _notice(nom, cote)["etapes"]
+    fixation = next(e["numero"] for e in contenu if e["titre"] == FIXATION)
+    assert fixation > 2
+    texte = " ".join(c for se in contenu[0]["sous_etapes"] for c in se["consignes"])
+    assert "établi" in texte and "mur" in texte and f"étape {fixation}" in texte
+    assert not any(se["pieces"] or se["quincaillerie"] for se in contenu[0]["sous_etapes"])
+
+
+@pytest.mark.parametrize("nom,cote", CAS)
+def test_la_visserie_a_un_emplacement_sur_les_pieces_qu_elle_assemble(nom, cote):
+    """Chaque vis, écrou, rivet, rondelle, cheville ou entretoise compté par la
+    liste d’achat a un emplacement, sur une pièce qu’il assemble."""
+    modele = _modele(nom, cote)
+    places = emplacements(modele)
+    for regle in REGLES_QUINCAILLERIE:
+        if regle.mesure != "u":
+            assert regle.designation not in places
+            continue
+        liste = places[regle.designation]
+        assert len(liste) == regle.compte(modele.pieces), regle.designation
+        genre(regle.reference)  # un symbole pour la dessiner
+        for e in liste:
+            assert abs(sum(c * c for c in e.sens) - 1) < 1e-9, e
+            boites = [modele.piece(n).forme.BoundBox for n in e.sur]
+            assert boites, e
+            x, y, z = e.point
+            assert any(b.XMin - 5 <= x <= b.XMax + 5 and b.YMin - 5 <= y <= b.YMax + 5
+                       and b.ZMin - 5 <= z <= b.ZMax + 5 for b in boites), (regle.designation, e)
+
+
+@pytest.mark.parametrize("nom,cote", CAS)
+def test_chaque_image_dessine_la_visserie_de_la_sous_etape_avec_son_repere_et_son_nombre(nom, cote):
+    """Chaque vis, écrou, rivet ou rondelle de la sous-étape est dessiné, un
+    symbole par article, et son repère dit son nombre (« 4 × VIS-INOX-M3x10 »,
+    un repère de chaque côté si l’article est des deux côtés)."""
+    contenu = _notice(nom, cote)
+    lignes = _sous_etapes(contenu)
+    images = _images(nom, cote)
+    assert len(lignes) == len(images)
+    dessines = 0
+    for ligne, (etape, svg) in zip(lignes, images):
+        assert ligne["image"] == nom_image(nom, etape.numero, etape.sous)
+        attendu: dict[str, int] = {}
+        for q in ligne["quincaillerie"]:
+            if q["mesure"] == "u":
+                attendu[q["reference"]] = attendu.get(q["reference"], 0) + q["quantite"]
+        dessin = {}
+        for reference in set(attendu) | set(re.findall(r'class="fixation" data-repere="([^"]+)"', svg)):
+            symboles = svg.count(f'class="fixation" data-repere="{reference}"')
+            reperes = sum(int(n) for n in re.findall(rf">(\d+) × {re.escape(reference)}<", svg))
+            dessin[reference] = symboles
+            assert symboles == reperes, (ligne["image"], reference, symboles, reperes)
+        assert dessin == attendu, ligne["image"]
+        assert len(etape.fixations) == sum(attendu.values())
+        dessines += sum(attendu.values())
+    assert dessines == sum(len(v) for v in emplacements(_modele(nom, cote)).values())
+
+
+@pytest.mark.parametrize("nom,cote", CAS)
+def test_chaque_image_reprend_tout_ce_qui_est_deja_monte(nom, cote):
+    """Après la porte finie, chaque image dessine toutes les pièces déjà
+    posées et celles de la sous-étape (l’ensemble en cours, et le reste dans
+    une vignette) : elle reprend donc l’image précédente."""
+    posees: set[str] = set()
+    precedente: set[str] | None = None
+    for etape, svg in _images(nom, cote):
+        if etape.apercu:
+            continue
+        posees |= {p.nom for p in etape.nouvelles}
+        dessinees = {p.nom for p in etape.deja_posees + etape.en_valeur + etape.autres}
+        assert dessinees == posees, (etape.numero, etape.sous, sorted(posees - dessinees))
+        if precedente is not None:
+            assert precedente <= dessinees, (etape.numero, etape.sous)
+        assert ('class="vignette"' in svg) == bool(etape.autres), (etape.numero, etape.sous)
+        precedente = dessinees

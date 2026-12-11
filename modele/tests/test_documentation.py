@@ -146,9 +146,10 @@ def test_la_page_monter_la_porte_donne_la_notice_de_chaque_prereglage():
     for nom in PREREGLAGES:
         assert f"(pathname:///porte/{nom_notice(nom)})" in texte
         assert f"@site/static/porte/{nom_notice(nom)}" in composant
-        for numero in range(1, len(ETAPES) + 1):
-            assert (statique / nom_image(nom, numero)).is_file()
-    assert "/porte/${etape.image}" in composant
+        for numero, etape in enumerate(ETAPES, 1):
+            for sous in range(1, len(etape.sous_etapes) + 1):
+                assert (statique / nom_image(nom, numero, sous)).is_file()
+    assert "/porte/${sous.image}" in composant
     pages = sorted(PORTE.glob("*.mdx"), key=_position)
     assert pages[-2] == page  # juste avant l’exemple
 
@@ -174,12 +175,14 @@ def test_la_page_monter_la_porte_part_d_un_mur_deja_perce():
 
 
 def test_la_notice_se_suit_une_etape_a_la_fois_avec_des_boutons():
-    """Comme le guide de montage d’alektor : une seule étape à l’écran par
-    préréglage, et des boutons Précédent / Suivant au-dessus de l’étape, qui
-    ne bougent pas d’une étape à l’autre et ne font pas défiler la page."""
+    """Comme le guide de montage d’alektor : une seule sous-étape à l’écran
+    par préréglage, et des boutons Précédent / Suivant au-dessus de l’image,
+    qui ne bougent pas d’une sous-étape à l’autre et ne font pas défiler la
+    page."""
     composant = (DEPOT / "docs-site" / "src" / "components" / "NoticeMontage.tsx").read_text("utf-8")
     assert "n.etapes.map((e) => <EtapeNotice" not in composant  # plus toutes les étapes d’un coup
-    assert "<EtapeNotice etape={etape} />" in composant
+    assert "<EtapeNotice etape={etape} sous={sous} />" in composant
+    assert "sous_etapes" in composant and "sous.image" in composant  # une image par sous-étape
     assert "useState" in composant
     for libelle in ("Précédent", "Suivant", "Étape précédente", "Étape suivante"):
         assert libelle in composant, libelle
