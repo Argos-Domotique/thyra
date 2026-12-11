@@ -1,4 +1,4 @@
-import type {ReactNode} from 'react';
+import {useState, type ReactNode} from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import useBaseUrl from '@docusaurus/useBaseUrl';
@@ -117,7 +117,7 @@ function EtapeNotice({etape}: {etape: Etape}): ReactNode {
       <h3 className={styles.titre}>
         <span className={styles.numero}>{etape.numero}</span> {etape.titre}
       </h3>
-      <img className={styles.image} src={src} alt={`Étape ${etape.numero} : ${etape.titre}`} loading="lazy" />
+      <img className={styles.image} src={src} alt={`Étape ${etape.numero} : ${etape.titre}`} />
       {etape.reprend.length > 0 && (
         <p>
           Reprend l’ensemble monté {etape.reprend.length > 1 ? 'aux étapes' : 'à l’étape'}{' '}
@@ -137,9 +137,47 @@ function EtapeNotice({etape}: {etape: Etape}): ReactNode {
   );
 }
 
+/**
+ * Les étapes d’un préréglage, une à la fois, comme le guide de montage
+ * d’alektor. Les boutons sont au-dessus de l’étape : ils restent à la même
+ * place d’une étape à l’autre, et la page ne défile pas.
+ */
+function PasAPas({notice}: {notice: Notice}): ReactNode {
+  const [indice, setIndice] = useState(0);
+  const derniere = notice.etapes.length - 1;
+  const etape = notice.etapes[indice];
+  const aller = (pas: number) => setIndice((i) => Math.min(derniere, Math.max(0, i + pas)));
+  return (
+    <div className={styles.pasAPas}>
+      <nav className={styles.navigation} aria-label={`Étapes de montage, ${notice.prereglage}`}>
+        <button
+          type="button"
+          className="button button--secondary"
+          aria-label="Étape précédente"
+          disabled={indice <= 0}
+          onClick={() => aller(-1)}>
+          ‹ Précédent
+        </button>
+        <span className={styles.position} aria-live="polite">
+          Étape {etape.numero} sur {notice.etapes.length}
+        </span>
+        <button
+          type="button"
+          className="button button--primary"
+          aria-label="Étape suivante"
+          disabled={indice >= derniere}
+          onClick={() => aller(1)}>
+          Suivant ›
+        </button>
+      </nav>
+      <EtapeNotice etape={etape} />
+    </div>
+  );
+}
+
 /** Les étapes numérotées de chaque préréglage, une image et ses listes chacune. */
 export function Etapes(): ReactNode {
-  return <Onglets contenu={(n) => n.etapes.map((e) => <EtapeNotice key={e.numero} etape={e} />)} />;
+  return <Onglets contenu={(n) => <PasAPas notice={n} />} />;
 }
 
 /** Le débit des profilés, des tôles et des équerres de chaque préréglage. */

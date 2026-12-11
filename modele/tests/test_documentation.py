@@ -152,6 +152,22 @@ def test_la_page_monter_la_porte_donne_la_notice_de_chaque_prereglage():
     assert pages[-2] == page  # juste avant l’exemple
 
 
+def test_la_notice_se_suit_une_etape_a_la_fois_avec_des_boutons():
+    """Comme le guide de montage d’alektor : une seule étape à l’écran par
+    préréglage, et des boutons Précédent / Suivant au-dessus de l’étape, qui
+    ne bougent pas d’une étape à l’autre et ne font pas défiler la page."""
+    composant = (DEPOT / "docs-site" / "src" / "components" / "NoticeMontage.tsx").read_text("utf-8")
+    assert "n.etapes.map((e) => <EtapeNotice" not in composant  # plus toutes les étapes d’un coup
+    assert "<EtapeNotice etape={etape} />" in composant
+    assert "useState" in composant
+    for libelle in ("Précédent", "Suivant", "Étape précédente", "Étape suivante"):
+        assert libelle in composant, libelle
+    assert "disabled={indice <= 0}" in composant
+    assert "disabled={indice >= derniere}" in composant
+    assert "aria-live" in composant
+    assert "scrollIntoView" not in composant and "scrollTo" not in composant
+
+
 def test_la_liste_d_achat_montre_le_repere_que_cite_la_notice():
     composant = (DEPOT / "docs-site" / "src" / "components" / "TableauPieces.tsx").read_text("utf-8")
     assert "titre: 'Repère'" in composant and "l.reference" in composant

@@ -1,7 +1,21 @@
 /* La notice « Monter la porte » : une étape par bloc, image sur fond blanc
    (les traits sont dessinés pour le papier, même en thème sombre). */
 .etape {
-  margin: 2rem 0 2.5rem;
+  margin: 1rem 0 2.5rem;
+}
+
+/* Une étape à la fois : la barre Précédent / Suivant au-dessus de l’étape. */
+.navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  max-width: 800px;
+}
+
+.position {
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .titre {
