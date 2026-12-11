@@ -94,6 +94,14 @@ Spec : [`specs/conception-porte.md`](specs/conception-porte.md). ADR : [0001](ad
   - Défauts verrouillés : bloquée et obstacle ; débrayée, sur réserve et contact perdu disparaissent avec leur cause.
   - Valeurs d’usine : coordonnées absentes, décalage du crépuscule 30 min, **décalage du lever 0 min** (la spec n’en donne pas), délai de perte de contact 10 min (1 à 1 440), en perte de contact ne rien faire, en coupure fermer à la tombée de la nuit ; l’heure n’a pas de valeur d’usine.
   - HTTP : clé dans l’en-tête `X-Thyra-Cle` ; webhook signé par `X-Thyra-Signature: sha256=<HMAC-SHA256 du corps>`, 3 essais espacés de 30 s ; commande refusée 409, réglage refusé 422, quatrième client SSE 503. La configuration du webhook (`/webhook`) et le flux SSE sont propres au transport HTTP et ne sont pas des éléments du contrat.
+- **Fiche d’intégration** (`modele/porte/fiche.py`, ticket #8) : un JSON par préréglage, `docs-site/static/porte/integration-<préréglage>.json`, écrit par `modele/generer.py` et comparé octet pour octet par la CI du modèle ; page « Intégrer la porte ». Choix, à revoir avec un premier intégrateur :
+  - Cotes dans le **repère du modèle** (x depuis le bord gauche du passage vu du côté protégé, y vers le mur, appui au mur en y = 80, z depuis le seuil), préréglages rangés à droite ; rangée à gauche, x devient `largeur − x`. Champ `format` (1) à vérifier par l’intégrateur.
+  - Encombrement : boîte exacte des formes (`optimalBoundingBox` sans triangulation, la même sous macOS et Linux), au dixième, arrondie vers l’extérieur ; fermée et ouverte sont égales (le vantail rangé reste sous le capot).
+  - Entrée du câble : le presse-étoupe « câble » sous la boîte ; ses conducteurs viennent du bornier de `modules.json`.
+  - **Masse majorée** : volume de chaque pièce × masse volumique de son matériau (`DENSITES_G_CM3`) ; le moteur et la carte, dessinés en enveloppes pleines, pèsent trop (≈ 7,95 kg pour le 350 × 450, ≈ 8,39 kg pour le 400 × 500).
+  - Consommation lue dans `docs-site/static/electronique/modules.json` (le modèle n’importe pas `electronique/`) : pic, mouvement, recharge au 12 V tels quels ; **veille = repos au 12 V** (porte immobile, réserve pleine, Wi-Fi allumé) ; durée de la première charge. Après une régénération du schéma, régénérer le modèle.
+  - Prix : total du chiffrage, date du relevé le plus ancien, nombre de lignes sans prix, et son périmètre (ni visserie, ni câbles, ni réserve).
+  - Un dépôt l’épingle par SHA de commit (URL `raw.githubusercontent.com`), jamais par branche.
 - **Outils** : FreeCAD 26.3 piloté par Python, livrables vérifiés par la CI comme dans alektor ; prix dans `prix.csv` tenu à la main. Livrables par préréglage : `.glb`, plans A3, pièces chiffrées, **fiche d’intégration** JSON (sans zones RFID : alektor les réserve).
 
 ## Ouvert à ce jour

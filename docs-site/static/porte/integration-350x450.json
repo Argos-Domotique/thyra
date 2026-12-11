@@ -1,0 +1,111 @@
+{
+  "format": 1,
+  "prereglage": "350 × 450",
+  "passage": {
+    "largeur_mm": 350,
+    "hauteur_mm": 450
+  },
+  "cote_rangement": "droite",
+  "repere": {
+    "unite": "mm",
+    "x": "le long du passage, vu du côté protégé : x = 0 au bord gauche du passage, croissant vers la droite",
+    "y": "du côté protégé vers le mur : le cadre s’appuie au mur par sa face arrière, en y = 80",
+    "z": "vers le haut : z = 0 au seuil du passage"
+  },
+  "encombrement": {
+    "fermee": {
+      "x_min_mm": -72,
+      "x_max_mm": 844,
+      "y_min_mm": -89.5,
+      "y_max_mm": 80,
+      "z_min_mm": -30,
+      "z_max_mm": 605
+    },
+    "ouverte": {
+      "x_min_mm": -72,
+      "x_max_mm": 844,
+      "y_min_mm": -89.5,
+      "y_max_mm": 80,
+      "z_min_mm": -30,
+      "z_max_mm": 605
+    }
+  },
+  "cadre": {
+    "longueur_mm": 916,
+    "appui_mur_y_mm": 80
+  },
+  "trous_fixation": [
+    {
+      "x_mm": -52,
+      "z_mm": 10,
+      "diametre_mm": 7
+    },
+    {
+      "x_mm": -52,
+      "z_mm": 230,
+      "diametre_mm": 7
+    },
+    {
+      "x_mm": -52,
+      "z_mm": 450,
+      "diametre_mm": 7
+    },
+    {
+      "x_mm": 824,
+      "z_mm": 10,
+      "diametre_mm": 7
+    },
+    {
+      "x_mm": 824,
+      "z_mm": 230,
+      "diametre_mm": 7
+    },
+    {
+      "x_mm": 824,
+      "z_mm": 450,
+      "diametre_mm": 7
+    }
+  ],
+  "entree_cable": {
+    "x_mm": 442,
+    "y_mm": -58.5,
+    "z_mm": 465,
+    "sens": "vers le bas",
+    "presse_etoupe": "M16",
+    "conducteurs": [
+      "12 V",
+      "0 V",
+      "A",
+      "B"
+    ]
+  },
+  "masse_kg": 7.95,
+  "masse_note": "majorée : chaque pièce est comptée pleine dans son enveloppe du modèle (le moteur et la carte surtout)",
+  "consommation": {
+    "tension_V": 12,
+    "pic": {
+      "puissance_W": 8.393,
+      "courant_A": 0.699
+    },
+    "mouvement": {
+      "puissance_W": 3.007,
+      "courant_A": 0.251
+    },
+    "veille": {
+      "puissance_W": 0.924,
+      "courant_A": 0.077
+    },
+    "recharge": {
+      "puissance_W": 8.393,
+      "courant_A": 0.699
+    },
+    "premiere_charge_s": 500,
+    "note": "Consommations et données du moteur annoncées par les vendeurs (ordres de grandeur), à mesurer à la version essai-porte. Veille : porte immobile, réserve pleine, Wi-Fi allumé (pire cas). Pic : le plus fort des trois, borné par le courant du chargeur."
+  },
+  "prix": {
+    "total_eur": 242.24,
+    "date_releve": "2026-12-11",
+    "lignes_sans_prix": 0,
+    "perimetre": "pièces du modèle seulement : ni visserie, ni câbles, ni la réserve (supercondensateurs) et son chargeur"
+  }
+}

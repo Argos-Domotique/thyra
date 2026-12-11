@@ -31,3 +31,20 @@ def test_la_page_plans_donne_les_planches_de_chaque_prereglage():
             pdf = nom_plan(nom, cle)
             assert f"[{reference} {titre} (PDF)](pathname:///porte/{pdf})" in texte
             assert (DEPOT / "docs-site" / "static" / "porte" / pdf).is_file()
+
+
+def test_la_page_integrer_la_porte_donne_la_fiche_de_chaque_prereglage():
+    from porte.livrables import nom_fiche
+
+    texte = (DEPOT / "docs" / "porte" / "integrer-la-porte.mdx").read_text("utf-8")
+    assert "title: Intégrer la porte" in texte
+    for nom in PREREGLAGES:
+        json_ = nom_fiche(nom)
+        assert f"(pathname:///porte/{json_})" in texte
+        assert (DEPOT / "docs-site" / "static" / "porte" / json_).is_file()
+    for sujet in ("## Le montage", "côté protégé", "12 V", "4 conducteurs", "## La consommation",
+                  "## Le choix du transport", "SHA"):
+        assert sujet in texte
+    composant = (DEPOT / "docs-site" / "src" / "components" / "FicheIntegration.tsx").read_text("utf-8")
+    for nom in PREREGLAGES:
+        assert f"@site/static/porte/{nom_fiche(nom)}" in composant

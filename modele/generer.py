@@ -4,8 +4,10 @@
 
 Écrit dans docs-site/static/porte/ (publié avec la documentation), par
 préréglage, une vue 3D glTF binaire (.glb), la liste des pièces chiffrée
-(.csv, au prix de modele/prix.csv) et les plans A3 de fabrication (.pdf). Ces fichiers sont commités ; la CI relance
-ce script et échoue s’ils ne correspondent plus au modèle.
+(.csv, au prix de modele/prix.csv), les plans A3 de fabrication (.pdf) et la
+fiche d’intégration (.json, consommation lue dans
+docs-site/static/electronique/modules.json). Ces fichiers sont commités ; la CI
+relance ce script et échoue s’ils ne correspondent plus au modèle.
 
 freecadcmd importe ce fichier comme un module (pas en __main__) et rend 0 même
 sur une exception : on sort donc explicitement avec un code d’erreur.

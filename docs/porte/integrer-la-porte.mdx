@@ -1,0 +1,95 @@
+---
+sidebar_position: 7
+title: Intégrer la porte
+---
+
+import {Conducteurs, NoteConsommation, TableauFiches} from '@site/src/components/FicheIntegration';
+
+# Intégrer la porte
+
+Ce qu’il faut pour placer la porte dans un mur, une cloison ou une clôture, la fixer, l’alimenter et la piloter, sans redessiner son encombrement. Tout ce qu’un intégrateur doit lire tient dans la **fiche d’intégration** de chaque préréglage, un fichier JSON lisible par machine.
+
+## La fiche d’intégration
+
+- [La fiche du 350 × 450 (JSON)](pathname:///porte/integration-350x450.json)
+- [La fiche du 400 × 500 (JSON)](pathname:///porte/integration-400x500.json)
+
+Le modèle paramétrique (`modele/`) l’écrit à chaque génération, avec la vue 3D, les plans et la liste chiffrée ; la CI échoue si la fiche commitée ne correspond plus au modèle. Rien n’y est recopié à la main :
+
+- l’**encombrement** (vantail fermé et ouvert), les **trous de fixation**, l’**entrée du câble** et la **masse** viennent du modèle ;
+- la **consommation** vient de la [liste des modules](./schema-electronique#la-liste-des-modules) du schéma électronique ;
+- le **prix total** et sa date viennent de la [liste des pièces chiffrée](./liste-des-pieces).
+
+La fiche est **générique** : elle ne réserve aucune zone propre à un usage (une antenne, un passage de câble, une rampe). C’est à l’intégrateur de placer les siennes autour de l’encombrement.
+
+<TableauFiches />
+
+### Le repère
+
+Toutes les cotes sont en millimètres, dans le repère du modèle :
+
+- **x** le long du passage, **vu du côté protégé** : x = 0 au bord gauche du passage, croissant vers la droite ;
+- **y** du côté protégé vers le mur : le cadre s’appuie au mur par sa face arrière, en y = 80 ; le boîtier dépasse vers le côté protégé (y négatifs) ;
+- **z** vers le haut : z = 0 au seuil du passage.
+
+Les fiches publiées sont celles des préréglages, **rangés à droite**. Une porte rangée à gauche est le miroir exact par le plan médian du passage : chaque cote x devient `largeur − x`, y et z ne changent pas.
+
+### Les champs
+
+| Champ | Ce qu’il dit |
+| --- | --- |
+| `format` | La version du format de la fiche. Elle change si un champ change de sens : un intégrateur la vérifie. |
+| `prereglage`, `passage`, `cote_rangement` | Le préréglage, les cotes de son passage clair et son côté de rangement. |
+| `repere` | Le repère ci-dessus, en clair. |
+| `encombrement.fermee`, `encombrement.ouverte` | La boîte qui contient toutes les pièces, vantail fermé puis rangé, au dixième de millimètre près, arrondie vers l’extérieur. Le vantail rangé reste sous le capot : les deux boîtes sont égales. |
+| `cadre` | La longueur du cadre et la cote y de sa face d’appui au mur. |
+| `trous_fixation` | Les trous Ø 7 des deux montants, percés de part en part selon y : x et z de leur axe. C’est l’interface de montage. |
+| `entree_cable` | Le presse-étoupe du câble, sous le boîtier : x, y de son axe et z de sa face d’entrée, le sens d’arrivée du câble et ses conducteurs. |
+| `masse_kg` | La masse de la porte complète, **majorée** : chaque pièce est comptée pleine dans son enveloppe du modèle. |
+| `consommation` | Sur le 12 V : pic, mouvement, veille et recharge (puissance et courant), et la durée de la première charge de la réserve. |
+| `prix` | Le prix total TTC, la date du relevé le plus ancien, le nombre de lignes sans prix (le total est alors partiel) et ce qu’il compte. |
+
+## Le montage
+
+- **La porte se monte par son cadre**, et par lui seul : ses deux montants se vissent au mur, à la cloison ou au poteau de la clôture par les trous de fixation de la fiche (cotés aussi sur la [planche 3/4 Cadre](./plans)). Le cadre porte tout le reste : glissières, crémaillère, boîtier, capteurs et capot.
+- **Le mécanisme va du côté protégé.** Le cadre se pose sur la face du mur que les prédateurs, les animaux et les passants n’atteignent pas : le côté protégé. Le boîtier, le levier de débrayage, le bouton et la LED y sont tournés. De l’autre côté, on ne voit que le vantail dans le passage : ni pignon, ni crémaillère, ni levier à atteindre.
+- **Choisir le côté de rangement** d’après la place, vu du côté protégé : le vantail rangé et le capot occupent, à côté du passage, la longueur du cadre moins le passage.
+- **Sous le seuil**, les cornières de la fente basse descendent sous z = 0 (voir `encombrement.*.z_min_mm`). La fente est ouverte en dessous : la saleté tombe au lieu de s’accumuler, à condition de lui laisser de la place.
+- **Au-dessus du passage**, le boîtier dépasse le cadre ; sa face de dessous porte l’entrée du câble.
+- Garder le levier de débrayage accessible : en coupure prolongée, on débraye pour manœuvrer le vantail à la main.
+
+## L’alimentation et le câble
+
+- **12 V continu**, depuis une alimentation à l’abri de l’eau. Un fusible réarmable et une diode contre l’inversion protègent l’entrée.
+- **Un seul câble à 4 conducteurs** (<Conducteurs />) entre par le presse-étoupe sous le boîtier et arrive au [bornier](./schema-electronique#le-bornier). Il porte l’alimentation et le bus RS-485 ; en HTTP sur Wi-Fi, les conducteurs A et B restent libres.
+- Plusieurs portes se câblent **en bus** : le même câble passe de porte en porte.
+
+## La consommation
+
+Tout le courant passe par la réserve : le 12 V n’alimente que le chargeur des supercondensateurs, dont le courant limité borne ce que la porte tire. Un moteur qui démarre tire sur la réserve, jamais sur le câble.
+
+- **Veille** : la porte immobile, réserve pleine.
+- **Mouvement** : pendant une course.
+- **Recharge** : après une coupure, ou au premier branchement (la réserve vide se charge en `premiere_charge_s` secondes avant le premier mouvement).
+- **Pic** : le plus fort des trois. Pour dimensionner l’alimentation de plusieurs portes, **multiplier le pic par le nombre de portes** : au retour du courant, toutes rechargent en même temps.
+
+<NoteConsommation />
+
+## Le choix du transport
+
+La porte sert le même [contrat d’API](./contrat-api) de deux façons :
+
+- **Modbus RTU sur RS-485** : filaire, sur le câble de la porte, sans réglage réseau. Plusieurs portes sur le même bus, chacune à son adresse (1 à 16, par les micro-interrupteurs de la carte) ; un contrôleur les interroge chacune au moins toutes les 5 s. C’est le choix d’une installation fixe : il ne dépend d’aucun réseau sans fil.
+- **HTTP local sur Wi-Fi** : coupé par défaut, protégé par une clé, avec un flux d’événements (SSE) et un webhook. Pratique quand aucun câble de données ne peut aller jusqu’à la porte ; le câble ne porte alors que l’alimentation.
+
+## Épingler la fiche
+
+Un dépôt qui utilise la fiche (pour dessiner la porte dans ses plans, vérifier sa place, dimensionner son alimentation) l’**épingle par le SHA d’un commit** de ce dépôt, jamais par une branche : la fiche ne bouge alors plus sous ses pieds.
+
+```text
+https://raw.githubusercontent.com/Argos-Domotique/thyra/<SHA>/docs-site/static/porte/integration-350x450.json
+```
+
+- Prendre le SHA d’un commit de `main` (`git rev-parse origin/main` dans un clone de thyra, ou l’historique de `docs-site/static/porte/` sur GitHub).
+- Vérifier le champ `format` à la lecture : s’il change, relire cette page avant de changer d’épingle.
+- Pour suivre une nouvelle version de la porte, changer le SHA, régénérer ce qui en dépend et relire ce qui a bougé (encombrement, fixations, consommation).

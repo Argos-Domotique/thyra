@@ -16,12 +16,13 @@ Le modèle paramétrique de la porte, en Python, piloté par FreeCAD (sur le mod
 | `porte/pdf.py` | Copié d’alektor : écrivain PDF vectoriel minimal, A3 paysage, déterministe octet pour octet (aucune date, aucune métadonnée). |
 | `porte/dessin.py` | Copié d’alektor (sans les repères de niveau) : vues calculées par TechDraw (`projectEx`, lignes cachées retirées), coupes, mise en page sur une planche A3 (échelle normalisée, cotes, cartouche, tableaux). |
 | `porte/planches.py` | Les quatre plans A3 d’un préréglage : ensemble, vantail (découpe), cadre (profilés, trous de fixation, lumières du U et du capot), perçages du boîtier (`Percage` de `porte/boitier.py`). |
-| `porte/livrables.py` | Écrit, par préréglage, un `.glb`, la liste chiffrée `pieces-<préréglage>.csv` et les plans `plan-<préréglage>-<n>-<planche>.pdf` dans un dossier. |
+| `porte/fiche.py` | La fiche d’intégration d’un préréglage (JSON) : encombrement fermé et ouvert, trous de fixation, entrée du câble et masse depuis le modèle (densité par matériau dans `DENSITES_G_CM3`), consommation depuis la liste des modules du schéma (`docs-site/static/electronique/modules.json`), prix total et date depuis le chiffrage. Aucun champ propre à un usage. |
+| `porte/livrables.py` | Écrit, par préréglage, un `.glb`, la liste chiffrée `pieces-<préréglage>.csv`, les plans `plan-<préréglage>-<n>-<planche>.pdf` et la fiche `integration-<préréglage>.json` dans un dossier. |
 | `comparer_livrables.py` | Copié d’alektor : compare les livrables commités à une régénération (CSV et PDF octet pour octet, les `.glb` par ce qu’ils disent du modèle, à 2 mm près). |
 
 ## Changer un prix
 
-Corrige la ligne de `prix.csv` et sa date de relevé, puis régénère. Une nouvelle pièce du modèle demande une règle dans `porte/chiffrage.py` (les tests refusent une pièce qu’aucune règle ne relie à une référence).
+Corrige la ligne de `prix.csv` et sa date de relevé, puis régénère (la liste chiffrée et la fiche d’intégration changent). Une nouvelle pièce du modèle demande une règle dans `porte/chiffrage.py` (les tests refusent une pièce qu’aucune règle ne relie à une référence).
 
 ## Régénérer
 
@@ -33,7 +34,7 @@ freecadcmd modele/generer.py
 
 Sous macOS : `/Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd modele/generer.py`.
 
-Les livrables vont dans `docs-site/static/porte/` : **commite-les**. La CI (`.github/workflows/modele.yml`) relance le script, puis les tests, et échoue s’ils ne correspondent plus au modèle.
+Les livrables vont dans `docs-site/static/porte/` : **commite-les**. La fiche d’intégration lit la consommation dans `docs-site/static/electronique/modules.json` : après `python3 electronique/generer.py`, régénère aussi le modèle. La CI (`.github/workflows/modele.yml`) relance le script, puis les tests, et échoue s’ils ne correspondent plus au modèle.
 
 ## Tests
 

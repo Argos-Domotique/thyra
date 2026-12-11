@@ -3,7 +3,9 @@ name: Modèle
 # Régénère les livrables du modèle FreeCAD (modele/generer.py), lance les tests
 # pytest sous freecadcmd, puis échoue si les livrables ne correspondent plus à
 # ceux commités sous docs-site/static/porte/ (modele/comparer_livrables.py). FreeCAD vient de l’AppImage officielle,
-# même version que celle qui génère en local.
+# même version que celle qui génère en local. Les fiches d’intégration lisent
+# docs-site/static/electronique/modules.json : un changement du schéma qui
+# touche la consommation échoue ici tant que le modèle n’est pas régénéré.
 
 on:
   pull_request:

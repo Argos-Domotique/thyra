@@ -1,6 +1,6 @@
 """Écrit les livrables du modèle dans un dossier, par préréglage : une vue 3D
-.glb, vantail fermé, la liste des pièces chiffrée en CSV et les quatre plans A3
-de fabrication en PDF."""
+.glb, vantail fermé, la liste des pièces chiffrée en CSV, les quatre plans A3
+de fabrication en PDF et la fiche d’intégration en JSON."""
 
 from __future__ import annotations
 
@@ -9,6 +9,7 @@ from pathlib import Path
 from parametres import PREREGLAGES, Parametres
 from porte.chiffrage import chiffrer, csv_chiffrage
 from porte.export import glb
+from porte.fiche import fiche, json_fiche, lire_modules
 from porte.modele import construire
 from porte.planches import planches
 from porte.prix import table_versionnee
@@ -33,10 +34,16 @@ def nom_plan(prereglage: str, planche: str) -> str:
     return f"plan-{_suffixe(prereglage)}-{planche}.pdf"
 
 
+def nom_fiche(prereglage: str) -> str:
+    """« 350 × 450 » → « integration-350x450.json »."""
+    return f"integration-{_suffixe(prereglage)}.json"
+
+
 def ecrire_livrables(dossier: Path,
                      prereglages: dict[str, Parametres] | None = None) -> list[Path]:
     prereglages = PREREGLAGES if prereglages is None else prereglages
     prix = table_versionnee()
+    modules = lire_modules()
     dossier.mkdir(parents=True, exist_ok=True)
     ecrits = []
     for nom, parametres in prereglages.items():
@@ -45,7 +52,12 @@ def ecrire_livrables(dossier: Path,
         chemin.write_bytes(glb(modele, nom))
         ecrits.append(chemin)
         chemin = dossier / nom_csv(nom)
-        chemin.write_text(csv_chiffrage(chiffrer(modele.pieces, prix)), "utf-8")
+        chiffrage = chiffrer(modele.pieces, prix)
+        chemin.write_text(csv_chiffrage(chiffrage), "utf-8")
+        ecrits.append(chemin)
+        chemin = dossier / nom_fiche(nom)
+        ouvert = construire(parametres, "ouverte")
+        chemin.write_text(json_fiche(fiche(nom, modele, ouvert, chiffrage, modules)), "utf-8")
         ecrits.append(chemin)
         for planche, octets in planches(modele, nom).items():
             chemin = dossier / nom_plan(nom, planche)
