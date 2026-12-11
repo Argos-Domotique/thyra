@@ -1,0 +1,105 @@
+.animation,
+.vue {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: calc(var(--ifm-global-radius) * 1.5);
+}
+
+.animation {
+  height: clamp(20rem, 58vh, 36rem);
+  background: #d9d3c7;
+}
+
+.vue {
+  height: clamp(18rem, 50vh, 30rem);
+  border: 1px solid var(--ifm-color-emphasis-300);
+  background: #e9edf1;
+}
+
+.canevas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.vue .canevas {
+  touch-action: none;
+  cursor: grab;
+}
+
+.vue .canevas:active {
+  cursor: grabbing;
+}
+
+.canevas.pret {
+  opacity: 1;
+}
+
+.etat {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--ifm-color-emphasis-700);
+  pointer-events: none;
+}
+
+.lecture,
+.recentrer {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.7rem;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--bbass-anthracite);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.lecture:hover,
+.recentrer:hover {
+  background: #fff;
+}
+
+.lecture:focus-visible,
+.recentrer:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.lecture {
+  right: 0.9rem;
+  bottom: 0.9rem;
+}
+
+.recentrer {
+  right: 0.75rem;
+  bottom: 0.75rem;
+}
+
+.aide {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  margin: 0;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--bbass-muted-texte);
+  font-size: 0.78rem;
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  .aide {
+    display: none;
+  }
+}

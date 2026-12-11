@@ -58,6 +58,8 @@ def test_la_scene_dit_le_prereglage_le_cote_et_les_trous_de_fixation(modele, doc
     assert extras["passage_mm"] == {"largeur": 350, "hauteur": 450}
     assert extras["cote_rangement"] == "droite"
     assert extras["longueur_cadre_mm"] == 916
+    assert extras["course_mm"] == pytest.approx(modele.course) == 392
+    assert extras["appui_mur_y_mm"] == 80
     assert extras["trous_fixation"] == [
         {"x_mm": t.x_mm, "z_mm": t.z_mm, "diametre_mm": t.diametre_mm}
         for t in modele.trous_fixation]
@@ -72,3 +74,11 @@ def test_chaque_piece_porte_ses_donnees(document):
 
 def test_deterministe(modele):
     assert glb(modele, "350 × 450") == glb(construire(PREREGLAGES["350 × 450"]), "350 × 450")
+
+
+def test_les_pieces_qui_suivent_le_vantail_le_disent(modele, document):
+    """L’accueil du site fait glisser, de la course, les nœuds marqués
+    `suit_le_vantail` : les pièces mobiles du modèle, et elles seules."""
+    marques = {n["name"] for n in document["nodes"]
+               if n.get("extras", {}).get("suit_le_vantail")}
+    assert marques == set(modele.mobiles) == {"Vantail 1", "Crémaillère 1", "Boudin EPDM 1", "Aimant 1"}

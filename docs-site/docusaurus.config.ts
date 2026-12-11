@@ -96,6 +96,12 @@ const config: Config = {
         },
         {
           type: 'docSidebar',
+          sidebarId: 'feuilleDeRouteSidebar',
+          position: 'left',
+          label: 'Feuille de route',
+        },
+        {
+          type: 'docSidebar',
           sidebarId: 'bugsSidebar',
           position: 'left',
           label: 'Bugs',

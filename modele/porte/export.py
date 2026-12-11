@@ -26,7 +26,7 @@ from porte.boitier import (
     POLYCARBONATE,
     TECHNOPOLYMERE,
 )
-from porte.modele import ALU_PROFILE, ALU_TOLE, EPDM, PEHD, POM, Modele
+from porte.modele import ALU_PROFILE, ALU_TOLE, EPDM, MONTANT_Y, PEHD, POM, Modele
 from porte.piece import Piece
 
 # Écart de corde de la triangulation (mm) : assez fin pour le boudin et les
@@ -126,9 +126,12 @@ def _chunk(type_: bytes, contenu: bytes, bourrage: bytes) -> bytes:
 
 def glb(modele: Modele, prereglage: str) -> bytes:
     """Le modèle en glTF 2.0 binaire : un nœud par groupe, un nœud enfant par
-    pièce (ses données dans ses extras), et dans les extras de la scène le
-    préréglage, le passage, le côté de rangement, la longueur du cadre et les
-    trous de fixation (l’interface de montage)."""
+    pièce (ses données dans ses extras ; `suit_le_vantail` pour celles qui
+    glissent avec lui), et dans les extras de la scène le préréglage, le
+    passage, le côté de rangement, la course du vantail, la longueur du cadre,
+    les trous de fixation (l’interface de montage) et le plan d’appui du cadre
+    contre le mur (`appui_mur_y_mm`, dans le repère du modèle : le mur est
+    au-delà, percé du passage). L’accueil du site en tire son animation."""
     donnees = bytearray()
     vues, accesseurs, maillages, noeuds, racines = [], [], [], [], []
     noms = list(dict.fromkeys(p.materiau for g in modele.groupes() for p in modele.groupe(g)))
@@ -156,9 +159,12 @@ def glb(modele: Modele, prereglage: str) -> bytes:
                 "attributes": {"POSITION": ajouter(positions, True),
                                "NORMAL": ajouter(normales, False)},
                 "material": noms.index(piece.materiau)}]})
+            extras = _extras(piece)
+            if piece.nom in modele.mobiles:
+                extras["suit_le_vantail"] = True
             noeuds.append({"name": piece.nom, "mesh": len(maillages) - 1,
                            "translation": list(_sommet(piece.position)),
-                           "extras": _extras(piece)})
+                           "extras": extras})
             enfants.append(len(noeuds) - 1)
         noeuds.append({"name": groupe, "children": enfants})
         racines.append(len(noeuds) - 1)
@@ -171,7 +177,9 @@ def glb(modele: Modele, prereglage: str) -> bytes:
             "prereglage": prereglage,
             "passage_mm": {"largeur": p.largeur, "hauteur": p.hauteur},
             "cote_rangement": p.cote_rangement,
+            "course_mm": round(modele.course, 1) + 0.0,
             "longueur_cadre_mm": modele.longueur_cadre,
+            "appui_mur_y_mm": MONTANT_Y,
             "trous_fixation": [{"x_mm": t.x_mm, "z_mm": t.z_mm, "diametre_mm": t.diametre_mm}
                                for t in modele.trous_fixation],
         }}],

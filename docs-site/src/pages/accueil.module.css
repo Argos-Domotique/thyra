@@ -1,60 +1,96 @@
 .page {
-  max-width: 78rem;
+  max-width: 72rem;
 }
 
-.actions {
-  display: flex;
-  gap: 0.75rem;
-  flex-wrap: wrap;
+.titre {
+  margin: 1.5rem 0 0;
+  max-width: 44rem;
 }
 
-.colonnes {
+.titre h1 {
+  margin: 0 0 0.4rem;
+  font-size: 2.4rem;
+}
+
+.chapeau {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: var(--bbass-muted-texte);
+}
+
+.bloc {
+  margin-top: 3rem;
+}
+
+.bloc h2 {
+  margin-bottom: 0.8rem;
+}
+
+.note {
+  margin: 0.6rem 0 0;
+  font-size: 0.9rem;
+  color: var(--bbass-muted-texte);
+}
+
+.trois {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(17rem, 0.85fr);
-  gap: 2rem 3.5rem;
-  align-items: start;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem 2.5rem;
 }
 
-.colonneGauche h1 {
-  margin-top: 0;
+.trois h2 {
+  font-size: 1.25rem;
 }
 
-.sousTitre {
-  margin-top: 2rem;
-  margin-bottom: 0.65rem;
+.trois ul {
+  padding-left: 1.1rem;
+  margin: 0;
 }
 
-.colonneDroite {
-  /* Aligne le h2 avec le h1 de gauche (même ligne de base visuelle). */
-  padding-top: 0.15rem;
-  /* Pousse un peu vers le bord droit du container. */
-  margin-right: -0.5rem;
-  padding-left: 0.5rem;
-  border-left: 1px solid var(--bbass-bordure);
+.trois li + li {
+  margin-top: 0.35rem;
 }
 
-.colonneDroite h2 {
-  margin-top: 0;
-  margin-bottom: 0.65rem;
+.pages {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.75rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
 }
 
-.intro {
-  margin: 0 0 1rem;
+.carte {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  height: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--bbass-bordure);
+  border-radius: var(--ifm-global-radius);
+  color: var(--bbass-texte);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.carte:hover {
+  border-color: var(--ifm-color-primary-lightest);
+  box-shadow: 0 2px 8px rgba(60, 56, 68, 0.08);
+  color: var(--bbass-texte);
+  text-decoration: none;
+}
+
+.carte strong {
+  color: var(--ifm-color-primary);
+}
+
+.carte span {
   font-size: 0.9rem;
   color: var(--bbass-muted-texte);
 }
 
 @media (max-width: 900px) {
-  .colonnes {
+  .trois {
     grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-
-  .colonneDroite {
-    margin-right: 0;
-    padding-left: 0;
-    border-left: none;
-    border-top: 1px solid var(--bbass-bordure);
-    padding-top: 1.5rem;
   }
 }

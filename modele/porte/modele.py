@@ -135,6 +135,10 @@ class Modele:
     # Une pièce posée contre une autre, d’où la notice cote sa position (les
     # équerres : le guide ou la cloison qu’elles tiennent).
     appuis: dict[str, str]
+    # Les pièces qui suivent le vantail sur sa course (le vantail, sa
+    # crémaillère, son boudin et l’aimant collé dessus) : l’animation de
+    # l’accueil du site les fait glisser de `course` vers le côté de rangement.
+    mobiles: frozenset[str] = frozenset()
 
     def groupes(self) -> list[str]:
         return [g for g in GROUPES if any(p.groupe == g for p in self.pieces)]
@@ -419,8 +423,10 @@ def construire(parametres: Parametres, position: str = "fermee") -> Modele:
         trous = [Trou(round(L - t.x_mm, 1) + 0.0, t.z_mm, t.diametre_mm) for t in trous]
         percages = tuple(replace(p, x_mm=L - p.x_mm) for p in percages)
         fixations = {cle: [e.miroir(L) for e in liste_e] for cle, liste_e in fixations.items()}
+    mobiles = frozenset(p.nom for p in liste if p.groupe == "Vantail" or p.designation == "Aimant")
     return Modele(parametres, position, liste, trous, longueur_cadre, course, dents,
-                  choisi.boite, percages, {cle: tuple(v) for cle, v in fixations.items()}, appuis)
+                  choisi.boite, percages, {cle: tuple(v) for cle, v in fixations.items()}, appuis,
+                  mobiles)
 
 
 def _miroir(piece: Piece, largeur: float) -> Piece:

@@ -311,3 +311,23 @@ def _boite_englobante(pieces) -> FreeCAD.BoundBox:
     for piece in pieces:
         b.add(piece.forme.BoundBox)
     return b
+
+
+@pytest.mark.parametrize("cote", ["droite", "gauche"])
+def test_les_pieces_mobiles_sont_celles_qui_glissent_de_la_course(nom, cote):
+    """L’animation de l’accueil fait glisser les pièces mobiles du modèle :
+    ce sont exactement celles qui bougent du vantail fermé au vantail rangé,
+    toutes de la course, vers le côté de rangement."""
+    parametres = replace(PREREGLAGES[nom], cote_rangement=cote)
+    fermee = construire(parametres, position="fermee")
+    ouverte = construire(parametres, position="ouverte")
+    assert fermee.mobiles == ouverte.mobiles
+    assert {"Vantail 1", "Crémaillère 1", "Boudin EPDM 1", "Aimant 1"} == set(fermee.mobiles)
+    sens = 1 if cote == "droite" else -1
+    for avant in fermee.pieces:
+        apres = ouverte.piece(avant.nom)
+        dx = apres.forme.BoundBox.XMin - avant.forme.BoundBox.XMin
+        if avant.nom in fermee.mobiles:
+            assert dx == pytest.approx(sens * fermee.course, abs=0.01), avant.nom
+        else:
+            assert dx == pytest.approx(0, abs=0.01), avant.nom
