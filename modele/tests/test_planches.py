@@ -9,6 +9,7 @@ import pytest
 
 from lecture_pdf import formats, textes, verifier_structure
 from parametres import PREREGLAGES
+from porte.cable import BOUCLE
 from porte.modele import construire
 from porte.dessin import mm
 from porte.planches import PLANCHES, planches
@@ -111,6 +112,18 @@ def test_les_percages_du_boitier_sont_cotes(modele, pdf):
         origine = boite.YMin if p.face == "dessous" else boite.ZMin
         assert mm(p.h_mm - origine) in t
     assert modele.boite.reference in " ".join(t)
+
+
+def test_le_plan_du_boitier_montre_le_chemin_du_cable_du_bus(modele, pdf):
+    t = textes(pdf["4-boitier"])
+    texte = " ".join(t)
+    assert "Chemin du câble du bus" in t
+    for mot in ("boucle d’égouttage", "le long du mur", "vers le contrôleur", "passage"):
+        assert mot in t, mot
+    # Les notes disent pourquoi les presse-étoupes sont dessous et où passe le câble.
+    assert "pour que l’eau ne remonte pas le long des câbles" in texte
+    assert "Jamais devant le passage." in texte
+    assert f"creux {mm(BOUCLE)} mm plus bas" in texte
 
 
 def test_une_porte_rangee_a_gauche_a_ses_planches(nom):

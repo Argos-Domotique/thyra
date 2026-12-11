@@ -9,7 +9,8 @@ vues calculées par TechDraw (voir porte.dessin).
    de montage), la lumière du U pour le pignon, celle du capot pour l’arbre,
    la coupe du guidage, la cloison arrière et le support du boîtier.
 4. Perçages du boîtier : passage de l’arbre, presse-étoupes, LED, bouton et
-   axe du levier, cotés depuis les bords de la boîte.
+   axe du levier, cotés depuis les bords de la boîte ; et le chemin du câble
+   du bus (porte/cable.py), de son presse-étoupe au mur.
 
 Toutes les vues sont orientées comme on regarde la porte depuis le côté
 protégé : x vers la droite. Une porte rangée à gauche se dessine en miroir.
@@ -22,7 +23,8 @@ from collections import Counter
 import FreeCAD
 
 from porte.boitier import ARBRE, JEU_PIGNON, LARGEUR_PIGNON, RAYON_TETE
-from porte.dessin import Case, Planche, couper, echelle_pour, formes, mm, projeter
+from porte.cable import BOUCLE, PAS_ATTACHES, CheminCable, chemin_cable_bus
+from porte.dessin import Case, Planche, Repere, couper, echelle_pour, formes, mm, projeter
 from porte.modele import ENGAGEMENT, RAYON_ANGLES, Y_VANTAIL, Modele, construire
 from porte.piece import Piece
 
@@ -308,13 +310,13 @@ def _boitier(c: Contexte) -> Planche:
     planche = c.planche("4-boitier")
     m = c.modele
     zone = planche.zone()
-    milieu = zone.y0 + zone.hauteur * 0.45
-    couvercle_case, fond_case = Case(zone.x0, milieu, zone.x1, zone.y1).grille(1, 2)[0]
-    dessous_case, tableau_case = Case(zone.x0, zone.y0, zone.x1, milieu).grille(1, 2)[0]
-    cases = (couvercle_case, fond_case, dessous_case)
+    milieu = zone.y0 + zone.hauteur * 0.5
+    cases = tuple(Case(zone.x0, milieu, zone.x1, zone.y1).grille(1, 3)[0])
+    tableau_case, cable_case = Case(zone.x0, zone.y0, zone.x1, milieu).grille(
+        1, 2, poids=[1, 2])[0]
     b = c.boite("Boîte étanche 1", "Couvercle 1")
     corps, couvercle = m.piece("Boîte étanche 1"), m.piece("Couvercle 1")
-    marges = (26, 26, 12, 6)
+    marges = (24, 26, 8, 6)
     vues = [
         ("couvercle", projeter([couvercle.forme], FACE), "Couvercle, vu du côté protégé"),
         ("fond", projeter([corps.forme], FACE), "Fond, vu par la boîte ouverte"),
@@ -349,19 +351,67 @@ def _boitier(c: Contexte) -> Planche:
     xt, yt = tableau_case.x0 + 4, tableau_case.y1 - 6
     planche.page.texte(xt, yt, "Perçages", taille=3.0, gras=True)
     planche.tableau(xt, yt - 3, ("Perçage", "Face", "x", "z ou y", "Ø"), lignes,
-                    (50, 26, 18, 18, 18), taille=2.1)
+                    (44, 22, 16, 16, 16), taille=2.1)
+    _cable(c, planche, cable_case)
     planche.notes(planche.bandeau(), [
         f"Boîte Gewiss {m.boite.reference} ({m.boite.largeur} × {m.boite.hauteur} × "
         f"{m.boite.profondeur} mm) et son couvercle.",
         "x depuis le bord gauche de la boîte vu du côté protégé ; sur le fond et le "
         "couvercle, z depuis le dessous de la boîte ; sur le dessous, y depuis la face "
         "avant du couvercle.",
-        "Presse-étoupes M16 : le câble du bus (12 V, 0 V, A, B) et les câbles des capteurs.",
+        "Presse-étoupes M16 : le câble du bus (12 V, 0 V, A, B) et les câbles des capteurs. "
+        "Ils sont dessous pour que l’eau ne remonte pas le long des câbles jusque dans la boîte.",
+        f"Câble du bus (recommandation de pose) : une boucle d’égouttage sous son "
+        f"presse-étoupe, creux {mm(BOUCLE)} mm plus bas (le point le plus bas du câble, "
+        f"l’eau goutte là), puis le long du capot et du montant côté rangement, et contre le "
+        f"mur au-delà du montant ; une attache tous les {mm(PAS_ATTACHES)} mm au plus, sans "
+        f"percer le capot. Jamais devant le passage.",
         "L’axe du levier est à revoir avec la cinématique du débrayage. La boîte tient au "
         "U du haut par le support du boîtier (planche 3/4), vissé contre son fond ; ces vis, "
         "et la fixation de la platine dans la boîte, ne sont pas encore cotées.",
     ], titre="Notes", taille=2.1)
     return planche
+
+
+def _fleche(r: Repere, a, b, taille: float = 2.2) -> None:
+    """Une flèche pleine au bout b du segment a → b (points du modèle)."""
+    (xa, ya), (xb, yb) = r.p(*a), r.p(*b)
+    longueur = max(((xb - xa) ** 2 + (yb - ya) ** 2) ** 0.5, 1e-9)
+    ux, uy = (xb - xa) / longueur, (yb - ya) / longueur
+    r.page.plein([(xb + ux * taille, yb + uy * taille),
+                  (xb - uy * taille / 2, yb + ux * taille / 2),
+                  (xb + uy * taille / 2, yb - ux * taille / 2)])
+
+
+def _cable(c: Contexte, planche: Planche, case: Case) -> None:
+    """La porte fermée vue du côté protégé et, par-dessus, le chemin du câble
+    du bus : boucle sous le presse-étoupe, attaches le long du capot et du
+    montant côté rangement, puis le mur ; le passage nommé, pour voir que le
+    câble n’y passe pas."""
+    m, p = c.modele, c.p
+    chemin: CheminCable = chemin_cable_bus(m)
+    r = planche.placer(projeter(formes(m.pieces), FACE), case, marges=(8, 22, 8, 4))
+    a_plat = [(x, z) for x, _, z in chemin.points]
+    sans_doublon = [q for q, suivant in zip(a_plat, a_plat[1:] + [None]) if q != suivant]
+    r.ligne(sans_doublon, epaisseur=0.7)
+    _fleche(r, sans_doublon[-2], sans_doublon[-1])
+    for x, _, z in chemin.attaches:
+        u, v = r.p(x, z)
+        r.page.trait([(u - 1.0, v - 1.0), (u + 1.0, v + 1.0)], epaisseur=0.35)
+        r.page.trait([(u - 1.0, v + 1.0), (u + 1.0, v - 1.0)], epaisseur=0.35)
+    droite = p.cote_rangement == "droite"
+    ancre = "gauche" if droite else "droite"
+    sens = 1 if droite else -1
+    u, v = r.p(chemin.creux[0], chemin.creux[2])
+    r.page.texte(u, v - 3.2, "boucle d’égouttage", taille=1.9, ancre="centre")
+    u, v = r.p(chemin.bout[0], chemin.bout[2])
+    r.page.texte(u + sens * 2.5, v - 1.5, "vers le contrôleur", taille=1.9, ancre=ancre)
+    u, v = r.p(chemin.coin[0], chemin.coin[2])
+    r.page.texte(u + sens * 2.5, v + 1.5, "le long du mur", taille=1.9, ancre=ancre)
+    u, v = r.p(p.largeur / 2, p.hauteur / 2)
+    r.page.texte(u, v, "passage", taille=2.4, ancre="centre", gras=True)
+    r.titre("Chemin du câble du bus", f"1:{r.echelle} ; vue du côté protégé ; "
+            "× : une attache", ecart=13)
 
 
 _CONSTRUCTEURS = {

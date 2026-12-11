@@ -330,3 +330,32 @@ def test_chaque_image_reprend_tout_ce_qui_est_deja_monte(nom, cote):
             assert precedente <= dessinees, (etape.numero, etape.sous)
         assert ('class="vignette"' in svg) == bool(etape.autres), (etape.numero, etape.sous)
         precedente = dessinees
+
+
+# --- Le chemin du câble du bus (ticket #21) ------------------------------------
+
+
+@pytest.mark.parametrize("nom,cote", CAS)
+def test_le_cablage_dessine_le_chemin_du_cable_du_bus_et_dit_pourquoi_les_presse_etoupes_sont_dessous(
+        nom, cote):
+    """Une sous-étape du câblage dessine le chemin du câble du bus (boucle
+    sous le presse-étoupe, attaches, mur), et ses consignes disent pourquoi
+    les presse-étoupes sont dessous et que le câble ne passe pas devant le
+    passage. Aucune autre image ne le dessine."""
+    images = _images(nom, cote)
+    avec = [(x, svg) for x, svg in images if x.cable is not None]
+    assert len(avec) == 1
+    posee, svg = avec[0]
+    assert posee.titre == "Câbler et fermer le boîtier"
+    assert posee.mur is not None  # le mur, contre lequel il monte
+    assert 'class="cable"' in svg and 'class="chemin"' in svg
+    assert svg.count('class="attache"') == len(posee.cable.attaches)
+    assert "boucle d’égouttage" in svg and "vers le contrôleur" in svg and ">passage<" in svg
+    assert all('class="cable"' not in s for x, s in images if x.cable is None)
+
+    etape = next(e for e in _notice(nom, cote)["etapes"] if e["numero"] == posee.numero)
+    consignes = " ".join(etape["sous_etapes"][posee.sous - 1]["consignes"])
+    assert "presse-étoupes sont sous la boîte pour que l’eau ne remonte pas" in consignes
+    assert "boucle d’égouttage" in consignes and "60 mm" in consignes
+    assert "150 mm" in consignes and "jamais devant le passage" in consignes
+    assert "{" not in consignes and "}" not in consignes

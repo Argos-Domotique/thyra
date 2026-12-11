@@ -1366,6 +1366,18 @@
           "numero": 2,
           "image": "notice-400x500-19-2.svg",
           "consignes": [
+            "Les presse-étoupes sont sous la boîte pour que l’eau ne remonte pas le long des câbles jusque dans la boîte : elle coule vers le bas et goutte avant de les atteindre.",
+            "Dehors, laisser le câble du bus descendre sous son presse-étoupe en une boucle d’égouttage, son creux 60 mm plus bas, puis remonter contre le capot : ce creux est le point le plus bas du câble, l’eau goutte là.",
+            "Le mener le long du capot jusqu’au montant côté rangement, contourner le montant et le faire suivre le mur, au-delà du cadre, jusqu’au contrôleur. Il reste du côté protégé, au-dessus de la zone de rangement puis contre le mur : jamais devant le passage.",
+            "Recommandation de pose : une attache tous les 150 mm au plus (collier sur embase adhésive sur le capot, sans le percer ; cheville et collier sur le mur), câble posé sans tension. S’il arrive d’en bas, le faire descendre le long du mur de même, au-delà du montant, en gardant la boucle sous le presse-étoupe."
+          ],
+          "pieces": [],
+          "quincaillerie": []
+        },
+        {
+          "numero": 3,
+          "image": "notice-400x500-19-3.svg",
+          "consignes": [
             "Fermer le couvercle : le levier doit appuyer sur l’ensemble moteur."
           ],
           "pieces": [],

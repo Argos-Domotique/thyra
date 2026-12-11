@@ -65,6 +65,7 @@ from porte.chiffrage import (
     Chiffrage,
     RegleQuincaillerie,
 )
+from porte.cable import BOUCLE, PAS_ATTACHES, CheminCable, chemin_cable_bus
 from porte.dessin import Polyligne, axes, formes, projeter
 from porte.fixations import Emplacement, emplacements
 from porte.modele import MONTANT_Y, Modele
@@ -104,6 +105,7 @@ class SousEtape:
     montre: tuple[str, ...] = ()  # pièces déjà posées, mises en valeur
     vue: tuple[float, float, float] | None = None  # celle de l’étape si None
     apercu: str | None = None  # FINIE ou MUR_SEUL : une image de la première étape
+    cable: bool = False  # l’image dessine le chemin du câble du bus (porte/cable.py)
 
 
 @dataclass(frozen=True)
@@ -337,6 +339,20 @@ ETAPES: list[Etape] = [
            "brancher selon le schéma électronique (bornier, capteurs).",
            "Brancher le bouton, la LED ; régler l’adresse Modbus (voir « Réglages au premier essai »)."),
           montre=("Presse-étoupe", "Carte à pastilles")),
+        S(("Les presse-étoupes sont sous la boîte pour que l’eau ne remonte pas le long des câbles "
+           "jusque dans la boîte : elle coule vers le bas et goutte avant de les atteindre.",
+           "Dehors, laisser le câble du bus descendre sous son presse-étoupe en une boucle "
+           "d’égouttage, son creux {boucle} mm plus bas, puis remonter contre le capot : ce creux "
+           "est le point le plus bas du câble, l’eau goutte là.",
+           "Le mener le long du capot jusqu’au montant côté rangement, contourner le montant et "
+           "le faire suivre le mur, au-delà du cadre, jusqu’au contrôleur. Il reste du côté "
+           "protégé, au-dessus de la zone de rangement puis contre le mur : jamais devant le "
+           "passage.",
+           "Recommandation de pose : une attache tous les {pas_attaches} mm au plus (collier sur "
+           "embase adhésive sur le capot, sans le percer ; cheville et collier sur le mur), câble "
+           "posé sans tension. S’il arrive d’en bas, le faire descendre le long du mur de même, "
+           "au-delà du montant, en gardant la boucle sous le presse-étoupe."),
+          montre=("Presse-étoupe câble 1",), cable=True),
         S(("Fermer le couvercle : le levier doit appuyer sur l’ensemble moteur.",),
           reunit=(COUVERCLE,)),
     )),
@@ -361,6 +377,7 @@ class Posee:
     mur_vignette: Ouverture | None = None  # le mur, derrière la porte de la vignette
     fixations: tuple[tuple[str, Emplacement], ...] = ()  # (repère, emplacement) qu’elle pose
     fixations_posees: tuple[Emplacement, ...] = ()  # posée aux sous-étapes précédentes de l’étape
+    cable: CheminCable | None = None  # le chemin du câble du bus, à dessiner
 
     @property
     def titre(self) -> str:
@@ -436,7 +453,8 @@ def poser(modele: Modele, etapes: list[Etape] | None = None) -> list[Posee]:
                 tuple(deja), vue, mur if etape.ensemble in au_mur else None,
                 reunies=tuple(reunies), autres=tuple(autres),
                 mur_vignette=mur if porte_ailleurs and PORTE in au_mur else None,
-                fixations=tuple(fixations), fixations_posees=tuple(visserie_etape)))
+                fixations=tuple(fixations), fixations_posees=tuple(visserie_etape),
+                cable=chemin_cable_bus(modele) if se.cable else None))
             scene += reunies + nouvelles
             visserie_etape += [e for _, e in fixations]
     if restantes:
@@ -853,6 +871,42 @@ def _loupe(posee: Posee, place, ecran):
     return centre, facteur, position
 
 
+CABLE = "#2b8a3e"  # le chemin du câble du bus
+
+
+def _cable(posee: Posee, place, ecran) -> list[str]:
+    """Le chemin du câble du bus par-dessus le dessin : la boucle sous le
+    presse-étoupe, les attaches le long du capot et du mur, une flèche vers le
+    contrôleur ; et le passage nommé, que le câble n’approche pas."""
+    chemin = posee.cable
+    if chemin is None:
+        return []
+    points = [place(*ecran(p)) for p in chemin.points]
+    d = "M" + " L".join(f"{_n(x)} {_n(y)}" for x, y in points)
+    lignes = [
+        f'<g class="cable" font-family="sans-serif" font-size="{REPERE_TEXTE}" fill="{CABLE}">',
+        f'<defs><marker id="fleche-cable" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="5" '
+        f'markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="{CABLE}"/></marker></defs>',
+        f'<path class="chemin" d="{d}" fill="none" stroke="{CABLE}" stroke-width="3" '
+        'stroke-linecap="round" stroke-linejoin="round" marker-end="url(#fleche-cable)"/>',
+    ]
+    for p in chemin.attaches:
+        x, y = place(*ecran(p))
+        lignes.append(f'<circle class="attache" cx="{_n(x)}" cy="{_n(y)}" r="4" fill="#ffffff" '
+                      f'stroke="{CABLE}" stroke-width="1.5"/>')
+    x, y = place(*ecran(chemin.creux))
+    lignes.append(f'<text x="{_n(x)}" y="{_n(y + 20)}" text-anchor="middle">boucle d’égouttage</text>')
+    x, y = place(*ecran(chemin.bout))
+    lignes.append(f'<text x="{_n(x + 12)}" y="{_n(y + 4)}">câble du bus, vers le contrôleur</text>')
+    if posee.mur is not None:
+        o = posee.mur
+        x, y = place(*ecran((o.largeur / 2, MONTANT_Y, o.hauteur / 2)))
+        lignes.append(f'<text x="{_n(x)}" y="{_n(y)}" text-anchor="middle" '
+                      f'fill="#495057">passage</text>')
+    lignes.append("</g>")
+    return lignes
+
+
 def image(posee: Posee) -> str:
     """L’image d’une sous-étape en SVG : les pièces déjà posées en gris,
     celles de la sous-étape en couleur, sa visserie à sa place avec son repère
@@ -873,6 +927,7 @@ def image(posee: Posee) -> str:
     lignes.append('<g fill="none" stroke-linecap="round" stroke-linejoin="round">')
     lignes += _traits(classes, place)
     lignes.append("</g>")
+    lignes += _cable(posee, place, ecran)
     visserie, positions = _visserie(posee, place, echelle, ecran, nouvelle=loupe is None)
     lignes += visserie
     if loupe is not None:
@@ -1124,7 +1179,8 @@ def notice(prereglage: str, modele: Modele, chiffrage: Chiffrage, modules: dict 
     o = ouverture(modele)
     fixation = next(x.numero for x in posees if x.etape.au_mur)
     cotes = {"largeur": o.largeur, "hauteur": o.hauteur, "retrait": o.retrait_montant,
-             "fixation": fixation, "avant_fixation": fixation - 1}
+             "fixation": fixation, "avant_fixation": fixation - 1,
+             "boucle": BOUCLE, "pas_attaches": PAS_ATTACHES}
     numeros = list(dict.fromkeys(x.numero for x in posees))
     return {
         "format": FORMAT,
