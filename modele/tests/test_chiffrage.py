@@ -1,19 +1,27 @@
 import datetime
+import functools
 
 import pytest
 
 from parametres import PREREGLAGES
-from porte.chiffrage import Regle, chiffrer, csv_chiffrage, SANS_PRIX
+from porte import chiffrage as module_chiffrage
+from porte.chiffrage import (OUTILLAGE, PIECES, QUINCAILLERIE, SANS_LIEN, SANS_PRIX, Regle,
+                             RegleQuincaillerie, RegleOutil, chiffrer as chiffrer_tout,
+                             csv_chiffrage)
 from porte.modele import construire
 from porte.piece import boite, depuis_forme
 from porte.prix import Article, table_versionnee
 
 DATE = datetime.date(2026, 12, 11)
 
+# Les pièces seules : ni quincaillerie ni outillage.
+chiffrer = functools.partial(chiffrer_tout, quincaillerie=[], outillage=[])
 
-def article(reference, mesure="u", prix=10.0, date=DATE, conditionnement=1, unite="pièce"):
+
+def article(reference, mesure="u", prix=10.0, date=DATE, conditionnement=1, unite="pièce",
+            lien="https://www.exemple.fr/a"):
     return Article(reference, f"article {reference}", mesure, conditionnement, unite,
-                   prix, date, "fournisseur")
+                   prix, date, "fournisseur", lien)
 
 
 def piece(designation, longueur=1000, section="S", groupe="Cadre", forme=None):
@@ -95,11 +103,12 @@ def test_le_csv_signale_les_pieces_sans_prix_et_date_le_total():
     texte = csv_chiffrage(chiffrer([piece("Montant"), piece("Inconnue")], prix,
                                    [Regle("A", "u", "Montant")]))
     lignes = texte.splitlines()
-    assert lignes[0].startswith("groupe;designation;")
+    assert lignes[0].startswith("categorie;groupe;designation;")
+    assert lignes[0].endswith(";lien;signalement")
     assert SANS_PRIX in next(l for l in lignes if ";Inconnue;" in l)
     total = lignes[-1].split(";")
     assert total[0] == "Total"
-    assert total[1] == "Total partiel : 1 ligne sans prix"
+    assert total[2] == "Total partiel : 1 ligne sans prix"
     assert "12,50" in total and "2026-12-01" in total
 
 
@@ -121,3 +130,166 @@ def test_le_vantail_suit_son_epaisseur():
                         if l.designation == "Vantail"}
                   for nom, p in PREREGLAGES.items()}
     assert references == {"350 × 450": {"ALU-TOLE-4"}, "400 × 500": {"ALU-TOLE-3"}}
+
+
+# --- Quincaillerie et outillage ----------------------------------------------
+
+def _n(designation):
+    return lambda pieces: sum(1 for p in pieces if p.designation == designation)
+
+
+def test_la_quincaillerie_se_compte_depuis_les_pieces_et_s_achete_par_boite():
+    pieces = [piece("Montant"), piece("Montant"), piece("Capot", groupe="Capot")]
+    regles = [RegleQuincaillerie("Cadre", "Vis des montants (4 par montant)", "VIS", "u",
+                                 lambda ps: 4 * _n("Montant")(ps)),
+              RegleQuincaillerie("Capot", "Vis du capot (3)", "VIS", "u",
+                                 lambda ps: 3 * _n("Capot")(ps))]
+    prix = {"VIS": article("VIS", prix=6.0, conditionnement=50, unite="boîte de 50")}
+    ligne, = [l for l in chiffrer_tout(pieces, prix, [], quincaillerie=regles, outillage=[]).lignes
+              if l.categorie == QUINCAILLERIE]
+    assert ligne.groupe == "Cadre, Capot"
+    assert ligne.designation == "Vis des montants (4 par montant) ; Vis du capot (3)"
+    assert ligne.besoin == 11  # une ligne par référence : les besoins s’additionnent
+    assert ligne.quantite_achat == 1
+    assert ligne.montant == pytest.approx(6.0)
+
+
+def test_une_regle_de_quincaillerie_qui_ne_compte_rien_n_a_pas_de_ligne():
+    regles = [RegleQuincaillerie("Capot", "Vis du capot", "VIS", "u", _n("Capot"))]
+    chiffrage = chiffrer_tout([piece("Montant")], {"VIS": article("VIS")}, [],
+                              quincaillerie=regles, outillage=[])
+    assert [l for l in chiffrage.lignes if l.categorie == QUINCAILLERIE] == []
+
+
+def test_l_outillage_est_a_part_et_hors_du_total():
+    pieces = [piece("Montant"), piece("Capot", groupe="Capot")]
+    outils = [RegleOutil("Cadre", "Couper", "SCIE"), RegleOutil("Capot", "Couper", "SCIE"),
+              RegleOutil("Vantail", "Coller", "SERRE-JOINTS")]
+    prix = {"M": article("M", prix=10.0), "SCIE": article("SCIE", prix=15.0)}
+    chiffrage = chiffrer_tout(pieces, prix, [Regle("M", "u", "Montant")], quincaillerie=[],
+                              outillage=outils)
+    outil, = [l for l in chiffrage.lignes if l.categorie == OUTILLAGE]  # une fois, groupe présent
+    assert (outil.groupe, outil.reference, outil.quantite_achat) == ("Cadre", "SCIE", 1)
+    assert chiffrage.total == pytest.approx(10.0)
+    assert chiffrage.sous_totaux == {PIECES: 10.0, QUINCAILLERIE: 0, OUTILLAGE: 15.0}
+
+
+def test_une_ligne_sans_lien_est_signalee_mais_comptee_a_son_prix():
+    prix = {"A": article("A", prix=12.0, lien="")}
+    chiffrage = chiffrer([piece("Montant")], prix, [Regle("A", "u", "Montant")])
+    ligne, = chiffrage.sans_lien
+    assert ligne.reference == "A"
+    assert chiffrage.sans_prix == []
+    assert chiffrage.total == pytest.approx(12.0)
+    texte = csv_chiffrage(chiffrage)
+    assert next(l for l in texte.splitlines() if ";Montant;" in l).endswith(f";;{SANS_LIEN}")
+    assert "1 ligne sans lien" in texte.splitlines()[-1]
+
+
+def test_le_csv_donne_lien_sous_totaux_et_outillage_hors_total():
+    prix = {"A": article("A", prix=10.0, lien="https://www.exemple.fr/a"),
+            "SCIE": article("SCIE", prix=15.0, lien="https://www.exemple.fr/scie")}
+    chiffrage = chiffrer_tout([piece("Montant")], prix, [Regle("A", "u", "Montant")],
+                              quincaillerie=[], outillage=[RegleOutil("Cadre", "Couper", "SCIE")])
+    lignes = [l.split(";") for l in csv_chiffrage(chiffrage).splitlines()]
+    entete = lignes[0]
+    montant = entete.index("montant_eur")
+    piece_, outil = lignes[1], lignes[2]
+    assert piece_[0] == PIECES and piece_[entete.index("lien")] == "https://www.exemple.fr/a"
+    assert outil[0] == OUTILLAGE
+    sous_totaux = {l[2]: l[montant] for l in lignes if l[0] == "Sous-total"}
+    assert sous_totaux == {PIECES: "10,00", QUINCAILLERIE: "0,00",
+                           f"{OUTILLAGE} (hors total)": "15,00"}
+    assert lignes[-1][0] == "Total" and lignes[-1][montant] == "10,00"
+
+
+# --- Sur le modèle -----------------------------------------------------------
+
+@pytest.fixture(scope="module")
+def modeles():
+    from dataclasses import replace
+    vus = {}
+    for nom, p in PREREGLAGES.items():
+        vus[nom] = construire(p)
+        vus[f"{nom} à gauche"] = construire(replace(p, cote_rangement="gauche"))
+    return vus
+
+
+def _quincaillerie(modele):
+    return {l.reference: l for l in chiffrer_tout(modele.pieces, table_versionnee()).lignes
+            if l.categorie == QUINCAILLERIE}
+
+
+@pytest.mark.parametrize("nom", list(PREREGLAGES))
+def test_chaque_assemblage_du_modele_a_sa_quincaillerie(modeles, nom):
+    modele = modeles[nom]
+    groupes = {g for l in _quincaillerie(modele).values() for g in l.groupe.split(", ")}
+    assert set(modele.groupes()) <= groupes
+
+
+@pytest.mark.parametrize("nom", [n for p in PREREGLAGES for n in (p, f"{p} à gauche")])
+def test_un_trou_de_fixation_une_vis_une_rondelle_une_cheville(modeles, nom):
+    modele = modeles[nom]
+    q = _quincaillerie(modele)
+    trous = len(modele.trous_fixation)
+    assert trous > 0
+    assert [q[r].besoin for r in ("TIRE-FOND-INOX-6x120", "RONDELLE-INOX-M6", "CHEVILLE-NYLON-10")] \
+        == [trous] * 3
+
+
+@pytest.mark.parametrize("nom", list(PREREGLAGES))
+def test_la_quincaillerie_suit_les_pieces_du_modele(modeles, nom):
+    modele = modeles[nom]
+    q = _quincaillerie(modele)
+    n = lambda d: sum(1 for p in modele.pieces if p.designation == d)
+    # 2 vis par capteur, 4 par moteur, 8 pour les entretoises de la carte
+    assert q["VIS-INOX-M3x10"].besoin == 2 * n("Capteur reed") + 4 * n("Moteur") + 8
+    assert q["ECROU-FREIN-M3"].besoin == 2 * n("Capteur reed")
+    assert q["ACCOUPLEMENT-6x8"].besoin == n("Arbre") == 1
+    cremaillere = next(p for p in modele.pieces if p.designation == "Crémaillère")
+    assert q["COLLE-EPOXY"].besoin >= cremaillere.longueur_mm / 1000
+
+
+@pytest.mark.parametrize("nom", list(PREREGLAGES))
+def test_l_outillage_du_modele_est_liste_une_fois_hors_du_total(modeles, nom):
+    chiffrage = chiffrer_tout(modeles[nom].pieces, table_versionnee())
+    outils = [l.reference for l in chiffrage.lignes if l.categorie == OUTILLAGE]
+    assert outils and len(outils) == len(set(outils))
+    achats = sum(l.montant for l in chiffrage.lignes if l.categorie != OUTILLAGE)
+    assert chiffrage.total == pytest.approx(achats)
+
+
+# Articles qu’aucun vendeur français en ligne n’affiche au relevé du 11 décembre
+# 2026 : comptés à leur estimation et signalés « sans lien ». Un nouvel article
+# sans lien fait échouer le test.
+SANS_VENDEUR_CONNU = {"ALU-U-40x40x3", "PEHD-PLAT-15", "GEWISS-GW44207"}
+
+
+@pytest.mark.parametrize("nom", list(PREREGLAGES))
+def test_chaque_ligne_d_achat_a_un_lien_et_un_prix_date(modeles, nom):
+    chiffrage = chiffrer_tout(modeles[nom].pieces, table_versionnee())
+    assert [l.reference for l in chiffrage.sans_prix] == []
+    assert {l.reference for l in chiffrage.sans_lien} == SANS_VENDEUR_CONNU
+    assert all(l.article.date_releve for l in chiffrage.lignes)
+
+
+def test_chaque_regle_designe_une_piece_du_modele_ou_compte_quelque_chose(modeles):
+    """Une règle qui ne compte rien sur aucun préréglage est une faute de frappe."""
+    pieces = modeles["350 × 450"].pieces
+    muettes = [r.designation for r in module_chiffrage.REGLES_QUINCAILLERIE if not r.compte(pieces)]
+    assert muettes == []
+
+
+def test_rien_n_est_a_imprimer_en_3d(modeles):
+    textes = [f"{p.designation} {p.section} {p.materiau}".lower() for p in modeles["350 × 450"].pieces]
+    assert not [t for t in textes if "imprim" in t or "pla " in t or "petg" in t]
+
+
+def test_une_piece_qui_tient_dans_une_barre_n_achete_qu_une_barre():
+    """Les chutes d’une barre ne comptent pas quand les pièces y tiennent."""
+    prix = {"BARRE": article("BARRE", "m", prix=80.0, conditionnement=0.5, unite="barre de 500 mm")}
+    regles = [Regle("BARRE", "m", "Crémaillère")]
+    ligne, = chiffrer([piece("Crémaillère", 472)], prix, regles).lignes
+    assert ligne.quantite_achat == 1
+    trois, = chiffrer([piece("Crémaillère", 240)] * 3, prix, regles).lignes
+    assert trois.quantite_achat == 2  # deux pièces par barre

@@ -4,9 +4,10 @@ d’alektor (plans/alektor/prix.py).
 Une ligne par article : sa référence, ce qu’on achète, comment le besoin se
 mesure (u : à la pièce, m : au mètre, m² : à la surface), combien de mesures
 contient une unité d’achat (100 vis par boîte, 1 m par mètre…), le prix d’une
-unité d’achat, la date du relevé et le type de fournisseur. Aucun prix n’est
-récupéré automatiquement : on relève, on corrige la ligne et sa date, on
-régénère.
+unité d’achat, la date du relevé, le type de fournisseur et le lien vers
+l’article chez un vendeur français en ligne. Aucun prix n’est récupéré
+automatiquement : on relève, on corrige la ligne, sa date et son lien, on
+régénère. Un article sans lien se lit (le chiffrage le signale).
 """
 
 from __future__ import annotations
@@ -21,7 +22,7 @@ PRIX = Path(__file__).resolve().parents[1] / "prix.csv"
 
 COLONNES = [
     "reference", "article", "mesure", "conditionnement", "unite_achat",
-    "prix_unitaire_eur", "date_releve", "type_fournisseur",
+    "prix_unitaire_eur", "date_releve", "type_fournisseur", "lien",
 ]
 MESURES = ("u", "m", "m²")
 
@@ -40,6 +41,7 @@ class Article:
     prix_unitaire: float  # euros TTC par unité d’achat
     date_releve: datetime.date
     type_fournisseur: str
+    lien: str = ""  # page de l’article chez le vendeur (https) ; vide : sans lien
 
 
 def _nombre(texte: str) -> float:
@@ -74,11 +76,14 @@ def _article(n: int, ligne: dict[str, str]) -> Article:
         raise refus(f"date « {ligne['date_releve']} » invalide (AAAA-MM-JJ)") from None
     if not ligne["type_fournisseur"].strip():
         raise refus("type de fournisseur vide")
+    lien = (ligne["lien"] or "").strip()
+    if lien and (not lien.startswith("https://") or any(c.isspace() for c in lien)):
+        raise refus(f"lien « {lien} » invalide (https://…, sans espace)")
     return Article(
         reference=ref, article=ligne["article"].strip(), mesure=ligne["mesure"],
         conditionnement=conditionnement, unite_achat=ligne["unite_achat"].strip(),
         prix_unitaire=prix, date_releve=date,
-        type_fournisseur=ligne["type_fournisseur"].strip(),
+        type_fournisseur=ligne["type_fournisseur"].strip(), lien=lien,
     )
 
 

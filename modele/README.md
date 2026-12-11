@@ -10,9 +10,9 @@ Le modèle paramétrique de la porte, en Python, piloté par FreeCAD (sur le mod
 | `porte/boitier.py` | Le boîtier (boîte Gewiss 44 choisie une taille au-dessus du besoin, presse-étoupes, perçages `Percage`), la motorisation (platine, JGY-370, arbre, joint à lèvre, pignon), le débrayage, la carte, les capteurs reed et l’aimant ; l’engrenage module 1. |
 | `porte/piece.py` | Une pièce : forme FreeCAD et débit ; `Collecte` les range par groupe et les nomme. |
 | `porte/export.py` | La vue 3D glTF binaire, un matériau par matériau réel, déterministe. |
-| `prix.csv` | La table de prix, **tenue à la main** : référence, article, mesure du besoin (u, m, m²), conditionnement, unité d’achat, prix TTC, date du relevé, type de fournisseur. |
+| `prix.csv` | La table de prix, **tenue à la main** : référence, article, mesure du besoin (u, m, m²), conditionnement, unité d’achat, prix TTC, date du relevé, vendeur et lien vers l’article chez un vendeur français en ligne (vide : la ligne est signalée « sans lien »). |
 | `porte/prix.py` | Copié d’alektor : lit et valide `prix.csv` (colonnes, mesure, prix, conditionnement, date, référence en double refusée). |
-| `porte/chiffrage.py` | La liste des pièces chiffrée : relie chaque pièce du modèle à ses références (`REGLES`) ; une pièce sans prix est signalée, jamais comptée à zéro ; le total est daté du relevé le plus ancien. |
+| `porte/chiffrage.py` | La liste d’achat chiffrée : les pièces du modèle reliées à leurs références (`REGLES`), la quincaillerie de chaque assemblage comptée depuis les pièces (`REGLES_QUINCAILLERIE` : un trou, une vis) et l’outillage, à part et hors du total (`REGLES_OUTILS`) ; une ligne sans prix ou sans lien est signalée, jamais comptée à zéro ; le total est daté du relevé le plus ancien. |
 | `porte/pdf.py` | Copié d’alektor : écrivain PDF vectoriel minimal, A3 paysage, déterministe octet pour octet (aucune date, aucune métadonnée). |
 | `porte/dessin.py` | Copié d’alektor (sans les repères de niveau) : vues calculées par TechDraw (`projectEx`, lignes cachées retirées), coupes, mise en page sur une planche A3 (échelle normalisée, cotes, cartouche, tableaux). |
 | `porte/planches.py` | Les quatre plans A3 d’un préréglage : ensemble, vantail (découpe), cadre (profilés, trous de fixation, lumières du U et du capot), perçages du boîtier (`Percage` de `porte/boitier.py`). |
@@ -22,7 +22,7 @@ Le modèle paramétrique de la porte, en Python, piloté par FreeCAD (sur le mod
 
 ## Changer un prix
 
-Corrige la ligne de `prix.csv` et sa date de relevé, puis régénère (la liste chiffrée et la fiche d’intégration changent). Une nouvelle pièce du modèle demande une règle dans `porte/chiffrage.py` (les tests refusent une pièce qu’aucune règle ne relie à une référence).
+Corrige la ligne de `prix.csv`, sa date de relevé et son lien, puis régénère (la liste chiffrée et la fiche d’intégration changent). Une nouvelle pièce du modèle demande une règle dans `porte/chiffrage.py`, et sa quincaillerie une règle dans `REGLES_QUINCAILLERIE` (les tests refusent une pièce qu’aucune règle ne relie à une référence, un assemblage sans quincaillerie et une ligne d’achat sans lien ou sans prix).
 
 ## Régénérer
 

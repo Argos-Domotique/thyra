@@ -49,6 +49,7 @@ const LIGNES: Ligne[] = [
     valeur: (f) =>
       `${nombre(f.prix.total_eur, 2)} €${f.prix.lignes_sans_prix ? ' (partiel)' : ''}, prix du ${date(f.prix.date_releve)}`,
   },
+  {titre: 'Outillage (hors total)', valeur: (f) => `${nombre(f.prix.outillage_eur, 2)} €`},
 ];
 
 /** Les fiches d’intégration des préréglages, côte à côte. */

@@ -33,7 +33,7 @@ from porte.boitier import (
     PRESSE_ETOUPE,
     TECHNOPOLYMERE,
 )
-from porte.chiffrage import Chiffrage
+from porte.chiffrage import OUTILLAGE, Chiffrage
 from porte.modele import ALU_PROFILE, ALU_TOLE, EPDM, MONTANT_Y, PEHD, POM, Modele
 
 FORMAT = 1  # version du format de la fiche : change si un champ change de sens
@@ -67,7 +67,8 @@ REPERE = {
     "z": "vers le haut : z = 0 au seuil du passage",
 }
 
-PERIMETRE_PRIX = ("pièces du modèle seulement : ni visserie, ni câbles, ni la réserve "
+PERIMETRE_PRIX = ("pièces du modèle et leur quincaillerie (vis, rivets, chevilles, colle) ; "
+                  "ni l’outillage (chiffré à part), ni les câbles, ni la réserve "
                   "(supercondensateurs) et son chargeur")
 NOTE_MASSE = ("majorée : chaque pièce est comptée pleine dans son enveloppe du modèle "
               "(le moteur et la carte surtout)")
@@ -147,6 +148,8 @@ def _prix(chiffrage: Chiffrage) -> dict:
         "total_eur": chiffrage.total,
         "date_releve": date.isoformat() if date else None,
         "lignes_sans_prix": len(chiffrage.sans_prix),
+        "lignes_sans_lien": len(chiffrage.sans_lien),
+        "outillage_eur": chiffrage.sous_totaux[OUTILLAGE],
         "perimetre": PERIMETRE_PRIX,
     }
 

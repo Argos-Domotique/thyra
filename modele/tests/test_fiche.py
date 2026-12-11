@@ -124,7 +124,9 @@ def test_le_prix_total_et_sa_date_viennent_du_chiffrage(modeles, fiches):
     assert prix["total_eur"] == chiffrage.total
     assert prix["date_releve"] == chiffrage.date_releve.isoformat()
     assert prix["lignes_sans_prix"] == len(chiffrage.sans_prix) == 0
-    assert "visserie" in prix["perimetre"]
+    assert prix["lignes_sans_lien"] == len(chiffrage.sans_lien)
+    assert prix["outillage_eur"] == chiffrage.sous_totaux["Outillage"] > 0
+    assert "quincaillerie" in prix["perimetre"] and "outillage" in prix["perimetre"]
 
 
 def test_un_chiffrage_sans_prix_se_dit_partiel(modeles, modules):

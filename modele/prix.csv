@@ -1,30 +1,66 @@
-reference;article;mesure;conditionnement;unite_achat;prix_unitaire_eur;date_releve;type_fournisseur
-ALU-TR-40x80x2;Tube rectangulaire aluminium 6060 40×80×2;m;1;m;14,00;2026-12-11;vente en ligne de profilés
-ALU-U-40x40x3;Profilé U aluminium 6060 40×40×3;m;1;m;9,00;2026-12-11;vente en ligne de profilés
-ALU-CORNIERE-30x30x3;Cornière aluminium 6060 30×30×3;m;1;m;5,00;2026-12-11;vente en ligne de profilés
-ALU-PLAT-30x3;Plat aluminium 6060 30×3;m;1;m;4,00;2026-12-11;vente en ligne de profilés
-PEHD-PLAT-15;Plat PEHD 15×15;m;1;m;4,00;2026-12-11;vente en ligne de plastiques
-ALU-TOLE-4;Tôle aluminium 5754 4 mm, découpe sur mesure;m²;1;m²;130,00;2026-12-11;métallerie
-ALU-TOLE-3;Tôle aluminium 5754 3 mm, découpe sur mesure;m²;1;m²;100,00;2026-12-11;métallerie
-ALU-TOLE-1,5;Tôle aluminium 5754 1,5 mm, découpe et pliage sur mesure;m²;1;m²;60,00;2026-12-11;métallerie
-CREMAILLERE-M1-POM;Crémaillère module 1 POM 10×10, barre de 1 m;m;1;barre de 1 m;15,00;2026-12-11;transmission mécanique
-EPDM-BOUDIN-12;Boudin EPDM cellulaire Ø 12;m;1;m;3,00;2026-12-11;quincaillerie
-GEWISS-GW44207;Boîte étanche Gewiss GW 44 207, 190×140×70, IP56;u;1;pièce;25,00;2026-12-11;distributeur électrique
-JOINT-LEVRE-8x22x7;Joint à lèvre NBR 8×22×7;u;1;pièce;2,00;2026-12-11;transmission mécanique
-RESSORT-LEVIER;Ressort de traction et axe du levier de débrayage;u;1;jeu;3,00;2026-12-11;quincaillerie
-BOUTON-ETANCHE-16;Bouton poussoir étanche Ø 16, IP67;u;1;pièce;4,00;2026-12-11;électronique en ligne
-LED-RGB-8;LED tricolore et support étanche Ø 8;u;1;pièce;3,00;2026-12-11;électronique en ligne
-PRESSE-ETOUPE-M16;Presse-étoupe M16 polyamide IP68 et son contre-écrou;u;1;pièce;1,50;2026-12-11;distributeur électrique
-JGY-370-10;Motoréducteur JGY-370 12 V à vis sans fin, 10 tr/min, codeur à effet Hall;u;1;pièce;18,00;2026-12-11;électronique en ligne
-INOX-ROND-8;Rond inox Ø 8, barre de 1 m;m;1;barre de 1 m;8,00;2026-12-11;métallerie
-PIGNON-M1-Z20;Pignon acier module 1, 20 dents, alésage 8;u;1;pièce;8,00;2026-12-11;transmission mécanique
-CARTE-PASTILLES-9x5;Carte à pastilles 9 × 5 cm;u;1;pièce;2,00;2026-12-11;électronique en ligne
-ESP32-S3-DEVKITC-1;Carte ESP32-S3 DevKitC-1 (Espressif);u;1;pièce;15,00;2026-12-11;électronique en ligne
-DRV8871;Module pilote de moteur DRV8871;u;1;pièce;8,00;2026-12-11;électronique en ligne
-INA219;Module de mesure du courant INA219;u;1;pièce;5,00;2026-12-11;électronique en ligne
-RS485-3V3;Module émetteur-récepteur RS-485 3,3 V;u;1;pièce;4,00;2026-12-11;électronique en ligne
-DS3231;Module horloge DS3231 et pile;u;1;pièce;6,00;2026-12-11;électronique en ligne
-ABAISSEUR-12-5;Module abaisseur 12 → 5 V;u;1;pièce;4,00;2026-12-11;électronique en ligne
-MICRO-RUPTEUR;Micro-rupteur à levier;u;1;pièce;2,00;2026-12-11;électronique en ligne
-REED-ETANCHE;Capteur reed étanche, contact sec;u;1;pièce;5,00;2026-12-11;électronique en ligne
-AIMANT-NEODYME;Aimant néodyme sous capuchon;u;1;pièce;2,00;2026-12-11;quincaillerie
+reference;article;mesure;conditionnement;unite_achat;prix_unitaire_eur;date_releve;type_fournisseur;lien
+ALU-TR-40x80x2;Tube rectangulaire aluminium 6060 80×40×2, coupe au cm;m;1;m;22,27;2026-12-11;Le Métal;https://lemetal.fr/tube-aluminium-rectangle-80-x-40-x-2-qualite-6060.html
+ALU-U-40x40x3;Profilé U aluminium 6060 40×40×3;m;1;m;9,00;2026-12-11;estimation, aucun vendeur en ligne trouvé;
+ALU-CORNIERE-30x30x3;Cornière aluminium 6060 30×30×3, coupe au cm;m;1;m;12,61;2026-12-11;Le Métal;https://lemetal.fr/corniere-aluminium-30-x-30-x-3-qualite-6060.html
+ALU-PLAT-30x3;Plat aluminium 30×3, au mètre;m;1;m;8,20;2026-12-11;Fer à Faire;https://fer-a-faire.fr/boutique/plat-aluminium-30x3/
+PEHD-PLAT-15;Plat PEHD 15×15;m;1;m;4,00;2026-12-11;estimation, aucun vendeur en ligne trouvé;
+ALU-TOLE-4;Tôle aluminium 5754 4 mm, largeur 1 m, découpe au cm;m²;1;m²;191,83;2026-12-11;Le Métal;https://lemetal.fr/tole-alu-ep-4-qualite-5754.html
+ALU-TOLE-3;Tôle aluminium 5754 3 mm, largeur 1 m, découpe au cm;m²;1;m²;144,88;2026-12-11;Le Métal;https://lemetal.fr/tole-alu-ep-3-qualite-5754.html
+ALU-TOLE-1,5;Tôle aluminium 5754 1,5 mm, largeur 1 m, découpe au cm (pliage à faire);m²;1;m²;74,44;2026-12-11;Le Métal;https://lemetal.fr/tole-alu-ep-1-5-qualite-5754.html
+CREMAILLERE-M1-POM;Crémaillère nylon module 1, largeur 10 mm, longueur 500 mm (RS 521-7815);m;0,5;pièce de 500 mm;80,30;2026-12-11;RS Components;https://fr.rs-online.com/web/p/cremailleres/5217815
+EPDM-BOUDIN-12;Corde cellulaire EPDM Ø 12, au mètre;m;1;m;5,24;2026-12-11;Stand du Caoutchouc;https://www.standducaoutchouc.fr/achat/corde-cellulaire-epdm-%D8-12-mm-vendu-au-metre/CORD63CEEP12.htm
+GEWISS-GW44207;Boîte étanche Gewiss GW 44 207, 190×140×70, IP56;u;1;pièce;25,00;2026-12-11;estimation, aucun vendeur en ligne trouvé;
+JOINT-LEVRE-8x22x7;Joint SPI NBR 8×22×7;u;1;pièce;3,06;2026-12-11;123Roulement;https://www.123roulement.com/joint-etancheite/joint/joint-spi/oa-8x22x7-nbr
+RESSORT-LEVIER;Ressort de traction inox Ø 7, longueur 30 mm;u;1;pièce;4,13;2026-12-11;Deal Marine;https://www.deal-marine.fr/ressort/1636-ressort-traction-inox-d7mm-h30mm-3262070900797.html
+BOUTON-ETANCHE-16;Bouton-poussoir IP67 BP16W, perçage Ø 16, momentané (lumineux);u;1;pièce;7,20;2026-12-11;Go Tronic;https://www.gotronic.fr/art-bouton-poussoir-ip67-bp16w-29355.htm
+LED-RGB-8;LED RGB 5 mm diffusante RGB5-DIF;u;1;pièce;0,65;2026-12-11;Go Tronic;https://www.gotronic.fr/art-led-rgb-5-mm-rgb5-dif-2099.htm
+PRESSE-ETOUPE-M16;Presse-étoupe M16 nylon IP68 et contre-écrou, Hammond 1427NCG;u;1;pièce;2,54;2026-12-11;RS Components;https://fr.rs-online.com/web/p/presse-etoupes/2565610
+JGY-370-10;Motoréducteur JGY-370 12 V à vis sans fin, autobloquant, 10 tr/min (codeur à confirmer);u;1;pièce;19,98;2026-12-11;ManoMano;https://www.manomano.fr/p/jgy-370-worm-gear-reducer-motor-m8-screw-low-speed-motor-self-locking-motor-motor-shaft-length-33mm-can-be-sold-with-1010210153211-dc12v-10rpm-235052501
+INOX-ROND-8;Rond inox 304L Ø 8, barre de 1 m;m;1;barre de 1 m;9,00;2026-12-11;DMY Tôlerie;https://www.dmytolerie.fr/barre-rond-inox-1-metre/2890-barre-fer-rond-plein-en-inox-304-l-d-8-mm-longueur-1-metre-decoupe-sur-mesure-offerte.html
+PIGNON-M1-Z20;Pignon acier module 1, 20 dents, alésage 8, largeur 16 (RS 521-6244);u;1;pièce;18,28;2026-12-11;RS Components;https://fr.rs-online.com/web/p/engrenages-droits/5216244
+CARTE-PASTILLES-9x5;Plaque d’essais à pastilles 50 × 100 mm, pas 2,54 (à recouper);u;1;pièce;1,40;2026-12-11;Go Tronic;https://www.gotronic.fr/art-plaque-d-essais-bcs050-6931.htm
+ESP32-S3-DEVKITC-1;Carte Espressif ESP32-S3-DevKitC-1 (8 Mo);u;1;pièce;23,90;2026-12-11;Go Tronic;https://www.gotronic.fr/art-carte-esp32-s3-devkitc-1-s3-8mb--37653.htm
+DRV8871;Module pilote de moteur DRV8871 3,6 A;u;1;pièce;10,95;2026-12-11;Fruugo;https://www.fruugo.fr/drv8871-motor-driver-module-portable-h-bridge-with-pulse-control-for-high-performance-motor-control/p-393206503-840795955
+INA219;Module de mesure du courant INA219 (Adafruit 904);u;1;pièce;13,30;2026-12-11;Go Tronic;https://www.gotronic.fr/art-capteur-de-courant-ina219b-ada904-20701.htm
+RS485-3V3;Convertisseur UART ↔ RS-485 Joy-IT, 3,3 ou 5 V;u;1;pièce;4,50;2026-12-11;Go Tronic;https://www.gotronic.fr/art-convertisseur-uart-vers-rs485-34886.htm
+DS3231;Module horloge DS3231 (Adafruit 3013), pile CR1220 à part;u;1;pièce;21,95;2026-12-11;Go Tronic;https://www.gotronic.fr/art-module-rtc-i2c-ds3231-ada3013-24708.htm
+ABAISSEUR-12-5;Convertisseur abaisseur 7–24 V → 5 V, 4 A (DFRobot DFR0831);u;1;pièce;5,90;2026-12-11;Go Tronic;https://www.gotronic.fr/art-convertisseur-5v-4a--47642.htm
+MICRO-RUPTEUR;Micro-rupteur à levier MS12L;u;1;pièce;2,50;2026-12-11;Go Tronic;https://www.gotronic.fr/art-microrupteur-ms12l-4327.htm
+REED-ETANCHE;Contact magnétique filaire 1T SAS301, contact sec;u;1;pièce;3,90;2026-12-11;Go Tronic;https://www.gotronic.fr/art-contact-magnetique-1t-sas301-12746.htm
+AIMANT-NEODYME;Aimant néodyme Ø 10 × 4 mm;u;1;pièce;0,95;2026-12-11;Go Tronic;https://www.gotronic.fr/art-aimant-neodyme-10x4mm-47660.htm
+TIRE-FOND-INOX-6x120;Tire-fond tête hexagonale inox A2 6×120 DIN 571;u;100;boîte de 100;39,02;2026-12-11;Castorama;https://www.castorama.fr/mkp/100-tirefonds-bois-t-te-hexagonale-6-x-120-mm-din-571-inox-a2-d-work/3664100254182_CAFR.prd
+RONDELLE-INOX-M6;Rondelle plate large inox A2 M6;u;10;sachet de 10;3,99;2026-12-11;Castorama;https://www.castorama.fr/rondelles-plates-larges-en-inox-6mm-10-pieces/3663602753926_CAFR.prd
+CHEVILLE-NYLON-10;Cheville nylon universelle 10×50;u;50;boîte de 50;12,50;2026-12-11;Brico Dépôt;https://www.bricodepot.fr/p/3663602926139/50-chevilles-nylon-universelles-10-x-50
+RIVET-ALU-4,8x10;Rivet aveugle aluminium Ø 4,8 × 10;u;350;boîte de 350;16,50;2026-12-11;Castorama;https://www.castorama.fr/rivets-haute-performance-rapid-4-8-x-10-mm/4051661035197_CAFR.prd
+VIS-AUTOPERCEUSE-4,2x13;Vis autoperceuse inox A2 4,2×13;u;200;boîte de 200;11,30;2026-12-11;Rue du Commerce;https://www.rueducommerce.fr/p/m26029447015.html
+VIS-TOLE-3,5x13;Vis autotaraudeuse inox A4 3,5×13;u;200;boîte de 200;17,96;2026-12-11;Rue du Commerce;https://www.rueducommerce.fr/p/m26029447654.html
+VIS-INOX-M4x16;Vis tête cylindrique inox A2 M4×16;u;10;sachet de 10;0,90;2026-12-11;Audiophonics;https://www.audiophonics.fr/fr/visserie-vis-tete-cylindrique/vis-tchc-tete-cylindrique-inox-a2-btr-m4x16mm-x10-p-6214.html
+ECROU-FREIN-M4;Écrou frein inox A2 M4 (DIN 985);u;100;sachet de 100;18,76;2026-12-11;RS Components;https://fr.rs-online.com/web/p/ecrous-hexagonaux/0521923
+RONDELLE-INOX-M4;Rondelle plate inox A2 M4;u;10;sachet de 10;0,80;2026-12-11;Audiophonics;https://www.audiophonics.fr/fr/visserie-rondelles/rondelle-plate-acier-inoxydable-m4x05mm-x10-p-13713.html
+VIS-INOX-M3x10;Vis tête cylindrique inox A2 M3×10;u;10;sachet de 10;0,70;2026-12-11;Audiophonics;https://www.audiophonics.fr/en/cylindrical-head-screw/tchc-screw-cylindrical-head-inox-btr-m3x10mm-x10-p-6212.html
+ECROU-FREIN-M3;Écrou frein inox A2 M3;u;100;sachet de 100;12,68;2026-12-11;RS Components;https://fr.rs-online.com/web/p/ecrous-hexagonaux/0521917
+ENTRETOISE-M3-10;Entretoise nylon femelle-femelle M3×10;u;10;lot de 10;1,00;2026-12-11;Audiophonics;https://www.audiophonics.fr/fr/visserie-entretoises/entretoises-nylon-femelle-femelle-m3x10mm-x10-p-11664.html
+VIS-INOX-M2x10;Vis tête fraisée inox A4 M2×10;u;10;sachet de 10;1,90;2026-12-11;Audiophonics;https://www.audiophonics.fr/en/countersunk-head-screw/screw-tfhc-countersunk-head-inox-a4-btr-m2x10mm-x10-p-6661.html
+ECROU-INOX-M2;Écrou hexagonal inox A2 M2;u;10;sachet de 10;0,50;2026-12-11;Audiophonics;https://www.audiophonics.fr/fr/visserie-ecrous/ecrou-hu-inox-a2-m2x2mm-x10-p-6658.html
+MASTIC-COLLE-MS;Mastic-colle polymère intérieur-extérieur, cartouche 290 ml;m;12;cartouche 290 ml;7,49;2026-12-11;Brico Dépôt;https://www.bricodepot.fr/p/5059340615554/mastic-colle-polymere-interieur-exterieur-blanche-cartouche-290ml
+COLLE-EPOXY;Colle époxy bi-composant Araldite, seringue 24 ml;m;2;seringue 24 ml;11,90;2026-12-11;Castorama;https://www.castorama.fr/colle-haute-performance-epoxy-a-prise-rapide-araldite-materiaux-24-ml/7610598503000_CAFR.prd
+SCIE-METAUX;Scie à métaux avec lame acier carbone 300 mm;u;1;pièce;2,50;2026-12-11;Brico Dépôt;https://www.bricodepot.fr/p/3663602820161/scie-a-metaux-avec-lame-acier-carbone-300-mm
+PERCEUSE-VISSEUSE;Perceuse-visseuse sans fil 18 V, 2 batteries 2 Ah et chargeur;u;1;pièce;59,90;2026-12-11;Brico Dépôt;https://www.bricodepot.fr/p/5059340253565/perceuse-visseuse-sans-fil-18-v-2-batteries-2-ah-li-ion-1-chargeur
+FORETS-HSS;Coffret de 10 forets métal HSS cobalt 1 à 10 mm;u;1;coffret;19,90;2026-12-11;Brico Dépôt;https://www.bricodepot.fr/p/5063022838827/coffret-de-10-forets-metal-hss-m35-cobalt-1-a-10-mm
+FORET-ETAGE;Foret conique étagé HSS 4 à 20 mm;u;1;pièce;14,50;2026-12-11;Brico Dépôt;https://www.bricodepot.fr/p/3663602807100/foret-conique-etage-4-20-x-185-mm-dra80278
+FORET-BETON-10;Foret béton carbure Ø 10 × 150;u;1;pièce;4,99;2026-12-11;Brico Dépôt;https://www.bricodepot.fr/p/5059340878324/foret-beton-pointe-carbure-de-tungstene-10-x-150-mm
+PINCE-RIVETS;Pince à riveter, rivets 2,4 à 4,8 mm;u;1;pièce;9,90;2026-12-11;Brico Dépôt;https://www.bricodepot.fr/p/5059340087344/pince-a-riveter-pour-rivets-2-4-4-8-mm
+PISTOLET-MASTIC;Pistolet squelette pour cartouche 310 ml;u;1;pièce;3,89;2026-12-11;Brico Dépôt;https://www.bricodepot.fr/p/3663602820918/pistolet-squelette-pour-cartouche-310-ml
+LIME-EBAVUREUR;Ébavureur 135 mm, lame orientable;u;1;pièce;16,10;2026-12-11;Leroy Merlin;https://www.leroymerlin.fr/produits/ebavureur-135-mm-84940925.html
+CLES-MIXTES;Jeu de 8 clés mixtes;u;1;jeu;3,90;2026-12-11;Brico Dépôt;https://www.bricodepot.fr/p/3663602814207/jeu-de-8-cles-mixtes-tete-desaxee-plaquee-chrome
+TOURNEVIS;Jeu de 8 tournevis plats et cruciformes;u;1;jeu;9,99;2026-12-11;Brico Dépôt;https://www.bricodepot.fr/p/3663602818823/jeu-de-8-tournevis-plats-et-phillips
+METRE-RUBAN;Mètre ruban 5 m;u;1;pièce;2,70;2026-12-11;Brico Dépôt;https://www.bricodepot.fr/p/3663602816447/metre-ruban-simple-5-m-x-19-mm-ms48
+POINTEAU;Lot de 5 pointeaux;u;1;lot;4,49;2026-12-11;Brico Dépôt;https://www.bricodepot.fr/p/5059340432915/lot-de-5-pointeaux
+SERRE-JOINTS;Lot de 2 serre-joints 50 × 150 mm;u;1;lot de 2;4,50;2026-12-11;Brico Dépôt;https://www.bricodepot.fr/p/3663602819486/lot-de-2-serre-joints-50-x-150-mm-gr06
+NIVEAU;Niveau à bulle 60 cm;u;1;pièce;12,90;2026-12-11;Brico Dépôt;https://www.bricodepot.fr/p/3663602815709/niveau-rectangulaire-60-cm-lv3801
+FER-A-SOUDER;Station de soudage 48 W réglable, 2 pannes et étain;u;1;pièce;32,90;2026-12-11;Castorama;https://www.castorama.fr/station-de-soudage-rothenberger-48w-500-c-avec-2-pannes-et-2-bobines-d-etain/4004625506929_CAFR.prd
+ETAIN;Bobine d’étain électronique 100 g, Ø 1 mm;u;1;bobine;10,90;2026-12-11;Brico Dépôt;https://www.bricodepot.fr/p/3509350008980/bobine-d-etain-speciale-electronique-100g-o1-mm
+MULTIMETRE;Multimètre numérique UNI-T UT131A;u;1;pièce;19,90;2026-12-11;Go Tronic;https://www.gotronic.fr/art-multimetre-digital-ut131a-39561.htm
+PINCE-DENUDER;Pince à dénuder automatique 160 mm;u;1;pièce;9,49;2026-12-11;Brico Dépôt;https://www.bricodepot.fr/p/3663602816836/pince-a-denuder-160-mm-pour-decoupe
+ACCOUPLEMENT-6x8;Accouplement rigide aluminium 6 → 8 mm, L 25, Ø 14;u;1;pièce;1,29;2026-12-11;Meca Eleck;https://meca-eleck.fr/produit/coupleur-rigide-6x8mm-l25xd14-cnc-moteur-axe-accouplement/
+SUPPORT-LED-8;Support de LED étanche IP67 SML1089, perçage 8 mm;u;1;pièce;4,95;2026-12-11;Go Tronic;https://www.gotronic.fr/art-support-etanche-ip67-sml1089-38232.htm

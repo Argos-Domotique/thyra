@@ -19,6 +19,17 @@ def test_la_page_montre_la_liste_chiffree_de_chaque_prereglage():
     assert "modele/prix.csv" in texte
 
 
+def test_la_page_dit_que_tout_s_achete_quincaillerie_et_outillage_compris():
+    texte = PAGE.read_text("utf-8")
+    for sujet in ("liste d’achat complète", "**La quincaillerie**", "**L’outillage**",
+                  "n’entre pas dans le prix", "lien vers l’article",
+                  "Aucune pièce n’est à imprimer en 3D", "sans lien"):
+        assert sujet in texte
+    composant = (DEPOT / "docs-site" / "src" / "components" / "TableauPieces.tsx").read_text("utf-8")
+    for colonne in ("l.lien", "QUINCAILLERIE", "OUTILLAGE", "signalement"):
+        assert colonne in composant
+
+
 def test_la_page_plans_donne_les_planches_de_chaque_prereglage():
     from porte.livrables import nom_plan
     from porte.planches import PLANCHES
