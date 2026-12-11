@@ -296,6 +296,7 @@ class RegleQuincaillerie:
 
 Q = RegleQuincaillerie
 GUIDES = ("U du haut", "Cornière de la fente basse")
+EQUERRE_M = 0.03  # une équerre : 30 mm coupés dans la cornière 30×30×3
 CORDON_VIS_M = 0.05  # mastic d’étanchéité autour d’une vis
 
 REGLES_QUINCAILLERIE: list[RegleQuincaillerie] = [
@@ -309,7 +310,7 @@ REGLES_QUINCAILLERIE: list[RegleQuincaillerie] = [
     # Le U et les cornières tiennent aux montants par des équerres découpées
     # dans la cornière 30×30×3 (30 mm chacune), rivetées.
     Q("Guidage", "Équerres du U et des cornières sur les montants (30 mm de cornière à chaque bout)",
-      "ALU-CORNIERE-30x30x3", "m", _fois(2 * 0.03, _n(*GUIDES))),
+      "ALU-CORNIERE-30x30x3", "m", _fois(2 * EQUERRE_M, _n(*GUIDES))),
     Q("Guidage", "Rivets des équerres du U et des cornières (4 par équerre)",
       "RIVET-ALU-4,8x10", "u", _fois(2 * 4, _n(*GUIDES))),
     Q("Guidage", "Rivets du couvre-joint sur le U (tous les 200 mm)",
@@ -323,7 +324,7 @@ REGLES_QUINCAILLERIE: list[RegleQuincaillerie] = [
     Q("Capot", "Vis du capot sur le couvre-joint (tous les 150 mm) et sur le montant (2)",
       "VIS-AUTOPERCEUSE-4,2x13", "u", _somme(_par(150, "Capot", plus=1), _fois(2, _n("Capot")))),
     Q("Capot", "Équerres de la cloison arrière, en haut et en bas (30 mm de cornière chacune)",
-      "ALU-CORNIERE-30x30x3", "m", _fois(2 * 0.03, _n("Cloison arrière"))),
+      "ALU-CORNIERE-30x30x3", "m", _fois(2 * EQUERRE_M, _n("Cloison arrière"))),
     Q("Capot", "Rivets des équerres de la cloison arrière (4 par équerre)",
       "RIVET-ALU-4,8x10", "u", _fois(2 * 4, _n("Cloison arrière"))),
     Q("Boîtier", "Support du boîtier riveté sur le U (4 rivets)",

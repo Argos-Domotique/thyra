@@ -31,6 +31,8 @@ function vendeur(l: Ligne): ReactNode {
 }
 
 const ARTICLE: Colonne = {cle: 'article', titre: 'Article'};
+// Le repère d’une ligne : sa référence, que cite la notice « Monter la porte ».
+const REPERE: Colonne = {cle: 'reference', titre: 'Repère', rendu: (l) => <code>{l.reference}</code>};
 const ACHAT: Colonne = {cle: 'achat', titre: 'Achat', nombre: true, rendu: achat};
 const PU: Colonne = {cle: 'prix', titre: 'P.U.', nombre: true, rendu: (l) => euros(l.prix_unitaire_eur)};
 const MONTANT: Colonne = {cle: 'montant', titre: 'Montant', nombre: true, rendu: (l) => euros(l.montant_eur)};
@@ -39,6 +41,7 @@ const LIEN: Colonne = {cle: 'lien', titre: 'Où l’acheter', rendu: vendeur};
 // Les colonnes de chaque partie de la liste (csv_chiffrage).
 const COLONNES: Record<string, Colonne[]> = {
   [PIECES]: [
+    REPERE,
     {cle: 'groupe', titre: 'Groupe'},
     {cle: 'designation', titre: 'Pièce'},
     ARTICLE,
@@ -50,6 +53,7 @@ const COLONNES: Record<string, Colonne[]> = {
     LIEN,
   ],
   [QUINCAILLERIE]: [
+    REPERE,
     {cle: 'groupe', titre: 'Assemblages'},
     {cle: 'designation', titre: 'Usage'},
     ARTICLE,

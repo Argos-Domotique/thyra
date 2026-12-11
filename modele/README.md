@@ -17,12 +17,13 @@ Le modèle paramétrique de la porte, en Python, piloté par FreeCAD (sur le mod
 | `porte/dessin.py` | Copié d’alektor (sans les repères de niveau) : vues calculées par TechDraw (`projectEx`, lignes cachées retirées), coupes, mise en page sur une planche A3 (échelle normalisée, cotes, cartouche, tableaux). |
 | `porte/planches.py` | Les quatre plans A3 d’un préréglage : ensemble, vantail (découpe), cadre (profilés, trous de fixation, lumières du U et du capot), perçages du boîtier (`Percage` de `porte/boitier.py`). |
 | `porte/fiche.py` | La fiche d’intégration d’un préréglage (JSON) : encombrement fermé et ouvert, trous de fixation, entrée du câble et masse depuis le modèle (densité par matériau dans `DENSITES_G_CM3`), consommation depuis la liste des modules du schéma (`docs-site/static/electronique/modules.json`), prix total et date depuis le chiffrage. Aucun champ propre à un usage. |
-| `porte/livrables.py` | Écrit, par préréglage, un `.glb`, la liste chiffrée `pieces-<préréglage>.csv`, les plans `plan-<préréglage>-<n>-<planche>.pdf` et la fiche `integration-<préréglage>.json` dans un dossier. |
+| `porte/notice.py` | La notice de montage d’un préréglage : l’ordre des étapes (`ETAPES` : pièces posées, part de chaque règle de quincaillerie, vue), une image SVG par étape (pièces déjà posées en gris, celles de l’étape en couleur, lignes cachées par TechDraw), le débit, les perçages, les pliages et les réglages au premier essai. |
+| `porte/livrables.py` | Écrit, par préréglage, un `.glb`, la liste chiffrée `pieces-<préréglage>.csv`, les plans `plan-<préréglage>-<n>-<planche>.pdf`, la fiche `integration-<préréglage>.json` et la notice `notice-<préréglage>.json` avec ses images `notice-<préréglage>-<nn>.svg` dans un dossier. |
 | `comparer_livrables.py` | Copié d’alektor : compare les livrables commités à une régénération (CSV et PDF octet pour octet, les `.glb` par ce qu’ils disent du modèle, à 2 mm près). |
 
 ## Changer un prix
 
-Corrige la ligne de `prix.csv`, sa date de relevé et son lien, puis régénère (la liste chiffrée et la fiche d’intégration changent). Une nouvelle pièce du modèle demande une règle dans `porte/chiffrage.py`, et sa quincaillerie une règle dans `REGLES_QUINCAILLERIE` (les tests refusent une pièce qu’aucune règle ne relie à une référence, un assemblage sans quincaillerie et une ligne d’achat sans lien ou sans prix).
+Corrige la ligne de `prix.csv`, sa date de relevé et son lien, puis régénère (la liste chiffrée et la fiche d’intégration changent). Une nouvelle pièce du modèle demande une règle dans `porte/chiffrage.py`, sa quincaillerie une règle dans `REGLES_QUINCAILLERIE`, et l’une et l’autre une étape dans `porte/notice.py` (`ETAPES`) (les tests refusent une pièce qu’aucune règle ne relie à une référence, un assemblage sans quincaillerie, une ligne d’achat sans lien ou sans prix, et une pièce ou une règle qu’aucune étape de la notice n’utilise).
 
 ## Régénérer
 

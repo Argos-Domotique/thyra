@@ -123,3 +123,35 @@ def test_les_pages_decrivent_la_fermeture_du_rangement_et_le_support_du_boitier(
         texte = (PORTE / page).read_text("utf-8")
         for piece in ("cloison arrière", "couvre-joint", "support du boîtier"):
             assert piece in texte.lower(), (page, piece)
+
+
+def test_la_page_monter_la_porte_donne_la_notice_de_chaque_prereglage():
+    from porte.livrables import nom_notice
+    from porte.notice import ETAPES, nom_image
+
+    page = PORTE / "monter-la-porte.mdx"
+    texte = page.read_text("utf-8")
+    assert "title: Monter la porte" in texte
+    for sujet in ("## Avant le montage", "### Découpes et débits", "### Perçages", "### Pliages",
+                  "capot", "## Le montage", "## Le boîtier : la carte et le moteur",
+                  "](./schema-electronique)", "## Réglages au premier essai", "**Engrènement**",
+                  "**Débrayage**", "**Aimants face aux capteurs**", "**Adresse Modbus**",
+                  "](./plans)", "](./liste-des-pieces)", "repère"):
+        assert sujet in texte, sujet
+    for composant in ("<Debit />", "<PercagesEtPliages />", "<Etapes />", "<Reglages />"):
+        assert composant in texte
+    statique = DEPOT / "docs-site" / "static" / "porte"
+    composant = (DEPOT / "docs-site" / "src" / "components" / "NoticeMontage.tsx").read_text("utf-8")
+    for nom in PREREGLAGES:
+        assert f"(pathname:///porte/{nom_notice(nom)})" in texte
+        assert f"@site/static/porte/{nom_notice(nom)}" in composant
+        for numero in range(1, len(ETAPES) + 1):
+            assert (statique / nom_image(nom, numero)).is_file()
+    assert "/porte/${etape.image}" in composant
+    pages = sorted(PORTE.glob("*.mdx"), key=_position)
+    assert pages[-2] == page  # juste avant l’exemple
+
+
+def test_la_liste_d_achat_montre_le_repere_que_cite_la_notice():
+    composant = (DEPOT / "docs-site" / "src" / "components" / "TableauPieces.tsx").read_text("utf-8")
+    assert "titre: 'Repère'" in composant and "l.reference" in composant

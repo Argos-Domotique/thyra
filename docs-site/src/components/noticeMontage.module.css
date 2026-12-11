@@ -1,0 +1,51 @@
+/* La notice « Monter la porte » : une étape par bloc, image sur fond blanc
+   (les traits sont dessinés pour le papier, même en thème sombre). */
+.etape {
+  margin: 2rem 0 2.5rem;
+}
+
+.titre {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.numero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: #d9480f;
+  color: #fff;
+  font-weight: 700;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  max-width: 800px;
+  margin: 0.5rem 0 1rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.consignes li {
+  margin-bottom: 0.3rem;
+}
+
+.section {
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.9em;
+}
+
+.nombre {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.defilement {
+  overflow-x: auto;
+}

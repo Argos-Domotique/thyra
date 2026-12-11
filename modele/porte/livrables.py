@@ -1,6 +1,7 @@
 """Écrit les livrables du modèle dans un dossier, par préréglage : une vue 3D
 .glb, vantail fermé, la liste des pièces chiffrée en CSV, les quatre plans A3
-de fabrication en PDF et la fiche d’intégration en JSON."""
+de fabrication en PDF, la fiche d’intégration en JSON et la notice de montage
+(JSON, et une image SVG par étape)."""
 
 from __future__ import annotations
 
@@ -11,6 +12,7 @@ from porte.chiffrage import chiffrer, csv_chiffrage
 from porte.export import glb
 from porte.fiche import fiche, json_fiche, lire_modules
 from porte.modele import construire
+from porte.notice import image, json_notice, nom_image, notice, poser
 from porte.planches import planches
 from porte.prix import table_versionnee
 
@@ -39,6 +41,11 @@ def nom_fiche(prereglage: str) -> str:
     return f"integration-{_suffixe(prereglage)}.json"
 
 
+def nom_notice(prereglage: str) -> str:
+    """« 350 × 450 » → « notice-350x450.json » (ses images : notice.nom_image)."""
+    return f"notice-{_suffixe(prereglage)}.json"
+
+
 def ecrire_livrables(dossier: Path,
                      prereglages: dict[str, Parametres] | None = None) -> list[Path]:
     prereglages = PREREGLAGES if prereglages is None else prereglages
@@ -59,6 +66,14 @@ def ecrire_livrables(dossier: Path,
         ouvert = construire(parametres, "ouverte")
         chemin.write_text(json_fiche(fiche(nom, modele, ouvert, chiffrage, modules)), "utf-8")
         ecrits.append(chemin)
+        posees = poser(modele)
+        chemin = dossier / nom_notice(nom)
+        chemin.write_text(json_notice(notice(nom, modele, chiffrage, modules, posees)), "utf-8")
+        ecrits.append(chemin)
+        for posee in posees:
+            chemin = dossier / nom_image(nom, posee.numero)
+            chemin.write_text(image(posee), "utf-8")
+            ecrits.append(chemin)
         for planche, octets in planches(modele, nom).items():
             chemin = dossier / nom_plan(nom, planche)
             chemin.write_bytes(octets)
