@@ -2,11 +2,15 @@
 liste d’achat : un emplacement (un point du modèle et le sens où l’article
 entre dans la matière) par article compté par REGLES_QUINCAILLERIE.
 
-Le modèle ne dessine pas la visserie : ses emplacements se déduisent des
-pièces qu’elle assemble (leurs boîtes englobantes), selon les règles de l’art
-écrites ici, pas une note de calcul. Les équerres coupées dans la cornière ne
-sont pas dessinées ; leurs rivets le sont, au coin qu’elles tiennent. Rangée
-à gauche, tout suit le miroir des pièces.
+Le modèle ne dessine pas la visserie. Les rivets des équerres (dessinées dans
+le modèle), les vis et écrous des capteurs (à travers leur patte et l’aile du
+U) et les vis du capot sur le montant sont placés par le modèle lui-même
+(Modele.fixations) ; les autres se déduisent des pièces qu’ils assemblent
+(leurs boîtes englobantes), selon les règles de l’art écrites ici, pas une
+note de calcul. Rangée à gauche, tout suit le miroir des pièces.
+
+La première pièce de `sur` est celle où l’on trace et perce : la notice cote
+l’emplacement depuis ses bords.
 
 L’ordre des emplacements d’une règle est l’ordre du montage : une sous-étape
 de la notice qui prend une part d’une règle prend les suivants dans cet ordre
@@ -14,26 +18,19 @@ de la notice qui prend une part d’une règle prend les suivants dans cet ordre
 capteur « fermée » avant le capteur « ouverte »…).
 
 Seules les règles comptées à l’unité (« u ») de visserie ont des
-emplacements ; la colle et le mastic (au mètre) et les équerres (de la
-cornière au mètre) n’en ont pas.
+emplacements ; la colle et le mastic (au mètre) n’en ont pas, ni la cornière
+des équerres (au mètre ; les équerres sont des pièces du modèle).
 """
 
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
 
+from porte.boitier import ECROUS_CAPTEURS, VIS_CAPTEURS
 from porte.chiffrage import REGLES_QUINCAILLERIE
-from porte.modele import Modele
-
-Point = tuple[float, float, float]
-
-
-@dataclass(frozen=True)
-class Emplacement:
-    point: Point  # où l’article se pose, sur la face de la pièce (mm du modèle)
-    sens: Point  # vecteur unitaire : le sens où il entre dans la matière
-    sur: tuple[str, ...]  # les pièces qu’il assemble (noms)
+from porte.modele import (RIVETS_EQUERRES_CLOISON, RIVETS_EQUERRES_GUIDAGE, VIS_CAPOT_MONTANT,
+                          Modele)
+from porte.piece import Emplacement, Point
 
 
 X, Y, Z = (1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0)
@@ -93,92 +90,52 @@ def _chevilles(p: _Pieces) -> list[Emplacement]:
 
 # --- Équerres du guidage -----------------------------------------------------
 
-def _guides(p: _Pieces) -> list[str]:
-    """Le U, puis les cornières de la fente basse, côté protégé d’abord."""
-    cornieres = sorted(p.noms("Cornière de la fente basse"), key=lambda n: p.boite(n).YMin)
-    return p.noms("U du haut") + cornieres
-
-
-def _montants_dans_l_ordre(p: _Pieces) -> list[str]:
-    """« Montant 1 » (côté fermeture) puis « Montant 2 » (côté rangement)."""
-    return sorted(p.noms("Montant"))
-
-
 def _rivets_equerres_guidage(p: _Pieces) -> list[Emplacement]:
-    """Une équerre au bout de chaque guide, sur chaque montant : deux rivets
-    dans le guide, deux dans la face du montant qui le touche."""
-    sortie = []
-    for montant in _montants_dans_l_ordre(p):
-        m = p.boite(montant)
-        for guide in _guides(p):
-            g = p.boite(guide)
-            s = 1 if m.Center.x > g.Center.x else -1  # du guide vers le montant
-            face = m.XMin if s > 0 else m.XMax
-            for retrait in (10, 22):
-                x = face - s * retrait
-                if guide.startswith("U"):
-                    sortie.append(_e((x, g.YMin, g.Center.z), Y, guide))  # aile avant
-                else:
-                    sortie.append(_e((x, g.Center.y, g.ZMin), Z, guide))  # aile couchée, dessous
-            for dz in (-8, 8):
-                sortie.append(_e((face, g.Center.y, g.Center.z + dz), (float(s), 0.0, 0.0),
-                                 montant, guide))
-    return sortie
+    """Placés par le modèle : sur chaque montant (côté fermeture d’abord),
+    l’équerre du U puis celles des cornières, deux rivets dans le guide et
+    deux dans le montant."""
+    return list(p.modele.fixations[RIVETS_EQUERRES_GUIDAGE])
 
 
 # --- Couvre-joint, capot, cloison ------------------------------------------
 
 def _rivets_couvre_joint(p: _Pieces) -> list[Emplacement]:
+    """Le long du couvre-joint, au milieu de la bande où il recouvre le dos du
+    U (le reste du plat passe au-dessus de la fente côté mur)."""
     sortie = []
+    u_nom = p.noms("U du haut")[0]
+    u = p.boite(u_nom)
     for nom in p.noms("Couvre-joint"):
         b = p.boite(nom)
         n = math.ceil(p.modele.piece(nom).longueur_mm / 200) + 1
-        u = p.noms("U du haut")[0]
-        sortie += [_e((x, b.Center.y, b.ZMax), _moins(Z), nom, u)
+        y = (max(b.YMin, u.YMin) + min(b.YMax, u.YMax)) / 2
+        sortie += [_e((x, y, b.ZMax), _moins(Z), nom, u_nom)
                    for x in _reparties(b.XMin, b.XMax, n)]
     return sortie
 
 
 def _vis_capot(p: _Pieces) -> list[Emplacement]:
-    """Sur le dessus, au-dessus du couvre-joint, tous les 150 mm ; puis deux
-    dans la face avant, au bout du capot côté montant de rangement."""
+    """Sur le dessus, au-dessus du couvre-joint, tous les 150 mm (comptés sur
+    la longueur du capot, répartis le long du couvre-joint qu’il recouvre) ;
+    puis les deux vis dans la face avant, sur le montant côté rangement,
+    placées par le modèle."""
     sortie = []
-    rangement = p.boite(_montants_dans_l_ordre(p)[1])
-    couvre_joint = p.boite(p.noms("Couvre-joint")[0])
+    nom_cj = p.noms("Couvre-joint")[0]
+    couvre_joint = p.boite(nom_cj)
     for nom in p.noms("Capot"):
         b = p.boite(nom)
         n = math.ceil(p.modele.piece(nom).longueur_mm / 150) + 1
-        sortie += [_e((x, couvre_joint.Center.y, b.ZMax), _moins(Z), nom, "Couvre-joint 1")
-                   for x in _reparties(b.XMin, b.XMax, n)]
-        bout = b.XMax - 10 if rangement.Center.x > b.Center.x else b.XMin + 10
-        sortie += [_e((bout, b.YMin, z), Y, nom, _montants_dans_l_ordre(p)[1])
-                   for z in _reparties(b.ZMin, b.ZMax, 2, retrait=b.ZLength / 3)]
-    return sortie
+        x0, x1 = max(b.XMin, couvre_joint.XMin), min(b.XMax, couvre_joint.XMax)
+        sortie += [_e((x, couvre_joint.Center.y, b.ZMax), _moins(Z), nom, nom_cj)
+                   for x in _reparties(x0, x1, n)]
+    return sortie + list(p.modele.fixations[VIS_CAPOT_MONTANT])
 
 
 def _rivets_cloison(p: _Pieces) -> list[Emplacement]:
-    """Une équerre en haut (sous le U, côté mur) et une en bas (sur la
-    cornière côté mur), du côté du rangement de la cloison."""
-    sortie = []
-    rangement = p.boite(_montants_dans_l_ordre(p)[1])
-    u_nom = p.noms("U du haut")[0]
-    u = p.boite(u_nom)
-    corniere_nom = _guides(p)[-1]
-    corniere = p.boite(corniere_nom)
-    for nom in p.noms("Cloison arrière"):
-        b = p.boite(nom)
-        s = 1 if rangement.Center.x > b.Center.x else -1
-        face = b.XMax if s > 0 else b.XMin
-        y_cloison = (u.YMax + b.YMax) / 2
-        # En haut : deux dans la cloison, deux dans l’aile du U côté mur.
-        sortie += [_e((face, y_cloison, z), (float(-s), 0.0, 0.0), nom) for z in (u.ZMin - 22, u.ZMin - 8)]
-        sortie += [_e((face + s * r, u.YMax, u.Center.z), _moins(Y), u_nom) for r in (10, 22)]
-        # En bas : deux dans la cloison, deux dans l’aile couchée de la cornière.
-        sortie += [_e((face, y_cloison, z), (float(-s), 0.0, 0.0), nom)
-                   for z in (corniere.ZMax + 8, corniere.ZMax + 22)]
-        sortie += [_e((face + s * r, corniere.Center.y, corniere.ZMin), Z, corniere_nom)
-                   for r in (10, 22)]
-    return sortie
+    """Placés par le modèle : l’équerre du haut (sur le dos du U), puis celle
+    du bas (sur la cornière côté mur), deux rivets dans la cloison et deux
+    dans la pièce qu’elle tient."""
+    return list(p.modele.fixations[RIVETS_EQUERRES_CLOISON])
 
 
 # --- Boîtier -----------------------------------------------------------------
@@ -250,13 +207,13 @@ def _vis_moteur(p: _Pieces) -> list[Emplacement]:
     s = 1 if arbre.Center.x > m.Center.x else -1
     bout = m.XMax if s > 0 else m.XMin
     xs = (bout - s * 6, bout - s * 34)
-    return [_e((x, platine.YMax, z), _moins(Y), "Moteur 1", "Platine moteur 1")
+    return [_e((x, platine.YMax, z), _moins(Y), "Platine moteur 1", "Moteur 1")
             for x in xs for z in (m.ZMin + 5, m.ZMax - 5)]
 
 
 def _accouplement(p: _Pieces) -> list[Emplacement]:
     a = p.boite("Arbre 1")
-    return [_e((a.Center.x, a.YMin, a.Center.z), Y, "Arbre 1", "Moteur 1")]
+    return [_e((a.Center.x, a.YMin, a.Center.z), Y, "Moteur 1", "Arbre 1")]
 
 
 ENTRETOISE = 10  # mm : la carte au-dessus de la platine
@@ -280,7 +237,7 @@ def _vis_entretoises(p: _Pieces) -> list[Emplacement]:
 
 def _vis_contact(p: _Pieces) -> list[Emplacement]:
     c = p.boite("Contact débrayée 1")
-    return [_e((x, c.YMin, c.Center.z), Y, "Contact débrayée 1", "Platine moteur 1")
+    return [_e((x, c.YMin, c.Center.z), Y, "Platine moteur 1", "Contact débrayée 1")
             for x in _reparties(c.XMin, c.XMax, 2, retrait=4)]
 
 
@@ -293,30 +250,15 @@ def _ecrous_contact(p: _Pieces) -> list[Emplacement]:
 
 # --- Capteurs ----------------------------------------------------------------
 
-def _capteurs(p: _Pieces) -> list[str]:
-    """Le capteur « fermée » puis le capteur « ouverte »."""
-    return sorted(p.noms("Capteur reed"), key=lambda n: "ouverte" in n)
-
-
 def _vis_capteurs(p: _Pieces) -> list[Emplacement]:
-    """Par le devant du capteur, à travers l’aile avant du U."""
-    sortie = []
-    for nom in _capteurs(p):
-        b = p.boite(nom)
-        sortie += [_e((x, b.YMin, b.ZMax - 4), Y, nom, "U du haut 1")
-                   for x in _reparties(b.XMin, b.XMax, 2, retrait=5)]
-    return sortie
+    """Placées par le modèle : à travers la patte du capteur et l’aile avant
+    du U, le capteur « fermée » d’abord."""
+    return list(p.modele.fixations[VIS_CAPTEURS])
 
 
 def _ecrous_capteurs(p: _Pieces) -> list[Emplacement]:
-    """Côté U, derrière l’aile avant."""
-    sortie = []
-    u = p.boite(p.noms("U du haut")[0])
-    for nom in _capteurs(p):
-        b = p.boite(nom)
-        sortie += [_e((x, u.YMin + 3, b.ZMax - 4), _moins(Y), "U du haut 1")
-                   for x in _reparties(b.XMin, b.XMax, 2, retrait=5)]
-    return sortie
+    """Placés par le modèle : au bout de chaque vis, dans le U."""
+    return list(p.modele.fixations[ECROUS_CAPTEURS])
 
 
 PLACEMENTS = {

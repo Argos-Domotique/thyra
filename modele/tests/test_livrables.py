@@ -15,7 +15,7 @@ LIVRABLES = sorted(["catalogue.glb", "catalogue.json",
                     "porte-350x450.glb", "porte-400x500.glb",
                     "integration-350x450.json", "integration-400x500.json"]
                    + [f"plan-{p}-{planche}.{ext}" for p in ("350x450", "400x500")
-                      for planche in ("1-ensemble", "2-vantail", "3-cadre", "4-boitier")
+                      for planche in PLANCHES
                       for ext in ("pdf", "svg")]
                    + [f"notice-{p}.json" for p in ("350x450", "400x500")]
                    + [f"notice-{p}-mur.svg" for p in ("350x450", "400x500")]
@@ -24,7 +24,7 @@ LIVRABLES = sorted(["catalogue.glb", "catalogue.json",
                       for k in range(1, len(etape.sous_etapes) + 1)])
 
 
-def test_un_glb_un_csv_chiffre_quatre_plans_et_leurs_apercus_une_fiche_et_une_notice_par_prereglage_et_le_catalogue(tmp_path):
+def test_un_glb_un_csv_chiffre_cinq_plans_et_leurs_apercus_une_fiche_et_une_notice_par_prereglage_et_le_catalogue(tmp_path):
     ecrits = ecrire_livrables(tmp_path)
     assert sorted(c.name for c in ecrits) == LIVRABLES
     assert sorted(c.name for c in tmp_path.iterdir()) == LIVRABLES
@@ -34,7 +34,7 @@ def test_un_glb_un_csv_chiffre_quatre_plans_et_leurs_apercus_une_fiche_et_une_no
     assert nom_apercu_plan("350 × 450", "1-ensemble") == "plan-350x450-1-ensemble.svg"
     assert nom_fiche("350 × 450") == "integration-350x450.json"
     assert nom_notice("350 × 450") == "notice-350x450.json"
-    assert len(PLANCHES) == 4
+    assert len(PLANCHES) == 5
 
 
 def test_deux_generations_donnent_les_memes_octets(tmp_path):

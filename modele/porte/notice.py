@@ -58,6 +58,7 @@ from porte.boitier import (
     PORTEE_REED,
 )
 from porte.chiffrage import (
+    DECOUPEES_DANS,
     EQUERRE_M,
     FOURNIES_AVEC,
     PIECES,
@@ -66,9 +67,11 @@ from porte.chiffrage import (
     RegleQuincaillerie,
 )
 from porte.cable import BOUCLE, PAS_ATTACHES, CheminCable, chemin_cable_bus
-from porte.dessin import Polyligne, axes, formes, projeter
+from porte import cotes as C
+from porte.cotes import Cote
+from porte.dessin import Polyligne, axes, formes, mm, projeter
 from porte.fixations import Emplacement, emplacements
-from porte.modele import MONTANT_Y, Modele
+from porte.modele import CORNIERE, CORNIERE_EP, EQUERRE, MONTANT_Y, Modele
 from porte.piece import Piece, boite
 
 FORMAT = 2  # version du format de la notice : change si un champ change de sens (2 : sous-étapes)
@@ -106,6 +109,7 @@ class SousEtape:
     vue: tuple[float, float, float] | None = None  # celle de l’étape si None
     apercu: str | None = None  # FINIE ou MUR_SEUL : une image de la première étape
     cable: bool = False  # l’image dessine le chemin du câble du bus (porte/cable.py)
+    cotes: tuple[str, ...] = ()  # cotes qui ne viennent pas d’une pièce (COTES_EN_PLUS)
 
 
 @dataclass(frozen=True)
@@ -135,12 +139,15 @@ ETAPES: list[Etape] = [
     Etape("La porte finie, sur le mur percé", PORTE, (
         S(("Voici la porte finie, fixée sur le mur déjà percé, vue du côté protégé : le cadre, "
            "le vantail qui coulisse dans son guidage, le capot sur la zone de rangement et le "
-           "boîtier au-dessus.",), apercu=FINIE),
+           "boîtier au-dessus.",
+           "Chaque image cote ce qu’elle pose, en mm, depuis un bord ou un repère visible : les "
+           "numéros renvoient au tableau sous l’image (gauche et droite vus du côté protégé). "
+           "Toutes ces cotes sont aussi sur la planche 5/5."), apercu=FINIE, cotes=("passage",)),
         S(("On assemble d’abord la porte sur l’établi (étapes 2 à {avant_fixation}), puis on la "
            "fixe à ce mur, à l’étape {fixation}.",
            "Le boîtier se monte ensuite, morceau par morceau, sur la porte fixée au mur. "
            "Préparer l’ouverture du mur avant de commencer (voir « Avant le montage »)."),
-          apercu=MUR_SEUL),
+          apercu=MUR_SEUL, cotes=("ouverture",)),
     )),
     Etape("Coller les patins dans le U", PORTE, (
         S(("Poser le U du haut à l’envers sur l’établi, ouverture vers le haut.",),
@@ -163,33 +170,39 @@ ETAPES: list[Etape] = [
           pieces=("Boudin EPDM",),
           quincaillerie=(_q("Boudin EPDM collé sur le bord de fermeture"),)),
         S(("Coller l’aimant sur la face protégée du vantail, à son bord arrière, à l’époxy "
-           "(position sur la planche 2/4).",),
+           "(position sur la planche 2/5).",),
           pieces=("Aimant",),
           quincaillerie=(_q("Aimant collé sur le vantail"),)),
     )),
     Etape("Assembler le guidage sur le montant côté fermeture", PORTE, (
-        S(("Couper les équerres dans la cornière 30 × 30 × 3 (voir le débit).",
+        S(("Couper les équerres dans la cornière 30 × 30 × 3 (voir le débit) ; celle du U garde "
+           "une aile de 20 mm.",
            "Poser le montant côté fermeture debout, contre le bout du U."),
           pieces=("Montant 1",),
           quincaillerie=(_q(EQUERRES_GUIDAGE, MOITIE),)),
-        S(("Riveter une équerre au bout du U et sur le montant : percer à Ø 4,9 en place, à "
-           "travers l’équerre, puis poser les rivets.",),
-          montre=("U du haut",),
+        S(("Poser l’équerre du U derrière le bout du U, aile de 20 mm contre le montant, au ras "
+           "du haut. Percer à Ø 4,9 en place, à travers l’équerre, puis poser les rivets.",),
+          pieces=("Équerre du U 1",), montre=("U du haut",), vue=DERRIERE,
           quincaillerie=(_q(RIVETS_GUIDAGE, SIXIEME),)),
         S(("Poser les deux cornières de la fente basse, ailes debout face à face, à 2 mm du "
            "vantail de chaque côté.",
-           "Riveter de même une équerre au bout de chaque cornière et sur le montant."),
-          pieces=("Cornière de la fente basse",),
+           "Riveter de même une équerre sur l’aile couchée de chaque cornière et sur le montant."),
+          pieces=("Cornière de la fente basse", "Équerre de la cornière avant 1",
+                  "Équerre de la cornière arrière 1"),
           quincaillerie=(_q(RIVETS_GUIDAGE, TIERS),)),
     )),
     Etape("Glisser le vantail et fermer le cadre", PORTE, (
         S(("Glisser le vantail équipé par le bout ouvert du guidage : en haut entre les patins, "
            "en bas dans la fente, crémaillère vers le haut, boudin du côté fermeture.",),
           reunit=(VANTAIL,)),
-        S(("Poser le montant côté rangement et le riveter comme le premier : une équerre au bout "
-           "du U et de chaque cornière.",),
-          pieces=("Montant 2",),
-          quincaillerie=(_q(EQUERRES_GUIDAGE, MOITIE), _q(RIVETS_GUIDAGE, MOITIE))),
+        S(("Poser le montant côté rangement contre le bout du U et le riveter comme le premier : "
+           "l’équerre du U derrière le U, aile de 20 mm contre le montant.",),
+          pieces=("Montant 2", "Équerre du U 2"), vue=DERRIERE,
+          quincaillerie=(_q(EQUERRES_GUIDAGE, MOITIE), _q(RIVETS_GUIDAGE, SIXIEME))),
+        S(("Riveter de même une équerre sur l’aile couchée de chaque cornière et sur le montant.",),
+          pieces=("Équerre de la cornière avant 2", "Équerre de la cornière arrière 2"),
+          montre=("Cornière de la fente basse",),
+          quincaillerie=(_q(RIVETS_GUIDAGE, TIERS),)),
         S(("Faire courir le vantail à la main d’un bout à l’autre : il ne doit ni frotter ni coincer.",),
           montre=("Vantail",)),
     )),
@@ -201,9 +214,10 @@ ETAPES: list[Etape] = [
           quincaillerie=(_q("Rivets du couvre-joint sur le U (tous les 200 mm)"),)),
     )),
     Etape("Poser les capteurs", PORTE, (
-        S(("Vantail fermé, présenter le capteur « fermée » sous le U, contre son aile côté "
-           "protégé, en face de l’aimant.",
-           "Percer à Ø 3,5 à travers l’aile ; visser, écrous frein côté U."),
+        S(("Vantail fermé, présenter le capteur « fermée » sous le U, en face de l’aimant, sa "
+           "patte contre l’aile avant du U.",
+           "Percer à Ø 3,5 à travers la patte et l’aile ; visser, écrous frein dans le U, "
+           "au-dessus des patins."),
           pieces=("Capteur reed fermée 1",),
           quincaillerie=(_q(VIS_CAPTEURS, MOITIE), _q(ECROUS_CAPTEURS, MOITIE))),
         S(("Faire de même avec le capteur « ouverte », en face de l’aimant du vantail ouvert.",
@@ -218,17 +232,18 @@ ETAPES: list[Etape] = [
           pieces=("Cloison arrière",),
           quincaillerie=(_q("Équerres de la cloison arrière, en haut et en bas "
                             "(30 mm de cornière chacune)"),)),
-        S(("Riveter l’équerre du haut sur la cloison et sous le U.",),
-          montre=("Cloison arrière",),
+        S(("Riveter l’équerre du haut sur la cloison et sur le dos du U (aile de 20 mm contre "
+           "la cloison).",),
+          pieces=("Équerre de la cloison 1",), montre=("Cloison arrière",),
           quincaillerie=(_q(RIVETS_CLOISON, MOITIE),)),
-        S(("Riveter l’équerre du bas sur la cloison et sur la cornière côté mur.",
+        S(("Riveter l’équerre du bas sur la cloison et sur l’aile couchée de la cornière côté mur.",
            "Vérifier à la main que le vantail passe sans toucher la cloison."),
-          montre=("Cloison arrière",),
+          pieces=("Équerre de la cloison 2",), montre=("Cloison arrière",),
           quincaillerie=(_q(RIVETS_CLOISON, MOITIE),)),
     ), vue=DERRIERE),
     Etape("Poser le support du boîtier", PORTE, (
         S(("Poser l’aile basse du support sur le dessus du U, au-dessus du passage, aile haute "
-           "côté protégé (position sur la planche 3/4).",),
+           "côté protégé (position sur la planche 3/5).",),
           pieces=("Support du boîtier",)),
         S(("La riveter sur le U (4 rivets).",),
           montre=("Support du boîtier",),
@@ -241,7 +256,7 @@ ETAPES: list[Etape] = [
            "l’ouverture : le dessus des cornières de la fente basse au ras du bas de l’ouverture, "
            "le dessous du U au ras de son haut, la face intérieure du montant côté fermeture à "
            "{retrait} mm de son bord. Le mettre de niveau."),
-          montre=("Montant",)),
+          montre=("Montant",), cotes=("pose au mur",)),
         S(("Pointer les trous des montants sur le mur (ou les tracer depuis le coin bas de "
            "l’ouverture, cotes sur le dessin du mur) ; retirer le cadre, percer à Ø 10 et poser "
            "les chevilles.",),
@@ -254,9 +269,9 @@ ETAPES: list[Etape] = [
                          _q("Fixation au mur : une rondelle par tire-fond"))),
     ), au_mur=True),
     Etape("Préparer la boîte", BOITIER, (
-        S(("Sur l’établi, percer la boîte et son couvercle selon la planche 4/4 (foret étagé), "
+        S(("Sur l’établi, percer la boîte et son couvercle selon la planche 4/5 (foret étagé), "
            "ébavurer.",),
-          pieces=("Boîte étanche",)),
+          pieces=("Boîte étanche",), cotes=("perçages",)),
         S(("Visser les deux presse-étoupes dessous.",),
           pieces=("Presse-étoupe",), vue=DESSOUS),
         S(("Enfoncer le joint à lèvre dans le passage de l’arbre, au fond.",),
@@ -320,9 +335,11 @@ ETAPES: list[Etape] = [
     ), vue=DESSUS),
     Etape("Poser le capot", PORTE, (
         S(("Plier le capot (voir « Avant le montage »).",
-           "Le poser sur la zone de rangement, l’arbre dans sa lumière."),
+           "Le poser sur la zone de rangement, l’arbre dans sa lumière ; sa face avant couvre le "
+           "bord du montant côté rangement."),
           pieces=("Capot",)),
-        S(("Le visser sur le couvre-joint tous les 150 mm et sur le montant côté rangement (2 vis).",),
+        S(("Le visser sur le couvre-joint tous les 150 mm et, par sa face avant, sur le montant "
+           "côté rangement (2 vis).",),
           montre=("Capot",),
           quincaillerie=(_q("Vis du capot sur le couvre-joint (tous les 150 mm) et sur le montant (2)"),)),
     )),
@@ -352,7 +369,7 @@ ETAPES: list[Etape] = [
            "embase adhésive sur le capot, sans le percer ; cheville et collier sur le mur), câble "
            "posé sans tension. S’il arrive d’en bas, le faire descendre le long du mur de même, "
            "au-delà du montant, en gardant la boucle sous le presse-étoupe."),
-          montre=("Presse-étoupe câble 1",), cable=True),
+          montre=("Presse-étoupe câble 1",), cable=True, cotes=("câble",)),
         S(("Fermer le couvercle : le levier doit appuyer sur l’ensemble moteur.",),
           reunit=(COUVERCLE,)),
     )),
@@ -378,6 +395,7 @@ class Posee:
     fixations: tuple[tuple[str, Emplacement], ...] = ()  # (repère, emplacement) qu’elle pose
     fixations_posees: tuple[Emplacement, ...] = ()  # posée aux sous-étapes précédentes de l’étape
     cable: CheminCable | None = None  # le chemin du câble du bus, à dessiner
+    cotes: tuple[Cote, ...] = ()  # où se pose ce qu’elle pose (porte/cotes.py)
 
     @property
     def titre(self) -> str:
@@ -390,6 +408,250 @@ class Posee:
 
 def _designe(piece: Piece, cles) -> bool:
     return piece.nom in cles or piece.designation in cles
+
+
+# --- Les cotes de pose -----------------------------------------------------------
+
+# La pièce contre laquelle chaque pièce se pose, d’où la notice cote sa
+# position (par désignation ; les équerres : Modele.appuis). Une pièce dont
+# l’appui n’est pas encore là (la première d’un ensemble) se cote par ses
+# dimensions.
+APPUIS = {
+    "Patin PEHD": "U du haut 1",
+    "Crémaillère": "Vantail 1",
+    "Boudin EPDM": "Vantail 1",
+    "Aimant": "Vantail 1",
+    "Montant": "U du haut 1",
+    "Cornière de la fente basse": "Montant 1",
+    "Vantail": "U du haut 1",
+    "Couvre-joint": "U du haut 1",
+    "Capteur reed": "U du haut 1",
+    "Cloison arrière": "Montant 2",
+    "Support du boîtier": "U du haut 1",
+    "Presse-étoupe": "Boîte étanche 1",
+    "Joint à lèvre": "Boîte étanche 1",
+    "Boîte étanche": "Support du boîtier 1",
+    "Moteur": "Platine moteur 1",
+    "Arbre": "Moteur 1",
+    "Carte à pastilles": "Platine moteur 1",
+    "Contact débrayée": "Platine moteur 1",
+    "Platine moteur": "Boîte étanche 1",
+    "Pignon": "Crémaillère 1",
+    "Capot": "Montant 2",
+    "Couvercle": "Boîte étanche 1",
+    "Bouton local": "Couvercle 1",
+    "LED tricolore": "Couvercle 1",
+    "Levier de débrayage": "Couvercle 1",
+}
+
+# Les règles de colle et de mastic : la pièce collée et le nom du cordon.
+COLLAGES = {
+    "Patins PEHD collés dans le U (un cordon par patin)": ("Patin PEHD", "le cordon de mastic-colle"),
+    "Crémaillère collée sur le chant haut du vantail": ("Crémaillère", "le cordon de colle époxy"),
+    "Boudin EPDM collé sur le bord de fermeture": ("Boudin EPDM", "le cordon de mastic-colle"),
+    "Aimant collé sur le vantail": ("Aimant", "le cordon de colle époxy"),
+}
+ETANCHEITE_SUPPORT = "Étanchéité des vis du support dans le fond de la boîte"
+
+
+def appui(modele: Modele, piece: Piece) -> str | None:
+    return modele.appuis.get(piece.nom) or APPUIS.get(piece.designation)
+
+
+def _cotes_pieces(modele: Modele, nouvelles, reunies, presentes) -> list[Cote]:
+    """Les pièces posées ou apportées : leur position contre leur appui, ou
+    leurs dimensions si l’appui n’est pas encore là. D’un ensemble apporté,
+    seules les pièces dont l’appui est hors de l’ensemble (déjà cotées sinon)."""
+    noms_reunies = {p.nom for p in reunies}
+    sortie = []
+    for piece in list(nouvelles) + list(reunies):
+        nom_appui = appui(modele, piece)
+        if piece.nom in noms_reunies and nom_appui in noms_reunies:
+            continue
+        if nom_appui is not None and nom_appui in presentes and nom_appui != piece.nom:
+            sortie.append(C.position(piece, modele.piece(nom_appui)))
+        else:
+            sortie.append(C.dimensions(piece))
+    return sortie
+
+
+def _gabarit_ouverture(modele: Modele) -> C.Gabarit:
+    p = modele.parametres
+    return C.Gabarit("de l’ouverture", ((0, p.largeur), (MONTANT_Y, MONTANT_Y + EPAISSEUR_MUR),
+                                        (0, p.hauteur)), depuis_le_coin=True)
+
+
+def _cotes_fixations(modele: Modele, fixations) -> list[Cote]:
+    """Les fixations, par article et par face d’entrée, cotées sur la pièce où
+    l’on perce (les chevilles : sur le mur, depuis le coin de l’ouverture)."""
+    groupes: dict[tuple, list[Emplacement]] = {}
+    for reference, e in fixations:
+        groupes.setdefault((reference, e.sur[0], e.sens), []).append(e)
+    sortie = []
+    for (reference, sur, _), groupe in groupes.items():
+        piece = modele.piece(sur)
+        if reference.startswith("CHEVILLE"):
+            g = _gabarit_ouverture(modele)
+            dans = f"dans le mur, en face des trous {C.de(C.nom(piece))}"
+        else:
+            g = C.gabarit(piece)
+            autres = [C.nom(modele.piece(n)) for n in groupe[0].sur[1:]]
+            dans = "dans " + C.nom(piece) + "".join(f" et {a}" for a in autres)
+        sortie.append(C.fixations(groupe, reference, g, dans))
+    return sortie
+
+
+def _cotes_quincaillerie(modele: Modele, se: SousEtape, nouvelles, fixations) -> list[Cote]:
+    """Les cordons de colle et de mastic, les équerres à couper."""
+    sortie = []
+    for designation, part in se.quincaillerie:
+        regle = _regle(designation)
+        if regle.mesure != "m":
+            continue
+        metres = regle.compte(modele.pieces) * float(part)
+        if designation in COLLAGES:
+            collee, article = COLLAGES[designation]
+            pieces = [p for p in nouvelles if p.designation == collee]
+            sortie.append(C.cordon(article, pieces, metres * 1000 / len(pieces)))
+        elif designation == ETANCHEITE_SUPPORT:
+            vis = [e for r, e in fixations if r.startswith("VIS")]
+            par_vis = metres * 1000 / len(vis)
+            sortie.append(Cote("Cordon de mastic-colle",
+                               f"{mm(par_vis)} mm autour de chaque vis, côté intérieur de la boîte, "
+                               "aux positions des vis cotées ci-dessus", (), vis[0].point,
+                               (round(par_vis, 1),)))
+        elif designation.startswith("Équerres"):
+            nombre = round(metres / EQUERRE_M)
+            sortie.append(Cote("Équerres à couper",
+                               f"{nombre} × {EQUERRE} mm de cornière {CORNIERE} × {CORNIERE} × "
+                               f"{mm(CORNIERE_EP)} ; celles posées derrière le U gardent une aile "
+                               "de 20 mm", (), None, (EQUERRE,)))
+        else:
+            raise KeyError(f"aucune cote pour la règle au mètre {designation!r}")
+    return sortie
+
+
+def _cotes_passage(modele: Modele) -> list[Cote]:
+    p = modele.parametres
+    y = MONTANT_Y
+    return [Cote("Passage", f"{p.largeur} mm de large, {p.hauteur} mm de haut, du seuil au "
+                            "dessous du U", (((0, y, 0), (p.largeur, y, 0)), ((0, y, 0), (0, y, p.hauteur))),
+                 (p.largeur / 2, y, p.hauteur / 2), (p.largeur, p.hauteur))]
+
+
+def _cotes_ouverture(modele: Modele) -> list[Cote]:
+    o = ouverture(modele)
+    y = MONTANT_Y
+    return [
+        Cote("Ouverture du mur", f"{o.largeur} mm de large, {o.hauteur} mm de haut",
+             (((0, y, 0), (o.largeur, y, 0)), ((0, y, 0), (0, y, o.hauteur))),
+             (o.largeur / 2, y, o.hauteur / 2), (o.largeur, o.hauteur)),
+        Cote("Mur plein autour", f"{o.gauche} mm à gauche, {o.droite} mm à droite, "
+                                 f"{o.dessous} mm dessous, {o.dessus} mm dessus",
+             (((-o.gauche, y, o.hauteur / 2), (0, y, o.hauteur / 2)),
+              ((o.largeur, y, o.hauteur / 2), (o.largeur + o.droite, y, o.hauteur / 2)),
+              ((o.largeur / 2, y, -o.dessous), (o.largeur / 2, y, 0)),
+              ((o.largeur / 2, y, o.hauteur), (o.largeur / 2, y, o.hauteur + o.dessus))),
+             (-o.gauche / 2, y, o.hauteur / 2), (o.gauche, o.droite, o.dessous, o.dessus)),
+    ]
+
+
+def _cotes_pose_au_mur(modele: Modele) -> list[Cote]:
+    """Le cadre contre l’ouverture : le montant côté fermeture en retrait du
+    bord, les cornières au ras du bas, le U au ras du haut."""
+    o = ouverture(modele)
+    p = modele.parametres
+    m = modele.piece("Montant 1").forme.BoundBox
+    gauche = m.XMax <= 0
+    face = m.XMax if gauche else m.XMin
+    bord = 0 if gauche else p.largeur
+    z = p.hauteur / 2
+    cornieres = max(x.forme.BoundBox.ZMax for x in modele.pieces
+                    if x.designation == "Cornière de la fente basse")
+    u = modele.piece("U du haut 1").forme.BoundBox
+    cote_bord = "bord gauche" if gauche else "bord droit"
+    return [
+        Cote("Montant côté fermeture", f"face intérieure à {mm(o.retrait_montant)} mm du {cote_bord} "
+                                       "de l’ouverture",
+             (((bord, MONTANT_Y, z), (face, MONTANT_Y, z)),), (face, MONTANT_Y, z),
+             (o.retrait_montant,), ("Montant 1",)),
+        Cote("Cornières", f"dessus {C._distance(abs(cornieres))} du bas de l’ouverture", (),
+             (p.largeur / 2, MONTANT_Y, cornieres), (round(abs(cornieres), 1),)),
+        Cote("U", f"dessous {C._distance(abs(u.ZMin - p.hauteur))} du haut de l’ouverture", (),
+             (p.largeur / 2, MONTANT_Y, u.ZMin), (round(abs(u.ZMin - p.hauteur), 1),)),
+    ]
+
+
+FACES_PERCAGE = {"fond": "le fond", "couvercle": "le couvercle", "dessous": "le dessous"}
+
+
+def cotes_percages(modele: Modele) -> list[Cote]:
+    """Les perçages de la boîte et du couvercle, comme la planche 4 : x depuis
+    le bord gauche de la boîte, z depuis son bas (fond, couvercle), y depuis
+    la face avant du couvercle (dessous)."""
+    b = FreeCAD.BoundBox()
+    for n in ("Boîte étanche 1", "Couvercle 1"):
+        b.add(modele.piece(n).forme.BoundBox)
+    sortie = []
+    for x in modele.percages_boitier:
+        if x.face == "dessous":
+            point = (x.x_mm, x.h_mm, b.ZMin)
+            h, quoi = x.h_mm - b.YMin, "de la face avant du couvercle"
+            traits = (((b.XMin, x.h_mm, b.ZMin), point), ((x.x_mm, b.YMin, b.ZMin), point))
+        else:
+            y = b.YMin if x.face == "couvercle" else b.YMax
+            point = (x.x_mm, y, x.h_mm)
+            h, quoi = x.h_mm - b.ZMin, "du bas de la boîte"
+            traits = (((b.XMin, y, x.h_mm), point), ((x.x_mm, y, b.ZMin), point))
+        sortie.append(Cote(f"Perçage « {x.nom} », Ø {mm(x.diametre_mm)}",
+                           f"dans {FACES_PERCAGE[x.face]}, à {mm(x.x_mm - b.XMin)} mm du bord gauche "
+                           f"de la boîte ; à {mm(h)} mm {quoi}", traits, point,
+                           (round(x.x_mm - b.XMin, 1), round(h, 1))))
+    return sortie
+
+
+def _cotes_cable(modele: Modele) -> list[Cote]:
+    """Le chemin du câble du bus : le creux de la boucle sous son
+    presse-étoupe, la course contre le capot, les attaches."""
+    chemin = chemin_cable_bus(modele)
+    capot = modele.piece("Capot 1").forme.BoundBox
+    x0, y0, z0 = chemin.presse_etoupe
+    course = [a for a in chemin.attaches if abs(a[1] - chemin.attaches[0][1]) < 0.01]
+    mur = [a for a in chemin.attaches if a not in course]
+    z_course = course[0][2]
+    pas_capot = abs(course[1][0] - course[0][0]) if len(course) > 1 else 0
+    pas_mur = abs(mur[1][2] - mur[0][2]) if len(mur) > 1 else 0
+    return [
+        Cote("Boucle d’égouttage", f"creux à {mm(z0 - chemin.creux[2])} mm sous le presse-étoupe du câble",
+             (((x0, y0, z0), (x0, y0, chemin.creux[2])),), chemin.creux,
+             (round(z0 - chemin.creux[2], 1),)),
+        Cote("Câble le long du capot", f"à {mm(z_course - capot.ZMin)} mm au-dessus du bas du capot ; "
+                                       f"{len(course)} attaches, tous les {mm(pas_capot)} mm",
+             (((course[0][0], course[0][1], capot.ZMin), course[0]), (course[0], course[1])),
+             course[0], (round(z_course - capot.ZMin, 1), round(pas_capot, 1))),
+        Cote("Câble le long du mur", f"au-delà du montant côté rangement ; {len(mur)} attaches, "
+                                     f"la première à {mm(mur[0][2] - z_course)} mm au-dessus de la "
+                                     f"course le long du capot, puis tous les {mm(pas_mur)} mm",
+             ((mur[0], mur[1]),), mur[0], (round(mur[0][2] - z_course, 1), round(pas_mur, 1))),
+    ]
+
+
+COTES_EN_PLUS = {
+    "passage": _cotes_passage,
+    "ouverture": _cotes_ouverture,
+    "pose au mur": _cotes_pose_au_mur,
+    "perçages": cotes_percages,
+    "câble": _cotes_cable,
+}
+
+
+def _cotes(modele: Modele, se: SousEtape, nouvelles=(), reunies=(), presentes=(),
+           fixations=()) -> tuple[Cote, ...]:
+    sortie = _cotes_pieces(modele, nouvelles, reunies, set(presentes))
+    sortie += [c for cle in se.cotes for c in COTES_EN_PLUS[cle](modele)]
+    sortie += _cotes_fixations(modele, fixations)
+    sortie += _cotes_quincaillerie(modele, se, nouvelles, fixations)
+    return tuple(sortie)
 
 
 def poser(modele: Modele, etapes: list[Etape] | None = None) -> list[Posee]:
@@ -415,11 +677,11 @@ def poser(modele: Modele, etapes: list[Etape] | None = None) -> list[Posee]:
             vue = (-x if gauche else x, y, z)
             if se.apercu == FINIE:
                 posees.append(Posee(numero, sous, etape, se, (), tuple(modele.pieces), (), vue,
-                                    ouverture(modele)))
+                                    ouverture(modele), cotes=_cotes(modele, se)))
                 continue
             if se.apercu == MUR_SEUL:
                 posees.append(Posee(numero, sous, etape, se, (), (), (), vue, ouverture(modele),
-                                    autres=tuple(modele.pieces)))
+                                    autres=tuple(modele.pieces), cotes=_cotes(modele, se)))
                 continue
             nouvelles = []
             for cle in se.pieces:
@@ -454,7 +716,9 @@ def poser(modele: Modele, etapes: list[Etape] | None = None) -> list[Posee]:
                 reunies=tuple(reunies), autres=tuple(autres),
                 mur_vignette=mur if porte_ailleurs and PORTE in au_mur else None,
                 fixations=tuple(fixations), fixations_posees=tuple(visserie_etape),
-                cable=chemin_cable_bus(modele) if se.cable else None))
+                cable=chemin_cable_bus(modele) if se.cable else None,
+                cotes=_cotes(modele, se, nouvelles, reunies,
+                             [p.nom for p in scene + reunies + nouvelles], fixations)))
             scene += reunies + nouvelles
             visserie_etape += [e for _, e in fixations]
     if restantes:
@@ -846,11 +1110,32 @@ def _traits(classes, place, garder=None) -> list[str]:
     return lignes
 
 
+COTE_COURTE = 45  # px : une cote dont les lignes sont plus courtes se lit dans la loupe
+
+
+def _points_cote(cote, place, ecran) -> list[tuple[float, float]]:
+    points = [place(*ecran(q)) for t in cote.traits for q in t]
+    if cote.ancre is not None:
+        points.append(place(*ecran(cote.ancre)))
+    return points
+
+
 def _loupe(posee: Posee, place, ecran):
-    """Si la visserie de la sous-étape tient dans un petit coin du dessin :
-    le centre de ce coin, le grossissement et le centre de la loupe (le coin
-    du dessin le plus loin de lui) ; sinon None."""
+    """Si la visserie de la sous-étape et ses cotes courtes tiennent dans un
+    petit coin du dessin : le centre de ce coin, le grossissement et le centre
+    de la loupe (le coin du dessin le plus loin de lui) ; sinon None."""
+    courtes = [_points_cote(c, place, ecran) for c in posee.cotes
+               if c.traits and all(math.dist(place(*ecran(a)), place(*ecran(b))) < COTE_COURTE
+                                   for a, b in c.traits)]
     points = [place(*ecran(f.point)) for _, f in posee.fixations]
+    if not points:
+        points = [q for c in courtes for q in c]
+    if len(points) < 2:
+        return None
+    # Les cotes courtes autour de la visserie entrent dans la loupe avec elle.
+    milieu = (sum(p[0] for p in points) / len(points), sum(p[1] for p in points) / len(points))
+    points += [q for c in courtes if all(math.dist(q, milieu) < LOUPE_SEUIL / 2 for q in c)
+               for q in c]
     if len(points) < 2:
         return None
     xs, ys = [p[0] for p in points], [p[1] for p in points]
@@ -907,6 +1192,139 @@ def _cable(posee: Posee, place, ecran) -> list[str]:
     return lignes
 
 
+# --- Les cotes sur l’image -------------------------------------------------------
+
+COTE_TRAIT = "#7048e8"  # les lignes de cote et leurs numéros
+NUMERO_RAYON = 8.5  # px
+LIGNE_TABLEAU = 19  # px, par ligne de texte du tableau des cotes
+CARACTERES_LIGNE = 145  # au plus, par ligne de texte du tableau
+TRAIT_MIN = 7  # px : une ligne de cote plus courte n’est pas dessinée
+
+
+def _couper(texte: str, n: int = CARACTERES_LIGNE) -> list[str]:
+    lignes, courante = [], ""
+    for mot in texte.split(" "):
+        essai = f"{courante} {mot}".strip()
+        if courante and len(essai) > n:
+            lignes.append(courante)
+            courante = mot
+        else:
+            courante = essai
+    return lignes + [courante]
+
+
+def _xml(texte: str) -> str:
+    return texte.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def hauteur_tableau(cotes) -> int:
+    """La hauteur du tableau des cotes sous le dessin (0 sans cotes)."""
+    if not cotes:
+        return 0
+    lignes = sum(len(_couper(f"{c.ligne}")) for c in cotes)
+    return 34 + lignes * LIGNE_TABLEAU + 8
+
+
+def _numero(x, y, n) -> list[str]:
+    return [f'<circle cx="{_n(x)}" cy="{_n(y)}" r="{NUMERO_RAYON}" fill="#ffffff" '
+            f'stroke="{COTE_TRAIT}" stroke-width="1.3"/>',
+            f'<text x="{_n(x)}" y="{_n(y + 0.5)}" text-anchor="middle" dominant-baseline="middle" '
+            f'font-size="10.5" font-weight="700" fill="{COTE_TRAIT}">{n}</text>']
+
+
+class _Places:
+    """Les numéros déjà posés : un nouveau numéro s’écarte de ceux-là."""
+
+    def __init__(self, bornes):
+        self.prises: list[tuple[float, float]] = []
+        self.bornes = bornes
+
+    def libre(self, x, y) -> tuple[float, float]:
+        x0, y0, x1, y1 = self.bornes
+        ecart = 2 * NUMERO_RAYON + 2
+        essais = [(0, 0)] + [(r * math.cos(a * math.pi / 4), r * math.sin(a * math.pi / 4))
+                             for r in (ecart, 2 * ecart, 3 * ecart) for a in range(8)]
+        for dx, dy in essais:
+            cx = min(max(x + dx, x0 + NUMERO_RAYON), x1 - NUMERO_RAYON)
+            cy = min(max(y + dy, y0 + NUMERO_RAYON), y1 - NUMERO_RAYON)
+            if all(math.dist((cx, cy), p) >= ecart for p in self.prises):
+                self.prises.append((cx, cy))
+                return cx, cy
+        self.prises.append((x, y))
+        return x, y
+
+
+def _cotes_dessin_numerotees(cotes, place, ecran, places: _Places) -> list[str]:
+    """Les lignes de cote (flèches aux deux bouts) et le numéro de chaque
+    cote : au milieu de sa plus longue ligne, ou sur ce qu’elle place. Une
+    cote None (dessinée ailleurs, dans la loupe ou hors d’elle) garde son
+    numéro."""
+    lignes = []
+    for n, cote in enumerate(cotes, 1):
+        if cote is None:
+            continue
+        traits = []
+        for a, b in cote.traits:
+            pa, pb = place(*ecran(a)), place(*ecran(b))
+            if math.dist(pa, pb) >= TRAIT_MIN:
+                traits.append((pa, pb))
+        lignes.append(f'<g class="cote" data-numero="{n}">')
+        for pa, pb in traits:
+            lignes.append(f'<path d="M{_n(pa[0])} {_n(pa[1])} L{_n(pb[0])} {_n(pb[1])}" '
+                          f'stroke="{COTE_TRAIT}" stroke-width="1" fill="none" '
+                          'marker-start="url(#fleche-cote)" marker-end="url(#fleche-cote)"/>')
+        if traits:
+            pa, pb = max(traits, key=lambda t: math.dist(*t))
+            base = ((pa[0] + pb[0]) / 2, (pa[1] + pb[1]) / 2)
+        elif cote.ancre is not None:
+            base = place(*ecran(cote.ancre))
+        else:
+            lignes.append("</g>")
+            continue
+        x, y = places.libre(*base)
+        if math.dist((x, y), base) > NUMERO_RAYON:
+            lignes.append(f'<path d="M{_n(base[0])} {_n(base[1])} L{_n(x)} {_n(y)}" '
+                          f'stroke="{COTE_TRAIT}" stroke-width="0.6" fill="none"/>')
+        lignes += _numero(x, y, n)
+        lignes.append("</g>")
+    return lignes
+
+
+def _tableau_cotes(cotes, y0: float) -> list[str]:
+    """Le tableau des cotes sous le dessin : numéro, objet et position."""
+    if not cotes:
+        return []
+    lignes = [f'<g class="tableau-cotes" font-family="sans-serif" font-size="12.5" fill="#212529">',
+              f'<path d="M{MARGE_IMAGE} {_n(y0)} L{LARGEUR_SOUS - MARGE_IMAGE} {_n(y0)}" '
+              f'stroke="{GRIS}" stroke-width="0.8"/>',
+              f'<text x="{MARGE_IMAGE}" y="{_n(y0 + 20)}" font-weight="700">Cotes de pose, en mm '
+              '<tspan font-weight="400" fill="#495057">(gauche et droite vus du côté protégé ; '
+              'chaque cote part d’un bord ou d’un repère visible)</tspan></text>']
+    y = y0 + 34
+    for n, cote in enumerate(cotes, 1):
+        morceaux = _couper(cote.ligne)
+        lignes += [f'<g class="ligne-cote" data-numero="{n}">']
+        lignes += _numero(MARGE_IMAGE + NUMERO_RAYON, y + LIGNE_TABLEAU / 2 - 1, n)
+        for k, morceau in enumerate(morceaux):
+            if k == 0:
+                objet, _, reste = morceau.partition(" : ")
+                contenu = (f'<tspan font-weight="700">{_xml(objet)} :</tspan> {_xml(reste)}'
+                           if reste or morceau.endswith(" :") else _xml(morceau))
+            else:
+                contenu = _xml(morceau)
+            lignes.append(f'<text x="{MARGE_IMAGE + 2 * NUMERO_RAYON + 8}" '
+                          f'y="{_n(y + LIGNE_TABLEAU / 2 + 3)}">{contenu}</text>')
+            y += LIGNE_TABLEAU
+        lignes.append("</g>")
+    lignes.append("</g>")
+    return lignes
+
+
+FLECHE_COTE = (f'<defs><marker id="fleche-cote" viewBox="0 0 10 10" refX="9" refY="5" '
+               f'markerWidth="5" markerHeight="5" orient="auto-start-reverse">'
+               f'<path d="M0 1 L10 5 L0 9 z" fill="{COTE_TRAIT}"/></marker></defs>')
+
+
 def image(posee: Posee) -> str:
     """L’image d’une sous-étape en SVG : les pièces déjà posées en gris,
     celles de la sous-étape en couleur, sa visserie à sa place avec son repère
@@ -923,13 +1341,27 @@ def image(posee: Posee) -> str:
     ecran = _projete(posee.vue)
     loupe = _loupe(posee, place, ecran)
 
-    lignes = _entete(f"Étape {posee.numero}.{posee.sous} : {posee.titre}", LARGEUR_SOUS, HAUTEUR_SOUS)
+    hauteur = HAUTEUR_SOUS + hauteur_tableau(posee.cotes)
+    lignes = _entete(f"Étape {posee.numero}.{posee.sous} : {posee.titre}", LARGEUR_SOUS, hauteur)
+    if posee.cotes:
+        lignes.append(FLECHE_COTE)
+    places = _Places((COLONNE, MARGE_IMAGE, LARGEUR_SOUS - COLONNE, HAUTEUR_SOUS - MARGE_IMAGE))
     lignes.append('<g fill="none" stroke-linecap="round" stroke-linejoin="round">')
     lignes += _traits(classes, place)
     lignes.append("</g>")
     lignes += _cable(posee, place, ecran)
     visserie, positions = _visserie(posee, place, echelle, ecran, nouvelle=loupe is None)
     lignes += visserie
+    dans_loupe: list[Cote] = []
+    if loupe is not None:
+        (cx, cy), facteur, _ = loupe
+        petit = LOUPE_RAYON / facteur
+        dans_loupe = [c for c in posee.cotes if _points_cote(c, place, ecran) and all(
+            math.dist(q, (cx, cy)) <= petit for q in _points_cote(c, place, ecran))]
+    hors_loupe = [None if any(c is d for d in dans_loupe) else c for c in posee.cotes]
+    lignes.append('<g class="cotes">')
+    lignes += _cotes_dessin_numerotees(hors_loupe, place, ecran, places)
+    lignes.append("</g>")
     if loupe is not None:
         (cx, cy), facteur, (lx, ly) = loupe
 
@@ -961,12 +1393,17 @@ def image(posee: Posee) -> str:
         lignes.append("</g>")
         visserie, positions = _visserie(posee, place_loupe, echelle * facteur, ecran)
         lignes += visserie
+        places_loupe = _Places((lx - LOUPE_RAYON, ly - LOUPE_RAYON, lx + LOUPE_RAYON, ly + LOUPE_RAYON))
+        lignes += _cotes_dessin_numerotees([c if any(c is d for d in dans_loupe) else None
+                                            for c in posee.cotes],
+                                           place_loupe, ecran, places_loupe)
         lignes += ["</g>",
                    f'<circle cx="{_n(lx)}" cy="{_n(ly)}" r="{LOUPE_RAYON}" fill="none" '
                    f'stroke="{VISSERIE}" stroke-width="1.5"/>',
                    "</g>"]
     lignes += _reperes(positions, bool(posee.autres))
     lignes += _vignette(posee)
+    lignes += _tableau_cotes(posee.cotes, HAUTEUR_SOUS)
     lignes += ["</svg>", ""]
     return "\n".join(lignes)
 
@@ -1069,6 +1506,8 @@ def _pieces(posee: Posee, chiffrage: Chiffrage) -> list[dict]:
         entree = {"designation": p.designation, "section": p.section, "quantite": 1}
         if p.designation in FOURNIES_AVEC:
             entree["fournie_avec"] = FOURNIES_AVEC[p.designation]
+        elif p.designation in DECOUPEES_DANS:
+            entree["references"] = [DECOUPEES_DANS[p.designation]]
         else:
             entree["references"] = list(dict.fromkeys(
                 l.reference for l in chiffrage.lignes
@@ -1212,6 +1651,7 @@ def notice(prereglage: str, modele: Modele, chiffrage: Chiffrage, modules: dict 
                 "consignes": [c.format(**cotes) for c in x.sous_etape.consignes],
                 "pieces": _pieces(x, chiffrage),
                 "quincaillerie": _quincaillerie(x, modele, articles),
+                "cotes": [c.ligne for c in x.cotes],
             } for x in posees if x.numero == numero],
         } for numero in numeros],
         "reglages": _reglages(modele, modules),

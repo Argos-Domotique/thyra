@@ -8,7 +8,7 @@
 <text x="660.47" y="710.08" font-size="6.8" fill="#000">Thyra — porte automatique (écosystème ArgOS)</text>
 <text x="660.47" y="727.09" font-size="11.91" fill="#000" font-weight="bold">Vantail</text>
 <text x="1109.44" y="711.5" font-size="5.67" fill="#000">Planche</text>
-<text x="1110.91" y="727.09" font-size="11.91" fill="#000" font-weight="bold">2/4</text>
+<text x="1110.91" y="727.09" font-size="11.91" fill="#000" font-weight="bold">2/5</text>
 <text x="660.47" y="746.93" font-size="5.95" fill="#000">Porte 350 × 450 : passage 350 × 450 mm, rangée à droite (vue du côté protégé)</text>
 <text x="660.47" y="757.13" font-size="5.95" fill="#000">Vantail aluminium 4 mm ; boîte Gewiss GW 44 207</text>
 <text x="660.47" y="767.34" font-size="5.95" fill="#000">Cotes en mm ; échelle sous chaque vue</text>
@@ -598,6 +598,12 @@
 <polyline points="1031.24,129.97 1036.35,124.87" stroke="#000" stroke-width="0.85"/>
 <polyline points="1035.5,129.97 1040.6,124.87" stroke="#000" stroke-width="0.85"/>
 <text x="1033.4" y="125.15" font-size="4.54" fill="#000">15</text>
+<polyline points="1040.88,111.83 1057.89,111.83" stroke="#000" stroke-width="0.37"/>
+<polyline points="1040.88,104.17 1057.89,104.17" stroke="#000" stroke-width="0.37"/>
+<polyline points="1055.06,111.83 1055.06,104.17" stroke="#000" stroke-width="0.37"/>
+<polyline points="1052.5,114.38 1057.61,109.28" stroke="#000" stroke-width="0.85"/>
+<polyline points="1052.5,106.72 1057.61,101.62" stroke="#000" stroke-width="0.85"/>
+<text x="1043.08" y="110.27" font-size="5.67" fill="#000">27</text>
 <polyline points="912.19,237.4 895.18,237.4" stroke="#000" stroke-width="0.37"/>
 <polyline points="912.19,109.84 895.18,109.84" stroke="#000" stroke-width="0.37"/>
 <polyline points="898.02,237.4 898.02,109.84" stroke="#000" stroke-width="0.37"/>

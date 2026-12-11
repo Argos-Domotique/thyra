@@ -8,7 +8,7 @@
 <text x="660.47" y="710.08" font-size="6.8" fill="#000">Thyra — porte automatique (écosystème ArgOS)</text>
 <text x="660.47" y="727.09" font-size="11.91" fill="#000" font-weight="bold">Perçages du boîtier</text>
 <text x="1109.44" y="711.5" font-size="5.67" fill="#000">Planche</text>
-<text x="1110.91" y="727.09" font-size="11.91" fill="#000" font-weight="bold">4/4</text>
+<text x="1110.91" y="727.09" font-size="11.91" fill="#000" font-weight="bold">4/5</text>
 <text x="660.47" y="746.93" font-size="5.95" fill="#000">Porte 400 × 500 : passage 400 × 500 mm, rangée à droite (vue du côté protégé)</text>
 <text x="660.47" y="757.13" font-size="5.95" fill="#000">Vantail aluminium 3 mm ; boîte Gewiss GW 44 207</text>
 <text x="660.47" y="767.34" font-size="5.95" fill="#000">Cotes en mm ; échelle sous chaque vue</text>
@@ -166,19 +166,24 @@
 <polyline points="646.87,442.63 647.18,442.69 647.46,442.83 647.69,443.08 647.83,443.37 647.86,443.71 647.77,444.02 647.6,444.3 647.35,444.5 647.04,444.61 646.7,444.61 646.38,444.5 646.13,444.3 645.96,444.02 645.87,443.71 645.9,443.37 646.04,443.08 646.27,442.83 646.55,442.69 646.87,442.63" stroke="#000" stroke-width="0.51"/>
 <polyline points="652.54,593.86 652.54,432.28" stroke="#000" stroke-width="0.51"/>
 <polyline points="652.54,593.86 776.41,593.86" stroke="#000" stroke-width="0.51"/>
-<polyline points="652.54,593.01 776.41,593.01" stroke="#000" stroke-width="0.51"/>
-<polyline points="652.54,585.35 776.41,585.35" stroke="#000" stroke-width="0.51"/>
+<polyline points="652.54,593.01 661.04,593.01" stroke="#000" stroke-width="0.51"/>
+<polyline points="652.54,584.5 653.39,584.5" stroke="#000" stroke-width="0.51"/>
 <polyline points="652.54,443.62 776.41,443.62" stroke="#000" stroke-width="0.51"/>
 <polyline points="652.54,432.28 652.54,431.43" stroke="#000" stroke-width="0.51"/>
 <polyline points="652.54,432.28 753.17,432.28" stroke="#000" stroke-width="0.51"/>
 <polyline points="652.54,431.43 753.17,431.43" stroke="#000" stroke-width="0.51"/>
+<polyline points="653.39,592.16 653.39,584.5" stroke="#000" stroke-width="0.51"/>
+<polyline points="653.39,592.16 661.04,592.16" stroke="#000" stroke-width="0.51"/>
+<polyline points="653.39,585.35 776.41,585.35" stroke="#000" stroke-width="0.51"/>
 <polyline points="655.94,585.35 655.94,443.62" stroke="#000" stroke-width="0.51"/>
+<polyline points="661.04,593.01 661.04,592.16" stroke="#000" stroke-width="0.51"/>
+<polyline points="661.04,593.01 776.41,593.01" stroke="#000" stroke-width="0.51"/>
 <polyline points="753.17,439.37 753.17,399.69" stroke="#000" stroke-width="0.51"/>
 <polyline points="753.17,439.37 807.02,439.37" stroke="#000" stroke-width="0.51"/>
 <polyline points="753.17,399.69 807.02,399.69" stroke="#000" stroke-width="0.51"/>
 <polyline points="774.43,405.35 774.91,405.41 775.39,405.55 775.79,405.81 776.15,406.15 776.44,406.57 776.61,407.03 776.69,407.51 776.66,407.99 776.52,408.47 776.3,408.9 775.98,409.27 775.59,409.58 775.16,409.78 774.68,409.89 774.17,409.89 773.69,409.78 773.26,409.58 772.87,409.27 772.55,408.9 772.33,408.47 772.19,407.99 772.16,407.51 772.24,407.03 772.41,406.57 772.7,406.15 773.06,405.81 773.46,405.55 773.94,405.41 774.43,405.35" stroke="#000" stroke-width="0.51"/>
 <polyline points="776.41,593.86 776.41,439.37" stroke="#000" stroke-width="0.51"/>
-<polyline points="776.41,593.86 917.86,593.86" stroke="#000" stroke-width="0.51"/>
+<polyline points="776.41,593.86 921.26,593.86" stroke="#000" stroke-width="0.51"/>
 <polyline points="785.76,406.49 786.1,406.54 786.44,406.71 786.67,406.94 786.84,407.28 786.9,407.62 786.84,407.96 786.67,408.3 786.44,408.53 786.1,408.7 785.76,408.76 785.42,408.7 785.08,408.53 784.86,408.3 784.69,407.96 784.63,407.62 784.69,407.28 784.86,406.94 785.08,406.71 785.42,406.54 785.76,406.49" stroke="#000" stroke-width="0.51"/>
 <polyline points="791.43,437.1 791.43,424.35" stroke="#000" stroke-width="0.51"/>
 <polyline points="791.43,437.1 794.83,437.1" stroke="#000" stroke-width="0.51"/>
@@ -188,10 +193,10 @@
 <polyline points="797.95,445.04 798.04,445.04 798.26,445.04 798.63,445.04 799.11,445.04 799.71,445.04 800.39,445.04 801.07,445.04 801.75,445.04 802.43,445.04 803.03,445.04 803.51,445.04 803.88,445.04 804.1,445.04 804.19,445.04" stroke="#000" stroke-width="0.51"/>
 <polyline points="804.19,445.04 804.19,439.37" stroke="#000" stroke-width="0.51"/>
 <polyline points="807.02,439.37 807.02,399.69" stroke="#000" stroke-width="0.51"/>
-<polyline points="807.02,427.04 917.86,427.04" stroke="#000" stroke-width="0.51"/>
-<polyline points="917.86,593.86 917.86,427.04" stroke="#000" stroke-width="0.51"/>
-<polyline points="917.86,593.86 929.2,593.86" stroke="#000" stroke-width="0.51"/>
-<polyline points="917.86,432.28 929.2,432.28" stroke="#000" stroke-width="0.51"/>
+<polyline points="807.02,427.04 921.26,427.04" stroke="#000" stroke-width="0.51"/>
+<polyline points="921.26,593.86 921.26,427.04" stroke="#000" stroke-width="0.51"/>
+<polyline points="921.26,593.86 929.2,593.86" stroke="#000" stroke-width="0.51"/>
+<polyline points="921.26,432.28 929.2,432.28" stroke="#000" stroke-width="0.51"/>
 <polyline points="923.53,581.53 923.84,581.58 924.12,581.73 924.35,581.98 924.49,582.26 924.52,582.6 924.43,582.92 924.26,583.2 924.01,583.4 923.7,583.51 923.36,583.51 923.05,583.4 922.79,583.2 922.62,582.92 922.54,582.6 922.56,582.26 922.71,581.98 922.93,581.73 923.22,581.58 923.53,581.53" stroke="#000" stroke-width="0.51"/>
 <polyline points="923.53,512.08 923.84,512.14 924.12,512.28 924.35,512.53 924.49,512.82 924.52,513.16 924.43,513.47 924.26,513.75 924.01,513.95 923.7,514.06 923.36,514.06 923.05,513.95 922.79,513.75 922.62,513.47 922.54,513.16 922.56,512.82 922.71,512.53 922.93,512.28 923.22,512.14 923.53,512.08" stroke="#000" stroke-width="0.51"/>
 <polyline points="923.53,442.63 923.84,442.69 924.12,442.83 924.35,443.08 924.49,443.37 924.52,443.71 924.43,444.02 924.26,444.3 924.01,444.5 923.7,444.61 923.36,444.61 923.05,444.5 922.79,444.3 922.62,444.02 922.54,443.71 922.56,443.37 922.71,443.08 922.93,442.83 923.22,442.69 923.53,442.63" stroke="#000" stroke-width="0.51"/>
@@ -223,7 +228,7 @@
 <text x="53.86" y="734.2" font-size="5.95" fill="#000">Presse-étoupes M16 : le câble du bus (12 V, 0 V, A, B) et les câbles des capteurs. Ils sont dessous pour que l’eau ne remonte pas le long des câbles jusque dans la boîte.</text>
 <text x="53.86" y="743.43" font-size="5.95" fill="#000">Câble du bus (recommandation de pose) : une boucle d’égouttage sous son presse-étoupe, creux 60 mm plus bas (le point le plus bas du câble, l’eau goutte là), puis le long du capot et du montant côté rangement, et contre</text>
 <text x="53.86" y="752.66" font-size="5.95" fill="#000">le mur au-delà du montant ; une attache tous les 150 mm au plus, sans percer le capot. Jamais devant le passage.</text>
-<text x="53.86" y="761.88" font-size="5.95" fill="#000">L’axe du levier est à revoir avec la cinématique du débrayage. La boîte tient au U du haut par le support du boîtier (planche 3/4), vissé contre son fond ; ces vis, et la fixation de la platine dans la boîte, ne sont pas encore</text>
-<text x="53.86" y="771.11" font-size="5.95" fill="#000">cotées.</text>
+<text x="53.86" y="761.88" font-size="5.95" fill="#000">L’axe du levier est à revoir avec la cinématique du débrayage. La boîte tient au U du haut par le support du boîtier (planche 3/5), vissée contre son fond ; ces vis, celles de la platine et toute la visserie sont cotées sur la</text>
+<text x="53.86" y="771.11" font-size="5.95" fill="#000">planche 5/5.</text>
 </g>
 </svg>

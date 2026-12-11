@@ -1,4 +1,4 @@
-"""Les plans A3 de fabrication d’un préréglage : quatre planches, une par PDF
+"""Les plans A3 de fabrication d’un préréglage : cinq planches, une par PDF
 (et son aperçu SVG, la même page, pour le site), vues calculées par TechDraw
 (voir porte.dessin).
 
@@ -12,6 +12,10 @@
 4. Perçages du boîtier : passage de l’arbre, presse-étoupes, LED, bouton et
    axe du levier, cotés depuis les bords de la boîte ; et le chemin du câble
    du bus (porte/cable.py), de son presse-étoupe au mur.
+5. Positions de pose : toutes les cotes de la notice « Monter la porte »
+   (porte/cotes.py), sous-étape par sous-étape, mot pour mot : où se pose
+   chaque pièce et chaque fixation (rivets, vis, équerres, capteurs, aimant,
+   support, cordons de colle).
 
 Toutes les vues sont orientées comme on regarde la porte depuis le côté
 protégé : x vers la droite. Une porte rangée à gauche se dessine en miroir.
@@ -25,7 +29,8 @@ import FreeCAD
 
 from porte.boitier import ARBRE, JEU_PIGNON, LARGEUR_PIGNON, RAYON_TETE
 from porte.cable import BOUCLE, PAS_ATTACHES, CheminCable, chemin_cable_bus
-from porte.dessin import Case, Planche, Repere, couper, echelle_pour, formes, mm, projeter
+from porte.dessin import (Case, Planche, Repere, couper, couper_lignes, echelle_pour, formes, mm,
+                          projeter)
 from porte.modele import ENGAGEMENT, RAYON_ANGLES, Y_VANTAIL, Modele, construire
 from porte.piece import Piece
 
@@ -39,10 +44,11 @@ FACES = {"fond": "Fond", "couvercle": "Couvercle", "dessous": "Dessous"}
 # Clé → (titre, référence de la planche). La clé suit le nom du préréglage
 # dans le nom du PDF : plan-350x450-1-ensemble.pdf.
 PLANCHES = {
-    "1-ensemble": ("Ensemble", "1/4"),
-    "2-vantail": ("Vantail", "2/4"),
-    "3-cadre": ("Cadre", "3/4"),
-    "4-boitier": ("Perçages du boîtier", "4/4"),
+    "1-ensemble": ("Ensemble", "1/5"),
+    "2-vantail": ("Vantail", "2/5"),
+    "3-cadre": ("Cadre", "3/5"),
+    "4-boitier": ("Perçages du boîtier", "4/5"),
+    "5-pose": ("Positions de pose", "5/5"),
 }
 
 
@@ -181,6 +187,8 @@ def _vantail(c: Contexte) -> Planche:
     # bord de fermeture (boudin).
     arriere = b.XMax if p.cote_rangement == "droite" else b.XMin
     r.cote((aimant.Center.x, aimant.ZMin), (arriere, aimant.ZMin), -5)
+    # Sa hauteur, son milieu depuis le haut du vantail : la cote de la notice.
+    r.cote((arriere, aimant.Center.z), (arriere, b.ZMax), 6)
     boudin = m.piece("Boudin EPDM 1").forme.BoundBox
     r.cote((r.u0, boudin.ZMin), (r.u0, boudin.ZMax), -6)
     r.titre("Vantail équipé", f"1:{r.echelle} ; crémaillère, boudin, aimant", ecart=19)
@@ -368,8 +376,8 @@ def _boitier(c: Contexte) -> Planche:
         f"mur au-delà du montant ; une attache tous les {mm(PAS_ATTACHES)} mm au plus, sans "
         f"percer le capot. Jamais devant le passage.",
         "L’axe du levier est à revoir avec la cinématique du débrayage. La boîte tient au "
-        "U du haut par le support du boîtier (planche 3/4), vissé contre son fond ; ces vis, "
-        "et la fixation de la platine dans la boîte, ne sont pas encore cotées.",
+        "U du haut par le support du boîtier (planche 3/5), vissée contre son fond ; ces vis, "
+        "celles de la platine et toute la visserie sont cotées sur la planche 5/5.",
     ], titre="Notes", taille=2.1)
     return planche
 
@@ -415,21 +423,70 @@ def _cable(c: Contexte, planche: Planche, case: Case) -> None:
             "× : une attache", ecart=13)
 
 
+# --- 5 Positions de pose ------------------------------------------------------
+
+TAILLE_POSE = 1.75  # mm : le texte du tableau des positions de pose
+COLONNES_POSE = 3
+
+
+def lignes_pose(modele: Modele) -> list[tuple[str, str]]:
+    """(« 4.2-3 », texte) : chaque cote de la notice, sous-étape par
+    sous-étape, numérotée comme sur son image."""
+    from porte.notice import poser
+
+    return [(f"{x.numero}.{x.sous}-{n}", cote.ligne)
+            for x in poser(modele) for n, cote in enumerate(x.cotes, 1)]
+
+
+def _pose(c: Contexte) -> Planche:
+    planche = c.planche("5-pose")
+    zone = planche.zone()
+    pas = TAILLE_POSE * 1.5
+    largeur = zone.largeur / COLONNES_POSE
+    repere = 12
+    colonne, x, y = 0, zone.x0, zone.y1 - 3
+    planche.page.texte(x, y, "Positions de pose : les cotes de la notice « Monter la porte »",
+                       taille=2.8, gras=True)
+    y -= 6
+    for etiquette, texte in lignes_pose(c.modele):
+        morceaux = couper_lignes(texte, largeur - repere - 4, TAILLE_POSE)
+        if y - pas * len(morceaux) < zone.y0:
+            colonne += 1
+            if colonne >= COLONNES_POSE:
+                raise ValueError("planche 5 : trop de cotes pour trois colonnes")
+            x, y = zone.x0 + colonne * largeur, zone.y1 - 9
+        planche.page.texte(x, y, etiquette, taille=TAILLE_POSE, gras=True)
+        for morceau in morceaux:
+            planche.page.texte(x + repere, y, morceau, taille=TAILLE_POSE)
+            y -= pas
+        y -= pas * 0.25
+    planche.notes(planche.bandeau(), [
+        "Chaque ligne est une cote de la notice : « 4.2-3 » est la cote 3 de l’image de la "
+        "sous-étape 4.2. Cotes en mm, mesurées depuis un bord ou un repère visible de la pièce "
+        "déjà posée (bord, bout, haut, bas, milieu) ; gauche et droite vus du côté protégé, "
+        "avant = côté protégé.",
+        "Équerres : 30 mm coupés dans la cornière 30 × 30 × 3, deux rivets Ø 4,8 dans chaque "
+        "aile ; derrière le U, l’aile contre le montant ou la cloison est recoupée à 20 mm.",
+    ], titre="Notes", taille=2.1)
+    return planche
+
+
 _CONSTRUCTEURS = {
     "1-ensemble": _ensemble,
     "2-vantail": _vantail,
     "3-cadre": _cadre,
     "4-boitier": _boitier,
+    "5-pose": _pose,
 }
 
 
 def dessiner_planches(modele: Modele, prereglage: str) -> dict[str, Planche]:
-    """Les quatre planches du préréglage, dans l’ordre de PLANCHES : chacune
+    """Les cinq planches du préréglage, dans l’ordre de PLANCHES : chacune
     s’écrit en PDF (octets) et en aperçu SVG (svg), que montre la page Plans."""
     contexte = Contexte(modele, prereglage)
     return {cle: _CONSTRUCTEURS[cle](contexte) for cle in PLANCHES}
 
 
 def planches(modele: Modele, prereglage: str) -> dict[str, bytes]:
-    """Les PDF des quatre planches du préréglage, dans l’ordre de PLANCHES."""
+    """Les PDF des cinq planches du préréglage, dans l’ordre de PLANCHES."""
     return {cle: p.octets() for cle, p in dessiner_planches(modele, prereglage).items()}

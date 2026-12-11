@@ -19,6 +19,9 @@ n’est à imprimer en 3D.
   barres qu’il en faut pour les y loger.
 - FOURNIES_AVEC : une pièce vendue avec une autre (le couvercle de la boîte)
   n’a pas de ligne.
+- DECOUPEES_DANS : une pièce coupée dans un article de quincaillerie (les
+  équerres, dans la cornière que comptent leurs règles) n’a pas de ligne de
+  pièce : l’article s’achète par sa règle de quincaillerie.
 
 **Quincaillerie** (REGLES_QUINCAILLERIE) : vis, écrous, rivets, rondelles,
 chevilles, colle et mastic de chaque assemblage, comptés depuis les pièces du
@@ -123,6 +126,10 @@ REGLES: list[Regle] = [
 # Pièce dessinée → pièce avec laquelle elle est vendue (pas de ligne).
 FOURNIES_AVEC: dict[str, str] = {"Couvercle": "Boîte étanche"}
 
+# Pièce dessinée → référence de la quincaillerie où elle est coupée (pas de
+# ligne de pièce : les règles « Équerres… » comptent la cornière).
+DECOUPEES_DANS: dict[str, str] = {"Équerre": "ALU-CORNIERE-30x30x3"}
+
 
 @dataclass(frozen=True)
 class Ligne:
@@ -222,7 +229,7 @@ def _pieces(pieces: list[Piece], prix: dict[str, Article], regles: list[Regle],
             fournies_avec: dict[str, str]) -> list[Ligne]:
     groupes: dict[tuple, list[Piece]] = {}
     for p in pieces:
-        if p.designation not in fournies_avec:
+        if p.designation not in fournies_avec and p.designation not in DECOUPEES_DANS:
             cle = (p.groupe, p.designation, p.section, p.materiau, p.longueur_mm)
             groupes.setdefault(cle, []).append(p)
     lignes = []

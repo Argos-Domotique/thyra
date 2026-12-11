@@ -16,7 +16,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 1190.55 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
 endobj
 6 0 obj
-<< /Length 18315 >>
+<< /Length 18579 >>
 stream
 0 g 0 G 1 J 1 j
 1.42 w 0 G [] 0 d 42.52 28.35 m 1162.2 28.35 l 1162.2 813.54 l 42.52 813.54 l s
@@ -26,7 +26,7 @@ stream
 BT /F1 6.8 Tf 1 0 0 1 660.47 131.81 Tm (Thyra — porte automatique \(écosystème ArgOS\)) Tj ET
 BT /F2 11.91 Tf 1 0 0 1 660.47 114.8 Tm (Perçages du boîtier) Tj ET
 BT /F1 5.67 Tf 1 0 0 1 1109.44 130.39 Tm (Planche) Tj ET
-BT /F2 11.91 Tf 1 0 0 1 1110.91 114.8 Tm (4/4) Tj ET
+BT /F2 11.91 Tf 1 0 0 1 1110.91 114.8 Tm (4/5) Tj ET
 BT /F1 5.95 Tf 1 0 0 1 660.47 94.96 Tm (Porte 350 × 450 : passage 350 × 450 mm, rangée à droite \(vue du côté protégé\)) Tj ET
 BT /F1 5.95 Tf 1 0 0 1 660.47 84.76 Tm (Vantail aluminium 4 mm ; boîte Gewiss GW 44 207) Tj ET
 BT /F1 5.95 Tf 1 0 0 1 660.47 74.55 Tm (Cotes en mm ; échelle sous chaque vue) Tj ET
@@ -184,19 +184,24 @@ BT /F1 5.95 Tf 1 0 0 1 345.83 386.96 Tm (Ø 16,5) Tj ET
 0.51 w 0 G [] 0 d 661.04 392.17 m 661.35 392.12 l 661.63 391.97 l 661.86 391.72 l 662 391.44 l 662.03 391.1 l 661.95 390.78 l 661.78 390.5 l 661.52 390.3 l 661.21 390.19 l 660.87 390.19 l 660.56 390.3 l 660.3 390.5 l 660.13 390.78 l 660.05 391.1 l 660.08 391.44 l 660.22 391.72 l 660.44 391.97 l 660.73 392.12 l 661.04 392.17 l S
 0.51 w 0 G [] 0 d 666.71 255.12 m 666.71 402.52 l S
 0.51 w 0 G [] 0 d 666.71 255.12 m 776.41 255.12 l S
-0.51 w 0 G [] 0 d 666.71 255.97 m 776.41 255.97 l S
-0.51 w 0 G [] 0 d 666.71 263.62 m 776.41 263.62 l S
+0.51 w 0 G [] 0 d 666.71 255.97 m 675.21 255.97 l S
+0.51 w 0 G [] 0 d 666.71 264.47 m 667.56 264.47 l S
 0.51 w 0 G [] 0 d 666.71 391.18 m 776.41 391.18 l S
 0.51 w 0 G [] 0 d 666.71 402.52 m 666.71 403.37 l S
 0.51 w 0 G [] 0 d 666.71 402.52 m 753.17 402.52 l S
 0.51 w 0 G [] 0 d 666.71 403.37 m 753.17 403.37 l S
+0.51 w 0 G [] 0 d 667.56 256.82 m 667.56 264.47 l S
+0.51 w 0 G [] 0 d 667.56 256.82 m 675.21 256.82 l S
+0.51 w 0 G [] 0 d 667.56 263.62 m 776.41 263.62 l S
 0.51 w 0 G [] 0 d 670.11 263.62 m 670.11 391.18 l S
+0.51 w 0 G [] 0 d 675.21 255.97 m 675.21 256.82 l S
+0.51 w 0 G [] 0 d 675.21 255.97 m 776.41 255.97 l S
 0.51 w 0 G [] 0 d 753.17 395.43 m 753.17 435.12 l S
 0.51 w 0 G [] 0 d 753.17 395.43 m 807.02 395.43 l S
 0.51 w 0 G [] 0 d 753.17 435.12 m 807.02 435.12 l S
 0.51 w 0 G [] 0 d 774.43 429.45 m 774.91 429.39 l 775.39 429.25 l 775.79 429 l 776.15 428.66 l 776.44 428.23 l 776.61 427.78 l 776.69 427.29 l 776.66 426.81 l 776.52 426.33 l 776.3 425.91 l 775.98 425.54 l 775.59 425.23 l 775.16 425.03 l 774.68 424.91 l 774.17 424.91 l 773.69 425.03 l 773.26 425.23 l 772.87 425.54 l 772.55 425.91 l 772.33 426.33 l 772.19 426.81 l 772.16 427.29 l 772.24 427.78 l 772.41 428.23 l 772.7 428.66 l 773.06 429 l 773.46 429.25 l 773.94 429.39 l 774.43 429.45 l S
 0.51 w 0 G [] 0 d 776.41 255.12 m 776.41 395.43 l S
-0.51 w 0 G [] 0 d 776.41 255.12 m 903.69 255.12 l S
+0.51 w 0 G [] 0 d 776.41 255.12 m 907.09 255.12 l S
 0.51 w 0 G [] 0 d 785.76 428.31 m 786.1 428.26 l 786.44 428.09 l 786.67 427.86 l 786.84 427.52 l 786.9 427.18 l 786.84 426.84 l 786.67 426.5 l 786.44 426.27 l 786.1 426.1 l 785.76 426.05 l 785.42 426.1 l 785.08 426.27 l 784.86 426.5 l 784.69 426.84 l 784.63 427.18 l 784.69 427.52 l 784.86 427.86 l 785.08 428.09 l 785.42 428.26 l 785.76 428.31 l S
 0.51 w 0 G [] 0 d 791.43 397.7 m 791.43 410.46 l S
 0.51 w 0 G [] 0 d 791.43 397.7 m 794.83 397.7 l S
@@ -206,10 +211,10 @@ BT /F1 5.95 Tf 1 0 0 1 345.83 386.96 Tm (Ø 16,5) Tj ET
 0.51 w 0 G [] 0 d 797.95 389.76 m 798.04 389.76 l 798.26 389.76 l 798.63 389.76 l 799.11 389.76 l 799.71 389.76 l 800.39 389.76 l 801.07 389.76 l 801.75 389.76 l 802.43 389.76 l 803.03 389.76 l 803.51 389.76 l 803.88 389.76 l 804.1 389.76 l 804.19 389.76 l S
 0.51 w 0 G [] 0 d 804.19 389.76 m 804.19 395.43 l S
 0.51 w 0 G [] 0 d 807.02 395.43 m 807.02 435.12 l S
-0.51 w 0 G [] 0 d 807.02 407.76 m 903.69 407.76 l S
-0.51 w 0 G [] 0 d 903.69 255.12 m 903.69 407.76 l S
-0.51 w 0 G [] 0 d 903.69 255.12 m 915.02 255.12 l S
-0.51 w 0 G [] 0 d 903.69 402.52 m 915.02 402.52 l S
+0.51 w 0 G [] 0 d 807.02 407.76 m 907.09 407.76 l S
+0.51 w 0 G [] 0 d 907.09 255.12 m 907.09 407.76 l S
+0.51 w 0 G [] 0 d 907.09 255.12 m 915.02 255.12 l S
+0.51 w 0 G [] 0 d 907.09 402.52 m 915.02 402.52 l S
 0.51 w 0 G [] 0 d 909.35 267.45 m 909.67 267.39 l 909.95 267.25 l 910.18 267 l 910.32 266.71 l 910.35 266.37 l 910.26 266.06 l 910.09 265.78 l 909.84 265.58 l 909.52 265.46 l 909.18 265.46 l 908.87 265.58 l 908.62 265.78 l 908.45 266.06 l 908.36 266.37 l 908.39 266.71 l 908.53 267 l 908.76 267.25 l 909.04 267.39 l 909.35 267.45 l S
 0.51 w 0 G [] 0 d 909.35 329.81 m 909.67 329.75 l 909.95 329.61 l 910.18 329.36 l 910.32 329.07 l 910.35 328.73 l 910.26 328.42 l 910.09 328.14 l 909.84 327.94 l 909.52 327.83 l 909.18 327.83 l 908.87 327.94 l 908.62 328.14 l 908.45 328.42 l 908.36 328.73 l 908.39 329.07 l 908.53 329.36 l 908.76 329.61 l 909.04 329.75 l 909.35 329.81 l S
 0.51 w 0 G [] 0 d 909.35 392.17 m 909.67 392.12 l 909.95 391.97 l 910.18 391.72 l 910.32 391.44 l 910.35 391.1 l 910.26 390.78 l 910.09 390.5 l 909.84 390.3 l 909.52 390.19 l 909.18 390.19 l 908.87 390.3 l 908.62 390.5 l 908.45 390.78 l 908.36 391.1 l 908.39 391.44 l 908.53 391.72 l 908.76 391.97 l 909.04 392.12 l 909.35 392.17 l S
@@ -241,8 +246,8 @@ BT /F1 5.95 Tf 1 0 0 1 53.86 116.91 Tm (x depuis le bord gauche de la boîte vu d
 BT /F1 5.95 Tf 1 0 0 1 53.86 107.69 Tm (Presse-étoupes M16 : le câble du bus \(12 V, 0 V, A, B\) et les câbles des capteurs. Ils sont dessous pour que l’eau ne remonte pas le long des câbles jusque dans la boîte.) Tj ET
 BT /F1 5.95 Tf 1 0 0 1 53.86 98.46 Tm (Câble du bus \(recommandation de pose\) : une boucle d’égouttage sous son presse-étoupe, creux 60 mm plus bas \(le point le plus bas du câble, l’eau goutte là\), puis le long du capot et du montant côté rangement, et contre) Tj ET
 BT /F1 5.95 Tf 1 0 0 1 53.86 89.23 Tm (le mur au-delà du montant ; une attache tous les 150 mm au plus, sans percer le capot. Jamais devant le passage.) Tj ET
-BT /F1 5.95 Tf 1 0 0 1 53.86 80.01 Tm (L’axe du levier est à revoir avec la cinématique du débrayage. La boîte tient au U du haut par le support du boîtier \(planche 3/4\), vissé contre son fond ; ces vis, et la fixation de la platine dans la boîte, ne sont pas encore) Tj ET
-BT /F1 5.95 Tf 1 0 0 1 53.86 70.78 Tm (cotées.) Tj ET
+BT /F1 5.95 Tf 1 0 0 1 53.86 80.01 Tm (L’axe du levier est à revoir avec la cinématique du débrayage. La boîte tient au U du haut par le support du boîtier \(planche 3/5\), vissée contre son fond ; ces vis, celles de la platine et toute la visserie sont cotées sur la) Tj ET
+BT /F1 5.95 Tf 1 0 0 1 53.86 70.78 Tm (planche 5/5.) Tj ET
 endstream
 endobj
 xref
@@ -257,5 +262,5 @@ xref
 trailer
 << /Size 7 /Root 1 0 R >>
 startxref
-18830
+19094
 %%EOF

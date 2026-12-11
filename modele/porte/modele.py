@@ -35,7 +35,7 @@ from porte.boitier import (
     Boite,
     Percage,
 )
-from porte.piece import Collecte, Piece, boite, depuis_forme
+from porte.piece import Collecte, Emplacement, Piece, boite, depuis_forme, emplacement
 
 GROUPES = ("Cadre", "Guidage", "Vantail", "Capot", *boitier.GROUPES)
 POSITIONS = ("fermee", "ouverte")
@@ -82,8 +82,31 @@ CREMAILLERE_LARGEUR = 10
 CREMAILLERE_HAUTEUR = 10
 
 CAPOT_EP = 1.5
+# Le capot couvre aussi la face avant du montant côté rangement, sur
+# CAPOT_SUR_MONTANT : ses deux vis « sur le montant » y entrent dans la paroi
+# avant du tube. Il s’arrête avant la rondelle des tire-fonds (Ø 12, à l’axe
+# du montant) avec 2 mm de jeu.
+CAPOT_SUR_MONTANT = MONTANT_X / 2 - 6 - 2
+VIS_CAPOT_BORD = 15  # des deux vis du capot sur le montant aux bouts du montant
 # Le plat posé sur le U, qui ferme la fente entre le dos du U et le mur.
 COUVRE_JOINT_LARGEUR, COUVRE_JOINT_EP = 30, 3
+
+# Les équerres coupées dans la cornière du guidage (EQUERRE de long), une à
+# chaque bout du U et des cornières, en haut et en bas de la cloison arrière.
+# Une aile contre chaque pièce assemblée, deux rivets dans chaque aile : au
+# milieu de la partie libre de l’aile, à RIVETS_EQUERRE du bout de l’équerre.
+# Contre le montant ou la cloison, derrière le U, il ne reste que
+# MONTANT_Y − (dos du U) = 20 mm jusqu’au mur : cette aile-là est recoupée.
+# Les rivets des équerres du U sont au-dessus des patins (leur bulbe, dans le
+# U, ne les touche pas).
+EQUERRE = 30
+RIVETS_EQUERRE = (9, 21)
+SECTION_EQUERRE = f"Cornière {CORNIERE}×{CORNIERE}×{CORNIERE_EP}, coupée à {EQUERRE}"
+
+# Les points de fixation que le modèle place (Modele.fixations), par clé.
+RIVETS_EQUERRES_GUIDAGE = "rivets des équerres du guidage"
+RIVETS_EQUERRES_CLOISON = "rivets des équerres de la cloison"
+VIS_CAPOT_MONTANT = "vis du capot sur le montant"
 
 
 @dataclass(frozen=True)
@@ -106,6 +129,12 @@ class Modele:
     dents_cremaillere: int
     boite: Boite  # la boîte étanche du boîtier
     percages_boitier: tuple[Percage, ...]  # les trous à percer dans la boîte
+    # Les points de fixation placés par le modèle (rivets des équerres, vis des
+    # capteurs, vis du capot sur le montant), dans l’ordre du montage.
+    fixations: dict[str, tuple[Emplacement, ...]]
+    # Une pièce posée contre une autre, d’où la notice cote sa position (les
+    # équerres : le guide ou la cloison qu’elles tiennent).
+    appuis: dict[str, str]
 
     def groupes(self) -> list[str]:
         return [g for g in GROUPES if any(p.groupe == g for p in self.pieces)]
@@ -160,6 +189,33 @@ def _cremaillere(x0, longueur, y0, z0) -> tuple[Part.Shape, int]:
     forme = face.extrude(FreeCAD.Vector(0, CREMAILLERE_LARGEUR, 0))
     forme.translate(FreeCAD.Vector(0, y0, 0))
     return forme, dents
+
+
+def _equerre(coin, n_a, n_b, axe, aile_a: float, aile_b: float):
+    """Une équerre de cornière (épaisseur CORNIERE_EP, EQUERRE de long selon
+    `axe`) dont l’arête extérieure passe par `coin` : l’aile A s’appuie sur la
+    face de normale `n_a` (sortante, vers l’équerre) et s’étend selon `n_b`
+    sur `aile_a` ; l’aile B s’appuie sur la face de normale `n_b` et s’étend
+    selon `n_a` sur `aile_b`. Rend la forme et les points des rivets (aile B,
+    puis aile A) : (point sur la face libre de l’aile, sens d’entrée)."""
+    c = FreeCAD.Vector(*coin)
+    na, nb, ax = (FreeCAD.Vector(*v) for v in (n_a, n_b, axe))
+
+    def pave(e1, l1, e2, l2):
+        coins = [c + e1 * s + e2 * t + ax * u
+                 for s in (0, l1) for t in (0, l2) for u in (0, EQUERRE)]
+        return _boite(min(p.x for p in coins), max(p.x for p in coins),
+                      min(p.y for p in coins), max(p.y for p in coins),
+                      min(p.z for p in coins), max(p.z for p in coins))
+
+    forme = pave(nb, aile_a, na, CORNIERE_EP).fuse(pave(na, aile_b, nb, CORNIERE_EP)).removeSplitter()
+    rivets = []
+    for aile, normale, autre, largeur in (("B", nb, na, aile_b), ("A", na, nb, aile_a)):
+        milieu = (CORNIERE_EP + largeur) / 2
+        for u in RIVETS_EQUERRE:
+            p = c + autre * milieu + normale * CORNIERE_EP + ax * u
+            rivets.append((aile, (p.x, p.y, p.z), (-normale.x, -normale.y, -normale.z)))
+    return forme, rivets
 
 
 def _trous(x_centre, z0, z1) -> list[float]:
@@ -272,15 +328,16 @@ def construire(parametres: Parametres, position: str = "fermee") -> Modele:
     # entre le passage et le montant du côté de rangement ; il passe au-dessus
     # du pignon débrayé, et sa face avant a une lumière pour l’arbre.
     x_capot = L + GARDE / 2
+    x_capot_bout = x_droite + CAPOT_SUR_MONTANT
     z_capot = max(z_haut, haut_pignon + JEU_PIGNON)
-    capot = _boite(x_capot, x_droite, -CAPOT_EP, MONTANT_Y, z_capot, z_capot + CAPOT_EP).fuse(
-        _boite(x_capot, x_droite, -CAPOT_EP, 0, z_bas, z_capot)).removeSplitter()
+    capot = _boite(x_capot, x_capot_bout, -CAPOT_EP, MONTANT_Y, z_capot, z_capot + CAPOT_EP).fuse(
+        _boite(x_capot, x_capot_bout, -CAPOT_EP, 0, z_bas, z_capot)).removeSplitter()
     rayon_lumiere = ARBRE / 2 + 1
     capot = capot.cut(_boite(x_pignon - rayon_lumiere, x_pignon + rayon_lumiere, -CAPOT_EP - 1, 1,
                              z_pignon - rayon_lumiere,
                              z_pignon + rayon_lumiere + DEBATTEMENT_DEBRAYAGE))
     pieces.ajouter("Capot", "Capot", ALU_TOLE, f"Tôle aluminium {CAPOT_EP:g} mm pliée".replace(".", ","),
-                   x_droite - x_capot, capot)
+                   x_capot_bout - x_capot, capot)
 
     # La cloison arrière ferme la zone de rangement derrière le vantail, du
     # dessous du cadre au couvre-joint : sans elle, un animal passe du côté du
@@ -293,9 +350,54 @@ def construire(parametres: Parametres, position: str = "fermee") -> Modele:
                      z_bas, z_haut).cut([
                          _boite(x_cloison - 1, x_cloison + CAPOT_EP + 1, y0, y1, H, z_haut + 1),
                          corniere_arriere])
-    pieces.ajouter("Capot", "Cloison arrière", ALU_TOLE,
-                   f"Tôle aluminium {CAPOT_EP:g} mm découpée".replace(".", ","),
-                   z_haut - z_bas, cloison)
+    nom_cloison = pieces.ajouter("Capot", "Cloison arrière", ALU_TOLE,
+                                 f"Tôle aluminium {CAPOT_EP:g} mm découpée".replace(".", ","),
+                                 z_haut - z_bas, cloison).nom
+
+    # Les équerres : au bout du U (derrière lui, contre le montant) et des
+    # cornières (sur leur aile couchée, contre le montant), sur chaque
+    # montant ; en haut (derrière le U) et en bas (sur la cornière côté mur)
+    # de la cloison, du côté du rangement.
+    fixations: dict[str, list[Emplacement]] = {RIVETS_EQUERRES_GUIDAGE: [],
+                                               RIVETS_EQUERRES_CLOISON: []}
+    appuis: dict[str, str] = {}
+    derriere_u = MONTANT_Y - y1  # l’aile recoupée, du dos du U au mur
+    sur_couchee = z_bas + CORNIERE_EP
+    # Chaque cornière : (lieu, face extérieure de son aile debout, vers l’extérieur).
+    cornieres = (("de la cornière avant", face_vantail[0] - JEU_FENTE - CORNIERE_EP, -1),
+                 ("de la cornière arrière", face_vantail[1] + JEU_FENTE + CORNIERE_EP, 1))
+    noms_cornieres = {"de la cornière avant": "Cornière de la fente basse 1",
+                      "de la cornière arrière": "Cornière de la fente basse 2"}
+
+    def equerre(groupe, lieu, appui, coin, n_a, n_b, axe, aile_a, aile_b, piece_a, piece_b, cle):
+        forme, rivets = _equerre(coin, n_a, n_b, axe, aile_a, aile_b)
+        section = SECTION_EQUERRE if aile_a == CORNIERE else f"{SECTION_EQUERRE}, une aile à {aile_a:g}"
+        nom = pieces.ajouter(groupe, "Équerre", ALU_PROFILE, section, EQUERRE, forme, lieu=lieu).nom
+        appuis[nom] = appui
+        for aile, point, sens in rivets:
+            fixations[cle].append(emplacement(point, sens, nom, piece_b if aile == "B" else piece_a))
+
+    for i, (x_face, n_x) in enumerate(((x_gauche, 1), (x_droite, -1)), 1):
+        montant = f"Montant {i}"
+        equerre("Guidage", "du U", "U du haut 1", (x_face, y1, z_haut - EQUERRE), (n_x, 0, 0),
+                (0, 1, 0), (0, 0, 1), derriere_u, CORNIERE, montant, "U du haut 1",
+                RIVETS_EQUERRES_GUIDAGE)
+        for lieu, y_face, sens in cornieres:
+            equerre("Guidage", lieu, noms_cornieres[lieu], (x_face, y_face, sur_couchee),
+                    (n_x, 0, 0), (0, 0, 1), (0, sens, 0), CORNIERE, CORNIERE, montant,
+                    noms_cornieres[lieu], RIVETS_EQUERRES_GUIDAGE)
+    x_equerres = x_cloison + CAPOT_EP
+    equerre("Capot", "de la cloison", nom_cloison, (x_equerres, y1, z_haut - EQUERRE), (1, 0, 0),
+            (0, 1, 0), (0, 0, 1), derriere_u, CORNIERE, nom_cloison, "U du haut 1",
+            RIVETS_EQUERRES_CLOISON)
+    equerre("Capot", "de la cloison", nom_cloison, (x_equerres, cornieres[1][1], sur_couchee),
+            (1, 0, 0), (0, 0, 1), (0, 1, 0), CORNIERE, CORNIERE, nom_cloison,
+            noms_cornieres["de la cornière arrière"], RIVETS_EQUERRES_CLOISON)
+
+    # Les deux vis du capot sur le montant côté rangement, dans sa face avant.
+    fixations[VIS_CAPOT_MONTANT] = [
+        emplacement((x_droite + CAPOT_SUR_MONTANT / 2, -CAPOT_EP, z), (0, 1, 0), "Capot 1", "Montant 2")
+        for z in (z_bas + VIS_CAPOT_BORD, z_haut - VIS_CAPOT_BORD)]
 
     # Le boîtier, la motorisation et les capteurs.
     debut = _debut_dents(xv, largeur_vantail)
@@ -307,7 +409,8 @@ def construire(parametres: Parametres, position: str = "fermee") -> Modele:
         y_pignon=Y_VANTAIL, ecart_dent=dent - x_pignon, y_capteurs=y0 + U_EP,
         y_vantail_avant=face_vantail[0], x_aimant=x_aimant_ferme + decalage,
         x_aimant_ferme=x_aimant_ferme, course=course, z_appui=z_haut,
-        y_appui=y_couvre_joint))
+        y_appui=y_couvre_joint, y_u_avant=y0))
+    fixations.update(choisi.fixations)
 
     liste = pieces.liste()
     percages = choisi.percages
@@ -315,8 +418,9 @@ def construire(parametres: Parametres, position: str = "fermee") -> Modele:
         liste = [_miroir(p, L) for p in liste]
         trous = [Trou(round(L - t.x_mm, 1) + 0.0, t.z_mm, t.diametre_mm) for t in trous]
         percages = tuple(replace(p, x_mm=L - p.x_mm) for p in percages)
+        fixations = {cle: [e.miroir(L) for e in liste_e] for cle, liste_e in fixations.items()}
     return Modele(parametres, position, liste, trous, longueur_cadre, course, dents,
-                  choisi.boite, percages)
+                  choisi.boite, percages, {cle: tuple(v) for cle, v in fixations.items()}, appuis)
 
 
 def _miroir(piece: Piece, largeur: float) -> Piece:

@@ -16,7 +16,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 1190.55 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
 endobj
 6 0 obj
-<< /Length 40576 >>
+<< /Length 40893 >>
 stream
 0 g 0 G 1 J 1 j
 1.42 w 0 G [] 0 d 42.52 28.35 m 1162.2 28.35 l 1162.2 813.54 l 42.52 813.54 l s
@@ -26,7 +26,7 @@ stream
 BT /F1 6.8 Tf 1 0 0 1 660.47 131.81 Tm (Thyra — porte automatique \(écosystème ArgOS\)) Tj ET
 BT /F2 11.91 Tf 1 0 0 1 660.47 114.8 Tm (Vantail) Tj ET
 BT /F1 5.67 Tf 1 0 0 1 1109.44 130.39 Tm (Planche) Tj ET
-BT /F2 11.91 Tf 1 0 0 1 1110.91 114.8 Tm (2/4) Tj ET
+BT /F2 11.91 Tf 1 0 0 1 1110.91 114.8 Tm (2/5) Tj ET
 BT /F1 5.95 Tf 1 0 0 1 660.47 94.96 Tm (Porte 400 × 500 : passage 400 × 500 mm, rangée à droite \(vue du côté protégé\)) Tj ET
 BT /F1 5.95 Tf 1 0 0 1 660.47 84.76 Tm (Vantail aluminium 3 mm ; boîte Gewiss GW 44 207) Tj ET
 BT /F1 5.95 Tf 1 0 0 1 660.47 74.55 Tm (Cotes en mm ; échelle sous chaque vue) Tj ET
@@ -680,6 +680,12 @@ BT /F1 6.24 Tf 1 0 0 1 374.95 283.46 Tm (1:5 ; tôle aluminium 5754, épaisseur 3 
 0.85 w 0 G [] 0 d 1038.33 719.01 m 1043.43 724.11 l S
 0.85 w 0 G [] 0 d 1042.58 719.01 m 1047.69 724.11 l S
 BT /F1 4.54 Tf 1 0 0 1 1040.49 723.83 Tm (15) Tj ET
+0.37 w 0 G [] 0 d 1047.97 737.15 m 1064.98 737.15 l S
+0.37 w 0 G [] 0 d 1047.97 744.8 m 1064.98 744.8 l S
+0.37 w 0 G [] 0 d 1062.14 737.15 m 1062.14 744.8 l S
+0.85 w 0 G [] 0 d 1059.59 734.6 m 1064.69 739.7 l S
+0.85 w 0 G [] 0 d 1059.59 742.25 m 1064.69 747.35 l S
+BT /F1 5.67 Tf 1 0 0 1 1050.17 738.71 Tm (27) Tj ET
 0.37 w 0 G [] 0 d 905.1 597.4 m 888.09 597.4 l S
 0.37 w 0 G [] 0 d 905.1 739.13 m 888.09 739.13 l S
 0.37 w 0 G [] 0 d 890.93 597.4 m 890.93 739.13 l S
@@ -753,5 +759,5 @@ xref
 trailer
 << /Size 7 /Root 1 0 R >>
 startxref
-41091
+41408
 %%EOF

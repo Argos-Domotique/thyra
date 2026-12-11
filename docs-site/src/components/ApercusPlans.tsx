@@ -6,10 +6,11 @@ import styles from './apercusPlans.module.css';
 // côté de chaque PDF : la même page A3, en SVG. Clé, référence et titre de
 // chaque planche suivent PLANCHES (modele/tests/test_documentation.py le vérifie).
 const PLANCHES = [
-  {cle: '1-ensemble', reference: '1/4', titre: 'Ensemble'},
-  {cle: '2-vantail', reference: '2/4', titre: 'Vantail'},
-  {cle: '3-cadre', reference: '3/4', titre: 'Cadre'},
-  {cle: '4-boitier', reference: '4/4', titre: 'Perçages du boîtier'},
+  {cle: '1-ensemble', reference: '1/5', titre: 'Ensemble'},
+  {cle: '2-vantail', reference: '2/5', titre: 'Vantail'},
+  {cle: '3-cadre', reference: '3/5', titre: 'Cadre'},
+  {cle: '4-boitier', reference: '4/5', titre: 'Perçages du boîtier'},
+  {cle: '5-pose', reference: '5/5', titre: 'Positions de pose'},
 ];
 
 const ZOOMS = [1, 2, 3];
@@ -86,7 +87,7 @@ function Apercu({plan}: {plan: Plan}): ReactNode {
 }
 
 /**
- * Les quatre plans A3 d’un préréglage (« 350x450 »), chacun en aperçu dans la
+ * Les cinq plans A3 d’un préréglage (« 350x450 »), chacun en aperçu dans la
  * page : un clic l’agrandit (à la largeur de l’écran, × 2, × 3), le lien ouvre son PDF.
  */
 export default function ApercusPlans({prereglage, nom}: {prereglage: string; nom: string}): ReactNode {

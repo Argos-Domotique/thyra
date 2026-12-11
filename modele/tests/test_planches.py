@@ -1,5 +1,5 @@
-"""Les plans A3 de fabrication : quatre planches par préréglage (ensemble,
-vantail, cadre, perçages du boîtier), PDF déterministes, cotes de fabrication
+"""Les plans A3 de fabrication : cinq planches par préréglage (ensemble,
+vantail, cadre, perçages du boîtier, positions de pose), PDF déterministes, cotes de fabrication
 lisibles dans le texte des planches."""
 
 from dataclasses import replace
@@ -39,8 +39,9 @@ def _boite(modele, pieces) -> FreeCAD.BoundBox:
     return boite
 
 
-def test_quatre_planches_a3_paysage(pdf):
-    assert list(pdf) == list(PLANCHES) == ["1-ensemble", "2-vantail", "3-cadre", "4-boitier"]
+def test_cinq_planches_a3_paysage(pdf):
+    assert list(pdf) == list(PLANCHES) == ["1-ensemble", "2-vantail", "3-cadre", "4-boitier",
+                                           "5-pose"]
     for octets in pdf.values():
         verifier_structure(octets)
         assert formats(octets) == [pytest.approx((1190.55, 841.89), abs=0.01)]
@@ -131,3 +132,31 @@ def test_une_porte_rangee_a_gauche_a_ses_planches(nom):
     pdf = planches(gauche, nom)
     assert list(pdf) == list(PLANCHES)
     assert any("rangée à gauche" in ligne for ligne in textes(pdf["1-ensemble"]))
+
+
+def test_la_planche_de_pose_reprend_mot_pour_mot_chaque_cote_de_la_notice(modele, pdf):
+    """Concordance notice / plans : chaque cote d’une image de la notice est
+    sur la planche 5/5, sous son numéro (« 4.2-3 »), mot pour mot."""
+    from porte.planches import lignes_pose
+
+    texte = " ".join(textes(pdf["5-pose"]))
+    lignes = lignes_pose(modele)
+    assert len(lignes) > 100
+    for etiquette, ligne in lignes:
+        assert etiquette in texte
+        assert " ".join(ligne.split()) in " ".join(texte.split()), ligne
+
+
+def test_les_cotes_de_la_notice_concordent_avec_les_planches_du_vantail_et_du_boitier(modele, pdf):
+    """L’aimant, les perçages du boîtier et les trous des montants : mêmes
+    nombres dans la notice et sur les planches 2, 3 et 4."""
+    from porte.notice import cotes_percages
+
+    vantail = " ".join(textes(pdf["2-vantail"]))
+    v = modele.piece("Vantail 1").forme.BoundBox
+    a = modele.piece("Aimant 1").forme.BoundBox
+    assert mm(v.ZMax - (a.ZMin + a.ZMax) / 2) in vantail
+    boitier = textes(pdf["4-boitier"])
+    for cote in cotes_percages(modele):
+        for valeur in cote.valeurs:
+            assert mm(valeur) in boitier, cote.ligne

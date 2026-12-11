@@ -7,7 +7,7 @@ Pièces;Guidage;Cornière de la fente basse;Cornière 30×30×3;Aluminium 6060, 
 Pièces;Vantail;Vantail;Tôle aluminium 3 mm, angles R 6;Aluminium 5754, tôle;472;1;m²;0,258;ALU-TOLE-3;Tôle aluminium 5754 3 mm, largeur 1 m, découpe au cm;0,29;m²;144,88;42,02;2026-12-11;Le Métal;https://lemetal.fr/tole-alu-ep-3-qualite-5754.html;
 Pièces;Vantail;Crémaillère;Crémaillère module 1, 10×10, 150 dents;Polyacétal (POM);472;1;m;0,472;CREMAILLERE-M1-POM;Crémaillère nylon module 1, largeur 10 mm, longueur 500 mm (RS 521-7815);1;pièce de 500 mm;80,30;80,30;2026-12-11;RS Components;https://fr.rs-online.com/web/p/cremailleres/5217815;
 Pièces;Vantail;Boudin EPDM;Boudin Ø 12;EPDM;500;1;m;0,500;EPDM-BOUDIN-12;Corde cellulaire EPDM Ø 12, au mètre;0,55;m;5,24;2,88;2026-12-11;Stand du Caoutchouc;https://www.standducaoutchouc.fr/achat/corde-cellulaire-epdm-%D8-12-mm-vendu-au-metre/CORD63CEEP12.htm;
-Pièces;Capot;Capot;Tôle aluminium 1,5 mm pliée;Aluminium 5754, tôle;499;1;m²;0,335;ALU-TOLE-1,5;Tôle aluminium 5754 1,5 mm, largeur 1 m, découpe au cm (pliage à faire);0,37;m²;74,44;27,54;2026-12-11;Le Métal;https://lemetal.fr/tole-alu-ep-1-5-qualite-5754.html;
+Pièces;Capot;Capot;Tôle aluminium 1,5 mm pliée;Aluminium 5754, tôle;511;1;m²;0,343;ALU-TOLE-1,5;Tôle aluminium 5754 1,5 mm, largeur 1 m, découpe au cm (pliage à faire);0,38;m²;74,44;28,29;2026-12-11;Le Métal;https://lemetal.fr/tole-alu-ep-1-5-qualite-5754.html;
 Pièces;Capot;Cloison arrière;Tôle aluminium 1,5 mm découpée;Aluminium 5754, tôle;570;1;m²;0,021;ALU-TOLE-1,5;Tôle aluminium 5754 1,5 mm, largeur 1 m, découpe au cm (pliage à faire);0,03;m²;74,44;2,23;2026-12-11;Le Métal;https://lemetal.fr/tole-alu-ep-1-5-qualite-5754.html;
 Pièces;Boîtier;Boîte étanche;Gewiss GW 44 207, 190×140×70;Technopolymère gris (boîte Gewiss);190;1;u;1;GEWISS-GW44207;Boîte étanche Gewiss GW 44 207, 190×140×70, IP56;1;pièce;25,00;25,00;2026-12-11;estimation, aucun vendeur en ligne trouvé;;sans lien
 Pièces;Boîtier;Support du boîtier;Équerre pliée 60×60, tôle 3 mm;Aluminium 5754, tôle;60;1;m²;0,007;ALU-TOLE-3;Tôle aluminium 5754 3 mm, largeur 1 m, découpe au cm;0,01;m²;144,88;1,45;2026-12-11;Le Métal;https://lemetal.fr/tole-alu-ep-3-qualite-5754.html;
@@ -29,7 +29,7 @@ Pièces;Électronique;Carte à pastilles;Carte 9 × 5 cm et ses modules (ESP32-S
 Pièces;Électronique;Carte à pastilles;Carte 9 × 5 cm et ses modules (ESP32-S3, DRV8871, INA219, RS-485, DS3231, abaisseur);Époxy (carte à pastilles);90;1;u;1;DS3231;Module horloge DS3231 (Adafruit 3013), pile CR1220 à part;1;pièce;21,95;21,95;2026-12-11;Go Tronic;https://www.gotronic.fr/art-module-rtc-i2c-ds3231-ada3013-24708.htm;
 Pièces;Électronique;Carte à pastilles;Carte 9 × 5 cm et ses modules (ESP32-S3, DRV8871, INA219, RS-485, DS3231, abaisseur);Époxy (carte à pastilles);90;1;u;1;ABAISSEUR-12-5;Convertisseur abaisseur 7–24 V → 5 V, 4 A (DFRobot DFR0831);1;pièce;5,90;5,90;2026-12-11;Go Tronic;https://www.gotronic.fr/art-convertisseur-5v-4a--47642.htm;
 Pièces;Électronique;Contact débrayée;Micro-rupteur « débrayée »;ABS;20;1;u;1;MICRO-RUPTEUR;Micro-rupteur à levier MS12L;1;pièce;2,50;2,50;2026-12-11;Go Tronic;https://www.gotronic.fr/art-microrupteur-ms12l-4327.htm;
-Pièces;Capteurs;Capteur reed;Capteur reed étanche, contact sec;ABS;28;2;u;2;REED-ETANCHE;Contact magnétique filaire 1T SAS301, contact sec;2;pièces;3,90;7,80;2026-12-11;Go Tronic;https://www.gotronic.fr/art-contact-magnetique-1t-sas301-12746.htm;
+Pièces;Capteurs;Capteur reed;Capteur reed étanche à patte, contact sec;ABS;28;2;u;2;REED-ETANCHE;Contact magnétique filaire 1T SAS301, contact sec;2;pièces;3,90;7,80;2026-12-11;Go Tronic;https://www.gotronic.fr/art-contact-magnetique-1t-sas301-12746.htm;
 Pièces;Capteurs;Aimant;Aimant néodyme sous capuchon;Aimant néodyme;20;1;u;1;AIMANT-NEODYME;Aimant néodyme Ø 10 × 4 mm;1;pièce;0,95;0,95;2026-12-11;Go Tronic;https://www.gotronic.fr/art-aimant-neodyme-10x4mm-47660.htm;
 Quincaillerie;Cadre;Fixation au mur : un tire-fond par trou des montants;;;;6;u;6;TIRE-FOND-INOX-6x120;Tire-fond tête hexagonale inox A2 6×120 DIN 571;1;boîte de 100;39,02;39,02;2026-12-11;Castorama;https://www.castorama.fr/mkp/100-tirefonds-bois-t-te-hexagonale-6-x-120-mm-din-571-inox-a2-d-work/3664100254182_CAFR.prd;
 Quincaillerie;Cadre;Fixation au mur : une rondelle par tire-fond;;;;6;u;6;RONDELLE-INOX-M6;Rondelle plate large inox A2 M6;1;sachet de 10;3,99;3,99;2026-12-11;Castorama;https://www.castorama.fr/rondelles-plates-larges-en-inox-6mm-10-pieces/3663602753926_CAFR.prd;
@@ -67,7 +67,7 @@ Outillage;Électronique;Souder les modules sur la carte;;;;1;u;1;FER-A-SOUDER;St
 Outillage;Électronique;Soudure;;;;1;u;1;ETAIN;Bobine d’étain électronique 100 g, Ø 1 mm;1;bobine;10,90;10,90;2026-12-11;Brico Dépôt;https://www.bricodepot.fr/p/3509350008980/bobine-d-etain-speciale-electronique-100g-o1-mm;
 Outillage;Électronique;Dénuder les fils;;;;1;u;1;PINCE-DENUDER;Pince à dénuder automatique 160 mm;1;pièce;9,49;9,49;2026-12-11;Brico Dépôt;https://www.bricodepot.fr/p/3663602816836/pince-a-denuder-160-mm-pour-decoupe;
 Outillage;Électronique;Vérifier le câblage;;;;1;u;1;MULTIMETRE;Multimètre numérique UNI-T UT131A;1;pièce;19,90;19,90;2026-12-11;Go Tronic;https://www.gotronic.fr/art-multimetre-digital-ut131a-39561.htm;
-Sous-total;;Pièces;;;;;;;;;;;;431,25;;;;
+Sous-total;;Pièces;;;;;;;;;;;;432,00;;;;
 Sous-total;;Quincaillerie;;;;;;;;;;;;163,29;;;;
 Sous-total;;Outillage (hors total);;;;;;;;;;;;243,35;;;;
-Total;;Total (3 lignes sans lien);;;;;;;;;;;;594,54;2026-12-11;;;
+Total;;Total (3 lignes sans lien);;;;;;;;;;;;595,29;2026-12-11;;;

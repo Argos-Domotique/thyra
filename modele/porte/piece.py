@@ -66,3 +66,31 @@ class Collecte:
 
     def liste(self) -> list[Piece]:
         return [piece for g in self.groupes for piece in self.par_groupe[g]]
+
+
+Point = tuple[float, float, float]
+
+
+@dataclass(frozen=True)
+class Emplacement:
+    """Où se pose un article de visserie : un point du modèle (mm), sur la face
+    de la pièce par laquelle il entre, le sens où il entre dans la matière
+    (vecteur unitaire) et les pièces qu’il assemble (noms ; la première est
+    celle où l’on trace et perce, celle d’où la notice le cote)."""
+
+    point: Point
+    sens: Point
+    sur: tuple[str, ...]
+
+    def miroir(self, largeur: float) -> "Emplacement":
+        """Le même emplacement dans la porte rangée de l’autre côté (miroir par
+        le plan médian du passage, x = largeur / 2)."""
+        x, y, z = self.point
+        return Emplacement((round(largeur - x, 2) + 0.0, y, z),
+                           (-self.sens[0] + 0.0, self.sens[1], self.sens[2]), self.sur)
+
+
+def emplacement(point, sens, *sur: str) -> Emplacement:
+    """Un emplacement, son point arrondi au centième de mm."""
+    return Emplacement(tuple(round(float(c), 2) + 0.0 for c in point),
+                       tuple(float(c) + 0.0 for c in sens), tuple(sur))

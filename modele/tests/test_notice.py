@@ -5,6 +5,7 @@ visserie dessinée à sa place avec son repère et son nombre, et tout ce qui
 est déjà monté repris d’une image à l’autre."""
 
 import functools
+import html
 import json
 import re
 from dataclasses import replace
@@ -13,7 +14,8 @@ from fractions import Fraction
 import pytest
 
 from parametres import PREREGLAGES
-from porte.chiffrage import FOURNIES_AVEC, PIECES, QUINCAILLERIE, REGLES_QUINCAILLERIE, chiffrer
+from porte.dessin import mm
+from porte.chiffrage import DECOUPEES_DANS, FOURNIES_AVEC, PIECES, QUINCAILLERIE, REGLES_QUINCAILLERIE, chiffrer
 from porte.fixations import emplacements
 from porte.modele import MONTANT_Y, construire
 from porte.notice import (ETAPES, FINIE, MUR_SEUL, genre, image, image_mur, json_notice,
@@ -66,6 +68,8 @@ def test_toute_la_liste_d_achat_sert_et_rien_n_en_sort(nom):
             if p["designation"] in FOURNIES_AVEC:
                 assert p["fournie_avec"] == FOURNIES_AVEC[p["designation"]]
                 assert FOURNIES_AVEC[p["designation"]] in pieces
+            elif p["designation"] in DECOUPEES_DANS:
+                assert p["references"] == [DECOUPEES_DANS[p["designation"]]]
             else:
                 assert p["references"], p
                 assert set(p["references"]) <= references, p
@@ -73,7 +77,7 @@ def test_toute_la_liste_d_achat_sert_et_rien_n_en_sort(nom):
             assert q["reference"] in quincaillerie, q
             visserie.add(q["reference"])
     assert pieces <= utilisees
-    assert utilisees <= pieces | set(FOURNIES_AVEC)
+    assert utilisees <= pieces | set(FOURNIES_AVEC) | set(DECOUPEES_DANS)
     assert visserie == quincaillerie
 
 
@@ -359,3 +363,58 @@ def test_le_cablage_dessine_le_chemin_du_cable_du_bus_et_dit_pourquoi_les_presse
     assert "boucle d’égouttage" in consignes and "60 mm" in consignes
     assert "150 mm" in consignes and "jamais devant le passage" in consignes
     assert "{" not in consignes and "}" not in consignes
+
+
+@pytest.mark.parametrize("nom,cote", CAS)
+def test_chaque_piece_et_chaque_fixation_de_chaque_sous_etape_a_sa_cote(nom, cote):
+    """Ticket #27 : sur chaque image, chaque pièce posée (ou apportée d’un
+    ensemble monté à part) et chaque fixation a une cote qui la place depuis
+    un bord ou un repère visible, numérotée sur le dessin et dans le tableau
+    sous l’image, et reprise dans la notice JSON."""
+    lignes = _sous_etapes(_notice(nom, cote))
+    for ligne, (x, svg) in zip(lignes, _images(nom, cote)):
+        cotees = {n for c in x.cotes for n in c.pieces}
+        for piece in x.nouvelles:
+            assert piece.nom in cotees, (x.numero, x.sous, piece.nom)
+        points = {tuple(round(v, 2) for v in q) for c in x.cotes for q in c.fixations}
+        for _, e in x.fixations:
+            assert tuple(round(v, 2) for v in e.point) in points, (x.numero, x.sous, e)
+        assert ligne["cotes"] == [c.ligne for c in x.cotes]
+        for n, c in enumerate(x.cotes, 1):
+            assert re.search(r"\d", c.texte) or "au ras" in c.texte, c.ligne
+            assert f'data-numero="{n}"' in svg, (x.numero, x.sous, n)
+            assert html.escape(c.objet, quote=False) in svg, c.objet
+        if x.cotes:
+            assert "Cotes de pose, en mm" in svg
+
+
+@pytest.mark.parametrize("nom", PREREGLAGES)
+def test_les_equerres_sont_dessinees_et_leurs_rivets_viennent_du_modele(nom):
+    """Chaque équerre est une pièce du modèle, posée par une sous-étape, avec
+    quatre rivets à elle (deux par aile), cotés sur son image."""
+    modele = _modele(nom)
+    equerres = [p for p in modele.pieces if p.designation == "Équerre"]
+    assert len(equerres) == 8
+    rivets = [e for f in modele.fixations.values() for e in f if e.sur[0].startswith("Équerre")]
+    assert len(rivets) == 4 * len(equerres)
+    for piece in equerres:
+        b = piece.forme.BoundBox
+        a_elle = [e for e in rivets if e.sur[0] == piece.nom]
+        assert len(a_elle) == 4, piece.nom
+        for e in a_elle:
+            x, y, z = e.point
+            assert b.XMin - 0.01 <= x <= b.XMax + 0.01 and b.YMin - 0.01 <= y <= b.YMax + 0.01
+            assert b.ZMin - 0.01 <= z <= b.ZMax + 0.01
+        posee = [x for x in poser(modele) if piece in x.nouvelles]
+        assert len(posee) == 1 and any(piece.nom in c.pieces for c in posee[0].cotes)
+
+
+@pytest.mark.parametrize("nom", PREREGLAGES)
+def test_l_aimant_se_cote_comme_sur_la_planche_du_vantail(nom):
+    modele = _modele(nom)
+    x = next(x for x in poser(modele) if any(p.designation == "Aimant" for p in x.nouvelles))
+    ligne = next(c.ligne for c in x.cotes if c.pieces == ("Aimant 1",))
+    v = modele.piece("Vantail 1").forme.BoundBox
+    a = modele.piece("Aimant 1").forme.BoundBox
+    assert f"milieu {mm(v.XMax - (a.XMin + a.XMax) / 2)} mm à gauche du bord droit du vantail" in ligne
+    assert f"milieu {mm(v.ZMax - (a.ZMin + a.ZMax) / 2)} mm sous le haut du vantail" in ligne

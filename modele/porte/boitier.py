@@ -34,7 +34,7 @@ import FreeCAD
 import Part
 
 from parametres import MARGE_BOITIER
-from porte.piece import Collecte, boite
+from porte.piece import Collecte, Emplacement, boite, emplacement
 
 GROUPES = ("Boîtier", "Motorisation", "Électronique", "Capteurs")
 
@@ -102,8 +102,16 @@ PERCAGE_PRESSE_ETOUPE = 16.5
 PRESSE_ETOUPE_DIAMETRE, PRESSE_ETOUPE_SAILLIE = 22, 20
 FACES = ("fond", "couvercle", "dessous")
 
-# Capteurs reed étanches (boîtier rectangulaire) et aimant néodyme.
+# Capteurs reed étanches (boîtier rectangulaire) et aimant néodyme. Le
+# capteur tient sous le U, devant l’aimant ; sa patte de fixation (PATTE_CAPTEUR :
+# épaisseur, hauteur au-dessus du bas du U) monte contre la face avant de l’aile
+# avant du U. Deux vis M3 la traversent avec l’aile, à VIS_CAPTEUR_BORD des
+# bouts du capteur et VIS_CAPTEUR_HAUT au-dessus du bas du U : au-dessus des
+# patins collés derrière l’aile, l’écrou frein a sa place.
 CAPTEUR = (28, 10, 14)  # x, y, z
+PATTE_CAPTEUR = (2, 26)
+VIS_CAPTEUR_BORD, VIS_CAPTEUR_HAUT = 5, 20
+VIS_CAPTEURS, ECROUS_CAPTEURS = "vis des capteurs", "écrous des capteurs"
 AIMANT = (20, 5, 10)
 PORTEE_REED = 15  # distance de déclenchement retenue, sous celle des vendeurs
 AIMANT_DEPUIS_BORD = 15  # du bord arrière du vantail au milieu de l’aimant
@@ -157,6 +165,7 @@ class Boitier:
     """Ce que le boîtier rend au modèle : la boîte choisie et ses perçages."""
     boite: Boite
     percages: tuple[Percage, ...]
+    fixations: dict[str, list[Emplacement]]  # vis et écrous des capteurs
 
 
 def choisir_boite(besoin: tuple[float, float, float]) -> Boite:
@@ -225,6 +234,7 @@ class Implantation:
     course: float
     z_appui: float  # dessus du U : l’aile basse du support s’y pose
     y_appui: float  # où s’arrête l’aile basse, du côté du mur (couvre-joint)
+    y_u_avant: float  # face avant de l’aile avant du U : la patte des capteurs s’y appuie
 
 
 def ajouter(pieces: Collecte, imp: Implantation) -> Boitier:
@@ -359,13 +369,25 @@ def ajouter(pieces: Collecte, imp: Implantation) -> Boitier:
                    boite(u(u_contact), u(u_contact + CONTACT[0]), y_platine - CONTACT[2], y_platine,
                          w(M), w(M + CONTACT[1])))
 
-    # Capteurs : sous le U, devant l’aimant à chaque bout de course.
+    # Capteurs : sous le U, devant l’aimant à chaque bout de course ; la patte
+    # contre l’aile avant du U, vissée à travers elle (écrous dans le U).
+    fixations: dict[str, list[Emplacement]] = {VIS_CAPTEURS: [], ECROUS_CAPTEURS: []}
+    y_patte = imp.y_u_avant - PATTE_CAPTEUR[0]
+    z_vis = imp.hauteur + VIS_CAPTEUR_HAUT
     for lieu, x in (("fermée", imp.x_aimant_ferme), ("ouverte", imp.x_aimant_ferme + imp.course)):
-        pieces.ajouter("Capteurs", "Capteur reed", ABS, "Capteur reed étanche, contact sec", CAPTEUR[0],
-                       boite(x - CAPTEUR[0] / 2, x + CAPTEUR[0] / 2, imp.y_capteurs - CAPTEUR[1],
-                             imp.y_capteurs, imp.hauteur - CAPTEUR[2], imp.hauteur), lieu=lieu)
+        x0, x1 = x - CAPTEUR[0] / 2, x + CAPTEUR[0] / 2
+        corps = boite(x0, x1, imp.y_capteurs - CAPTEUR[1], imp.y_capteurs,
+                      imp.hauteur - CAPTEUR[2], imp.hauteur)
+        patte = boite(x0, x1, y_patte, imp.y_u_avant, imp.hauteur, imp.hauteur + PATTE_CAPTEUR[1])
+        nom = pieces.ajouter("Capteurs", "Capteur reed", ABS,
+                             "Capteur reed étanche à patte, contact sec", CAPTEUR[0],
+                             corps.fuse(patte).removeSplitter(), lieu=lieu).nom
+        for xv in (x0 + VIS_CAPTEUR_BORD, x1 - VIS_CAPTEUR_BORD):
+            fixations[VIS_CAPTEURS].append(emplacement((xv, y_patte, z_vis), (0, 1, 0), nom, "U du haut 1"))
+            fixations[ECROUS_CAPTEURS].append(
+                emplacement((xv, imp.y_capteurs, z_vis), (0, -1, 0), nom, "U du haut 1"))
     pieces.ajouter("Capteurs", "Aimant", NEODYME, "Aimant néodyme sous capuchon", AIMANT[0],
                    boite(imp.x_aimant - AIMANT[0] / 2, imp.x_aimant + AIMANT[0] / 2,
                          imp.y_vantail_avant - AIMANT[1], imp.y_vantail_avant,
                          imp.hauteur - 2 - AIMANT[2], imp.hauteur - 2))
-    return Boitier(b, tuple(percages))
+    return Boitier(b, tuple(percages), fixations)
