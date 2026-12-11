@@ -2,7 +2,7 @@ from pathlib import Path
 
 from comparer_livrables import comparer_dossiers
 from porte.livrables import (ecrire_livrables, nom_apercu_plan, nom_csv, nom_fiche, nom_fichier,
-                              nom_notice, nom_plan)
+                              nom_notice, nom_notice_pdf, nom_plan)
 from porte.notice import ETAPES
 from porte.planches import PLANCHES
 
@@ -17,7 +17,7 @@ LIVRABLES = sorted(["catalogue.glb", "catalogue.json",
                    + [f"plan-{p}-{planche}.{ext}" for p in ("350x450", "400x500")
                       for planche in PLANCHES
                       for ext in ("pdf", "svg")]
-                   + [f"notice-{p}.json" for p in ("350x450", "400x500")]
+                   + [f"notice-{p}.{ext}" for p in ("350x450", "400x500") for ext in ("json", "pdf")]
                    + [f"notice-{p}-mur.svg" for p in ("350x450", "400x500")]
                    + [f"notice-{p}-{n:02d}-{k}.svg" for p in ("350x450", "400x500")
                       for n, etape in enumerate(ETAPES, 1)
@@ -34,6 +34,7 @@ def test_un_glb_un_csv_chiffre_cinq_plans_et_leurs_apercus_une_fiche_et_une_noti
     assert nom_apercu_plan("350 × 450", "1-ensemble") == "plan-350x450-1-ensemble.svg"
     assert nom_fiche("350 × 450") == "integration-350x450.json"
     assert nom_notice("350 × 450") == "notice-350x450.json"
+    assert nom_notice_pdf("350 × 450") == "notice-350x450.pdf"
     assert len(PLANCHES) == 5
 
 

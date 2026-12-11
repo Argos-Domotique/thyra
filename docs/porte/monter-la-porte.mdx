@@ -3,75 +3,22 @@ sidebar_position: 8
 title: Monter la porte
 ---
 
-import {Debit, Etapes, Ouverture, PercagesEtPliages, Reglages} from '@site/src/components/NoticeMontage';
+import {Etapes, Ouverture, TelechargerNotice} from '@site/src/components/NoticeMontage';
 
 # Monter la porte
 
-La notice illustrée, étape par étape : on construit la porte avec elle, la [liste d’achat](./liste-des-pieces) et les [plans A3](./plans).
+## L’ouverture du mur
 
-- Étape 1 : la porte finie sur le mur percé. On l’assemble sur l’établi, puis au mur.
-- Une image par sous-étape : **gris**, déjà posé ; **orange**, les pièces ; **bleu**, la visserie, à sa place, avec repère et nombre.
-- En vignette : le reste, monté à part.
-- Porte rangée à droite ; rangée à gauche, monter en miroir.
-
-## Avant le montage
-
-### L’ouverture du mur
-
-La porte se pose sur un **mur déjà percé**, à l’ouverture cotée ci-dessous : le passage, mur plein autour. Le cadre se monte sur l’établi, puis se fixe à ce mur.
+La porte se pose sur un **mur déjà percé**, à l’ouverture cotée ci-dessous : le passage, mur plein autour.
 
 <Ouverture />
 
-### Découpes et débits
-
-Couper les profilés à la scie, d’équerre, et ébavurer. Les tôles s’achètent découpées ; les équerres se coupent dans la cornière 30 × 30 × 3.
-
-<Debit />
-
-### Perçages
-
-- **Montants** : trous de fixation, de part en part ([planche 3/5](./plans)).
-- **U et capot** : lumière du pignon, lumière de l’arbre (planche 3/5).
-- **Boîte et couvercle** : au foret étagé ([planche 4/5](./plans)).
-- **Rivets** : percés à Ø 4,9 en place (cotes : [planche 5/5](./plans)).
-
-### Pliages
-
-Le capot et le support du boîtier se plient à angle droit, sur un bord franc (étau, cornière serrée).
-
-<PercagesEtPliages />
-
-## Le montage
+## Les étapes
 
 <Etapes />
 
-## Le boîtier : la carte et le moteur
+## Télécharger la notice
 
-Boîte et platine se préparent sur l’établi, puis se posent sur la porte. Câbler la carte selon le [schéma électronique](./schema-electronique) et vérifier au multimètre qu’il n’y a pas de court-circuit entre 12 V et 0 V avant de brancher.
+La même notice, à imprimer en A4 : toutes les étapes et leurs images, les consignes, les cotes de pose, les pièces et la visserie.
 
-## Réglages au premier essai
-
-<Reglages />
-
-- **Engrènement** : le pignon entre dans les dents sur toute leur hauteur, sans point dur sur la course.
-- **Débrayage** : levier tiré, le vantail court à la main et le contact « débrayée » change d’état.
-- **Aimants face aux capteurs** : chaque capteur bascule en bout de course ; sinon, le rapprocher.
-- **Adresse Modbus** : une adresse différente par porte du bus ([contrat d’API](./contrat-api)).
-
-<details>
-<summary>À trancher à l’essai</summary>
-
-- **Le capot et l’arbre** : la lumière de l’arbre dans le capot est fermée sur le modèle. La notice pose le pignon puis le capot ; s’il ne s’enfile pas, fendre la lumière jusqu’au pli.
-- **La crémaillère** est collée sur le chant du vantail, trop mince pour être taraudé ; une équerre vissée reste possible.
-- **La cinématique du débrayage** n’est pas encore conçue.
-- Les cotes du moteur et des modules sont à relever sur les pièces reçues.
-
-</details>
-
-<details>
-<summary>Télécharger la notice (JSON)</summary>
-
-- [La notice du 350 × 450 (JSON)](pathname:///porte/notice-350x450.json)
-- [La notice du 400 × 500 (JSON)](pathname:///porte/notice-400x500.json)
-
-</details>
+<TelechargerNotice />

@@ -1,7 +1,8 @@
 """Écrit les livrables du modèle dans un dossier, par préréglage : une vue 3D
 .glb, vantail fermé, la liste des pièces chiffrée en CSV, les cinq plans A3
 de fabrication en PDF et leurs aperçus SVG, la fiche d’intégration en JSON et la notice de montage
-(JSON, une image SVG par sous-étape et le dessin coté du mur percé) ; une fois
+(JSON, une image SVG par sous-étape, le dessin coté du mur percé et la notice
+à imprimer en PDF A4) ; une fois
 pour tous, le catalogue de quincaillerie (catalogue.glb et catalogue.json)."""
 
 from __future__ import annotations
@@ -16,6 +17,7 @@ from porte.fiche import fiche, json_fiche, lire_modules
 from porte.modele import construire
 from porte.notice import (image, image_mur, json_notice, nom_image, nom_image_mur, notice,
                           ouverture, poser)
+from porte.notice_pdf import notice_pdf
 from porte.planches import dessiner_planches
 from porte.prix import table_versionnee
 
@@ -50,6 +52,11 @@ def nom_fiche(prereglage: str) -> str:
     return f"integration-{_suffixe(prereglage)}.json"
 
 
+def nom_notice_pdf(prereglage: str) -> str:
+    """« 350 × 450 » → « notice-350x450.pdf » : la notice à imprimer (A4)."""
+    return f"notice-{_suffixe(prereglage)}.pdf"
+
+
 def nom_notice(prereglage: str) -> str:
     """« 350 × 450 » → « notice-350x450.json » (ses images : notice.nom_image)."""
     return f"notice-{_suffixe(prereglage)}.json"
@@ -82,16 +89,19 @@ def ecrire_livrables(dossier: Path,
         chemin.write_text(json_fiche(fiche(nom, modele, ouvert, chiffrage, modules)), "utf-8")
         ecrits.append(chemin)
         posees = poser(modele)
+        contenu = notice(nom, modele, chiffrage, modules, posees)
         chemin = dossier / nom_notice(nom)
-        chemin.write_text(json_notice(notice(nom, modele, chiffrage, modules, posees)), "utf-8")
+        chemin.write_text(json_notice(contenu), "utf-8")
         ecrits.append(chemin)
-        chemin = dossier / nom_image_mur(nom)
-        chemin.write_text(image_mur(nom, ouverture(modele)), "utf-8")
-        ecrits.append(chemin)
-        for posee in posees:
-            chemin = dossier / nom_image(nom, posee.numero, posee.sous)
-            chemin.write_text(image(posee), "utf-8")
+        images = {nom_image_mur(nom): image_mur(nom, ouverture(modele))}
+        images.update({nom_image(nom, x.numero, x.sous): image(x) for x in posees})
+        for fichier, svg in images.items():
+            chemin = dossier / fichier
+            chemin.write_text(svg, "utf-8")
             ecrits.append(chemin)
+        chemin = dossier / nom_notice_pdf(nom)
+        chemin.write_bytes(notice_pdf(contenu, images).octets())
+        ecrits.append(chemin)
         for cle, planche in dessiner_planches(modele, nom).items():
             chemin = dossier / nom_plan(nom, cle)
             chemin.write_bytes(planche.octets())

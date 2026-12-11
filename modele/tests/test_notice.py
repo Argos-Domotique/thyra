@@ -18,7 +18,7 @@ from porte.dessin import mm
 from porte.chiffrage import DECOUPEES_DANS, FOURNIES_AVEC, PIECES, QUINCAILLERIE, REGLES_QUINCAILLERIE, chiffrer
 from porte.fixations import emplacements
 from porte.modele import MONTANT_Y, construire
-from porte.notice import (ETAPES, FINIE, MUR_SEUL, genre, image, image_mur, json_notice,
+from porte.notice import (ETAPES, FINIE, MUR_SEUL, REGLAGES, genre, image, image_mur, json_notice,
                           nom_image, nom_image_mur, notice, ouverture, poser)
 from porte.prix import table_versionnee
 
@@ -115,7 +115,8 @@ def test_chaque_etape_est_decoupee_en_sous_etapes_chacune_avec_son_image(nom):
     assert reprend["Glisser le vantail et fermer le cadre"] == [3]
     assert reprend["Fixer la boîte sur son support"] == [11]
     assert reprend["Poser la platine dans la boîte"] == [13, 14]
-    assert reprend["Câbler et fermer le boîtier"] == [18]
+    assert reprend["Câbler le boîtier"] == []
+    assert reprend["Régler au premier essai"] == [18]  # le couvercle équipé
     assert nom_image(nom, 3, 2) == f"notice-{nom.replace(' × ', 'x')}-03-2.svg"
 
 
@@ -151,6 +152,38 @@ def test_avant_le_montage_debit_percages_et_pliages_suivent_le_modele(nom):
     assert pliages["Capot"]["longueur_mm"] == round(capot.XLength)
     assert pliages["Capot"]["ailes_mm"] == [round(capot.ZLength), round(capot.YLength)]
     assert "Support du boîtier" in pliages
+
+
+@pytest.mark.parametrize("nom", PREREGLAGES)
+def test_les_reglages_au_premier_essai_sont_la_derniere_etape(nom):
+    """Ticket #25 : les réglages ne sont plus un bloc à part de la page mais
+    la dernière étape de la notice, une sous-étape par réglage (adresse
+    Modbus couvercle ouvert, puis débrayage, engrènement et aimants face aux
+    capteurs), avec les valeurs du modèle dans leurs consignes."""
+    contenu = _notice(nom)
+    derniere = contenu["etapes"][-1]
+    assert derniere["titre"] == REGLAGES
+    consignes = [" ".join(se["consignes"]) for se in derniere["sous_etapes"]]
+    r = contenu["reglages"]
+    attendus = {
+        "Adresse Modbus": [f"{r['adresse_modbus']['interrupteurs']} micro-interrupteurs",
+                           f"de {r['adresse_modbus']['premiere']} à {r['adresse_modbus']['derniere']}"],
+        "Débrayage": [f"{r['debrayage_mm']} mm", "contact « débrayée »"],
+        "Engrènement": [f"module {r['engrenement']['module']}",
+                        f"{r['engrenement']['dents_pignon']} dents",
+                        f"au moins {r['engrenement']['marge_mm']} mm"],
+        "Aimants face aux capteurs": [f"{mm(r['capteurs']['ecart_mm'])} mm",
+                                      f"{r['capteurs']['portee_mm']} mm au plus"],
+    }
+    for reglage, valeurs in attendus.items():
+        texte = next(c for c in consignes if c.startswith(reglage))
+        for valeur in valeurs:
+            assert valeur in texte, (reglage, valeur)
+    assert consignes[0].startswith("Adresse Modbus")  # couvercle encore ouvert
+    assert "Fermer le couvercle" in consignes[1]
+    texte = " ".join(c for e in contenu["etapes"] for se in e["sous_etapes"] for c in se["consignes"])
+    assert "{" not in texte and "Réglages au premier essai" not in texte
+    assert "Avant le montage" not in texte  # le bloc a quitté la page
 
 
 @pytest.mark.parametrize("nom", PREREGLAGES)
@@ -350,7 +383,7 @@ def test_le_cablage_dessine_le_chemin_du_cable_du_bus_et_dit_pourquoi_les_presse
     avec = [(x, svg) for x, svg in images if x.cable is not None]
     assert len(avec) == 1
     posee, svg = avec[0]
-    assert posee.titre == "Câbler et fermer le boîtier"
+    assert posee.titre == "Câbler le boîtier"
     assert posee.mur is not None  # le mur, contre lequel il monte
     assert 'class="cable"' in svg and 'class="chemin"' in svg
     assert svg.count('class="attache"') == len(posee.cable.attaches)

@@ -289,7 +289,7 @@
           "image": "notice-350x450-01-2.svg",
           "consignes": [
             "On assemble d’abord la porte sur l’établi (étapes 2 à 9), puis on la fixe à ce mur, à l’étape 10.",
-            "Le boîtier se monte ensuite, morceau par morceau, sur la porte fixée au mur. Préparer l’ouverture du mur avant de commencer (voir « Avant le montage »)."
+            "Le boîtier se monte ensuite, morceau par morceau, sur la porte fixée au mur. Préparer l’ouverture du mur avant de commencer (voir « L’ouverture du mur », en tête de la notice). Les réglages du premier essai se font à la dernière étape, l’étape 20."
           ],
           "pieces": [],
           "quincaillerie": [],
@@ -309,6 +309,7 @@
           "numero": 1,
           "image": "notice-350x450-02-1.svg",
           "consignes": [
+            "Avant de commencer, couper les profilés à la scie, d’équerre, et les ébavurer (débit sur la planche 3/5) ; les tôles s’achètent découpées.",
             "Poser le U du haut à l’envers sur l’établi, ouverture vers le haut."
           ],
           "pieces": [
@@ -488,7 +489,7 @@
           "numero": 1,
           "image": "notice-350x450-04-1.svg",
           "consignes": [
-            "Couper les équerres dans la cornière 30 × 30 × 3 (voir le débit) ; celle du U garde une aile de 20 mm.",
+            "Couper les équerres, 30 mm chacune, dans la cornière 30 × 30 × 3 ; celle du U garde une aile de 20 mm.",
             "Poser le montant côté fermeture debout, contre le bout du U."
           ],
           "pieces": [
@@ -949,6 +950,7 @@
           "numero": 1,
           "image": "notice-350x450-09-1.svg",
           "consignes": [
+            "Plier le support à angle droit sur un bord franc (étau, cornière serrée), ailes selon la planche 3/5.",
             "Poser l’aile basse du support sur le dessus du U, au-dessus du passage, aile haute côté protégé (position sur la planche 3/5)."
           ],
           "pieces": [
@@ -997,7 +999,7 @@
           "numero": 1,
           "image": "notice-350x450-10-1.svg",
           "consignes": [
-            "Partir du mur percé : vérifier l’ouverture, 350 × 450 mm d’équerre, et le mur plein autour (voir « Avant le montage »).",
+            "Partir du mur percé : vérifier l’ouverture, 350 × 450 mm d’équerre, et le mur plein autour (voir « L’ouverture du mur »).",
             "Présenter le cadre contre le mur, côté protégé vers soi, le passage en face de l’ouverture : le dessus des cornières de la fente basse au ras du bas de l’ouverture, le dessous du U au ras de son haut, la face intérieure du montant côté fermeture à 32 mm de son bord. Le mettre de niveau."
           ],
           "pieces": [],
@@ -1331,6 +1333,7 @@
           "image": "notice-350x450-14-2.svg",
           "consignes": [
             "Souder les modules sur la carte à pastilles et la câbler selon le schéma électronique.",
+            "Vérifier au multimètre qu’il n’y a pas de court-circuit entre 12 V et 0 V avant de brancher.",
             "Visser la carte sur ses entretoises."
           ],
           "pieces": [
@@ -1475,7 +1478,7 @@
           "numero": 2,
           "image": "notice-350x450-16-2.svg",
           "consignes": [
-            "Serrer sa vis de pression ; régler l’engrènement (voir « Réglages au premier essai »)."
+            "Serrer sa vis de pression : le pignon entre dans les dents de la crémaillère sur toute leur hauteur (l’engrènement se vérifie au premier essai, étape 20)."
           ],
           "pieces": [],
           "quincaillerie": [],
@@ -1492,7 +1495,7 @@
           "numero": 1,
           "image": "notice-350x450-17-1.svg",
           "consignes": [
-            "Plier le capot (voir « Avant le montage »).",
+            "Plier le capot à angle droit sur un bord franc (étau, cornière serrée), ailes selon la planche 3/5.",
             "Le poser sur la zone de rangement, l’arbre dans sa lumière ; sa face avant couvre le bord du montant côté rangement."
           ],
           "pieces": [
@@ -1613,17 +1616,15 @@
     },
     {
       "numero": 19,
-      "titre": "Câbler et fermer le boîtier",
-      "reprend": [
-        18
-      ],
+      "titre": "Câbler le boîtier",
+      "reprend": [],
       "sous_etapes": [
         {
           "numero": 1,
           "image": "notice-350x450-19-1.svg",
           "consignes": [
             "Passer le câble du bus et les câbles des capteurs par leurs presse-étoupes ; les brancher selon le schéma électronique (bornier, capteurs).",
-            "Brancher le bouton, la LED ; régler l’adresse Modbus (voir « Réglages au premier essai »)."
+            "Brancher le bouton et la LED. Laisser le couvercle ouvert : l’adresse Modbus se règle à l’étape suivante."
           ],
           "pieces": [],
           "quincaillerie": [],
@@ -1645,18 +1646,72 @@
             "Câble le long du capot : à 445 mm au-dessus du bas du capot ; 4 attaches, tous les 110,7 mm",
             "Câble le long du mur : au-delà du montant côté rangement ; 2 attaches, la première à 20 mm au-dessus de la course le long du capot, puis tous les 110 mm"
           ]
+        }
+      ]
+    },
+    {
+      "numero": 20,
+      "titre": "Régler au premier essai",
+      "reprend": [
+        18
+      ],
+      "sous_etapes": [
+        {
+          "numero": 1,
+          "image": "notice-350x450-20-1.svg",
+          "consignes": [
+            "Adresse Modbus : régler les 4 micro-interrupteurs de la carte ; l’adresse est leur valeur binaire + 1, de 1 à 16.",
+            "Une adresse différente par porte du bus (voir le contrat d’API)."
+          ],
+          "pieces": [],
+          "quincaillerie": [],
+          "cotes": []
         },
         {
-          "numero": 3,
-          "image": "notice-350x450-19-3.svg",
+          "numero": 2,
+          "image": "notice-350x450-20-2.svg",
           "consignes": [
-            "Fermer le couvercle : le levier doit appuyer sur l’ensemble moteur."
+            "Fermer le couvercle : le levier doit appuyer sur l’ensemble moteur.",
+            "Brancher le 12 V."
           ],
           "pieces": [],
           "quincaillerie": [],
           "cotes": [
             "Couvercle : bord gauche au ras du bord gauche de la boîte ; bas au ras du bas de la boîte"
           ]
+        },
+        {
+          "numero": 3,
+          "image": "notice-350x450-20-3.svg",
+          "consignes": [
+            "Débrayage : tirer le levier ; il soulève l’ensemble moteur-pignon de 4 mm.",
+            "Levier tiré, le vantail court à la main d’un bout à l’autre et le contact « débrayée » change d’état. Relâcher le levier : le pignon rentre dans les dents."
+          ],
+          "pieces": [],
+          "quincaillerie": [],
+          "cotes": []
+        },
+        {
+          "numero": 4,
+          "image": "notice-350x450-20-4.svg",
+          "consignes": [
+            "Engrènement (pignon et crémaillère sous le capot) : commander une ouverture puis une fermeture. Le pignon (module 1, 20 dents) entre dans les dents de la crémaillère sur toute leur hauteur, sans point dur sur la course.",
+            "Aux deux bouts de la course, la crémaillère dépasse l’axe du pignon d’au moins 15 mm."
+          ],
+          "pieces": [],
+          "quincaillerie": [],
+          "cotes": []
+        },
+        {
+          "numero": 5,
+          "image": "notice-350x450-20-5.svg",
+          "consignes": [
+            "Aimants face aux capteurs (sous le U) : porte fermée, le capteur « fermée » bascule ; porte ouverte, le capteur « ouverte ». Sinon, rapprocher le capteur de l’aimant.",
+            "Écart entre l’aimant et chaque capteur : 10 mm ; portée retenue 15 mm au plus."
+          ],
+          "pieces": [],
+          "quincaillerie": [],
+          "cotes": []
         }
       ]
     }

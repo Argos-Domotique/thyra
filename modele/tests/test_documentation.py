@@ -142,47 +142,62 @@ def test_les_pages_decrivent_la_fermeture_du_rangement_et_le_support_du_boitier(
 
 
 def test_la_page_monter_la_porte_donne_la_notice_de_chaque_prereglage():
-    from porte.livrables import nom_notice
+    from porte.livrables import nom_notice, nom_notice_pdf
     from porte.notice import ETAPES, nom_image
 
     page = PORTE / "monter-la-porte.mdx"
     texte = page.read_text("utf-8")
     assert "title: Monter la porte" in texte
-    for sujet in ("## Avant le montage", "### Découpes et débits", "### Perçages", "### Pliages",
-                  "capot", "## Le montage", "## Le boîtier : la carte et le moteur",
-                  "](./schema-electronique)", "## Réglages au premier essai", "**Engrènement**",
-                  "**Débrayage**", "**Aimants face aux capteurs**", "**Adresse Modbus**",
-                  "](./plans)", "](./liste-des-pieces)", "repère"):
-        assert sujet in texte, sujet
-    for composant in ("<Debit />", "<PercagesEtPliages />", "<Etapes />", "<Reglages />"):
+    for composant in ("<Ouverture />", "<Etapes />", "<TelechargerNotice />"):
         assert composant in texte
     statique = DEPOT / "docs-site" / "static" / "porte"
     composant = (DEPOT / "docs-site" / "src" / "components" / "NoticeMontage.tsx").read_text("utf-8")
     for nom in PREREGLAGES:
-        assert f"(pathname:///porte/{nom_notice(nom)})" in texte
         assert f"@site/static/porte/{nom_notice(nom)}" in composant
+        assert (statique / nom_notice_pdf(nom)).is_file()
         for numero, etape in enumerate(ETAPES, 1):
             for sous in range(1, len(etape.sous_etapes) + 1):
                 assert (statique / nom_image(nom, numero, sous)).is_file()
     assert "/porte/${sous.image}" in composant
+    assert "notice-${suffixe(n)}.pdf" in composant  # le PDF de chaque préréglage
     pages = sorted(PORTE.glob("*.mdx"), key=_position)
     assert pages[-1] == page  # la dernière page
 
 
+def test_la_page_monter_la_porte_n_a_que_l_ouverture_les_etapes_et_le_pdf():
+    """Ticket #25 (retour des tests humains #10) : la page garde la cote de
+    l’ouverture et son dessin, puis les étapes, puis le téléchargement du
+    PDF ; ni introduction, ni débits, perçages, pliages (sur les Plans), ni
+    réglages à part (ils sont la dernière étape), ni notice JSON."""
+    texte = (PORTE / "monter-la-porte.mdx").read_text("utf-8")
+    corps = texte.split("---", 2)[2]
+    titres = re.findall(r"(?m)^#+ .*$", corps)
+    assert titres == ["# Monter la porte", "## L’ouverture du mur", "## Les étapes",
+                      "## Télécharger la notice"]
+    assert corps.index("<Ouverture />") < corps.index("<Etapes />") < corps.index("<TelechargerNotice />")
+    for absent in ("La notice illustrée", "Découpes et débits", "Perçages", "Pliages", "Réglages",
+                   "À trancher", "Engrènement", "<details>", ".json", "<Debit", "<PercagesEtPliages",
+                   "<Reglages", "miroir", "vignette"):
+        assert absent not in corps, absent
+    composant = (DEPOT / "docs-site" / "src" / "components" / "NoticeMontage.tsx").read_text("utf-8")
+    for retire in ("export function Debit", "export function PercagesEtPliages",
+                   "export function Reglages", "retrait_montant_mm", "trous_fixation"):
+        assert retire not in composant, retire
+
+
 def test_la_page_monter_la_porte_part_d_un_mur_deja_perce():
     """La notice donne la cote de l’ouverture à préparer dans le mur, avec son
-    dessin coté, avant les découpes ; la pose part de ce mur."""
+    dessin coté, avant les étapes ; la pose part de ce mur."""
     from porte.notice import nom_image_mur
 
     texte = (PORTE / "monter-la-porte.mdx").read_text("utf-8")
-    assert "### L’ouverture du mur" in texte
-    assert texte.index("### L’ouverture du mur") < texte.index("### Découpes et débits")
+    assert "## L’ouverture du mur" in texte
     assert "<Ouverture />" in texte
     assert "mur déjà percé" in texte
     composant = (DEPOT / "docs-site" / "src" / "components" / "NoticeMontage.tsx").read_text("utf-8")
     assert "export function Ouverture()" in composant
     assert "/porte/${o.image}" in composant
-    for cle in ("largeur_mm", "hauteur_mm", "mur_plein_mm", "retrait_montant_mm", "trous_fixation"):
+    for cle in ("largeur_mm", "hauteur_mm", "mur_plein_mm"):
         assert cle in composant, cle
     statique = DEPOT / "docs-site" / "static" / "porte"
     for nom in PREREGLAGES:

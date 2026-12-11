@@ -135,6 +135,8 @@ ECROUS_CAPTEURS = "Écrous des vis des capteurs (2 par capteur)"
 RIVETS_CLOISON = "Rivets des équerres de la cloison arrière (4 par équerre)"
 VIS_ENTRETOISES = "Vis des entretoises de la carte (2 par entretoise)"
 
+REGLAGES = "Régler au premier essai"  # le titre de la dernière étape
+
 ETAPES: list[Etape] = [
     Etape("La porte finie, sur le mur percé", PORTE, (
         S(("Voici la porte finie, fixée sur le mur déjà percé, vue du côté protégé : le cadre, "
@@ -146,11 +148,15 @@ ETAPES: list[Etape] = [
         S(("On assemble d’abord la porte sur l’établi (étapes 2 à {avant_fixation}), puis on la "
            "fixe à ce mur, à l’étape {fixation}.",
            "Le boîtier se monte ensuite, morceau par morceau, sur la porte fixée au mur. "
-           "Préparer l’ouverture du mur avant de commencer (voir « Avant le montage »)."),
+           "Préparer l’ouverture du mur avant de commencer (voir « L’ouverture du mur », en tête "
+           "de la notice). Les réglages du premier essai se font à la dernière étape, "
+           "l’étape {reglages}."),
           apercu=MUR_SEUL, cotes=("ouverture",)),
     )),
     Etape("Coller les patins dans le U", PORTE, (
-        S(("Poser le U du haut à l’envers sur l’établi, ouverture vers le haut.",),
+        S(("Avant de commencer, couper les profilés à la scie, d’équerre, et les ébavurer (débit "
+           "sur la planche 3/5) ; les tôles s’achètent découpées.",
+           "Poser le U du haut à l’envers sur l’établi, ouverture vers le haut."),
           pieces=("U du haut",)),
         S(("Coller un patin PEHD contre chaque aile, sur toute la longueur, au mastic-colle ; "
            "laisser sécher selon la cartouche.",
@@ -175,7 +181,7 @@ ETAPES: list[Etape] = [
           quincaillerie=(_q("Aimant collé sur le vantail"),)),
     )),
     Etape("Assembler le guidage sur le montant côté fermeture", PORTE, (
-        S(("Couper les équerres dans la cornière 30 × 30 × 3 (voir le débit) ; celle du U garde "
+        S(("Couper les équerres, 30 mm chacune, dans la cornière 30 × 30 × 3 ; celle du U garde "
            "une aile de 20 mm.",
            "Poser le montant côté fermeture debout, contre le bout du U."),
           pieces=("Montant 1",),
@@ -242,8 +248,10 @@ ETAPES: list[Etape] = [
           quincaillerie=(_q(RIVETS_CLOISON, MOITIE),)),
     ), vue=DERRIERE),
     Etape("Poser le support du boîtier", PORTE, (
-        S(("Poser l’aile basse du support sur le dessus du U, au-dessus du passage, aile haute "
-           "côté protégé (position sur la planche 3/5).",),
+        S(("Plier le support à angle droit sur un bord franc (étau, cornière serrée), ailes "
+           "selon la planche 3/5.",
+           "Poser l’aile basse du support sur le dessus du U, au-dessus du passage, aile haute "
+           "côté protégé (position sur la planche 3/5)."),
           pieces=("Support du boîtier",)),
         S(("La riveter sur le U (4 rivets).",),
           montre=("Support du boîtier",),
@@ -251,7 +259,7 @@ ETAPES: list[Etape] = [
     )),
     Etape("Fixer le cadre au mur", PORTE, (
         S(("Partir du mur percé : vérifier l’ouverture, {largeur} × {hauteur} mm d’équerre, et le "
-           "mur plein autour (voir « Avant le montage »).",
+           "mur plein autour (voir « L’ouverture du mur »).",
            "Présenter le cadre contre le mur, côté protégé vers soi, le passage en face de "
            "l’ouverture : le dessus des cornières de la fente basse au ras du bas de l’ouverture, "
            "le dessous du U au ras de son haut, la face intérieure du montant côté fermeture à "
@@ -310,6 +318,8 @@ ETAPES: list[Etape] = [
           quincaillerie=(_q("Entretoises de la carte sur la platine (4)"),
                          _q(VIS_ENTRETOISES, MOITIE))),
         S(("Souder les modules sur la carte à pastilles et la câbler selon le schéma électronique.",
+           "Vérifier au multimètre qu’il n’y a pas de court-circuit entre 12 V et 0 V avant de "
+           "brancher.",
            "Visser la carte sur ses entretoises."),
           pieces=("Carte à pastilles",),
           quincaillerie=(_q(VIS_ENTRETOISES, MOITIE),)),
@@ -330,11 +340,13 @@ ETAPES: list[Etape] = [
     Etape("Monter le pignon", PORTE, (
         S(("Enfiler le pignon sur l’arbre dans la lumière du U, centré sur la crémaillère.",),
           pieces=("Pignon",)),
-        S(("Serrer sa vis de pression ; régler l’engrènement (voir « Réglages au premier essai »).",),
+        S(("Serrer sa vis de pression : le pignon entre dans les dents de la crémaillère sur toute "
+           "leur hauteur (l’engrènement se vérifie au premier essai, étape {reglages}).",),
           montre=("Pignon", "Crémaillère")),
     ), vue=DESSUS),
     Etape("Poser le capot", PORTE, (
-        S(("Plier le capot (voir « Avant le montage »).",
+        S(("Plier le capot à angle droit sur un bord franc (étau, cornière serrée), ailes selon "
+           "la planche 3/5.",
            "Le poser sur la zone de rangement, l’arbre dans sa lumière ; sa face avant couvre le "
            "bord du montant côté rangement."),
           pieces=("Capot",)),
@@ -351,10 +363,11 @@ ETAPES: list[Etape] = [
         S(("Monter le levier de débrayage sur son axe, ressort en place.",),
           pieces=("Levier de débrayage",)),
     )),
-    Etape("Câbler et fermer le boîtier", PORTE, (
+    Etape("Câbler le boîtier", PORTE, (
         S(("Passer le câble du bus et les câbles des capteurs par leurs presse-étoupes ; les "
            "brancher selon le schéma électronique (bornier, capteurs).",
-           "Brancher le bouton, la LED ; régler l’adresse Modbus (voir « Réglages au premier essai »)."),
+           "Brancher le bouton et la LED. Laisser le couvercle ouvert : l’adresse Modbus se "
+           "règle à l’étape suivante."),
           montre=("Presse-étoupe", "Carte à pastilles")),
         S(("Les presse-étoupes sont sous la boîte pour que l’eau ne remonte pas le long des câbles "
            "jusque dans la boîte : elle coule vers le bas et goutte avant de les atteindre.",
@@ -370,8 +383,32 @@ ETAPES: list[Etape] = [
            "posé sans tension. S’il arrive d’en bas, le faire descendre le long du mur de même, "
            "au-delà du montant, en gardant la boucle sous le presse-étoupe."),
           montre=("Presse-étoupe câble 1",), cable=True, cotes=("câble",)),
-        S(("Fermer le couvercle : le levier doit appuyer sur l’ensemble moteur.",),
+    )),
+    # Les réglages du premier essai, en dernier (ticket #25) : l’adresse,
+    # couvercle ouvert, puis la porte fermée et sous tension.
+    Etape(REGLAGES, PORTE, (
+        S(("Adresse Modbus : régler les {interrupteurs} micro-interrupteurs de la carte ; "
+           "l’adresse est leur valeur binaire + 1, de {premiere_adresse} à {derniere_adresse}.",
+           "Une adresse différente par porte du bus (voir le contrat d’API)."),
+          montre=("Carte à pastilles",)),
+        S(("Fermer le couvercle : le levier doit appuyer sur l’ensemble moteur.",
+           "Brancher le 12 V."),
           reunit=(COUVERCLE,)),
+        S(("Débrayage : tirer le levier ; il soulève l’ensemble moteur-pignon de {debrayage} mm.",
+           "Levier tiré, le vantail court à la main d’un bout à l’autre et le contact « débrayée » "
+           "change d’état. Relâcher le levier : le pignon rentre dans les dents."),
+          montre=("Levier de débrayage",)),
+        S(("Engrènement (pignon et crémaillère sous le capot) : commander une ouverture puis une fermeture. Le pignon (module "
+           "{module}, {dents_pignon} dents) entre dans les dents de la crémaillère sur toute leur "
+           "hauteur, sans point dur sur la course.",
+           "Aux deux bouts de la course, la crémaillère dépasse l’axe du pignon d’au moins "
+           "{marge_engrenement} mm."),
+          montre=("Pignon", "Crémaillère")),
+        S(("Aimants face aux capteurs (sous le U) : porte fermée, le capteur « fermée » bascule ; porte "
+           "ouverte, le capteur « ouverte ». Sinon, rapprocher le capteur de l’aimant.",
+           "Écart entre l’aimant et chaque capteur : {ecart_capteurs} mm ; portée retenue "
+           "{portee_capteurs} mm au plus."),
+          montre=("Aimant", "Capteur reed")),
     )),
 ]
 
@@ -1085,8 +1122,9 @@ LOUPE_FACTEUR = (1.8, 5.0)  # grossissement : moins, pas de loupe ; au plus
 
 
 def _traits(classes, place, garder=None) -> list[str]:
-    """Les traits classés (bord de l’ouverture, mur, posés, mis en valeur)."""
-    bord, mur, reste, valeur, apercu = classes
+    """Les traits classés (bord de l’ouverture, mur, posés, mis en valeur,
+    et les pièces mises en valeur mais cachées, en tirets)."""
+    bord, mur, reste, valeur, apercu, cachees = classes
 
     def chemin(traits):
         if garder is not None:
@@ -1107,6 +1145,9 @@ def _traits(classes, place, garder=None) -> list[str]:
     if valeur and (d := chemin(valeur)):
         classe, couleur = ("finie", FINIE_TRAIT) if apercu == FINIE else ("etape", COULEUR)
         lignes.append(f'<path class="{classe}" stroke="{couleur}" stroke-width="1.6" d="{d}"/>')
+    if cachees and (d := chemin(cachees)):
+        lignes.append(f'<path class="etape" stroke="{COULEUR}" stroke-width="1.2" '
+                      f'stroke-dasharray="5 3" d="{d}"/>')
     return lignes
 
 
@@ -1335,7 +1376,11 @@ def image(posee: Posee) -> str:
     bord = projeter([], posee.vue, bord_ouverture(posee.mur)).coupes if murs else ()
     valeur, reste, mur, scene = _classer(list(posee.en_valeur), list(posee.deja_posees), murs,
                                          posee.vue)
-    classes = (bord, mur, reste, valeur, posee.apercu)
+    # Les pièces à montrer que le reste cache toutes (sous le capot, dans la
+    # boîte fermée : les réglages du premier essai) se dessinent en tirets.
+    cachees = (projeter(formes(list(posee.en_valeur)), posee.vue).traits
+               if posee.en_valeur and not valeur else [])
+    classes = (bord, mur, reste, valeur, posee.apercu, cachees)
     cadre = (COLONNE, MARGE_IMAGE, LARGEUR_SOUS - COLONNE, HAUTEUR_SOUS - MARGE_IMAGE)
     place, echelle = _cadrage(scene.boite(), cadre)
     ecran = _projete(posee.vue)
@@ -1619,7 +1664,16 @@ def notice(prereglage: str, modele: Modele, chiffrage: Chiffrage, modules: dict 
     fixation = next(x.numero for x in posees if x.etape.au_mur)
     cotes = {"largeur": o.largeur, "hauteur": o.hauteur, "retrait": o.retrait_montant,
              "fixation": fixation, "avant_fixation": fixation - 1,
-             "boucle": BOUCLE, "pas_attaches": PAS_ATTACHES}
+             "boucle": BOUCLE, "pas_attaches": PAS_ATTACHES,
+             "reglages": next(x.numero for x in posees if x.titre == REGLAGES)}
+    r = _reglages(modele, modules)
+    cotes.update(module=r["engrenement"]["module"], dents_pignon=r["engrenement"]["dents_pignon"],
+                 marge_engrenement=r["engrenement"]["marge_mm"], debrayage=mm(r["debrayage_mm"]),
+                 ecart_capteurs=mm(r["capteurs"]["ecart_mm"]),
+                 portee_capteurs=mm(r["capteurs"]["portee_mm"]),
+                 interrupteurs=r["adresse_modbus"]["interrupteurs"],
+                 premiere_adresse=r["adresse_modbus"]["premiere"],
+                 derniere_adresse=r["adresse_modbus"]["derniere"])
     numeros = list(dict.fromkeys(x.numero for x in posees))
     return {
         "format": FORMAT,
@@ -1654,7 +1708,7 @@ def notice(prereglage: str, modele: Modele, chiffrage: Chiffrage, modules: dict 
                 "cotes": [c.ligne for c in x.cotes],
             } for x in posees if x.numero == numero],
         } for numero in numeros],
-        "reglages": _reglages(modele, modules),
+        "reglages": r,
     }
 
 

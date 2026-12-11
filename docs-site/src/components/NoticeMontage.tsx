@@ -7,7 +7,8 @@ import notice400 from '@site/static/porte/notice-400x500.json';
 import styles from './noticeMontage.module.css';
 
 // Les notices sont écrites par modele/generer.py (modele/porte/notice.py), avec
-// une image SVG par sous-étape à côté d’elles sous static/porte/.
+// une image SVG par sous-étape et la notice à imprimer (PDF, porte/notice_pdf.py)
+// à côté d’elles sous static/porte/.
 const NOTICES = [notice350, notice400];
 type Notice = (typeof NOTICES)[number];
 type Etape = Notice['etapes'][number];
@@ -213,12 +214,6 @@ function DessinMur({notice}: {notice: Notice}): ReactNode {
         src={src}
         alt={`Le mur percé, ${notice.prereglage} : l’ouverture et le mur plein autour, cotés`}
       />
-      <p>
-        Le montant côté fermeture se pose à {nombre(o.retrait_montant_mm)} mm du bord de l’ouverture.
-        Trous de fixation ({o.trous_fixation.length}), depuis le coin bas à gauche de l’ouverture
-        (x vers la droite, z vers le haut, en mm) :{' '}
-        {o.trous_fixation.map((t) => `(${nombre(t.x_mm)} ; ${nombre(t.z_mm)})`).join(', ')}.
-      </p>
     </>
   );
 }
@@ -228,91 +223,20 @@ export function Ouverture(): ReactNode {
   return <Onglets contenu={(n) => <DessinMur notice={n} />} />;
 }
 
-/** Le débit des profilés, des tôles et des équerres de chaque préréglage. */
-export function Debit(): ReactNode {
-  return (
-    <Onglets
-      contenu={(n) => (
-        <div className={styles.defilement}>
-          <table>
-            <thead>
-              <tr>
-                <th>Pièce</th>
-                <th>Section</th>
-                <th>Qté</th>
-                <th>Cotes de coupe (mm)</th>
-                <th>Repère</th>
-              </tr>
-            </thead>
-            <tbody>
-              {n.avant_le_montage.debit.map((d) => (
-                <tr key={`${d.designation} ${d.section} ${d.longueur_mm}`}>
-                  <td>{d.designation}</td>
-                  <td>{d.section}</td>
-                  <td className={styles.nombre}>{d.quantite}</td>
-                  <td className={styles.nombre}>{d.dimensions_mm.map(nombre).join(' × ')}</td>
-                  <td>
-                    <Repere reference={d.reference} />
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-    />
-  );
-}
-
-/** Perçages du boîtier, trous de fixation et pliages de chaque préréglage. */
-export function PercagesEtPliages(): ReactNode {
-  return (
-    <Onglets
-      contenu={(n) => {
-        const a = n.avant_le_montage;
-        return (
-          <>
-            <p>
-              Trous de fixation : {a.trous_fixation.nombre} × Ø {nombre(a.trous_fixation.diametre_mm)} dans
-              les montants. Boîte et couvercle :{' '}
-              {a.percages_boitier.map((p) => `${p.nom} Ø ${nombre(p.diametre_mm)} (${p.face})`).join(' ; ')}.
-            </p>
-            <ul>
-              {a.pliages.map((p) => (
-                <li key={p.piece}>
-                  <strong>{p.piece}</strong> ({p.section}) : {nombre(p.longueur_mm)} mm de long, plié à{' '}
-                  {p.angle_deg}° en deux ailes de {p.ailes_mm.map(nombre).join(' et ')} mm (cotes extérieures).
-                </li>
-              ))}
-            </ul>
-          </>
-        );
-      }}
-    />
-  );
-}
-
-/** Les valeurs des réglages au premier essai (les mêmes pour chaque préréglage). */
-export function Reglages(): ReactNode {
-  const r = notice350.reglages;
-  const ecarts = Array.from(new Set(NOTICES.map((n) => `${nombre(n.reglages.capteurs.ecart_mm)} mm (${n.prereglage})`)));
+/** Un lien vers la notice PDF de chaque préréglage, à imprimer. */
+export function TelechargerNotice(): ReactNode {
+  const base = useBaseUrl('/porte/');
   return (
     <ul>
-      <li>
-        <strong>Engrènement</strong> : pignon de module {r.engrenement.module} à {r.engrenement.dents_pignon} dents ;
-        la crémaillère dépasse son axe d’au moins {r.engrenement.marge_mm} mm aux deux bouts de la course.
-      </li>
-      <li>
-        <strong>Débrayage</strong> : le levier soulève l’ensemble moteur-pignon de {r.debrayage_mm} mm.
-      </li>
-      <li>
-        <strong>Capteurs</strong> : écart entre l’aimant et chaque capteur {ecarts.join(', ')} ; portée retenue{' '}
-        {r.capteurs.portee_mm} mm au plus.
-      </li>
-      <li>
-        <strong>Adresse Modbus</strong> : {r.adresse_modbus.interrupteurs} micro-interrupteurs, adresse = valeur
-        binaire + 1, de {r.adresse_modbus.premiere} à {r.adresse_modbus.derniere}.
-      </li>
+      {NOTICES.map((n) => (
+        <li key={n.prereglage}>
+          <a href={`${base}notice-${suffixe(n)}.pdf`} target="_blank" rel="noopener">
+            Notice de montage, porte {n.prereglage} (PDF, A4)
+          </a>{' '}
+          : {n.etapes.length} étapes, {n.etapes.reduce((t, e) => t + e.sous_etapes.length, 0)}{' '}
+          sous-étapes.
+        </li>
+      ))}
     </ul>
   );
 }
