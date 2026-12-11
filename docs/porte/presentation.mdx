@@ -5,27 +5,27 @@ title: Présentation
 
 # Présentation
 
-**Thyra** (du grec *θύρα*, « porte ») est une **porte automatique coulissante** pour le passage de petits animaux : un vantail en aluminium qui glisse à l’horizontale sur un cadre, mené par un moteur à vis sans fin, avec son boîtier électronique, ses capteurs, son firmware et son API.
+**Thyra** (du grec *θύρα*, « porte ») est une **porte automatique coulissante** pour petits animaux : un vantail en aluminium qui glisse à l’horizontale sur un cadre, mené par un moteur, avec son boîtier électronique et son API.
 
 ## Un produit autonome
 
-- **La porte se suffit à elle-même.** Elle sait s’ouvrir, se fermer, s’arrêter sur un obstacle et se mettre en sécurité sans personne pour la commander : son boîtier porte toute l’électronique, et une réserve d’énergie en supercondensateurs lui permet de se fermer même quand le courant est coupé.
-- **D’autres la pilotent par un contrat publié.** Un boîtier domotique, un automate ou tout autre contrôleur la commande par son [contrat d’API](./contrat-api), en Modbus sur un câble ou en HTTP sur Wi-Fi. Les règles d’usage (quand ouvrir, quand fermer) restent chez ce contrôleur ; la porte ne garde que des comportements de repli réglables, pour une coupure de courant ou une perte de contact.
-- **Rien n’y est propre à une installation.** La porte est **paramétrique** (passage de 250 à 600 mm de large et de 300 à 700 mm de haut, rangement à gauche ou à droite), avec deux préréglages publiés : **350 × 450** et **400 × 500**. Une installation choisit un préréglage, un côté, une adresse et des réglages : c’est tout.
-- **Des pièces du commerce, remplaçables.** Le vantail, les glissières et le cadre sont dessinés ici ; le moteur, la boîte et les modules électroniques s’achètent, et le boîtier est prévu plus grand que nécessaire pour accepter un autre modèle.
-- **On ne force jamais.** L’état « fermée » vient d’un capteur, jamais du moteur ; un obstacle fait reculer la porte, et la force reste limitée par le matériel.
+- **Elle se suffit à elle-même** : elle s’ouvre, se ferme, s’arrête sur un obstacle, et se ferme même pendant une coupure grâce à sa réserve d’énergie.
+- **D’autres la pilotent** par son [contrat d’API](./contrat-api), en Modbus ou en HTTP. Les règles d’usage restent chez le contrôleur.
+- **Paramétrique** : passage de 250 à 600 × 300 à 700 mm, rangée à gauche ou à droite. Deux préréglages publiés : **350 × 450** et **400 × 500**.
+- **Pièces du commerce**, remplaçables : moteur, boîte et modules s’achètent.
+- **On ne force jamais** : un capteur dit « fermée », pas le moteur ; un obstacle fait reculer la porte.
 
-Tout ce que publie ce site est **généré** depuis les sources du dépôt (modèle FreeCAD, schéma KiCad, contrat YAML) et vérifié par la CI : une page ne recopie rien à la main.
+Tout ce que publie ce site est **généré** depuis les sources du dépôt et vérifié par la CI.
 
-## Ce que donne chaque page
+## Les pages
 
-| Page | Ce qu’elle donne |
+| Page | Pour |
 | --- | --- |
-| [Vue 3D](./vue-3d) | La porte dans le navigateur, pour chaque préréglage, groupe par groupe (cadre, vantail, capot, boîtier, motorisation, capteurs). |
-| [Plans](./plans) | Les plans A3 de fabrication en PDF : ensemble, vantail, cadre et perçages du boîtier. |
-| [Liste des pièces chiffrée](./liste-des-pieces) | La liste d’achat complète : pièces, quincaillerie et outillage, leur repère, leur prix relevé et le lien vers le vendeur. |
-| [Schéma électronique](./schema-electronique) | La carte du boîtier, ses modules, son bornier, sa réserve d’énergie et sa limite de force. |
-| [Contrat d’API](./contrat-api) | Ce qu’un contrôleur lit, commande et règle sur la porte, en Modbus RTU et en HTTP. |
-| [Intégrer la porte](./integrer-la-porte) | La fiche d’intégration de chaque préréglage (encombrement, fixations, câble, consommation), le montage, l’alimentation et le choix du transport. |
-| [Monter la porte](./monter-la-porte) | La notice de montage illustrée : découpes, perçages et pliages, puis les étapes numérotées, chacune avec son image tirée du modèle 3D, ses pièces et sa visserie repérées dans la liste d’achat, et les réglages au premier essai. |
-| [Exemple : le poulailler alektor](./exemple-alektor) | Une installation réelle de trois portes, pour voir comment on choisit préréglage, côté, adresse et réglages. |
+| [Vue 3D](./vue-3d) | Voir la porte, groupe par groupe. |
+| [Plans](./plans) | Imprimer les plans A3 de fabrication. |
+| [Liste des pièces chiffrée](./liste-des-pieces) | Tout commander : pièces, quincaillerie, outillage. |
+| [Schéma électronique](./schema-electronique) | Câbler la carte du boîtier. |
+| [Contrat d’API](./contrat-api) | Piloter la porte depuis un contrôleur. |
+| [Intégrer la porte](./integrer-la-porte) | La placer, la fixer, l’alimenter. |
+| [Monter la porte](./monter-la-porte) | La construire, étape par étape. |
+| [Exemple : le poulailler alektor](./exemple-alektor) | Une installation réelle de trois portes. |

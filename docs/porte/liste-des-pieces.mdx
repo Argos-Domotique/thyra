@@ -7,13 +7,13 @@ import TableauPieces from '@site/src/components/TableauPieces';
 
 # Liste des pièces chiffrée
 
-La liste d’achat complète d’une porte, préréglage par préréglage : on commande depuis elle **tout ce qu’il faut**, et tout s’achète. **Aucune pièce n’est à imprimer en 3D.**
+La liste d’achat complète d’une porte : on commande tout depuis elle. **Aucune pièce n’est à imprimer en 3D.**
 
-- **Les pièces** : chaque pièce du modèle (`modele/`), reliée à son article.
-- **La quincaillerie** : vis, écrous, rivets, rondelles, chevilles, colle et mastic de chaque assemblage (cadre, guidage, vantail, capot, boîtier, motorisation, carte, capteurs) et de la fixation au mur. Les quantités viennent du modèle : un trou, une vis.
-- **L’outillage**, à part : ce qu’il faut pour fabriquer et poser la porte. Il n’entre pas dans le prix d’une porte.
+- **Les pièces** du modèle.
+- **La quincaillerie** : vis, rivets, chevilles, colle… comptées depuis le modèle.
+- **L’outillage**, à part : il n’entre pas dans le prix d’une porte.
 
-Chaque ligne porte un **lien vers l’article chez un vendeur français en ligne** et son prix TTC relevé à une date.
+Chaque ligne porte un lien vers l’article chez un vendeur français et son prix TTC daté.
 
 ## 350 × 450
 
@@ -27,27 +27,31 @@ Chaque ligne porte un **lien vers l’article chez un vendeur français en ligne
 
 [Télécharger la liste chiffrée du 400 × 500 (CSV)](pathname:///porte/pieces-400x500.csv)
 
-## D’où viennent les prix
+:::note Pas encore dans la liste
+Les câbles, les connecteurs, les supercondensateurs de la réserve et leur chargeur ([schéma électronique](schema-electronique.mdx)).
+:::
 
-- **La table de prix** est `modele/prix.csv`, tenue à la main et versionnée : une ligne par article, avec sa référence, ce qu’on achète, la mesure du besoin (à la pièce, au mètre ou à la surface), le conditionnement, l’unité d’achat, le prix TTC, la date du relevé, le vendeur et le lien vers l’article. Aucun prix n’est récupéré automatiquement.
-- **Le chiffrage** (`modele/porte/chiffrage.py`) relie chaque pièce du modèle à ses références. Les profilés se comptent au mètre, les tôles à la surface, le reste à la pièce. On achète 10 % de plus au mètre et à la surface pour les chutes ; une barre ou un jeu s’achète entier.
-- **La quincaillerie** se compte depuis les pièces du modèle, assemblage par assemblage : un tire-fond, une rondelle et une cheville par trou de fixation des montants, quatre rivets par équerre, deux vis par capteur… Une référence a une seule ligne : les besoins de tous les assemblages s’additionnent, puis s’arrondissent à la boîte, au sachet ou à la cartouche.
-- **L’outillage** est compté une fois, au premier assemblage qui le demande, et chiffré à part : on l’a souvent déjà.
-- **Une ligne sans prix** (aucune référence, ou une référence absente de la table) reste dans la liste, surlignée, avec « sans prix » au lieu d’un montant. Elle n’est jamais comptée à zéro : le total se dit alors « partiel ». **Une ligne sans lien** vers un vendeur est comptée à son prix, surlignée et signalée « sans lien ».
-- **Le total est daté** du relevé le plus ancien parmi les prix qu’il utilise.
+<details>
+<summary>D’où viennent les prix et les quantités</summary>
 
-## Ce que la liste ne compte pas encore
+- **La table de prix** est `modele/prix.csv`, tenue à la main : une ligne par article, avec son prix TTC, la date du relevé, le vendeur et le lien vers l’article. Rien n’est récupéré automatiquement.
+- **Les quantités** : profilés au mètre, tôles à la surface (10 % de chutes), le reste à la pièce ; une barre ou un jeu s’achète entier. La quincaillerie suit le modèle (un trou, une vis), additionnée puis arrondie à la boîte.
+- **L’outillage** est compté une fois, et chiffré à part : on l’a souvent déjà.
+- **Une ligne sans prix** reste surlignée, jamais comptée à zéro : le total se dit « partiel ». **Une ligne sans lien** est comptée et signalée « sans lien ».
+- **Le total est daté** du relevé le plus ancien.
+- La colonne « Article » dit ce qu’on achète vraiment, parfois un peu différent de la pièce dessinée.
 
-- Les câbles (bus, capteurs) et les connecteurs de la carte.
-- Les supercondensateurs de la réserve et leur chargeur, dessinés sur le [schéma électronique](schema-electronique.mdx), ne sont pas encore placés dans le modèle ni chiffrés, pas plus que les composants passifs de la carte.
-- Un article du commerce peut différer un peu de la pièce dessinée (épaisseur, forme de tête) : la colonne « Article » dit ce qu’on achète vraiment.
+</details>
 
-## Changer un prix
+<details>
+<summary>Changer un prix</summary>
 
-Corrige la ligne de `modele/prix.csv`, sa date et son lien, puis régénère :
+Corrige la ligne de `modele/prix.csv`, sa date et son lien, puis :
 
 ```bash
 freecadcmd modele/generer.py
 ```
 
-Le script réécrit les CSV et les fiches d’intégration sous `docs-site/static/porte/`. La CI les régénère à chaque PR et les compare octet pour octet à ceux commités.
+Le script réécrit les CSV et les fiches d’intégration ; la CI les compare octet pour octet à ceux commités.
+
+</details>

@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 
 from parametres import PREREGLAGES
@@ -171,3 +172,49 @@ def test_la_notice_se_suit_une_etape_a_la_fois_avec_des_boutons():
 def test_la_liste_d_achat_montre_le_repere_que_cite_la_notice():
     composant = (DEPOT / "docs-site" / "src" / "components" / "TableauPieces.tsx").read_text("utf-8")
     assert "titre: 'Repère'" in composant and "l.reference" in composant
+
+
+# Retour des tests humains (#10, ticket #17) : les pages de « La porte » étaient
+# trop chargées en texte. Le détail technique (d’où viennent les données,
+# régénérer, ce qui reste à trancher) va dans des blocs repliés `<details>` ;
+# le texte visible reste court, en phrases et puces brèves.
+MOTS_VISIBLES_MAX = 300
+MOTS_PAR_BLOC_MAX = 45
+
+
+def _blocs_visibles(page: Path) -> list[str]:
+    """Paragraphes, puces et lignes de tableau visibles sans rien déplier :
+    hors en-tête, imports, code, composants et blocs `<details>`."""
+    texte = page.read_text("utf-8").split("---", 2)[2]
+    blocs, courant, dans_code, dans_details = [], [], False, 0
+    for ligne in texte.splitlines():
+        brute = ligne.strip()
+        if brute.startswith("```"):
+            dans_code = not dans_code
+            continue
+        dans_details += brute.count("<details") - brute.count("</details>")
+        if dans_code or dans_details or "</details>" in brute or brute.startswith(("import ", "<", "#", ":::")):
+            brute = ""
+        if brute.startswith(("- ", "| ")) or not brute:
+            if courant:
+                blocs.append(" ".join(courant))
+            courant = [brute] if brute else []
+        else:
+            courant.append(brute)
+    if courant:
+        blocs.append(" ".join(courant))
+    return [b for b in blocs if b and not set(b) <= set("|- ")]
+
+
+def _mots(texte: str) -> int:
+    texte = re.sub(r"\]\([^)]*\)", "]", texte)  # l’adresse d’un lien ne se lit pas
+    return len(re.findall(r"[\wÀ-ÿ’'-]+", texte))
+
+
+def test_les_pages_de_la_porte_restent_courtes_a_lire():
+    for page in sorted(PORTE.glob("*.mdx")):
+        blocs = _blocs_visibles(page)
+        total = sum(_mots(b) for b in blocs)
+        assert total <= MOTS_VISIBLES_MAX, f"{page.name} : {total} mots visibles"
+        for bloc in blocs:
+            assert _mots(bloc) <= MOTS_PAR_BLOC_MAX, f"{page.name} : bloc trop long : {bloc[:80]}…"

@@ -7,31 +7,30 @@ import {Debit, Etapes, PercagesEtPliages, Reglages} from '@site/src/components/N
 
 # Monter la porte
 
-La notice de montage illustrée de chaque préréglage, à suivre étape par étape avec les boutons Précédent et Suivant : on construit la porte avec elle seule, depuis la [liste d’achat](./liste-des-pieces) et les [plans A3](./plans). Le modèle paramétrique (`modele/`) l’écrit avec les autres livrables : chaque image est dessinée depuis le modèle 3D, porte rangée à droite, et les listes de chaque étape viennent de la liste d’achat. Elles suivent donc les cotes du préréglage.
+La notice illustrée, étape par étape : on construit la porte avec elle, la [liste d’achat](./liste-des-pieces) et les [plans A3](./plans).
 
-- [La notice du 350 × 450 (JSON)](pathname:///porte/notice-350x450.json)
-- [La notice du 400 × 500 (JSON)](pathname:///porte/notice-400x500.json)
-
-Sur chaque image, **en gris** les pièces déjà posées, **en orange** celles de l’étape. Chaque pièce et chaque ligne de visserie porte son **repère**, la référence de sa ligne dans la [liste d’achat](./liste-des-pieces) : toute la liste sert, et rien n’est hors de la liste. Une porte rangée à gauche se monte en miroir.
+- **En gris**, les pièces déjà posées ; **en orange**, celles de l’étape.
+- Chaque pièce porte son **repère** dans la liste d’achat.
+- Porte rangée à droite ; rangée à gauche, monter en miroir.
 
 ## Avant le montage
 
 ### Découpes et débits
 
-Couper les profilés à la scie à métaux, d’équerre, et ébavurer. Les tôles s’achètent découpées aux cotes ci-dessous ; le vantail a ses angles arrondis à R 6 ([planche 2/4 Vantail](./plans)). Les équerres se coupent dans la cornière 30 × 30 × 3.
+Couper les profilés à la scie, d’équerre, et ébavurer. Les tôles s’achètent découpées ; les équerres se coupent dans la cornière 30 × 30 × 3.
 
 <Debit />
 
 ### Perçages
 
-- **Montants** : les trous de fixation, cotés depuis l’angle bas gauche du cadre sur la [planche 3/4 Cadre](./plans), percés de part en part.
-- **U du haut** : la lumière du pignon, dans l’aile avant et l’âme ; **capot** : la lumière de l’arbre dans sa face avant (planche 3/4).
-- **Boîte et couvercle** : passage de l’arbre, bouton, LED, axe du levier et presse-étoupes, cotés depuis les bords de la boîte sur la [planche 4/4 Perçages du boîtier](./plans), au foret étagé.
-- **Rivets** : percés à Ø 4,9 en place, à travers l’équerre ou le couvre-joint, au moment de riveter.
+- **Montants** : trous de fixation, de part en part ([planche 3/4](./plans)).
+- **U et capot** : lumière du pignon, lumière de l’arbre (planche 3/4).
+- **Boîte et couvercle** : au foret étagé ([planche 4/4](./plans)).
+- **Rivets** : percés à Ø 4,9 en place, au moment de riveter.
 
 ### Pliages
 
-Le **capot** et le **support du boîtier** sont des tôles pliées à angle droit. Tracer le pli sur le flan donné au débit, plier sur un bord franc (étau, cornière serrée).
+Le capot et le support du boîtier se plient à angle droit, sur un bord franc (étau, cornière serrée).
 
 <PercagesEtPliages />
 
@@ -41,30 +40,39 @@ Le **capot** et le **support du boîtier** sont des tôles pliées à angle droi
 
 ## Le boîtier : la carte et le moteur
 
-Les étapes « Préparer la boîte » à « Poser la platine dans la boîte » montent le boîtier à part, sur l’établi, avant de le porter sur la porte. Le câblage de la carte suit le [schéma électronique](./schema-electronique) : modules soudés sur la carte à pastilles, bornier à quatre bornes (12 V, 0 V, A, B), capteurs, contact « débrayée », bouton et LED. Vérifier le câblage au multimètre avant le premier branchement : pas de court-circuit entre 12 V et 0 V, la réserve se charge environ 8 minutes avant le premier mouvement.
+Le boîtier se monte à part, sur l’établi, puis se porte sur la porte. Câbler la carte selon le [schéma électronique](./schema-electronique) et vérifier au multimètre qu’il n’y a pas de court-circuit entre 12 V et 0 V avant de brancher.
 
 ## Réglages au premier essai
 
 <Reglages />
 
-- **Engrènement** : le pignon doit entrer dans les dents de la crémaillère sur toute sa hauteur de dent, sans toucher le fond ; un léger jeu entre les flancs, sans point dur d’un bout à l’autre de la course (faire courir le vantail à la main, débrayé puis embrayé).
-- **Débrayage** : levier tiré, le pignon sort de la crémaillère et le vantail court à la main ; le contact « débrayée » change d’état. Levier relâché, le ressort ramène le pignon dans les dents.
-- **Aimants face aux capteurs** : vantail fermé, l’aimant est en face du capteur « fermée » ; vantail ouvert, en face du capteur « ouverte ». Vérifier au multimètre (ou sur la LED) que chaque capteur bascule, sinon rapprocher le capteur.
-- **Adresse Modbus** : régler les micro-interrupteurs avant de fermer le boîtier ; deux portes d’un même bus n’ont jamais la même adresse ([contrat d’API](./contrat-api)).
+- **Engrènement** : le pignon entre dans les dents sur toute leur hauteur, sans point dur sur la course.
+- **Débrayage** : levier tiré, le vantail court à la main et le contact « débrayée » change d’état.
+- **Aimants face aux capteurs** : chaque capteur bascule en bout de course ; sinon, le rapprocher.
+- **Adresse Modbus** : une adresse différente par porte du bus ([contrat d’API](./contrat-api)).
 
-## À trancher à l’essai
+<details>
+<summary>À trancher à l’essai</summary>
 
-- **Le capot et l’arbre** : la lumière de l’arbre dans la face avant du capot est fermée sur le modèle, et le pignon se monte sous le capot. La notice pose donc le pignon puis le capot, enfilé autour de l’arbre : s’il ne s’enfile pas, fendre la lumière jusqu’au pli.
+- **Le capot et l’arbre** : la lumière de l’arbre dans le capot est fermée sur le modèle. La notice pose le pignon puis le capot ; s’il ne s’enfile pas, fendre la lumière jusqu’au pli.
 - **La crémaillère** est collée sur le chant du vantail, trop mince pour être taraudé ; une équerre vissée reste possible.
-- **La cinématique du débrayage** (pivot de la platine ou du boîtier) n’est pas encore conçue : le levier soulève l’ensemble moteur-pignon de quelques millimètres.
-- Les cotes du moteur et des modules viennent des fiches des vendeurs : à relever sur les pièces reçues.
+- **La cinématique du débrayage** n’est pas encore conçue.
+- Les cotes du moteur et des modules sont à relever sur les pièces reçues.
 
-## Régénérer
+</details>
 
-Change `modele/parametres.py`, puis :
+<details>
+<summary>Les notices en JSON, et les régénérer</summary>
+
+- [La notice du 350 × 450 (JSON)](pathname:///porte/notice-350x450.json)
+- [La notice du 400 × 500 (JSON)](pathname:///porte/notice-400x500.json)
+
+Le modèle (`modele/`) dessine chaque image depuis le modèle 3D et tire les listes de chaque étape de la liste d’achat : toute la liste sert, rien n’en sort. Change `modele/parametres.py`, puis :
 
 ```bash
 freecadcmd modele/generer.py
 ```
 
-Le script réécrit les notices et leurs images sous `docs-site/static/porte/`. La CI les régénère à chaque PR et les compare octet pour octet à celles commitées.
+La CI régénère les notices et leurs images et les compare octet pour octet à celles commitées.
+
+</details>

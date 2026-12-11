@@ -5,14 +5,14 @@ title: Plans
 
 # Plans
 
-Les plans A3 de fabrication de chaque préréglage, à imprimer pour découper et percer les pièces. Le modèle paramétrique (`modele/`) les génère : TechDraw calcule les vues, un écrivain PDF minimal les met en page. Toutes les vues sont prises du côté protégé, porte rangée à droite ; cotes en millimètres.
+Les plans A3 de fabrication, à imprimer pour découper et percer. Vues du côté protégé, porte rangée à droite, cotes en millimètres.
 
 | Planche | Ce qu’elle montre |
 | --- | --- |
-| 1/4 Ensemble | La porte fermée et ouverte, vue de face et de droite ; cotes hors tout, passage, caractéristiques. |
-| 2/4 Vantail | La découpe de la tôle (cotes, angles R 6), le vantail équipé (crémaillère, boudin, aimant) et la coupe du chant haut. |
-| 3/4 Cadre | Le cadre et le guidage, les trous de fixation (l’interface de montage, cotés depuis l’angle bas gauche du cadre), la lumière du U pour le pignon, celle du capot pour l’arbre, la coupe du guidage, la cloison arrière et le support du boîtier vus de droite, et le débit des profilés et des tôles (dont le couvre-joint). |
-| 4/4 Perçages du boîtier | Le passage de l’arbre dans le fond, le bouton, la LED et l’axe du levier dans le couvercle, les deux presse-étoupes dessous, cotés depuis les bords de la boîte. |
+| 1/4 Ensemble | La porte fermée et ouverte, les cotes hors tout. |
+| 2/4 Vantail | La découpe de la tôle et le vantail équipé. |
+| 3/4 Cadre | Le cadre, les trous de fixation, la cloison arrière, le support du boîtier et le débit (couvre-joint compris). |
+| 4/4 Perçages du boîtier | Les perçages de la boîte et du couvercle. |
 
 ## 350 × 450
 
@@ -28,19 +28,25 @@ Les plans A3 de fabrication de chaque préréglage, à imprimer pour découper e
 - [3/4 Cadre (PDF)](pathname:///porte/plan-400x500-3-cadre.pdf)
 - [4/4 Perçages du boîtier (PDF)](pathname:///porte/plan-400x500-4-boitier.pdf)
 
-## Ce que les plans ne disent pas encore
+<details>
+<summary>Ce que les plans ne disent pas encore</summary>
 
-- **Aucun perçage dans le vantail** : la crémaillère se pose sur un chant de 3 ou 4 mm, trop mince pour y tarauder ; collage structural ou équerre vissée se choisira à l’essai.
-- **L’axe du levier de débrayage** est placé en attendant la cinématique du débrayage (pivot de la platine ou du boîtier).
-- **Les vis de la fixation** : la boîte tient au U du haut par le support du boîtier (planche 3/4), mais les perçages et la visserie de ce support, de la cloison arrière, du couvre-joint et de la platine dans la boîte ne sont pas encore cotés.
-- Les cotes du moteur et des modules viennent des fiches des vendeurs : à relever à l’essai.
+- **Aucun perçage dans le vantail** : son chant de 3 ou 4 mm est trop mince pour y tarauder la crémaillère ; collage ou équerre vissée se choisira à l’essai.
+- **L’axe du levier de débrayage** est provisoire, en attendant la cinématique du débrayage.
+- **Les vis** du support du boîtier, de la cloison arrière, du couvre-joint et de la platine ne sont pas encore cotées.
+- Les cotes du moteur et des modules viennent des vendeurs, à relever à l’essai.
 
-## Régénérer
+</details>
 
-Change `modele/parametres.py`, puis :
+<details>
+<summary>Régénérer les plans</summary>
+
+TechDraw calcule les vues depuis le modèle paramétrique (`modele/`), un écrivain PDF minimal les met en page. Change `modele/parametres.py`, puis :
 
 ```bash
 freecadcmd modele/generer.py
 ```
 
-Le script réécrit les PDF sous `docs-site/static/porte/`, sans date ni métadonnée : la CI les régénère à chaque PR et les compare octet pour octet à ceux commités.
+Le script réécrit les PDF sous `docs-site/static/porte/`, sans date ni métadonnée ; la CI les compare octet pour octet à ceux commités.
+
+</details>
