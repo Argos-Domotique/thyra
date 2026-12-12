@@ -1,0 +1,97 @@
+---
+sidebar_position: 6
+title: Schéma électronique
+---
+
+import {BrochesEsp32, Bornier, Consommation12V, LimiteDeForce, ListeModules, Reserve} from '@site/src/components/CarteElectronique';
+
+# Schéma électronique
+
+La carte du boîtier : des modules du commerce sur une carte à pastilles. Deux étiquettes de même nom sont reliées ; une croix marque une broche libre.
+
+![Le schéma électronique de la carte](/electronique/schema-electronique.svg)
+
+[Télécharger le schéma (PDF, A3)](pathname:///electronique/schema-electronique.pdf) · [Ouvrir le SVG](pathname:///electronique/schema-electronique.svg) · [La liste des modules (JSON)](pathname:///electronique/modules.json)
+
+## Comment l’énergie circule
+
+- **Tout passe par la réserve** : le 12 V charge les supercondensateurs, la carte et le moteur tirent dessus.
+- **Le câble ne voit jamais le moteur** : le courant pris au 12 V reste borné par le chargeur.
+- **Une coupure ne change rien** : la carte continue sur la réserve.
+- **Sur réserve, la carte dort** et se réveille au crépuscule, au retour du 12 V ou sur le bouton.
+- Au premier branchement, compter **8 minutes** de charge avant le premier mouvement.
+
+<details>
+<summary>Le détail du circuit</summary>
+
+- Le 12 V traverse un fusible réarmable (F1) et une diode contre l’inversion (D1), puis le chargeur (U7) charge les supercondensateurs (U8) à 15 V, 0,5 A au plus. L’abaisseur (U6) fait le 5 V de la DevKitC-1, dont le régulateur donne le 3,3 V.
+- La carte voit la coupure par le diviseur R1–R2 (12 V → ≈ 2,1 V sur GPIO2).
+- La réserve monte à 15 V : le DRV8871 pilote le moteur en MLI à 12 V moyens, d’après la tension que mesure l’INA219.
+- En veille, l’ESP32-S3 est en sommeil profond et Q1 coupe le 3,3 V du codeur et du RS-485 ; réveil par l’alarme du DS3231 (GPIO10), le 12 V (GPIO2) ou le bouton (GPIO7).
+
+</details>
+
+## La liste des modules
+
+Consommations **annoncées** par les vendeurs, à mesurer à l’essai.
+
+<ListeModules />
+
+## Le bornier
+
+Un seul câble à 4 conducteurs : l’alimentation et le bus Modbus, partagé par plusieurs portes.
+
+<Bornier />
+
+- **Bus** : A avec A, B avec B, de porte en porte ; terminaison 120 Ω sur la dernière porte seulement.
+- **Adresse** : valeur binaire des quatre micro-interrupteurs (S5) plus 1, de 1 à 16.
+
+<Consommation12V />
+
+## À faire au montage
+
+- **DRV8871** : retirer la résistance de limite soudée sur le module (R3 la remplace).
+- **DS3231** : avec une pile CR2032, retirer la diode de charge.
+- **DevKitC-1** : retirer la LED d’alimentation.
+- **RS-485** : terminaison sur la dernière porte seulement.
+
+<details>
+<summary>Les broches de l’ESP32-S3</summary>
+
+Les réveils sont sur des broches RTC (GPIO0 à GPIO21), la mesure du 12 V sur l’ADC1 (l’ADC2 est pris par le Wi-Fi). Capteurs, contact « débrayée » et bouton : rappel 100 kΩ, filtre 10 kΩ / 100 nF, contact au 0 V.
+
+<BrochesEsp32 />
+
+</details>
+
+<details>
+<summary>La réserve</summary>
+
+Elle doit fermer la porte après 24 h de veille, avec une marge de 2 : une coupure en plein jour, la carte dort jusqu’au crépuscule puis ferme. Le calcul prend la course la plus longue (642 mm, 1,5 fois sa durée) au pire cas.
+
+<Reserve />
+
+Chargé à 2,5 V par cellule (sous les 2,7 V annoncés) pour la durée de vie et le froid ; sous 7 V, le DRV8871 et l’abaisseur ne tiennent plus.
+
+</details>
+
+<details>
+<summary>La limite de force</summary>
+
+On ne force jamais : R3 fixe la limite de courant du DRV8871 (64 / R3 en kΩ, en ampères), choisie en E24 pour rester sous 50 N au bord du vantail au calage, d’après les données annoncées du JGY-370 et le pignon de 10 mm de rayon.
+
+<LimiteDeForce />
+
+Ce plafond se calibre à l’essai ; la détection d’obstacle est logicielle, dans le micrologiciel de la carte.
+
+</details>
+
+<details>
+<summary>Ce que le schéma ne dit pas encore</summary>
+
+- Consommations, fuite des supercondensateurs et données du moteur sont des annonces, à mesurer au premier essai ; R3 se calibre alors.
+- La réserve et le chargeur ne sont pas encore dans le modèle 3D ni chiffrés.
+- Les connecteurs et le plan de la carte à pastilles viendront avec la construction.
+- Passifs, capteurs, bouton, LED et micro-interrupteurs sont dans la liste des modules (JSON), rubrique « composants ».
+
+</details>

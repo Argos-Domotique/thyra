@@ -1,0 +1,234 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1190.55 841.89" width="420mm" height="297mm">
+<rect width="1190.55" height="841.89" fill="#fff"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif">
+<polygon points="42.52,813.54 1162.2,813.54 1162.2,28.35 42.52,28.35" stroke="#000" stroke-width="1.42"/>
+<polygon points="651.97,813.54 1162.2,813.54 1162.2,694.49 651.97,694.49" stroke="#000" stroke-width="1.42"/>
+<polyline points="651.97,734.17 1162.2,734.17" stroke="#000" stroke-width="0.71"/>
+<polyline points="1077.17,734.17 1077.17,694.49" stroke="#000" stroke-width="0.71"/>
+<text x="660.47" y="710.08" font-size="6.8" fill="#000">Thyra — porte automatique (écosystème ArgOS)</text>
+<text x="660.47" y="727.09" font-size="11.91" fill="#000" font-weight="bold">Perçages du boîtier</text>
+<text x="1109.44" y="711.5" font-size="5.67" fill="#000">Planche</text>
+<text x="1110.91" y="727.09" font-size="11.91" fill="#000" font-weight="bold">4/5</text>
+<text x="660.47" y="746.93" font-size="5.95" fill="#000">Porte 400 × 500 : passage 400 × 500 mm, rangée à droite (vue du côté protégé)</text>
+<text x="660.47" y="757.13" font-size="5.95" fill="#000">Vantail aluminium 3 mm ; boîte Gewiss GW 44 207</text>
+<text x="660.47" y="767.34" font-size="5.95" fill="#000">Cotes en mm ; échelle sous chaque vue</text>
+<text x="660.47" y="777.54" font-size="5.95" fill="#000">Généré par modele/generer.py depuis modele/parametres.py</text>
+<text x="660.47" y="787.75" font-size="5.95" fill="#000">Choix de dessin à revoir à l’essai (version essai-porte)</text>
+<polyline points="124.72,271.42 124.72,72.99" stroke="#000" stroke-width="0.51"/>
+<polyline points="124.72,271.42 394.02,271.42" stroke="#000" stroke-width="0.51"/>
+<polyline points="124.72,72.99 394.02,72.99" stroke="#000" stroke-width="0.51"/>
+<polyline points="231.02,101.34 233.43,101.62 235.84,102.33 237.83,103.61 239.67,105.31 241.09,107.43 241.94,109.7 242.36,112.11 242.22,114.52 241.51,116.93 240.38,119.06 238.82,120.9 236.83,122.46 234.71,123.45 232.3,124.02 229.75,124.02 227.34,123.45 225.21,122.46 223.23,120.9 221.67,119.06 220.54,116.93 219.83,114.52 219.69,112.11 220.11,109.7 220.96,107.43 222.38,105.31 224.22,103.61 226.2,102.33 228.61,101.62 231.02,101.34" stroke="#000" stroke-width="0.51"/>
+<polyline points="287.72,107.01 289.42,107.29 291.12,108.14 292.25,109.28 293.1,110.98 293.39,112.68 293.1,114.38 292.25,116.08 291.12,117.21 289.42,118.06 287.72,118.35 286.02,118.06 284.31,117.21 283.18,116.08 282.33,114.38 282.05,112.68 282.33,110.98 283.18,109.28 284.31,108.14 286.02,107.29 287.72,107.01" stroke="#000" stroke-width="0.51"/>
+<polyline points="324.57,200.55 325.98,200.83 327.26,201.54 328.25,202.68 328.82,204.09 328.82,205.51 328.25,206.93 327.26,208.06 325.98,208.77 324.57,209.06 323.15,208.77 321.87,208.06 320.88,206.93 320.31,205.51 320.31,204.09 320.88,202.68 321.87,201.54 323.15,200.83 324.57,200.55" stroke="#000" stroke-width="0.51"/>
+<polyline points="394.02,271.42 394.02,72.99" stroke="#000" stroke-width="0.51"/>
+<polyline points="124.72,274.25 124.72,296.93" stroke="#000" stroke-width="0.37"/>
+<polyline points="231.02,274.25 231.02,296.93" stroke="#000" stroke-width="0.37"/>
+<polyline points="124.72,294.09 231.02,294.09" stroke="#000" stroke-width="0.37"/>
+<polyline points="122.17,296.65 127.28,291.54" stroke="#000" stroke-width="0.85"/>
+<polyline points="228.47,296.65 233.57,291.54" stroke="#000" stroke-width="0.85"/>
+<text x="174.41" y="291.83" font-size="6.24" fill="#000">75</text>
+<polyline points="231.02,274.25 231.02,296.93" stroke="#000" stroke-width="0.37"/>
+<polyline points="287.72,274.25 287.72,296.93" stroke="#000" stroke-width="0.37"/>
+<polyline points="231.02,294.09 287.72,294.09" stroke="#000" stroke-width="0.37"/>
+<polyline points="228.47,296.65 233.57,291.54" stroke="#000" stroke-width="0.85"/>
+<polyline points="285.17,296.65 290.27,291.54" stroke="#000" stroke-width="0.85"/>
+<text x="255.9" y="291.83" font-size="6.24" fill="#000">40</text>
+<polyline points="287.72,274.25 287.72,296.93" stroke="#000" stroke-width="0.37"/>
+<polyline points="324.57,274.25 324.57,296.93" stroke="#000" stroke-width="0.37"/>
+<polyline points="287.72,294.09 324.57,294.09" stroke="#000" stroke-width="0.37"/>
+<polyline points="285.17,296.65 290.27,291.54" stroke="#000" stroke-width="0.85"/>
+<polyline points="322.02,296.65 327.12,291.54" stroke="#000" stroke-width="0.85"/>
+<text x="302.67" y="291.83" font-size="6.24" fill="#000">26</text>
+<polyline points="121.89,271.42 99.21,271.42" stroke="#000" stroke-width="0.37"/>
+<polyline points="121.89,204.8 99.21,204.8" stroke="#000" stroke-width="0.37"/>
+<polyline points="102.05,271.42 102.05,204.8" stroke="#000" stroke-width="0.37"/>
+<polyline points="99.5,273.97 104.6,268.87" stroke="#000" stroke-width="0.85"/>
+<polyline points="99.5,207.35 104.6,202.25" stroke="#000" stroke-width="0.85"/>
+<text x="99.78" y="241.58" font-size="6.24" fill="#000" transform="rotate(-90 99.78 241.58)">47</text>
+<polyline points="121.89,204.8 99.21,204.8" stroke="#000" stroke-width="0.37"/>
+<polyline points="121.89,112.68 99.21,112.68" stroke="#000" stroke-width="0.37"/>
+<polyline points="102.05,204.8 102.05,112.68" stroke="#000" stroke-width="0.37"/>
+<polyline points="99.5,207.35 104.6,202.25" stroke="#000" stroke-width="0.85"/>
+<polyline points="99.5,115.23 104.6,110.13" stroke="#000" stroke-width="0.85"/>
+<text x="99.78" y="162.21" font-size="6.24" fill="#000" transform="rotate(-90 99.78 162.21)">65</text>
+<text x="244.63" y="99.07" font-size="5.67" fill="#000">Ø 16</text>
+<text x="295.65" y="104.74" font-size="5.67" fill="#000">Ø 8</text>
+<text x="331.09" y="198.28" font-size="5.67" fill="#000">Ø 6</text>
+<text x="195.24" y="325.28" font-size="9.07" fill="#000" font-weight="bold">Couvercle, vu du côté protégé</text>
+<polyline points="195.24,327.54 323.5,327.54" stroke="#000" stroke-width="0.71"/>
+<text x="255.04" y="338.03" font-size="6.24" fill="#000">1:2</text>
+<polyline points="490.39,271.42 490.39,72.99" stroke="#000" stroke-width="0.51"/>
+<polyline points="490.39,271.42 759.69,271.42" stroke="#000" stroke-width="0.51"/>
+<polyline points="490.39,72.99 759.69,72.99" stroke="#000" stroke-width="0.51"/>
+<polyline points="494.65,267.17 755.43,267.17" stroke="#000" stroke-width="0.51"/>
+<polyline points="494.65,77.24 494.65,267.17" stroke="#000" stroke-width="0.51"/>
+<polyline points="494.65,77.24 755.43,77.24" stroke="#000" stroke-width="0.51"/>
+<polyline points="651.97,231.02 653.81,231.31 655.37,232.02 656.79,233.29 657.78,234.71 658.35,236.55 658.35,238.25 657.78,240.09 656.79,241.51 655.37,242.79 653.81,243.5 651.97,243.78 650.13,243.5 648.57,242.79 647.15,241.51 646.16,240.09 645.59,238.25 645.59,236.55 646.16,234.71 647.15,233.29 648.57,232.02 650.13,231.31 651.97,231.02" stroke="#000" stroke-width="0.51"/>
+<polyline points="755.43,77.24 755.43,267.17" stroke="#000" stroke-width="0.51"/>
+<polyline points="759.69,271.42 759.69,72.99" stroke="#000" stroke-width="0.51"/>
+<polyline points="490.39,274.25 490.39,296.93" stroke="#000" stroke-width="0.37"/>
+<polyline points="651.97,274.25 651.97,296.93" stroke="#000" stroke-width="0.37"/>
+<polyline points="490.39,294.09 651.97,294.09" stroke="#000" stroke-width="0.37"/>
+<polyline points="487.84,296.65 492.94,291.54" stroke="#000" stroke-width="0.85"/>
+<polyline points="649.42,296.65 654.52,291.54" stroke="#000" stroke-width="0.85"/>
+<text x="565.98" y="291.83" font-size="6.24" fill="#000">114</text>
+<polyline points="487.56,271.42 464.88,271.42" stroke="#000" stroke-width="0.37"/>
+<polyline points="487.56,237.4 464.88,237.4" stroke="#000" stroke-width="0.37"/>
+<polyline points="467.72,271.42 467.72,237.4" stroke="#000" stroke-width="0.37"/>
+<polyline points="465.17,273.97 470.27,268.87" stroke="#000" stroke-width="0.85"/>
+<polyline points="465.17,239.95 470.27,234.85" stroke="#000" stroke-width="0.85"/>
+<text x="465.45" y="257.88" font-size="6.24" fill="#000" transform="rotate(-90 465.45 257.88)">24</text>
+<text x="660.61" y="228.76" font-size="5.67" fill="#000">Ø 9</text>
+<text x="563.84" y="325.28" font-size="9.07" fill="#000" font-weight="bold">Fond, vu par la boîte ouverte</text>
+<polyline points="563.84,327.54 686.23,327.54" stroke="#000" stroke-width="0.71"/>
+<text x="620.71" y="338.03" font-size="6.24" fill="#000">1:2</text>
+<polyline points="856.06,221.81 1125.35,221.81" stroke="#000" stroke-width="0.51"/>
+<polyline points="856.06,126.85 856.06,221.81" stroke="#000" stroke-width="0.51"/>
+<polyline points="856.06,126.85 1125.35,126.85" stroke="#000" stroke-width="0.51"/>
+<polyline points="856.06,122.6 856.06,126.85" stroke="#000" stroke-width="0.51"/>
+<polyline points="856.06,122.6 1125.35,122.6" stroke="#000" stroke-width="0.51"/>
+<polyline points="1107.21,192.05 1107.07,194.6 1106.22,197.01 1104.94,199.13 1103.1,200.98 1101.12,202.39 1098.71,203.24 1096.16,203.67 1093.75,203.53 1091.2,202.96 1089.07,201.69 1087.09,200.13 1085.53,198.14 1084.54,195.73 1083.97,193.32 1083.97,190.77 1084.54,188.36 1085.53,185.95 1087.09,183.97 1089.07,182.41 1091.2,181.13 1093.75,180.57 1096.16,180.43 1098.71,180.85 1101.12,181.7 1103.1,183.12 1104.94,184.96 1106.22,187.09 1107.07,189.5 1107.21,192.05" stroke="#000" stroke-width="0.51"/>
+<polyline points="1107.21,152.36 1107.07,154.91 1106.22,157.32 1104.94,159.45 1103.1,161.29 1101.12,162.71 1098.71,163.56 1096.16,163.98 1093.75,163.84 1091.2,163.28 1089.07,162 1087.09,160.44 1085.53,158.46 1084.54,156.05 1083.97,153.64 1083.97,151.09 1084.54,148.68 1085.53,146.27 1087.09,144.28 1089.07,142.72 1091.2,141.45 1093.75,140.88 1096.16,140.74 1098.71,141.17 1101.12,142.02 1103.1,143.43 1104.94,145.28 1106.22,147.4 1107.07,149.81 1107.21,152.36" stroke="#000" stroke-width="0.51"/>
+<polyline points="1125.35,126.85 1125.35,221.81" stroke="#000" stroke-width="0.51"/>
+<polyline points="1125.35,122.6 1125.35,126.85" stroke="#000" stroke-width="0.51"/>
+<polyline points="856.06,224.65 856.06,247.32" stroke="#000" stroke-width="0.37"/>
+<polyline points="1095.59,224.65 1095.59,247.32" stroke="#000" stroke-width="0.37"/>
+<polyline points="856.06,244.49 1095.59,244.49" stroke="#000" stroke-width="0.37"/>
+<polyline points="853.51,247.04 858.61,241.94" stroke="#000" stroke-width="0.85"/>
+<polyline points="1093.04,247.04 1098.14,241.94" stroke="#000" stroke-width="0.85"/>
+<text x="970.63" y="242.22" font-size="6.24" fill="#000">169</text>
+<polyline points="853.23,192.05 830.55,192.05" stroke="#000" stroke-width="0.37"/>
+<polyline points="853.23,152.36 830.55,152.36" stroke="#000" stroke-width="0.37"/>
+<polyline points="833.39,192.05 833.39,152.36" stroke="#000" stroke-width="0.37"/>
+<polyline points="830.83,194.6 835.94,189.5" stroke="#000" stroke-width="0.85"/>
+<polyline points="830.83,154.91 835.94,149.81" stroke="#000" stroke-width="0.85"/>
+<text x="831.12" y="175.67" font-size="6.24" fill="#000" transform="rotate(-90 831.12 175.67)">28</text>
+<polyline points="853.23,152.36 830.55,152.36" stroke="#000" stroke-width="0.37"/>
+<polyline points="853.23,122.6 830.55,122.6" stroke="#000" stroke-width="0.37"/>
+<polyline points="833.39,152.36 833.39,122.6" stroke="#000" stroke-width="0.37"/>
+<polyline points="830.83,154.91 835.94,149.81" stroke="#000" stroke-width="0.85"/>
+<polyline points="830.83,125.15 835.94,120.05" stroke="#000" stroke-width="0.85"/>
+<text x="831.12" y="140.95" font-size="6.24" fill="#000" transform="rotate(-90 831.12 140.95)">21</text>
+<text x="1109.55" y="138.4" font-size="5.67" fill="#000">Ø 16,5</text>
+<text x="1109.55" y="178.09" font-size="5.67" fill="#000">Ø 16,5</text>
+<text x="931.39" y="275.67" font-size="9.07" fill="#000" font-weight="bold">Dessous, couvercle en haut</text>
+<polyline points="931.39,277.94 1050.03,277.94" stroke="#000" stroke-width="0.71"/>
+<text x="986.37" y="288.43" font-size="6.24" fill="#000">1:2</text>
+<text x="65.2" y="378.43" font-size="8.5" fill="#000" font-weight="bold">Perçages</text>
+<polyline points="65.2,386.93 388.35,386.93" stroke="#000" stroke-width="0.71"/>
+<text x="68.03" y="394.21" font-size="5.95" fill="#000" font-weight="bold">Perçage</text>
+<text x="192.76" y="394.21" font-size="5.95" fill="#000" font-weight="bold">Face</text>
+<text x="255.12" y="394.21" font-size="5.95" fill="#000" font-weight="bold">x</text>
+<text x="300.47" y="394.21" font-size="5.95" fill="#000" font-weight="bold">z ou y</text>
+<text x="345.83" y="394.21" font-size="5.95" fill="#000" font-weight="bold">Ø</text>
+<polyline points="65.2,397.05 388.35,397.05" stroke="#000" stroke-width="0.71"/>
+<text x="68.03" y="404.33" font-size="5.95" fill="#000">Passage de l’arbre</text>
+<text x="192.76" y="404.33" font-size="5.95" fill="#000">Fond</text>
+<text x="255.12" y="404.33" font-size="5.95" fill="#000">114</text>
+<text x="300.47" y="404.33" font-size="5.95" fill="#000">24</text>
+<text x="345.83" y="404.33" font-size="5.95" fill="#000">Ø 9</text>
+<polyline points="65.2,407.17 388.35,407.17" stroke="#000" stroke-width="0.28"/>
+<text x="68.03" y="414.45" font-size="5.95" fill="#000">Bouton local</text>
+<text x="192.76" y="414.45" font-size="5.95" fill="#000">Couvercle</text>
+<text x="255.12" y="414.45" font-size="5.95" fill="#000">75</text>
+<text x="300.47" y="414.45" font-size="5.95" fill="#000">112</text>
+<text x="345.83" y="414.45" font-size="5.95" fill="#000">Ø 16</text>
+<polyline points="65.2,417.29 388.35,417.29" stroke="#000" stroke-width="0.28"/>
+<text x="68.03" y="424.57" font-size="5.95" fill="#000">LED tricolore</text>
+<text x="192.76" y="424.57" font-size="5.95" fill="#000">Couvercle</text>
+<text x="255.12" y="424.57" font-size="5.95" fill="#000">115</text>
+<text x="300.47" y="424.57" font-size="5.95" fill="#000">112</text>
+<text x="345.83" y="424.57" font-size="5.95" fill="#000">Ø 8</text>
+<polyline points="65.2,427.41 388.35,427.41" stroke="#000" stroke-width="0.28"/>
+<text x="68.03" y="434.69" font-size="5.95" fill="#000">Axe du levier</text>
+<text x="192.76" y="434.69" font-size="5.95" fill="#000">Couvercle</text>
+<text x="255.12" y="434.69" font-size="5.95" fill="#000">141</text>
+<text x="300.47" y="434.69" font-size="5.95" fill="#000">47</text>
+<text x="345.83" y="434.69" font-size="5.95" fill="#000">Ø 6</text>
+<polyline points="65.2,437.53 388.35,437.53" stroke="#000" stroke-width="0.28"/>
+<text x="68.03" y="444.81" font-size="5.95" fill="#000">Presse-étoupe câble</text>
+<text x="192.76" y="444.81" font-size="5.95" fill="#000">Dessous</text>
+<text x="255.12" y="444.81" font-size="5.95" fill="#000">169</text>
+<text x="300.47" y="444.81" font-size="5.95" fill="#000">21</text>
+<text x="345.83" y="444.81" font-size="5.95" fill="#000">Ø 16,5</text>
+<polyline points="65.2,447.65 388.35,447.65" stroke="#000" stroke-width="0.28"/>
+<text x="68.03" y="454.93" font-size="5.95" fill="#000">Presse-étoupe capteurs</text>
+<text x="192.76" y="454.93" font-size="5.95" fill="#000">Dessous</text>
+<text x="255.12" y="454.93" font-size="5.95" fill="#000">169</text>
+<text x="300.47" y="454.93" font-size="5.95" fill="#000">49</text>
+<text x="345.83" y="454.93" font-size="5.95" fill="#000">Ø 16,5</text>
+<polyline points="65.2,457.77 388.35,457.77" stroke="#000" stroke-width="0.28"/>
+<polyline points="641.2,593.86 641.2,432.28" stroke="#000" stroke-width="0.51"/>
+<polyline points="641.2,593.86 652.54,593.86" stroke="#000" stroke-width="0.51"/>
+<polyline points="641.2,432.28 652.54,432.28" stroke="#000" stroke-width="0.51"/>
+<polyline points="646.87,581.53 647.18,581.58 647.46,581.73 647.69,581.98 647.83,582.26 647.86,582.6 647.77,582.92 647.6,583.2 647.35,583.4 647.04,583.51 646.7,583.51 646.38,583.4 646.13,583.2 645.96,582.92 645.87,582.6 645.9,582.26 646.04,581.98 646.27,581.73 646.55,581.58 646.87,581.53" stroke="#000" stroke-width="0.51"/>
+<polyline points="646.87,512.08 647.18,512.14 647.46,512.28 647.69,512.53 647.83,512.82 647.86,513.16 647.77,513.47 647.6,513.75 647.35,513.95 647.04,514.06 646.7,514.06 646.38,513.95 646.13,513.75 645.96,513.47 645.87,513.16 645.9,512.82 646.04,512.53 646.27,512.28 646.55,512.14 646.87,512.08" stroke="#000" stroke-width="0.51"/>
+<polyline points="646.87,442.63 647.18,442.69 647.46,442.83 647.69,443.08 647.83,443.37 647.86,443.71 647.77,444.02 647.6,444.3 647.35,444.5 647.04,444.61 646.7,444.61 646.38,444.5 646.13,444.3 645.96,444.02 645.87,443.71 645.9,443.37 646.04,443.08 646.27,442.83 646.55,442.69 646.87,442.63" stroke="#000" stroke-width="0.51"/>
+<polyline points="652.54,593.86 652.54,432.28" stroke="#000" stroke-width="0.51"/>
+<polyline points="652.54,593.86 776.41,593.86" stroke="#000" stroke-width="0.51"/>
+<polyline points="652.54,593.01 661.04,593.01" stroke="#000" stroke-width="0.51"/>
+<polyline points="652.54,584.5 653.39,584.5" stroke="#000" stroke-width="0.51"/>
+<polyline points="652.54,443.62 776.41,443.62" stroke="#000" stroke-width="0.51"/>
+<polyline points="652.54,432.28 652.54,431.43" stroke="#000" stroke-width="0.51"/>
+<polyline points="652.54,432.28 753.17,432.28" stroke="#000" stroke-width="0.51"/>
+<polyline points="652.54,431.43 753.17,431.43" stroke="#000" stroke-width="0.51"/>
+<polyline points="653.39,592.16 653.39,584.5" stroke="#000" stroke-width="0.51"/>
+<polyline points="653.39,592.16 661.04,592.16" stroke="#000" stroke-width="0.51"/>
+<polyline points="653.39,585.35 776.41,585.35" stroke="#000" stroke-width="0.51"/>
+<polyline points="655.94,585.35 655.94,443.62" stroke="#000" stroke-width="0.51"/>
+<polyline points="661.04,593.01 661.04,592.16" stroke="#000" stroke-width="0.51"/>
+<polyline points="661.04,593.01 776.41,593.01" stroke="#000" stroke-width="0.51"/>
+<polyline points="753.17,439.37 753.17,399.69" stroke="#000" stroke-width="0.51"/>
+<polyline points="753.17,439.37 807.02,439.37" stroke="#000" stroke-width="0.51"/>
+<polyline points="753.17,399.69 807.02,399.69" stroke="#000" stroke-width="0.51"/>
+<polyline points="774.43,405.35 774.91,405.41 775.39,405.55 775.79,405.81 776.15,406.15 776.44,406.57 776.61,407.03 776.69,407.51 776.66,407.99 776.52,408.47 776.3,408.9 775.98,409.27 775.59,409.58 775.16,409.78 774.68,409.89 774.17,409.89 773.69,409.78 773.26,409.58 772.87,409.27 772.55,408.9 772.33,408.47 772.19,407.99 772.16,407.51 772.24,407.03 772.41,406.57 772.7,406.15 773.06,405.81 773.46,405.55 773.94,405.41 774.43,405.35" stroke="#000" stroke-width="0.51"/>
+<polyline points="776.41,593.86 776.41,439.37" stroke="#000" stroke-width="0.51"/>
+<polyline points="776.41,593.86 921.26,593.86" stroke="#000" stroke-width="0.51"/>
+<polyline points="785.76,406.49 786.1,406.54 786.44,406.71 786.67,406.94 786.84,407.28 786.9,407.62 786.84,407.96 786.67,408.3 786.44,408.53 786.1,408.7 785.76,408.76 785.42,408.7 785.08,408.53 784.86,408.3 784.69,407.96 784.63,407.62 784.69,407.28 784.86,406.94 785.08,406.71 785.42,406.54 785.76,406.49" stroke="#000" stroke-width="0.51"/>
+<polyline points="791.43,437.1 791.43,424.35" stroke="#000" stroke-width="0.51"/>
+<polyline points="791.43,437.1 794.83,437.1" stroke="#000" stroke-width="0.51"/>
+<polyline points="791.43,424.35 794.83,424.35" stroke="#000" stroke-width="0.51"/>
+<polyline points="794.83,437.1 794.83,424.35" stroke="#000" stroke-width="0.51"/>
+<polyline points="797.95,445.04 797.95,439.37" stroke="#000" stroke-width="0.51"/>
+<polyline points="797.95,445.04 798.04,445.04 798.26,445.04 798.63,445.04 799.11,445.04 799.71,445.04 800.39,445.04 801.07,445.04 801.75,445.04 802.43,445.04 803.03,445.04 803.51,445.04 803.88,445.04 804.1,445.04 804.19,445.04" stroke="#000" stroke-width="0.51"/>
+<polyline points="804.19,445.04 804.19,439.37" stroke="#000" stroke-width="0.51"/>
+<polyline points="807.02,439.37 807.02,399.69" stroke="#000" stroke-width="0.51"/>
+<polyline points="807.02,427.04 921.26,427.04" stroke="#000" stroke-width="0.51"/>
+<polyline points="921.26,593.86 921.26,427.04" stroke="#000" stroke-width="0.51"/>
+<polyline points="921.26,593.86 929.2,593.86" stroke="#000" stroke-width="0.51"/>
+<polyline points="921.26,432.28 929.2,432.28" stroke="#000" stroke-width="0.51"/>
+<polyline points="923.53,581.53 923.84,581.58 924.12,581.73 924.35,581.98 924.49,582.26 924.52,582.6 924.43,582.92 924.26,583.2 924.01,583.4 923.7,583.51 923.36,583.51 923.05,583.4 922.79,583.2 922.62,582.92 922.54,582.6 922.56,582.26 922.71,581.98 922.93,581.73 923.22,581.58 923.53,581.53" stroke="#000" stroke-width="0.51"/>
+<polyline points="923.53,512.08 923.84,512.14 924.12,512.28 924.35,512.53 924.49,512.82 924.52,513.16 924.43,513.47 924.26,513.75 924.01,513.95 923.7,514.06 923.36,514.06 923.05,513.95 922.79,513.75 922.62,513.47 922.54,513.16 922.56,512.82 922.71,512.53 922.93,512.28 923.22,512.14 923.53,512.08" stroke="#000" stroke-width="0.51"/>
+<polyline points="923.53,442.63 923.84,442.69 924.12,442.83 924.35,443.08 924.49,443.37 924.52,443.71 924.43,444.02 924.26,444.3 924.01,444.5 923.7,444.61 923.36,444.61 923.05,444.5 922.79,444.3 922.62,444.02 922.54,443.71 922.56,443.37 922.71,443.08 922.93,442.83 923.22,442.69 923.53,442.63" stroke="#000" stroke-width="0.51"/>
+<polyline points="929.2,593.86 929.2,432.28" stroke="#000" stroke-width="0.51"/>
+<polyline points="801.07,445.04 801.07,457.8 801.39,459.42 802.32,460.8 803.7,461.72 805.32,462.05 806.95,461.72 808.33,460.8 809.25,459.42 809.57,457.8 809.57,453.54 930.05,453.54 930.05,411.02" stroke="#000" stroke-width="1.98"/>
+<polygon points="930.05,404.79 926.93,411.02 933.17,411.02" fill="#000" stroke="none"/>
+<polyline points="812.41,456.38 818.08,450.71" stroke="#000" stroke-width="0.99"/>
+<polyline points="812.41,450.71 818.08,456.38" stroke="#000" stroke-width="0.99"/>
+<polyline points="848.5,456.38 854.17,450.71" stroke="#000" stroke-width="0.99"/>
+<polyline points="848.5,450.71 854.17,456.38" stroke="#000" stroke-width="0.99"/>
+<polyline points="884.6,456.38 890.27,450.71" stroke="#000" stroke-width="0.99"/>
+<polyline points="884.6,450.71 890.27,456.38" stroke="#000" stroke-width="0.99"/>
+<polyline points="920.69,456.38 926.36,450.71" stroke="#000" stroke-width="0.99"/>
+<polyline points="920.69,450.71 926.36,456.38" stroke="#000" stroke-width="0.99"/>
+<polyline points="927.21,450.71 932.88,445.04" stroke="#000" stroke-width="0.99"/>
+<polyline points="927.21,445.04 932.88,450.71" stroke="#000" stroke-width="0.99"/>
+<polyline points="927.21,419.53 932.88,413.86" stroke="#000" stroke-width="0.99"/>
+<polyline points="927.21,413.86 932.88,419.53" stroke="#000" stroke-width="0.99"/>
+<text x="782.65" y="471.12" font-size="5.39" fill="#000">boucle d’égouttage</text>
+<text x="937.13" y="415.28" font-size="5.39" fill="#000">vers le contrôleur</text>
+<text x="937.13" y="449.29" font-size="5.39" fill="#000">le long du mur</text>
+<text x="704.67" y="514.49" font-size="6.8" fill="#000" font-weight="bold">passage</text>
+<text x="733.36" y="630.71" font-size="9.07" fill="#000" font-weight="bold">Chemin du câble du bus</text>
+<polyline points="733.36,632.98 837.04,632.98" stroke="#000" stroke-width="0.71"/>
+<text x="725.74" y="643.46" font-size="6.24" fill="#000">1:10 ; vue du côté protégé ; × : une attache</text>
+<text x="53.86" y="702.99" font-size="7.37" fill="#000" font-weight="bold">Notes</text>
+<text x="53.86" y="715.75" font-size="5.95" fill="#000">Boîte Gewiss GW 44 207 (190 × 140 × 70 mm) et son couvercle.</text>
+<text x="53.86" y="724.97" font-size="5.95" fill="#000">x depuis le bord gauche de la boîte vu du côté protégé ; sur le fond et le couvercle, z depuis le dessous de la boîte ; sur le dessous, y depuis la face avant du couvercle.</text>
+<text x="53.86" y="734.2" font-size="5.95" fill="#000">Presse-étoupes M16 : le câble du bus (12 V, 0 V, A, B) et la rallonge des capteurs. Ils sont dessous pour que l’eau ne remonte pas le long des câbles jusque dans la boîte.</text>
+<text x="53.86" y="743.43" font-size="5.95" fill="#000">Câble du bus (recommandation de pose) : une boucle d’égouttage sous son presse-étoupe, creux 60 mm plus bas (le point le plus bas du câble, l’eau goutte là), puis le long du capot et du montant côté rangement, et contre</text>
+<text x="53.86" y="752.66" font-size="5.95" fill="#000">le mur au-delà du montant ; une attache tous les 150 mm au plus, sans percer le capot. Jamais devant le passage.</text>
+<text x="53.86" y="761.88" font-size="5.95" fill="#000">L’axe du levier est à revoir avec la cinématique du débrayage. La boîte tient au U du haut par le support du boîtier (planche 3/5), vissée contre son fond ; ces vis, celles de la platine et toute la visserie sont cotées sur la</text>
+<text x="53.86" y="771.11" font-size="5.95" fill="#000">planche 5/5.</text>
+</g>
+</svg>

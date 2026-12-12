@@ -66,3 +66,7 @@ La porte automatique Thyra, conçue pour le poulailler [alektor](https://github.
 - La pose au poulailler → `choix-portes` puis `mise-en-service` d’alektor.
 
 ## Plus tard (pas encore planifié)
+
+### Coulissement vertical
+
+Proposer une variante de la porte qui coulisse de bas en haut, pour les poses où il n’y a pas de place sur les côtés du passage. Écartée de `conception-porte`, qui ne fait que le coulissement horizontal (ADR 0001) ; à reprendre si un cas d’usage le demande.

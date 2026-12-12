@@ -1,0 +1,599 @@
+[
+  {
+    "reference": "ACCOUPLEMENT-6x8",
+    "designation": "Accouplement rigide 6 → 8 mm",
+    "cotes": [
+      {
+        "cote": "Alésages",
+        "valeur": "6 et 8 mm"
+      },
+      {
+        "cote": "Diamètre extérieur",
+        "valeur": "14 mm"
+      },
+      {
+        "cote": "Longueur",
+        "valeur": "25 mm"
+      },
+      {
+        "cote": "Serrage",
+        "valeur": "4 vis de pression M4 fournies"
+      }
+    ],
+    "matiere": "Alliage d’aluminium",
+    "norme": "Aucune : accouplement du commerce",
+    "recherche": "accouplement rigide 6x8 mm D14 L25",
+    "article": "Accouplement rigide aluminium 6 → 8 mm, L 25, Ø 14",
+    "conditionnement": "pièce",
+    "vendeur": "Meca Eleck",
+    "lien": "https://meca-eleck.fr/produit/coupleur-rigide-6x8mm-l25xd14-cnc-moteur-axe-accouplement/"
+  },
+  {
+    "reference": "ALU-CORNIERE-30x30x3",
+    "designation": "Équerre coupée dans la cornière 30 × 30 × 3",
+    "cotes": [
+      {
+        "cote": "Cornière",
+        "valeur": "30 × 30 × 3 mm, à angles vifs"
+      },
+      {
+        "cote": "Équerre",
+        "valeur": "30 mm de long"
+      },
+      {
+        "cote": "Trous",
+        "valeur": "2 × Ø 4,9 mm par aile, pour les rivets"
+      }
+    ],
+    "matiere": "Aluminium 6060 (EN 573-3)",
+    "norme": "EN 755-9 (profilés filés : cotes et tolérances)",
+    "recherche": "cornière aluminium 30x30x3 6060",
+    "article": "Cornière aluminium 6060 30×30×3, coupe au cm",
+    "conditionnement": "m",
+    "vendeur": "Le Métal",
+    "lien": "https://lemetal.fr/corniere-aluminium-30-x-30-x-3-qualite-6060.html"
+  },
+  {
+    "reference": "CABLE-4x0,22",
+    "designation": "Câble blindé rond à 4 conducteurs de 0,22 mm²",
+    "cotes": [
+      {
+        "cote": "Conducteurs",
+        "valeur": "4 × 0,22 mm², multibrins"
+      },
+      {
+        "cote": "Diamètre extérieur",
+        "valeur": "4,9 mm, rond"
+      },
+      {
+        "cote": "Longueur",
+        "valeur": "1 m"
+      }
+    ],
+    "matiere": "Cuivre, écran, gaine souple noire",
+    "norme": "Aucune citée : choisir un câble rond, que le presse-étoupe M16 serre",
+    "recherche": "câble blindé rond 4x0,22 mm²",
+    "article": "Câble blindé rond 4 × 0,22 mm², Ø 4,9, noir, au mètre (CBR422)",
+    "conditionnement": "m",
+    "vendeur": "Go Tronic",
+    "lien": "https://www.gotronic.fr/art-cable-blinde-cbr422-5069.htm"
+  },
+  {
+    "reference": "CHEVILLE-NYLON-10",
+    "designation": "Cheville universelle Ø 10 × 50",
+    "cotes": [
+      {
+        "cote": "Diamètre",
+        "valeur": "10 mm"
+      },
+      {
+        "cote": "Longueur",
+        "valeur": "50 mm"
+      },
+      {
+        "cote": "Perçage",
+        "valeur": "Ø 10 mm, 60 mm de profondeur"
+      },
+      {
+        "cote": "Vis",
+        "valeur": "Ø 6 à 8 mm (ici le tire-fond de 6)"
+      }
+    ],
+    "matiere": "Polyamide (nylon)",
+    "norme": "Aucune : cheville du commerce, choisir le même diamètre et la même longueur",
+    "recherche": "cheville nylon universelle 10x50",
+    "article": "Cheville nylon universelle 10×50",
+    "conditionnement": "boîte de 50",
+    "vendeur": "Brico Dépôt",
+    "lien": "https://www.bricodepot.fr/p/3663602926139/50-chevilles-nylon-universelles-10-x-50"
+  },
+  {
+    "reference": "COLLE-EPOXY",
+    "designation": "Colle époxy bi-composant en seringue double de 24 ml",
+    "cotes": [
+      {
+        "cote": "Contenance",
+        "valeur": "24 ml"
+      },
+      {
+        "cote": "Mélange",
+        "valeur": "1 : 1, par la seringue double"
+      },
+      {
+        "cote": "Prise",
+        "valeur": "rapide (≈ 5 min), à poncer avant"
+      }
+    ],
+    "matiere": "Résine époxy et durcisseur",
+    "norme": "Aucune citée : choisir une époxy structurale bi-composant",
+    "recherche": "colle époxy bi-composant seringue 24 ml",
+    "article": "Colle époxy bi-composant Araldite, seringue 24 ml",
+    "conditionnement": "seringue 24 ml",
+    "vendeur": "Castorama",
+    "lien": "https://www.castorama.fr/colle-haute-performance-epoxy-a-prise-rapide-araldite-materiaux-24-ml/7610598503000_CAFR.prd"
+  },
+  {
+    "reference": "ECROU-FREIN-M3",
+    "designation": "Écrou hexagonal autofreiné M3, bague nylon",
+    "cotes": [
+      {
+        "cote": "Filetage",
+        "valeur": "M3 × 0,5"
+      },
+      {
+        "cote": "Surplat",
+        "valeur": "5,5 mm"
+      },
+      {
+        "cote": "Hauteur",
+        "valeur": "4 mm"
+      }
+    ],
+    "matiere": "Acier inoxydable A2 (304), bague polyamide",
+    "norme": "DIN 985 (ISO 10511)",
+    "recherche": "écrou frein nylstop M3 inox A2 DIN 985",
+    "article": "Écrou frein inox A2 M3",
+    "conditionnement": "sachet de 100",
+    "vendeur": "RS Components",
+    "lien": "https://fr.rs-online.com/web/p/ecrous-hexagonaux/0521917"
+  },
+  {
+    "reference": "ECROU-FREIN-M4",
+    "designation": "Écrou hexagonal autofreiné M4, bague nylon",
+    "cotes": [
+      {
+        "cote": "Filetage",
+        "valeur": "M4 × 0,7"
+      },
+      {
+        "cote": "Surplat",
+        "valeur": "7 mm"
+      },
+      {
+        "cote": "Hauteur",
+        "valeur": "5 mm"
+      }
+    ],
+    "matiere": "Acier inoxydable A2 (304), bague polyamide",
+    "norme": "DIN 985 (ISO 10511)",
+    "recherche": "écrou frein nylstop M4 inox A2 DIN 985",
+    "article": "Écrou frein inox A2 M4 (DIN 985)",
+    "conditionnement": "sachet de 100",
+    "vendeur": "RS Components",
+    "lien": "https://fr.rs-online.com/web/p/ecrous-hexagonaux/0521923"
+  },
+  {
+    "reference": "ECROU-INOX-M2",
+    "designation": "Écrou hexagonal M2",
+    "cotes": [
+      {
+        "cote": "Filetage",
+        "valeur": "M2 × 0,4"
+      },
+      {
+        "cote": "Surplat",
+        "valeur": "4 mm"
+      },
+      {
+        "cote": "Hauteur",
+        "valeur": "1,6 mm (2 mm chez le vendeur cité)"
+      }
+    ],
+    "matiere": "Acier inoxydable A2 (304)",
+    "norme": "ISO 4032 (DIN 934)",
+    "recherche": "écrou hexagonal M2 inox A2 ISO 4032",
+    "article": "Écrou hexagonal inox A2 M2",
+    "conditionnement": "sachet de 10",
+    "vendeur": "Audiophonics",
+    "lien": "https://www.audiophonics.fr/fr/visserie-ecrous/ecrou-hu-inox-a2-m2x2mm-x10-p-6658.html"
+  },
+  {
+    "reference": "ENTRETOISE-M3-10",
+    "designation": "Entretoise femelle-femelle M3 × 10",
+    "cotes": [
+      {
+        "cote": "Filetage",
+        "valeur": "M3 aux deux bouts"
+      },
+      {
+        "cote": "Longueur",
+        "valeur": "10 mm"
+      },
+      {
+        "cote": "Corps",
+        "valeur": "rond, Ø 5,4 mm"
+      }
+    ],
+    "matiere": "Polyamide (nylon)",
+    "norme": "Aucune : entretoise du commerce",
+    "recherche": "entretoise nylon femelle femelle M3x10",
+    "article": "Entretoise nylon femelle-femelle M3×10",
+    "conditionnement": "lot de 10",
+    "vendeur": "Audiophonics",
+    "lien": "https://www.audiophonics.fr/fr/visserie-entretoises/entretoises-nylon-femelle-femelle-m3x10mm-x10-p-11664.html"
+  },
+  {
+    "reference": "MASTIC-COLLE-MS",
+    "designation": "Mastic-colle polymère (MS) en cartouche de 290 ml",
+    "cotes": [
+      {
+        "cote": "Contenance",
+        "valeur": "290 ml"
+      },
+      {
+        "cote": "Cartouche",
+        "valeur": "Ø 47 mm, pour pistolet standard"
+      },
+      {
+        "cote": "Cordon",
+        "valeur": "≈ 12 m de cordon de 5 mm par cartouche"
+      }
+    ],
+    "matiere": "Polymère MS (silyl modifié)",
+    "norme": "Aucune citée : choisir un mastic-colle MS intérieur-extérieur",
+    "recherche": "mastic colle polymère MS 290 ml",
+    "article": "Mastic-colle polymère intérieur-extérieur, cartouche 290 ml",
+    "conditionnement": "cartouche 290 ml",
+    "vendeur": "Brico Dépôt",
+    "lien": "https://www.bricodepot.fr/p/5059340615554/mastic-colle-polymere-interieur-exterieur-blanche-cartouche-290ml"
+  },
+  {
+    "reference": "RACCORD-ETANCHE-0,25",
+    "designation": "Manchon thermorétractable à souder, 0,25 à 0,34 mm²",
+    "cotes": [
+      {
+        "cote": "Fils",
+        "valeur": "0,25 à 0,34 mm² (AWG 26 à 24) : les manchons blancs"
+      },
+      {
+        "cote": "Longueur",
+        "valeur": "26 mm"
+      },
+      {
+        "cote": "Étain",
+        "valeur": "un anneau au milieu, fondu à 115 °C"
+      },
+      {
+        "cote": "Étanchéité",
+        "valeur": "un anneau de colle à chaque bout ; indice non donné par le vendeur"
+      }
+    ],
+    "matiere": "Gaine thermorétractable, étain, colle",
+    "norme": "Aucune : manchon du commerce",
+    "recherche": "manchon à souder thermorétractable étanche blanc AWG 26-24",
+    "article": "Manchons thermorétractables à souder (anneaux d’étain et de colle), boîte de 50 dont 10 blancs de 0,25 à 0,34 mm²",
+    "conditionnement": "boîte (10 blancs utiles)",
+    "vendeur": "Go Tronic",
+    "lien": "https://www.gotronic.fr/art-boite-50-joints-thermor--48905.htm"
+  },
+  {
+    "reference": "RIVET-ALU-4,8x10",
+    "designation": "Rivet aveugle à tête plate Ø 4,8 × 10",
+    "cotes": [
+      {
+        "cote": "Diamètre du corps",
+        "valeur": "4,8 mm"
+      },
+      {
+        "cote": "Longueur du corps",
+        "valeur": "10 mm"
+      },
+      {
+        "cote": "Tête",
+        "valeur": "plate, Ø 9,5 mm"
+      },
+      {
+        "cote": "Serrage",
+        "valeur": "4 à 7 mm d’épaisseur cumulée"
+      },
+      {
+        "cote": "Perçage",
+        "valeur": "Ø 4,9 mm"
+      },
+      {
+        "cote": "Tige",
+        "valeur": "Ø 2,9 mm, cassée à la pose"
+      }
+    ],
+    "matiere": "Corps aluminium, tige acier",
+    "norme": "ISO 15977 (corps aluminium, tige acier, tête plate)",
+    "recherche": "rivet aveugle aluminium 4,8x10 tête plate ISO 15977",
+    "article": "Rivet aveugle aluminium Ø 4,8 × 10",
+    "conditionnement": "boîte de 350",
+    "vendeur": "Castorama",
+    "lien": "https://www.castorama.fr/rivets-haute-performance-rapid-4-8-x-10-mm/4051661035197_CAFR.prd"
+  },
+  {
+    "reference": "RONDELLE-INOX-M3",
+    "designation": "Rondelle plate M3",
+    "cotes": [
+      {
+        "cote": "Trou",
+        "valeur": "Ø 3,2 mm"
+      },
+      {
+        "cote": "Extérieur",
+        "valeur": "Ø 7 mm (6,7 mm chez le vendeur cité)"
+      },
+      {
+        "cote": "Épaisseur",
+        "valeur": "0,5 mm"
+      }
+    ],
+    "matiere": "Acier inoxydable A2 (304)",
+    "norme": "ISO 7089 (DIN 125-A)",
+    "recherche": "rondelle plate M3 inox A2 ISO 7089 3,2x7",
+    "article": "Rondelle plate inox A2 M3",
+    "conditionnement": "sachet de 10",
+    "vendeur": "Audiophonics",
+    "lien": "https://www.audiophonics.fr/fr/visserie-rondelles/rondelle-plate-inox-m3x05mm-x10-p-12048.html"
+  },
+  {
+    "reference": "RONDELLE-INOX-M4",
+    "designation": "Rondelle plate M4",
+    "cotes": [
+      {
+        "cote": "Trou",
+        "valeur": "Ø 4,3 mm"
+      },
+      {
+        "cote": "Extérieur",
+        "valeur": "Ø 9 mm"
+      },
+      {
+        "cote": "Épaisseur",
+        "valeur": "0,8 mm"
+      }
+    ],
+    "matiere": "Acier inoxydable A2 (304)",
+    "norme": "ISO 7089 (DIN 125-A)",
+    "recherche": "rondelle plate M4 inox A2 ISO 7089 4,3x9",
+    "article": "Rondelle plate inox A2 M4",
+    "conditionnement": "sachet de 10",
+    "vendeur": "Audiophonics",
+    "lien": "https://www.audiophonics.fr/fr/visserie-rondelles/rondelle-plate-acier-inoxydable-m4x05mm-x10-p-13713.html"
+  },
+  {
+    "reference": "RONDELLE-INOX-M6",
+    "designation": "Rondelle plate large M6",
+    "cotes": [
+      {
+        "cote": "Trou",
+        "valeur": "Ø 6,4 mm"
+      },
+      {
+        "cote": "Extérieur",
+        "valeur": "Ø 18 mm"
+      },
+      {
+        "cote": "Épaisseur",
+        "valeur": "1,6 mm"
+      }
+    ],
+    "matiere": "Acier inoxydable A2 (304)",
+    "norme": "ISO 7093-1 (DIN 9021)",
+    "recherche": "rondelle large M6 inox A2 ISO 7093 6,4x18",
+    "article": "Rondelle plate large inox A2 M6",
+    "conditionnement": "sachet de 10",
+    "vendeur": "Castorama",
+    "lien": "https://www.castorama.fr/rondelles-plates-larges-en-inox-6mm-10-pieces/3663602753926_CAFR.prd"
+  },
+  {
+    "reference": "TIRE-FOND-INOX-6x120",
+    "designation": "Tire-fond à tête hexagonale 6 × 120",
+    "cotes": [
+      {
+        "cote": "Diamètre",
+        "valeur": "6 mm"
+      },
+      {
+        "cote": "Longueur sous tête",
+        "valeur": "120 mm"
+      },
+      {
+        "cote": "Filetage",
+        "valeur": "72 mm (≈ 0,6 × L)"
+      },
+      {
+        "cote": "Pas",
+        "valeur": "2,5 mm"
+      },
+      {
+        "cote": "Tête",
+        "valeur": "hexagonale, surplat 10 mm, hauteur 4 mm"
+      },
+      {
+        "cote": "Perçage",
+        "valeur": "Ø 10 dans le mur, avec la cheville"
+      }
+    ],
+    "matiere": "Acier inoxydable A2 (304)",
+    "norme": "DIN 571",
+    "recherche": "tire-fond DIN 571 6x120 inox A2",
+    "article": "Tire-fond tête hexagonale inox A2 6×120 DIN 571",
+    "conditionnement": "boîte de 100",
+    "vendeur": "Castorama",
+    "lien": "https://www.castorama.fr/mkp/100-tirefonds-bois-t-te-hexagonale-6-x-120-mm-din-571-inox-a2-d-work/3664100254182_CAFR.prd"
+  },
+  {
+    "reference": "VIS-AUTOPERCEUSE-4,2x13",
+    "designation": "Vis autoperceuse à tête cylindrique bombée 4,2 × 13",
+    "cotes": [
+      {
+        "cote": "Diamètre",
+        "valeur": "4,2 mm (ST 4,2)"
+      },
+      {
+        "cote": "Longueur sous tête",
+        "valeur": "13 mm"
+      },
+      {
+        "cote": "Pas",
+        "valeur": "1,4 mm"
+      },
+      {
+        "cote": "Tête",
+        "valeur": "Ø 8,2 mm, hauteur 3,1 mm"
+      },
+      {
+        "cote": "Empreinte",
+        "valeur": "Pozidriv PZ2"
+      },
+      {
+        "cote": "Pointe",
+        "valeur": "foret, perce l’aluminium jusqu’à ≈ 2,8 mm"
+      }
+    ],
+    "matiere": "Acier inoxydable A2 (304)",
+    "norme": "DIN 7504 forme N (ISO 15481) ; le vendeur cité donne la tête de la DIN 7981 / ISO 7049",
+    "recherche": "vis autoperceuse tête cylindrique bombée 4,2x13 inox A2 DIN 7504 N",
+    "article": "Vis autoperceuse inox A2 4,2×13",
+    "conditionnement": "boîte de 200",
+    "vendeur": "Rue du Commerce",
+    "lien": "https://www.rueducommerce.fr/p/m26029447015.html"
+  },
+  {
+    "reference": "VIS-INOX-M2x10",
+    "designation": "Vis à tête fraisée six pans creux M2 × 10",
+    "cotes": [
+      {
+        "cote": "Filetage",
+        "valeur": "M2 × 0,4, sur toute la longueur"
+      },
+      {
+        "cote": "Longueur hors tout",
+        "valeur": "10 mm"
+      },
+      {
+        "cote": "Tête",
+        "valeur": "fraisée à 90°, Ø 4 mm"
+      },
+      {
+        "cote": "Empreinte",
+        "valeur": "six pans creux de 1,3 mm"
+      }
+    ],
+    "matiere": "Acier inoxydable A4 (316)",
+    "norme": "ISO 10642 (DIN 7991) pour la forme ; la norme commence à M3, cotes de tête du commerce",
+    "recherche": "vis FHC M2x10 inox",
+    "article": "Vis tête fraisée inox A4 M2×10",
+    "conditionnement": "sachet de 10",
+    "vendeur": "Audiophonics",
+    "lien": "https://www.audiophonics.fr/en/countersunk-head-screw/screw-tfhc-countersunk-head-inox-a4-btr-m2x10mm-x10-p-6661.html"
+  },
+  {
+    "reference": "VIS-INOX-M3x10",
+    "designation": "Vis à tête cylindrique six pans creux M3 × 10",
+    "cotes": [
+      {
+        "cote": "Filetage",
+        "valeur": "M3 × 0,5, sur toute la longueur"
+      },
+      {
+        "cote": "Longueur sous tête",
+        "valeur": "10 mm"
+      },
+      {
+        "cote": "Tête",
+        "valeur": "Ø 5,5 mm, hauteur 3 mm"
+      },
+      {
+        "cote": "Empreinte",
+        "valeur": "six pans creux de 2,5 mm"
+      }
+    ],
+    "matiere": "Acier inoxydable A2 (304)",
+    "norme": "ISO 4762 (DIN 912)",
+    "recherche": "vis CHC M3x10 inox A2 ISO 4762",
+    "article": "Vis tête cylindrique inox A2 M3×10",
+    "conditionnement": "sachet de 10",
+    "vendeur": "Audiophonics",
+    "lien": "https://www.audiophonics.fr/en/cylindrical-head-screw/tchc-screw-cylindrical-head-inox-btr-m3x10mm-x10-p-6212.html"
+  },
+  {
+    "reference": "VIS-INOX-M4x16",
+    "designation": "Vis à tête cylindrique six pans creux M4 × 16",
+    "cotes": [
+      {
+        "cote": "Filetage",
+        "valeur": "M4 × 0,7, sur toute la longueur"
+      },
+      {
+        "cote": "Longueur sous tête",
+        "valeur": "16 mm"
+      },
+      {
+        "cote": "Tête",
+        "valeur": "Ø 7 mm, hauteur 4 mm"
+      },
+      {
+        "cote": "Empreinte",
+        "valeur": "six pans creux de 3 mm"
+      }
+    ],
+    "matiere": "Acier inoxydable A2 (304)",
+    "norme": "ISO 4762 (DIN 912)",
+    "recherche": "vis CHC M4x16 inox A2 ISO 4762",
+    "article": "Vis tête cylindrique inox A2 M4×16",
+    "conditionnement": "sachet de 10",
+    "vendeur": "Audiophonics",
+    "lien": "https://www.audiophonics.fr/fr/visserie-vis-tete-cylindrique/vis-tchc-tete-cylindrique-inox-a2-btr-m4x16mm-x10-p-6214.html"
+  },
+  {
+    "reference": "VIS-TOLE-3,5x13",
+    "designation": "Vis autotaraudeuse à tête cylindrique bombée 3,5 × 13",
+    "cotes": [
+      {
+        "cote": "Diamètre",
+        "valeur": "3,5 mm (ST 3,5)"
+      },
+      {
+        "cote": "Longueur sous tête",
+        "valeur": "13 mm"
+      },
+      {
+        "cote": "Pas",
+        "valeur": "1,3 mm"
+      },
+      {
+        "cote": "Tête",
+        "valeur": "Ø 6,9 mm, hauteur 2,6 mm"
+      },
+      {
+        "cote": "Empreinte",
+        "valeur": "Pozidriv PZ2"
+      },
+      {
+        "cote": "Pointe",
+        "valeur": "pointue (forme C)"
+      }
+    ],
+    "matiere": "Acier inoxydable A4 (316)",
+    "norme": "DIN 7981 forme C (ISO 7049)",
+    "recherche": "vis tôle tête cylindrique bombée 3,5x13 inox A4 DIN 7981",
+    "article": "Vis autotaraudeuse inox A4 3,5×13",
+    "conditionnement": "boîte de 200",
+    "vendeur": "Rue du Commerce",
+    "lien": "https://www.rueducommerce.fr/p/m26029447654.html"
+  }
+]

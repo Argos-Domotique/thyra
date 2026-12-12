@@ -1,0 +1,47 @@
+---
+sidebar_position: 4
+title: Liste des pièces chiffrée
+---
+
+import TableauPieces from '@site/src/components/TableauPieces';
+
+# Liste des pièces chiffrée
+
+La liste d’achat complète d’une porte : on commande tout depuis elle. **Aucune pièce n’est à imprimer en 3D.**
+
+- **Les pièces** du modèle.
+- **La quincaillerie** : vis, rivets, chevilles, colle… comptées depuis le modèle.
+- **L’outillage**, à part : il n’entre pas dans le prix d’une porte.
+
+Chaque ligne porte un lien vers l’article chez un vendeur français et son prix TTC daté.
+
+- **Voir en 3D** montre une pièce seule, tirée de la [vue 3D](./vue-3d).
+- **Le repère** d’une ligne de quincaillerie mène à sa fiche du [catalogue de quincaillerie](./catalogue-de-quincaillerie) : cotes, matière, norme.
+
+## 350 × 450
+
+<TableauPieces src="/porte/pieces-350x450.csv" modele="/porte/porte-350x450.glb" />
+
+[Télécharger la liste chiffrée du 350 × 450 (CSV)](pathname:///porte/pieces-350x450.csv)
+
+## 400 × 500
+
+<TableauPieces src="/porte/pieces-400x500.csv" modele="/porte/porte-400x500.glb" />
+
+[Télécharger la liste chiffrée du 400 × 500 (CSV)](pathname:///porte/pieces-400x500.csv)
+
+:::note Pas encore dans la liste
+Les câbles, les connecteurs, les supercondensateurs de la réserve et leur chargeur ([schéma électronique](schema-electronique.mdx)).
+:::
+
+<details>
+<summary>Lire les quantités et les prix</summary>
+
+- **Les quantités** : profilés au mètre, tôles à la surface (10 % de chutes), le reste à la pièce ; une barre ou un jeu s’achète entier. La quincaillerie suit le modèle (un trou, une vis), additionnée puis arrondie à la boîte.
+- **L’outillage** est compté une fois, et chiffré à part : on l’a souvent déjà.
+- **Les prix** sont relevés à la main chez les vendeurs, à la date de chaque ligne : ils peuvent avoir changé depuis.
+- **Une ligne sans prix** reste surlignée, jamais comptée à zéro : le total se dit « partiel ». **Une ligne sans lien** est comptée et signalée « sans lien ».
+- **Le total est daté** du relevé le plus ancien.
+- La colonne « Article » dit ce qu’on achète vraiment, parfois un peu différent de la pièce dessinée.
+
+</details>

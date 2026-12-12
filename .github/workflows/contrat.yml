@@ -1,0 +1,44 @@
+name: Contrat d’API
+
+# Lance les tests du contrat (api/tests), puis régénère la table des registres
+# Modbus, l’OpenAPI et contrat.json depuis api/contrat.yaml : échoue si un
+# élément du contrat manque sur un transport ou si un fichier commité sous
+# docs-site/static/api/ ne correspond plus au contrat.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: contrat-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  contrat:
+    name: contrat
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Tests pytest
+        working-directory: api
+        run: |
+          python -m pip install --quiet pyyaml pytest openapi-spec-validator
+          python -m pytest -q -p no:cacheprovider
+
+      - name: Régénérer les formes du contrat
+        run: |
+          python api/generer.py
+          if ! git diff --exit-code -- docs-site/static/api || [ -n "$(git status --porcelain -- docs-site/static/api)" ]; then
+            echo "::error::Les formes générées ne correspondent plus à api/contrat.yaml : lance « python3 api/generer.py » et commite docs-site/static/api/."
+            exit 1
+          fi

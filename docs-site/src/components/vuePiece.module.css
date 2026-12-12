@@ -1,0 +1,33 @@
+/* Une petite vue 3D de la notice : la pièce seule, sur le fond de la vue 3D. */
+.cadre {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  border-radius: var(--ifm-global-radius);
+  overflow: hidden;
+  background: #e4edf4;
+}
+
+.canevas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+}
+
+.canevas:active {
+  cursor: grabbing;
+}
+
+.etat {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0.5rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #4a5560;
+  pointer-events: none;
+}

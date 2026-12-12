@@ -78,6 +78,12 @@ const config: Config = {
         },
         {
           type: 'docSidebar',
+          sidebarId: 'porteSidebar',
+          position: 'left',
+          label: 'La porte',
+        },
+        {
+          type: 'docSidebar',
           sidebarId: 'featuresSidebar',
           position: 'left',
           label: 'Features',
@@ -87,6 +93,12 @@ const config: Config = {
           sidebarId: 'changelogSidebar',
           position: 'left',
           label: 'Changelog',
+        },
+        {
+          type: 'docSidebar',
+          sidebarId: 'feuilleDeRouteSidebar',
+          position: 'left',
+          label: 'Feuille de route',
         },
         {
           type: 'docSidebar',

@@ -1,0 +1,46 @@
+---
+sidebar_position: 2
+title: Vue 3D
+---
+
+import Vue3D from '@site/src/components/Vue3D';
+
+# Vue 3D
+
+La porte fermée, vue du côté protégé, rangée à droite.
+
+- **Glisser** pour tourner, **molette** pour zoomer, **clic droit** pour déplacer.
+- **Les cases** masquent un groupe : le capot pour voir la zone de rangement, le boîtier pour voir le moteur et la carte.
+
+<Vue3D
+  prereglages={[
+    {nom: '350 × 450', src: '/porte/porte-350x450.glb'},
+    {nom: '400 × 500', src: '/porte/porte-400x500.glb'},
+  ]}
+/>
+
+## Ce que montre le modèle
+
+| Groupe | En bref |
+| --- | --- |
+| Cadre | Deux montants en tube alu 40 × 80, percés des trous de fixation. |
+| Guidage | En haut un U garni de patins ; en bas une fente ouverte en dessous, pour que la saleté tombe. |
+| Vantail | Tôle d’alu aux angles arrondis, crémaillère sur le chant haut, boudin souple au bord de fermeture. |
+| Capot | Couvre le vantail rangé ; derrière lui, la cloison arrière et le couvre-joint ferment la zone de rangement. |
+| Boîtier | Boîte étanche, posée sur le support du boîtier ; levier de débrayage, bouton et LED sur le couvercle. |
+| Motorisation | Moteur 12 V à vis sans fin et pignon sur la crémaillère ; le levier soulève le pignon. |
+| Capteurs | Deux capteurs « fermée » et « ouverte » sous le U, chacun sur sa patte, face à un aimant sur le vantail. |
+
+<details>
+<summary>Cotes et choix de dessin</summary>
+
+- **Cadre** : deux fois la largeur du passage plus 216 mm (916 mm pour le 350 × 450, 1 016 mm pour le 400 × 500) ; trous de fixation Ø 7.
+- **Guidage** : U 40 × 40 × 3 ouvert vers le bas, deux patins PEHD ; fente de deux cornières 30 × 30 × 3 ; couvre-joint (plat 30 × 3) du dos du U jusqu’au mur, sur toute la longueur.
+- **Vantail** : 4 mm (350 × 450) ou 3 mm (400 × 500), angles R 6. Fermé, il dépasse le passage de 20 mm côté fermeture et de 52 mm côté rangement : la crémaillère reste sous le pignon sur toute la course. Il entre de 20 mm dans le U et dans la fente.
+- **Cloison arrière** : tôle d’alu 1,5 mm, du dessous du cadre au couvre-joint, à 2 mm du dos du vantail. Porte fermée, aucun animal ne contourne le bord du vantail sous le capot.
+- **Boîtier** : Gewiss GW 44 207 (190 × 140 × 70 mm), la taille au-dessus du nécessaire pour accepter un autre moteur. Le support du boîtier est une équerre en tôle de 3 mm vissée sur le U.
+- **Motorisation** : JGY-370 12 V, 10 tr/min, codeur à effet Hall, sur une platine ; arbre par un joint à lèvre ; pignon module 1 de 20 dents. Le levier soulève le pignon de 4 mm ; un contact signale « débrayée ».
+- **Capteurs** : Littelfuse 59140-010, reed étanches IP67, vissés sur une patte rivetée au U ; leur aimant, le 57140-000, est collé sur le vantail, à 6 mm d’eux (6,5 mm pour le 400 × 500).
+- Rangée à gauche, la porte est le miroir exact. Les cotes du moteur et des modules viennent des vendeurs, à relever à l’essai.
+
+</details>

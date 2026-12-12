@@ -1,0 +1,52 @@
+.fiche {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-global-radius);
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 0.5rem);
+}
+
+.fiche:target {
+  border-color: var(--ifm-color-primary);
+  box-shadow: 0 0 0 2px var(--ifm-color-primary-lightest);
+}
+
+.entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.titre {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.champs {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1rem;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.champs dt {
+  font-weight: 600;
+}
+
+.champs dd {
+  margin: 0;
+}
+
+.cotes {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+@media (max-width: 600px) {
+  .champs {
+    grid-template-columns: 1fr;
+  }
+}

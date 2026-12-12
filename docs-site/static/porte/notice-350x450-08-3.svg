@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 737" width="1000" height="737">
+<title>Étape 8.3 : Fermer la zone de rangement</title>
+<rect width="1000" height="737" fill="#ffffff"/>
+<defs><marker id="fleche-cote" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#7048e8"/></marker></defs>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path class="posee" stroke="#8a9099" stroke-width="0.8" d="M215 506 L215 200.5M215 506 L238.9 528.6M215 200.5 L238.9 223.1M216.8 200.8 L238.3 195.7M216.8 200.8 L239.5 222.3M238.3 221.1 L238.3 195.7M238.3 195.7 L260.9 217.2M238.9 528.6 L238.9 223.1M238.9 194.9 L215 200.5M238.9 194.9 L262.7 217.5M239.5 222.3 L260.9 217.2M244.8 200.5 L256.7 211.8M248.9 503.6 L249.5 503.8 L250.2 503.7 L250.9 503.4 L251.5 502.9 L252 502.2 L252.3 501.4 L252.2 500.8 L252.1 500.3M248.9 374.4 L249.5 374.5 L250.2 374.5 L250.9 374.2 L251.5 373.7 L252 373 L252.3 372.3 L252.2 371.5 L252.1 371.1M248.9 245.1 L249.5 245.3 L250.2 245.3 L250.9 245 L251.5 244.5 L252 243.7 L252.3 243 L252.2 242.3 L252.1 241.9M249.2 503.9 L249.7 504.2 L250.3 504.3 L251 504.2 L251.7 503.8 L252.3 503.2 L252.7 502.5 L252.9 501.8 L252.7 501.1 L252.6 500.8 L252.4 500.5M249.2 374.7 L249.7 375 L250.3 375.1 L251 375 L251.7 374.7 L252.3 374.1 L252.7 373.3 L252.9 372.6 L252.7 371.9 L252.6 371.6 L252.4 371.3M249.2 245.5 L249.7 245.8 L250.3 245.9 L251 245.8 L251.7 245.4 L252.3 244.8 L252.7 244.1 L252.9 243.3 L252.7 242.7 L252.6 242.3 L252.4 242.1M250.8 500.2 L250.1 500.4 L249.4 501 L248.9 501.6 L248.7 502.4 L248.7 503.1 L248.9 503.6 L249.2 503.9M250.8 370.9 L250.1 371.3 L249.4 371.8 L248.9 372.5 L248.7 373.2 L248.7 373.9 L248.9 374.3 L249.2 374.7M250.8 241.7 L250.1 242 L249.4 242.5 L248.9 243.2 L248.7 244 L248.7 244.7 L248.9 245.1 L249.2 245.5M252.4 500.5 L251.9 500.2 L251.3 500.1 L251 500.1 L250.8 500.2M252.4 371.3 L251.9 371 L251.3 370.9 L251 370.9 L250.8 370.9M252.4 242.1 L251.9 241.8 L251.3 241.7 L251 241.7 L250.8 241.7M253.7 209 L253.7 207.3M253.7 209 L262.7 217.5M253.7 207.3 L262.7 215.7M256.7 211.8 L262.7 217.5M262.7 522.9 L238.9 528.6M262.7 522.9 L262.7 217.5M262.7 501.4 L263.6 502.2M262.7 235.1 L262.7 217.5M262.7 217.5 L238.9 223.1M262.7 217.5 L262.7 215.7M263.6 518.1 L263.6 502.2M263.6 502.2 L262.7 502.4M264.5 234.7 L262.7 235.1M264.5 234.7 L264.5 217.1M264.5 217.1 L262.7 217.5M270.7 505.8 L263.6 507.5M270.7 505.8 L279.7 514.3M275.5 226.1 L264.5 228.7M275.5 226.1 L275.5 214.5M279.7 516 L262.7 520.1M279.7 516 L279.7 514.3M279.7 514.3 L263.6 518.1M485.1 143.8 L244.8 200.5M485.1 143.8 L492.6 150.8M489.8 438.9 L489.8 180.2M489.8 436.1 L262.7 489.8M489.8 435 L262.7 488.7M490.4 455.6 L272.3 507.2M491 438.6 L491 179.9M494.3 173.3 L494.3 162.7M494.3 173.3 L495.2 174.1M495.2 174.1 L495.2 162.5M498.5 463.2 L279.7 515M501.4 147.6 L491.6 149.9M501.4 147.6 L501.8 148M501.8 148.6 L501.8 148M501.8 148 L492 150.4M501.8 139.8 L501.8 148.6M501.8 139.8 L509.2 146.9M502.7 142.4 L502.7 148.4M502.7 142.4 L507.8 147.2M506.6 436 L262.7 493.6M506.6 434.9 L262.7 492.6M511.3 170.3 L495.2 174.1M511.3 170.3 L511.3 158.7M511.3 170.3 L516.4 175.1M512.2 174.9 L264.5 233.5M516.4 460.8 L262.7 520.8M516.4 175.1 L516.4 157.5M518.2 174.7 L516.4 175.1M518.2 157.1 L516.4 157.5M733.4 398.2 L519.1 448.9M733.4 398.2 L733.4 396.5M733.4 398.2 L742.3 406.7M733.4 396.5 L742.3 404.9M737.3 115.8 L737.3 105.3M737.3 115.8 L738.2 116.7M737.3 84.2 L737.3 77.1M737.3 77.1 L750.7 89.8M738.2 116.7 L738.2 105.1M739.1 77.4 L751.9 89.5M739.1 77.4 L760.5 72.3M741.5 405.9 L519.1 458.4M742.3 406.7 L742.3 404.9M742.7 379.1 L742.7 120.4M742.7 378.3 L743.6 378.7 L744.9 378.9 L746.3 378.9 L747.6 378.7 L748.7 378.3 L749.3 377.7 L749.5 377.5M743.3 82.7 L501.8 139.8M743.3 82.7 L750.7 89.8M744.1 378.8 L519.1 432M749.5 392.7 L733.4 396.5M749.5 392.7 L749.5 376.8M749.5 378.5 L519.1 433.1M749.5 377.5 L749.5 377.5M749.5 376.8 L758.5 385.3M749.6 376.8 L749.6 118.8M751.3 376.4 L749.5 376.8M751.3 376.4 L760.3 384.9M752.2 89.4 L253.7 207.3M752.2 89.4 L761.1 97.9M754.3 112.9 L738.2 116.7M754.3 112.9 L754.3 101.2M754.3 112.9 L759.3 117.7M755.2 117.5 L519.1 173.3M755.2 117.5 L755.2 113.8M758.5 401.1 L742.3 404.9M758.5 401.1 L749.5 392.7M758.5 401.1 L758.5 385.3M759.3 403.4 L519.1 460.2M759.3 403.4 L759.3 402.7M759.3 403.4 L761.1 405.1M759.3 117.7 L759.3 100M760.3 402.5 L742.3 406.7M760.3 402.5 L760.3 384.9M760.3 384.9 L758.5 385.3M760.5 97.3 L760.5 72.3M760.5 72.3 L783.2 93.7M761.1 405.1 L761.1 99.6M761.1 117.2 L759.3 117.7M761.1 117.2 L761.1 99.6M761.1 99.6 L262.7 217.5M761.1 99.6 L759.3 100M761.1 99.6 L761.1 97.9M761.1 98.2 L761.7 98.8M761.1 97.9 L262.7 215.7M761.1 71.4 L737.3 77.1M761.1 71.4 L785 94M761.7 98.8 L783.2 93.7M771.2 380.1 L771.8 380.3 L772.5 380.3 L773.2 379.9 L773.8 379.4 L774.3 378.7 L774.5 378 L774.5 377.3 L774.3 376.8M771.2 250.9 L771.8 251.1 L772.5 251 L773.2 250.7 L773.8 250.2 L774.3 249.5 L774.5 248.7 L774.5 248.1 L774.3 247.6M771.2 121.7 L771.8 121.8 L772.5 121.8 L773.2 121.5 L773.8 121 L774.3 120.3 L774.5 119.6 L774.5 118.8 L774.3 118.4M771.5 380.5 L771.9 380.7 L772.6 380.9 L773.3 380.7 L774 380.4 L774.6 379.8 L775 379.1 L775.1 378.3 L775.1 377.7 L774.9 377.3 L774.7 377.1M771.5 251.2 L771.9 251.5 L772.6 251.6 L773.3 251.5 L774 251.1 L774.6 250.5 L775 249.8 L775.1 249.1 L775.1 248.4 L774.9 248.1 L774.7 247.8M771.5 122 L771.9 122.3 L772.6 122.4 L773.3 122.3 L774 122 L774.6 121.4 L775 120.6 L775.1 119.9 L775.1 119.2 L774.9 118.9 L774.7 118.6M773.1 376.7 L772.3 377 L771.7 377.5 L771.2 378.2 L771 378.9 L771 379.7 L771.2 380.1 L771.5 380.5M773.1 247.5 L772.3 247.7 L771.7 248.3 L771.2 248.9 L771 249.7 L771 250.4 L771.2 250.9 L771.5 251.2M773.1 118.2 L772.3 118.6 L771.7 119.1 L771.2 119.8 L771 120.5 L771 121.2 L771.2 121.6 L771.5 122M774.7 377.1 L774.1 376.7 L773.5 376.7 L773.3 376.7 L773.1 376.7M774.7 247.8 L774.1 247.5 L773.5 247.4 L773.3 247.4 L773.1 247.5M774.7 118.6 L774.1 118.3 L773.5 118.2 L773.3 118.2 L773.1 118.2M785 399.4 L761.1 405.1M785 399.4 L785 94M785 94 L761.1 99.6"/>
+<path class="etape" stroke="#d9480f" stroke-width="1.6" d="M490.4 455.6 L490.4 453.9M490.4 455.6 L499.4 464.1M490.4 453.9 L499.4 462.4M499.4 464.1 L499.4 462.4M506.6 450.1 L490.4 453.9M506.6 450.1 L506.6 434.3M506.6 434.3 L515.5 442.7M507.4 434.1 L507.4 176.1M508.4 433.8 L506.6 434.3M508.4 433.8 L517.3 442.3M512.2 174.9 L512.2 171.1M515.5 458.6 L499.4 462.4M515.5 458.6 L506.6 450.1M515.5 458.6 L515.5 442.7M516.4 460.8 L516.4 460.1M516.4 460.8 L518.2 462.5M517.3 459.9 L499.4 464.1M517.3 459.9 L517.3 442.3M517.3 442.3 L515.5 442.7M518.2 462.5 L518.2 157.1M518.2 174.7 L518.2 157.1M519.1 462.3 L518.2 462.5M519.1 462.3 L519.1 156.9M519.1 156.9 L518.2 157.1"/>
+</g>
+<g class="visserie-posee" fill="#8a9099">
+<circle cx="503.3" cy="166.9" r="1.5"/>
+<circle cx="503.3" cy="159.9" r="1.5"/>
+<circle cx="513.9" cy="167.4" r="1.5"/>
+<circle cx="513.9" cy="160.4" r="1.5"/>
+</g>
+<g class="cotes">
+</g>
+<g class="loupe">
+<clipPath id="loupe"><circle cx="328" cy="133" r="105"/></clipPath>
+<circle cx="503" cy="448.2" r="21" fill="none" stroke="#1864ab" stroke-width="1"/>
+<path d="M492.8 429.8 L379 224.8" stroke="#1864ab" stroke-width="1"/>
+<circle cx="328" cy="133" r="105" fill="#ffffff"/>
+<g clip-path="url(#loupe)">
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path class="posee" stroke="#8a9099" stroke-width="0.8" d="M262.3 86.8 L262.3 -1206.7M262.3 72.5 L-873.2 341.1M262.3 67.1 L-873.2 335.8M265.3 170.5 L-825.6 428.4M268.3 85.1 L268.3 -1208M305.6 208.5 L-788.6 467.4M346 72.1 L-873.2 360.4M346 66.8 L-873.2 355.1M395 196.1 L-873.2 496.1M1480.2 -116.8 L408.6 136.8M1520.5 -78.5 L408.6 184.1M1533.8 -213.8 L408.6 52.1M1560.8 -215.2 L408.6 57.5M1609.8 -90.8 L408.6 193.1"/>
+<path class="etape" stroke="#d9480f" stroke-width="1.6" d="M265.3 170.5 L265.3 161.8M265.3 170.5 L310 212.8M265.3 161.8 L310 204.1M310 212.8 L310 204.1M346 142.8 L265.3 161.8M346 142.8 L346 63.5M346 63.5 L390.6 105.8M350.3 62.5 L350.3 -1227.4M355 61.1 L346 63.5M355 61.1 L399.6 103.5M390.6 185.1 L310 204.1M390.6 185.1 L346 142.8M390.6 185.1 L390.6 105.8M395 196.1 L395 192.8M395 196.1 L404 204.8M399.6 191.8 L310 212.8M399.6 191.8 L399.6 103.5M399.6 103.5 L390.6 105.8M404 204.8 L404 -1322.4M408.6 203.8 L404 204.8M408.6 203.8 L408.6 -1323.4"/>
+</g>
+<g class="visserie-posee" fill="#8a9099">
+<circle cx="329.5" cy="-1273.1" r="1.5"/>
+<circle cx="329.5" cy="-1308.3" r="1.5"/>
+<circle cx="382.4" cy="-1270.6" r="1.5"/>
+<circle cx="382.4" cy="-1305.8" r="1.5"/>
+</g>
+<g class="visserie" stroke="#1864ab" fill="none" stroke-linecap="round">
+<g class="fixation" data-repere="RIVET-ALU-4,8x10">
+<path class="axe" d="M319.1 144.9 L319.1 164.9" stroke-width="0.7" stroke-dasharray="2 2"/>
+<path d="M319.1 144.9 L319.1 151.9" stroke-width="1.6"/>
+<circle cx="319.1" cy="144.9" r="2.6" fill="#1864ab"/>
+</g>
+<g class="fixation" data-repere="RIVET-ALU-4,8x10">
+<path class="axe" d="M336.9 161.8 L336.9 181.8" stroke-width="0.7" stroke-dasharray="2 2"/>
+<path d="M336.9 161.8 L336.9 168.8" stroke-width="1.6"/>
+<circle cx="336.9" cy="161.8" r="2.6" fill="#1864ab"/>
+</g>
+<g class="fixation" data-repere="RIVET-ALU-4,8x10">
+<path class="axe" d="M339.8 120.3 L359.3 115.7" stroke-width="0.7" stroke-dasharray="2 2"/>
+<path d="M339.8 120.3 L346.7 118.7" stroke-width="1.6"/>
+<circle cx="339.8" cy="120.3" r="2.6" fill="#1864ab"/>
+</g>
+<g class="fixation" data-repere="RIVET-ALU-4,8x10">
+<path class="axe" d="M357.7 137.2 L377.2 132.6" stroke-width="0.7" stroke-dasharray="2 2"/>
+<path d="M357.7 137.2 L364.5 135.6" stroke-width="1.6"/>
+<circle cx="357.7" cy="137.2" r="2.6" fill="#1864ab"/>
+</g>
+</g>
+<g class="cote" data-numero="1">
+<path d="M332.5 189.9 L332.5 181.1" stroke="#7048e8" stroke-width="1" fill="none" marker-start="url(#fleche-cote)" marker-end="url(#fleche-cote)"/>
+<circle cx="332.5" cy="185.5" r="8.5" fill="#ffffff" stroke="#7048e8" stroke-width="1.3"/>
+<text x="332.5" y="186" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="700" fill="#7048e8">1</text>
+</g>
+<g class="cote" data-numero="2">
+<path d="M278.8 174.4 L319.1 164.9" stroke="#7048e8" stroke-width="1" fill="none" marker-start="url(#fleche-cote)" marker-end="url(#fleche-cote)"/>
+<path d="M305.6 152.2 L319.1 164.9" stroke="#7048e8" stroke-width="1" fill="none" marker-start="url(#fleche-cote)" marker-end="url(#fleche-cote)"/>
+<circle cx="298.9" cy="169.7" r="8.5" fill="#ffffff" stroke="#7048e8" stroke-width="1.3"/>
+<text x="298.9" y="170.2" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="700" fill="#7048e8">2</text>
+</g>
+<g class="cote" data-numero="3">
+<path d="M345.9 103 L359.3 115.7" stroke="#7048e8" stroke-width="1" fill="none" marker-start="url(#fleche-cote)" marker-end="url(#fleche-cote)"/>
+<path d="M359.3 76.1 L359.3 115.7" stroke="#7048e8" stroke-width="1" fill="none" marker-start="url(#fleche-cote)" marker-end="url(#fleche-cote)"/>
+<circle cx="359.3" cy="95.9" r="8.5" fill="#ffffff" stroke="#7048e8" stroke-width="1.3"/>
+<text x="359.3" y="96.4" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="700" fill="#7048e8">3</text>
+</g>
+</g>
+<circle cx="328" cy="133" r="105" fill="none" stroke="#1864ab" stroke-width="1.5"/>
+</g>
+<g class="reperes" font-family="sans-serif" font-size="12" font-weight="600" fill="#1864ab" dominant-baseline="middle">
+<path class="renvoi" d="M209 141.1 L319.1 144.9M209 141.1 L336.9 161.8M209 141.1 L339.8 120.3M209 141.1 L357.7 137.2" stroke="#1864ab" stroke-width="0.5" stroke-opacity="0.6" fill="none"/>
+<text class="repere" data-repere="RIVET-ALU-4,8x10" x="205" y="141.1" text-anchor="end">4 × RIVET-ALU-4,8x10</text>
+</g>
+<g class="tableau-cotes" font-family="sans-serif" font-size="12.5" fill="#212529">
+<path d="M20 600 L980 600" stroke="#8a9099" stroke-width="0.8"/>
+<text x="20" y="620" font-weight="700">Cotes de pose, en mm <tspan font-weight="400" fill="#495057">(gauche et droite vus du côté protégé ; chaque cote part d’un bord ou d’un repère visible)</tspan></text>
+<g class="ligne-cote" data-numero="1">
+<circle cx="28.5" cy="642.5" r="8.5" fill="#ffffff" stroke="#7048e8" stroke-width="1.3"/>
+<text x="28.5" y="643" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="700" fill="#7048e8">1</text>
+<text x="45.0" y="646.5"><tspan font-weight="700">Équerre du bas de la cloison :</tspan> bord avant 3 mm derrière le bord avant de la cloison ; bas 3 mm au-dessus du bas de la cloison</text>
+</g>
+<g class="ligne-cote" data-numero="2">
+<circle cx="28.5" cy="661.5" r="8.5" fill="#ffffff" stroke="#7048e8" stroke-width="1.3"/>
+<text x="28.5" y="662" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="700" fill="#7048e8">2</text>
+<text x="45.0" y="665.5"><tspan font-weight="700">2 × RIVET-ALU-4,8x10 :</tspan> dans l’équerre du bas de la cloison et la cornière arrière, à 13,5 mm du bord droit de l’équerre ; à 9 et 21 mm du bord</text>
+<text x="45.0" y="684.5">avant de l’équerre</text>
+</g>
+<g class="ligne-cote" data-numero="3">
+<circle cx="28.5" cy="699.5" r="8.5" fill="#ffffff" stroke="#7048e8" stroke-width="1.3"/>
+<text x="28.5" y="700" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="700" fill="#7048e8">3</text>
+<text x="45.0" y="703.5"><tspan font-weight="700">2 × RIVET-ALU-4,8x10 :</tspan> dans l’équerre du bas de la cloison et la cloison, à 9 et 21 mm du bord avant de l’équerre ; à 13,5 mm du haut de</text>
+<text x="45.0" y="722.5">l’équerre</text>
+</g>
+</g>
+</svg>

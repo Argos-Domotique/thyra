@@ -1,0 +1,87 @@
+---
+sidebar_position: 7
+title: Contrat d’API
+---
+
+import {Commandes, Defauts, EtatPrincipal, Mesures, Reglages, RegistresModbus, RoutesHttp, transports, versionContrat} from '@site/src/components/ContratApi';
+
+# Contrat d’API
+
+Ce qu’un contrôleur lit et commande sur la porte (version <strong>{versionContrat}</strong>). Un seul contrat, servi de deux façons :
+
+- **Modbus RTU sur RS-485**, sur le câble du [bornier](./schema-electronique#le-bornier) ;
+- **HTTP local** sur Wi-Fi, en JSON, coupé par défaut.
+
+[La table des registres (CSV)](pathname:///api/registres-modbus.csv) · [L’OpenAPI (JSON)](pathname:///api/openapi.json) · [Le contrat et la table (JSON)](pathname:///api/contrat.json)
+
+## L’état principal
+
+Ce qu’on lit d’abord, en une seule valeur.
+
+<EtatPrincipal />
+
+## Les défauts
+
+Le détail d’une alarme. Un défaut **verrouillé** reste actif jusqu’à « acquitter » (ou un appui long sur le bouton).
+
+<Defauts />
+
+## Les commandes
+
+Une commande refusée laisse la porte où elle est. Le bouton local fait la même chose.
+
+<Commandes />
+
+## Les mesures et le suivi
+
+Le compteur d’événements dit ce qui s’est passé entre deux lectures.
+
+<Mesures />
+
+## Les réglages
+
+Un choix lié au soleil demande les coordonnées, écrites à l’installation, jamais dans le dépôt.
+
+<Reglages />
+
+## Les registres Modbus
+
+- **Liaison** : {transports.modbus.vitesse_bauds} bauds, {transports.modbus.format} ; adresses {transports.modbus.adresses}.
+- **Interroger** chaque porte au moins toutes les {transports.modbus.interrogation_max_s} s.
+- Les registres 0 et 1 donnent la version du contrat. Une adresse publiée ne change plus ; la version augmente : mineure pour un ajout, majeure si un contrôleur doit changer.
+
+<details>
+<summary>Valeurs 32 bits, valeurs absentes et refus</summary>
+
+- Toute trame valide adressée à la porte remet à zéro le délai de perte de contact. La porte est esclave.
+- **32 bits** : deux registres, {transports.modbus.mots_32_bits}. Une valeur facultative absente a tous ses bits à 1 (non signée) ou vaut la plus petite valeur du format (signée) : colonne « Absente ».
+- **Refus** : valeur hors bornes, choix lié au soleil sans coordonnées ou écriture d’un registre d’entrée : exception 03 ou 02 ; commande refusée : exception 04.
+- Sans coordonnées, « en coupure, fermer à la tombée de la nuit » ferme tout de suite.
+
+</details>
+
+<RegistresModbus />
+
+## Les routes HTTP
+
+- **Clé** dans l’en-tête `X-Thyra-Cle`, sinon 401.
+- La porte se trouve par mDNS (`thyra.local`), sans service extérieur.
+- Commande acceptée 202, refusée 409 ; réglage refusé 422.
+
+<RoutesHttp />
+
+<details>
+<summary>Le flux d’événements (SSE) et le webhook</summary>
+
+`GET /evenements` reste ouvert et pousse chaque événement (changement de l’état principal, apparition ou disparition d’un défaut) :
+
+```text
+event: etat
+data: {"type": "etat", "compteur": 42, "date": "2026-12-11T17:02:11Z", "etat": {…}}
+```
+
+`etat` reprend tout l’état (`GET /etat`). {transports.http.sse_clients_max} clients au plus ; le suivant reçoit 503.
+
+Le **webhook**, facultatif : une adresse écrite par `PUT /webhook` reçoit chaque événement en `POST`, avec le même corps. L’en-tête `X-Thyra-Signature` vaut `sha256=` suivi du HMAC-SHA256 du corps avec la clé, en hexadécimal. Sans réponse 2xx, la porte réessaie toutes les {transports.http.webhook_intervalle_s} s, {transports.http.webhook_essais} fois au plus. Toute requête authentifiée remet à zéro le délai de perte de contact.
+
+</details>

@@ -41,6 +41,11 @@ roles:
   readme:
     paths:
       - README.md
+  test-roots:
+    paths:
+      - modele/
+      - electronique/
+      - api/
   agent-adapter:
     paths:
       - AGENTS.md

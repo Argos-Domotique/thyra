@@ -1,0 +1,109 @@
+/* La notice « Monter la porte » : une étape par bloc, image sur fond blanc
+   (les traits sont dessinés pour le papier, même en thème sombre). */
+.etape {
+  margin: 1rem 0 2.5rem;
+}
+
+/* Une étape à la fois : la barre Précédent / Suivant au-dessus de l’étape. */
+.navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  max-width: 1000px;
+}
+
+.position {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.titre {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.sousTitre {
+  margin: -0.4rem 0 0;
+  color: var(--ifm-color-emphasis-700);
+  font-weight: 600;
+}
+
+.numero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: #d9480f;
+  color: #fff;
+  font-weight: 700;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0.5rem 0 1rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.consignes li {
+  margin-bottom: 0.3rem;
+}
+
+.section {
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.9em;
+}
+
+.nombre {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Sous l’image, une carte par pièce et par article cités : sa vue 3D, son
+   nom (lien d’achat), sa quantité et son repère. */
+.titreListe {
+  margin: 1.25rem 0 0.5rem;
+}
+
+.cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 0.75rem;
+  max-width: 1000px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.carte {
+  margin: 0;
+  padding: 0.5rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 6px;
+}
+
+.legende {
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.legende code {
+  display: inline-block;
+}
+
+.nom {
+  font-weight: 600;
+}
+
+.quantite {
+  white-space: nowrap;
+  font-weight: 600;
+}

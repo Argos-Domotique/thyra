@@ -1,0 +1,24 @@
+table;fonctions;adresse;mots;nom;titre;format;unite;echelle;valeurs;absente;acces;usine
+entree;04;0;1;version_majeure;Version du contrat (majeure);uint16;;1;1;;lecture;
+entree;04;1;1;version_mineure;Version du contrat (mineure);uint16;;1;0;;lecture;
+entree;04;10;1;etat;État principal;uint16;;1;0 ouverte, 1 fermee, 2 en_mouvement, 3 alarme;;lecture;
+entree;04;11;1;defauts;Défauts actifs;bits;;1;bit 0 bloquee, bit 1 obstacle, bit 2 debrayee, bit 3 sur_reserve, bit 4 contact_perdu;;lecture;
+entree;04;20;1;compteur_evenements;Compteur d’événements;uint16;;1;0 à 65535;;lecture;
+entree;04;21;1;dernier_defaut;Dernier défaut;uint16;;1;0 aucun, 1 bloquee, 2 obstacle, 3 debrayee, 4 sur_reserve, 5 contact_perdu;;lecture;
+entree;04;22;2;date_dernier_defaut;Date du dernier défaut;uint32;;1;secondes depuis le 1er janvier 1970, UTC;4294967295;lecture;
+entree;04;30;1;courant;Courant du moteur;uint16;mA;1;0 à 5000;;lecture;
+entree;04;31;1;tension_reserve;Tension de la réserve;uint16;mV;1;0 à 16000;;lecture;
+entree;04;40;1;adresse;Adresse Modbus;uint16;;1;1 à 16;;lecture;
+maintien;03, 06, 16;100;2;latitude;Latitude;int32;°;0,000001;-90 à 90;-2147483648;lecture et écriture;-2147483648
+maintien;03, 06, 16;102;2;longitude;Longitude;int32;°;0,000001;-180 à 180;-2147483648;lecture et écriture;-2147483648
+maintien;03, 06, 16;104;1;decalage_crepuscule;Décalage du crépuscule;int16;min;1;-180 à 180;;lecture et écriture;30
+maintien;03, 06, 16;105;1;decalage_lever;Décalage du lever;int16;min;1;-180 à 180;;lecture et écriture;0
+maintien;03, 06, 16;106;1;delai_perte_contact;Délai de perte de contact;uint16;min;1;1 à 1440;;lecture et écriture;10
+maintien;03, 06, 16;107;1;perte_contact_fermer;En perte de contact, fermer;uint16;;1;0 jamais, 1 crepuscule, 2 tout_de_suite;;lecture et écriture;0
+maintien;03, 06, 16;108;1;perte_contact_ouvrir_au_lever;En perte de contact, ouvrir au lever;uint16;;1;0 non, 1 oui;;lecture et écriture;0
+maintien;03, 06, 16;109;1;en_coupure;En coupure;uint16;;1;0 fermer_a_la_tombee_de_la_nuit, 1 fermer_tout_de_suite, 2 rester;;lecture et écriture;0
+maintien;03, 06, 16;110;2;heure;Heure;uint32;;1;secondes depuis le 1er janvier 1970, UTC;;lecture et écriture;
+bobine;05;0;1;ouvrir;Ouvrir;bit;;1;écrire 1 (0xFF00) lance la commande;;écriture;
+bobine;05;1;1;fermer;Fermer;bit;;1;écrire 1 (0xFF00) lance la commande;;écriture;
+bobine;05;2;1;arreter;Arrêter;bit;;1;écrire 1 (0xFF00) lance la commande;;écriture;
+bobine;05;3;1;acquitter;Acquitter;bit;;1;écrire 1 (0xFF00) lance la commande;;écriture;
