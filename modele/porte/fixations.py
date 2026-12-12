@@ -27,7 +27,7 @@ from __future__ import annotations
 import math
 
 from porte.boitier import ECROUS_CAPTEURS, RIVETS_PATTES, RONDELLES_CAPTEURS, VIS_CAPTEURS
-from porte.cable import chemin_cable_capteurs
+from porte.cable import raccords_capteurs
 from porte.chiffrage import REGLES_QUINCAILLERIE
 from porte.modele import (RIVETS_EQUERRES_CLOISON, RIVETS_EQUERRES_GUIDAGE, VIS_CAPOT_MONTANT,
                           VIS_PATINS, Modele)
@@ -257,15 +257,9 @@ def _du_modele(cle: str):
     return lambda p: list(p.modele.fixations[cle])
 
 
-ECART_RACCORDS = (12, 3)  # entre deux manchons : le long de la rallonge, de haut en bas
-
-
 def _raccords_capteurs(p: _Pieces) -> list[Emplacement]:
-    """Les quatre manchons, au bout de la rallonge, décalés l’un de l’autre,
-    devant la face avant du U."""
-    x, y, z = chemin_cable_capteurs(p.modele).bout
-    dx, dz = ECART_RACCORDS
-    return [_e((x + i * dx, y, z + j * dz), Y, "U du haut 1") for i in (-1, 1) for j in (-1, 1)]
+    """Les quatre manchons, au bout de la rallonge, devant la face avant du U."""
+    return [_e(q, Y, "U du haut 1") for q in raccords_capteurs(p.modele)]
 
 
 PLACEMENTS = {

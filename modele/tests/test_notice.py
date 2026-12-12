@@ -20,6 +20,7 @@ from porte.fixations import emplacements
 from porte.modele import MONTANT_Y, construire
 from porte.notice import (ETAPES, FINIE, MUR_SEUL, REGLAGES, genre, image, image_mur, json_notice,
                           nom_image, nom_image_mur, notice, ouverture, poser)
+from porte.pdf import largeur_texte
 from porte.prix import table_versionnee
 
 CAS = [(nom, cote) for nom in PREREGLAGES for cote in ("droite", "gauche")]
@@ -588,3 +589,154 @@ def test_les_fils_des_capteurs_se_raccordent_a_une_rallonge_jusqu_au_boitier(nom
         assert "raccords des fils des capteurs" in par_image[ligne["image"]]
     assert "boucle d’égouttage" in par_image[cablage["image"]]
     assert "boucle d’égouttage" not in par_image[raccord["image"]]  # la boîte n’est pas là
+
+
+# --- Voir où l’on se trouve (ticket #31) ----------------------------------------
+
+TRAITS_DU_DESSIN = {"posee", "mur", "etape", "ouverture", "finie"}  # ni renvois ni cotes
+
+
+def _segments_du_dessin(svg):
+    """Les segments des pièces, du mur et de l’ouverture, en pixels."""
+    for classe, d in re.findall(r'<path class="(\w+)"[^>]* d="([^"]*)"', svg):
+        if classe not in TRAITS_DU_DESSIN:
+            continue
+        for trait in d.split("M")[1:]:
+            points = [tuple(map(float, p.split())) for p in trait.split(" L")]
+            yield from zip(points, points[1:])
+
+
+def _boites_des_textes(svg):
+    """(texte, x0, y0, x1, y1) de chaque texte, hors numéros cerclés des cotes."""
+    for attributs, texte in re.findall(r"<text ([^>]*)>([^<]+)</text>", svg):
+        if texte.isdigit():
+            continue
+        a = dict(re.findall(r'([\w-]+)="([^"]*)"', attributs))
+        taille = float(a.get("font-size", 12))
+        largeur = largeur_texte(html.unescape(texte), taille)
+        x = float(a["x"]) - {"start": 0, "middle": 0.5, "end": 1}[a.get("text-anchor", "start")] * largeur
+        y = float(a["y"])
+        yield texte, x, y - 0.72 * taille, x + largeur, y + 0.2 * taille
+
+
+def _passe_dans(segment, boite):
+    """Le segment passe-t-il dans la boîte (Liang-Barsky) ?"""
+    (ax, ay), (bx, by) = segment
+    _, x0, y0, x1, y1 = boite
+    t0, t1 = 0.0, 1.0
+    for p, q in ((ax - bx, ax - x0), (bx - ax, x1 - ax), (ay - by, ay - y0), (by - ay, y1 - ay)):
+        if p == 0:
+            if q < 0:
+                return False
+        elif p < 0:
+            t0 = max(t0, q / p)
+        else:
+            t1 = min(t1, q / p)
+    return t0 <= t1
+
+
+def _refuser_les_textes_sur_un_trait(textes, svg):
+    assert textes
+    segments = list(_segments_du_dessin(svg))
+    assert segments
+    for boite in textes:
+        for segment in segments:
+            assert not _passe_dans(segment, boite), (boite, segment)
+
+
+def _image_de(nom, cote, titre, sous):
+    return next((x, svg) for x, svg in _images(nom, cote) if x.titre == titre and x.sous == sous)
+
+
+def _etendue(svg):
+    xs, ys = zip(*(p for s in _segments_du_dessin(svg) for p in s))
+    return max(xs) - min(xs), max(ys) - min(ys)
+
+
+@pytest.mark.parametrize("nom,cote", CAS)
+@pytest.mark.parametrize("sous,lieu", [(1, "fermée"), (2, "ouverte")])
+def test_chaque_capteur_se_situe_d_abord_sur_la_porte_entiere_en_grand(nom, cote, sous, lieu):
+    """7.1 et 7.2 montrent la porte entière du même point de vue et aussi
+    grande que la 7.3, l’emplacement du capteur cerclé et nommé, puis les deux
+    gros plans."""
+    x, svg = _image_de(nom, cote, CAPTEURS, sous)
+    troisieme, svg3 = _image_de(nom, cote, CAPTEURS, 3)
+    assert x.vue == troisieme.vue
+    porte, *panneaux = svg.split('<g class="gros-plan">')
+    assert len(panneaux) == 2
+    assert _etendue(porte) == pytest.approx(_etendue(svg3.split('<g class="loupe">')[0]), rel=0.05)
+    assert porte.count('class="emplacement"') == 1
+    assert f">capteur « {lieu} »</text>" in porte
+
+
+@pytest.mark.parametrize("nom,cote", CAS)
+@pytest.mark.parametrize("titre,sous", [(CAPTEURS, 1), (CAPTEURS, 2), (CAPTEURS, 3),
+                                        ("Câbler le boîtier", 1), ("Câbler le boîtier", 2)])
+def test_aucun_texte_ne_recouvre_un_trait_du_dessin(nom, cote, titre, sous):
+    _, svg = _image_de(nom, cote, titre, sous)
+    dessin = re.split(r'<g class="(?:gros-plan|loupe|vignette|tableau-cotes)"', svg)[0]
+    etiquettes = re.search(r'<g class="etiquettes".*?</g>', svg, re.S)[0]
+    _refuser_les_textes_sur_un_trait(
+        list(_boites_des_textes(dessin)) + list(_boites_des_textes(etiquettes)), dessin)
+
+
+@pytest.mark.parametrize("nom,cote", CAS)
+def test_la_loupe_des_raccords_montre_les_fils_et_la_rallonge_qu_ils_relient(nom, cote):
+    """7.3 dit ce qu’est un raccord étanche ; sa loupe dessine les deux fils de
+    chaque capteur, la rallonge et ses quatre conducteurs, et les nomme."""
+    _, svg = _image_de(nom, cote, CAPTEURS, 3)
+    etape = next(e for e in _notice(nom, cote)["etapes"] if e["titre"] == CAPTEURS)
+    consignes = " ".join(etape["sous_etapes"][2]["consignes"])
+    assert "raccord étanche est un manchon" in consignes
+    for mot in ("soude", "isole", "chauffe"):
+        assert mot in consignes, mot
+    loupe = svg.split('<g class="loupe">')[1].split('<g class="etiquettes"')[0]
+    assert loupe.count('class="fil"') == 4
+    assert loupe.count('class="conducteur"') == 4
+    assert loupe.count('class="rallonge"') == 1
+    assert loupe.count('data-repere="RACCORD-ETANCHE-0,25"') == 4
+    for texte in ("fils « fermée »", "fils « ouverte »", "rallonge"):
+        assert f">{texte}</text>" in loupe, texte
+    _refuser_les_textes_sur_un_trait(list(_boites_des_textes(loupe)), loupe)
+
+
+@pytest.mark.parametrize("nom,cote", CAS)
+def test_un_fil_et_un_conducteur_se_rejoignent_dans_chaque_raccord(nom, cote):
+    """Chaque fil part de son capteur et finit à un bout d’un manchon (26 mm) ;
+    un conducteur de la rallonge finit à l’autre bout."""
+    x, _ = _image_de(nom, cote, CAPTEURS, 3)
+    modele = _modele(nom, cote)
+    manchons = [e.point for r, e in x.fixations if r.startswith("RACCORD")]
+    assert len(manchons) == len(x.cable.fils) == 4
+    for (mx, my, mz), fil in zip(manchons, x.cable.fils):
+        bout, conducteur = fil.points[-1], fil.conducteur
+        assert bout[1:] == pytest.approx((my, mz)) and conducteur[-1][1:] == pytest.approx((my, mz))
+        assert (bout[0] + conducteur[-1][0]) / 2 == pytest.approx(mx)
+        assert abs(bout[0] - conducteur[-1][0]) == pytest.approx(26)
+        assert conducteur[0] == x.cable.bout
+        b = modele.piece(fil.capteur).forme.BoundBox
+        b.enlarge(0.1)
+        assert b.isInside(*fil.points[0])
+    assert sorted(f.capteur for f in x.cable.fils) == (
+        ["Capteur reed fermée 1"] * 2 + ["Capteur reed ouverte 1"] * 2)
+
+
+@pytest.mark.parametrize("nom,cote", CAS)
+def test_la_cote_du_support_part_du_bord_du_u_et_arrive_au_bord_du_support(nom, cote):
+    """9.1 : la ligne de cote arrive au coin visible du support, une ligne
+    d’attache suit le bord visible du U d’où elle part et la rejoint ; d’avant en
+    arrière, le support bute contre le couvre-joint, qui cache le bord du U."""
+    x, svg = _image_de(nom, cote, "Poser le support du boîtier", 1)
+    modele = _modele(nom, cote)
+    u = modele.piece("U du haut 1").forme.BoundBox
+    s = modele.piece("Support du boîtier 1").forme.BoundBox
+    c, = x.cotes
+    (depart, arrivee), = c.traits
+    (bas, coin), (coin_bis, bout) = c.attaches
+    assert bout == depart and coin_bis == coin
+    assert bas == pytest.approx((coin[0], u.YMin, u.ZMin))  # tout le bord du U
+    assert coin[0] in (u.XMin, u.XMax) and coin[1:] == pytest.approx((u.YMin, u.ZMax))
+    assert arrivee[0] in (s.XMin, s.XMax) and arrivee[1:] == pytest.approx((s.YMin, s.ZMin))
+    assert svg.count('class="attache-cote"') == 2
+    assert "contre le bord avant du couvre-joint" in c.texte
+    assert "bord côté mur du U" not in c.texte

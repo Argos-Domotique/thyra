@@ -25,8 +25,8 @@ from __future__ import annotations
 import re
 import xml.etree.ElementTree as ET
 
-from porte.notice import (CABLE, COTE_TRAIT, COULEUR, FINIE_TRAIT, GRIS, HAUTEUR_SOUS,
-                          LARGEUR_SOUS, MUR, VISSERIE)
+from porte.notice import (CABLE, COTE_TRAIT, COULEUR, FINIE_TRAIT, GRIS, MUR, VISSERIE,
+                          hauteur_dessin)
 from porte.pdf import A4_PORTRAIT, POINT, Document, Page, _chaine, _n, couleur_pdf, largeur_texte
 
 SVG = "{http://www.w3.org/2000/svg}"
@@ -323,7 +323,7 @@ LEGENDE = (
     (COULEUR, "orange : les pièces de la sous-étape"),
     (VISSERIE, "bleu : la visserie, à sa place, avec son repère et son nombre"),
     (COTE_TRAIT, "violet : les cotes de pose, numérotées, en mm"),
-    (CABLE, "vert : le chemin du câble du bus"),
+    (CABLE, "vert : les câbles et les fils"),
     (MUR, "brun : le mur percé"),
     (FINIE_TRAIT, "foncé : la porte finie"),
 )
@@ -490,7 +490,8 @@ def _sous_etape(mise: Mise, etape: dict, sous: dict, images: dict[str, str]) -> 
     mise.page.texte(MARGE, mise.y, f"{etape['numero']}.{sous['numero']} — sous-étape "
                     f"{sous['numero']} sur {total}", taille=3.0, couleur=TEXTE_GRIS)
     mise.y -= 3
-    mise.image(images[sous["image"]], HAUTEUR_SOUS, sauter=("tableau-cotes",))
+    svg = images[sous["image"]]
+    mise.image(svg, hauteur_dessin(svg), sauter=("tableau-cotes",))
     if etape["reprend"]:
         quelles = ", ".join(str(n) for n in etape["reprend"])
         mise.paragraphe([(f"Reprend l’ensemble monté "

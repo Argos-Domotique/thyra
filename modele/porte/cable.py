@@ -51,8 +51,20 @@ DIAMETRE_RALLONGE = 4.9
 BOUCLE_CAPTEURS = 40  # du dessous du presse-étoupe au creux de sa boucle
 HAUT_RALLONGE = 12  # son axe, au-dessus du bas du U : entre les vis des patins et les rivets des pattes
 INTERIEUR_BOITE = 150  # du presse-étoupe à la carte, dans la boîte
+LONGUEUR_RACCORD = 26  # un manchon à souder (page du vendeur, porte/catalogue.py)
+ECART_RACCORDS = (18, 4)  # du bout de la rallonge au milieu de chaque manchon : le long du U, de haut en bas
 
 Point = tuple[float, float, float]
+
+
+@dataclass(frozen=True)
+class Fil:
+    """Un fil d’un capteur, de son corps au bout d’un manchon, et le conducteur
+    de la rallonge qui entre par l’autre bout."""
+
+    capteur: str
+    points: tuple[Point, ...]
+    conducteur: tuple[Point, ...]  # du bout de la rallonge au manchon
 
 
 @dataclass(frozen=True)
@@ -67,6 +79,7 @@ class CheminCable:
     coin: Point  # où il quitte le cadre pour le mur (bus), où il entre sous le capot (capteurs)
     vers: str = "câble du bus, vers le contrôleur"  # ce que l’image écrit à son bout
     diametre: float = DIAMETRE_CABLE
+    fils: tuple[Fil, ...] = ()  # ceux des capteurs, là où on les raccorde
 
     @property
     def presse_etoupe(self) -> Point:
@@ -197,24 +210,51 @@ def chemin_cable_capteurs(modele: Modele) -> CheminCable:
                        "raccords des fils des capteurs", DIAMETRE_RALLONGE)
 
 
+def _sortie_des_fils(modele: Modele, capteur: str, z: float) -> list[Point]:
+    """Le début du chemin des fils d’un capteur, jusque devant le U à la
+    hauteur z. Les fils sortent à droite du corps vu par sa face avant (fiche
+    du fabricant), tournée vers le mur : à gauche vu du côté protégé, quel que
+    soit le côté de rangement ; ils contournent le bord de la patte par-dessous
+    le U."""
+    b = modele.piece(capteur).forme.BoundBox
+    bord = b.Center.x - modele.piece("Patte du capteur fermée 1").forme.BoundBox.XLength / 2 - 2
+    y_devant, z_corps = _raccords(modele)[1], b.ZMax - CORPS_CAPTEUR / 2
+    return [(b.XMin, b.Center.y, z_corps), (bord, b.Center.y, z_corps), (bord, y_devant, z_corps),
+            (bord, y_devant, z)]
+
+
 def fils_capteurs(modele: Modele) -> dict[str, float]:
-    """La longueur de fil que demande chaque capteur jusqu’aux raccords. Les
-    fils sortent à droite du corps vu par sa face avant (fiche du fabricant),
-    tournée vers le mur : à gauche vu du côté protégé, quel que soit le côté de
-    rangement ; ils contournent le bord de la patte par-dessous le U."""
-    x_droite = _en_x_droite(modele)
-    raccords = _raccords(modele)
-    sens = -1 if x_droite(1) == 1 else 1
-    bord = modele.piece("Patte du capteur fermée 1").forme.BoundBox.XLength / 2 + 2
+    """La longueur de fil que demande chaque capteur jusqu’aux raccords."""
+    bout = chemin_cable_capteurs(modele).bout
     sortie = {}
     for nom in NOMS_CAPTEURS:
-        b = modele.piece(nom).forme.BoundBox
-        x, y, z = x_droite(b.Center.x), b.Center.y, b.ZMax - CORPS_CAPTEUR / 2
-        points = [(x + sens * b.XLength / 2, y, z), (x + sens * bord, y, z),
-                  (x + sens * bord, raccords[1], z),
-                  (x + sens * bord, raccords[1], raccords[2]), raccords]
+        points = _sortie_des_fils(modele, nom, bout[2]) + [bout]
         sortie[nom] = sum(math.dist(p, q) for p, q in zip(points, points[1:]))
     return sortie
+
+
+def raccords_capteurs(modele: Modele) -> list[Point]:
+    """Le milieu des quatre manchons, devant la face avant du U : deux de
+    chaque côté du bout de la rallonge, l’un au-dessus de l’autre."""
+    x, y, z = chemin_cable_capteurs(modele).bout
+    dx, dz = ECART_RACCORDS
+    return [(x + i * dx, y, z + j * dz) for i in (-1, 1) for j in (-1, 1)]
+
+
+def rallonge_raccordee(modele: Modele) -> CheminCable:
+    """La rallonge posée avant le boîtier, et les fils des capteurs qu’elle
+    prolonge : chaque manchon reçoit un fil du capteur de son côté et un
+    conducteur de la rallonge (dans l’ordre de raccords_capteurs)."""
+    chemin = chemin_cable_capteurs(modele).depuis_le_coin()
+    a_gauche, a_droite = sorted(NOMS_CAPTEURS, key=lambda n: modele.piece(n).forme.BoundBox.Center.x)
+    fils = []
+    for x, y, z in raccords_capteurs(modele):
+        cote, capteur = (-1, a_gauche) if x < chemin.bout[0] else (1, a_droite)
+        dehors = x + cote * LONGUEUR_RACCORD / 2
+        dedans = x - cote * LONGUEUR_RACCORD / 2
+        fils.append(Fil(capteur, (*_sortie_des_fils(modele, capteur, z), (dehors, y, z)),
+                        (chemin.bout, (dedans, y, z))))
+    return replace(chemin, fils=tuple(fils))
 
 
 def forme_cable(chemin: CheminCable, rayon: float | None = None) -> Part.Shape:

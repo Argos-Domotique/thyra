@@ -901,6 +901,7 @@
           "image": "notice-350x450-07-3.svg",
           "consignes": [
             "Les fils des capteurs (300 mm) n’atteignent pas le boîtier : les prolonger par la rallonge, 1 m de câble à 4 conducteurs. Deux conducteurs par capteur, dans l’ordre que l’on veut ; noter la couleur de chaque paire.",
+            "Un raccord étanche est un manchon qui soude et isole deux fils quand on le chauffe : l’anneau d’étain du milieu les soude, la colle des deux bouts empêche l’eau d’entrer. Il en faut un par fil, quatre en tout.",
             "Mener les fils des deux capteurs jusqu’au milieu, devant le U. Glisser un manchon sur chaque fil, croiser les brins dénudés sous l’anneau d’étain et chauffer au décapeur jusqu’à ce que l’étain fonde et que la colle déborde aux deux bouts.",
             "Coller la rallonge contre la face avant du U, entre les rivets des pattes et les vis des patins, par des points de mastic-colle ; y tenir aussi les fils, loin du vantail. Laisser son autre bout libre, côté passage, jusqu’au câblage du boîtier."
           ],
@@ -929,7 +930,7 @@
             }
           ],
           "cotes": [
-            "4 × RACCORD-ETANCHE-0,25 : devant le U, à 209 et 233 mm du bord droit du U ; à 9 et 15 mm du bas du U",
+            "4 × RACCORD-ETANCHE-0,25 : devant le U, à 203 et 239 mm du bord droit du U ; à 8 et 16 mm du bas du U",
             "Rallonge des capteurs : 1000 mm ; contre la face avant du U, son axe à 12 mm au-dessus du bas du U, sur 230,4 mm depuis les raccords ; 769,5 mm restent libres pour le boîtier",
             "Points de mastic-colle : 3 points de 20 mm sur la rallonge, le premier à 20 mm des raccords, puis tous les 95,2 mm"
           ]
@@ -1047,7 +1048,7 @@
           "image": "notice-350x450-09-1.svg",
           "consignes": [
             "Plier le support à angle droit sur un bord franc (étau, cornière serrée), ailes selon la planche 3/5.",
-            "Poser l’aile basse du support sur le dessus du U, au-dessus du passage, aile haute côté protégé (position sur la planche 3/5)."
+            "Poser l’aile basse du support sur le dessus du U, au-dessus du passage, contre le bord du couvre-joint, aile haute côté protégé (position sur la planche 3/5)."
           ],
           "pieces": [
             {
@@ -1061,7 +1062,7 @@
           ],
           "quincaillerie": [],
           "cotes": [
-            "Support du boîtier : bord gauche 315 mm à droite du bord gauche du U ; bord côté mur 10 mm devant le bord côté mur du U"
+            "Support du boîtier : bord gauche 315 mm à droite du bord gauche du U ; bord côté mur contre le bord avant du couvre-joint"
           ]
         },
         {

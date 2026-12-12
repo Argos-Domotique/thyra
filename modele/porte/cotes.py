@@ -49,6 +49,10 @@ CONTRE = {"Patin PEHD": (1,)}
 # d’un montant tombe sur un trou de fixation au mur), et hors de la loupe,
 # qui reste serrée sur la visserie.
 AU_CONTACT = {"Montant"}
+# Les pièces dont la ligne de cote arrive au coin avant de leur pied, sur une
+# arête qui se voit (leur milieu est derrière leur aile) ; une ligne d’attache
+# suit le bord de l’appui d’où elle part, puis la rejoint.
+AU_PIED = {"Support du boîtier"}
 
 
 @dataclass(frozen=True)
@@ -65,6 +69,7 @@ class Cote:
     pieces: tuple[str, ...] = ()  # les pièces qu’elle place (noms)
     fixations: tuple[Point, ...] = ()  # les fixations qu’elle place (points)
     hors_loupe: bool = False  # toujours sur le dessin, son numéro au-dessus de sa ligne
+    attaches: tuple[tuple[Point, Point], ...] = ()  # du bord coté au bout de sa ligne, s’il est à côté
 
     @property
     def ligne(self) -> str:
@@ -216,18 +221,29 @@ def _haut_du_contact(bp, br) -> Point:
 
 # --- Les pièces ----------------------------------------------------------------
 
-def position(piece: Piece, appui: Piece) -> Cote:
-    """Où se pose `piece` contre `appui`, axe par axe."""
+def position(piece: Piece, appui: Piece, butee: Piece | None = None) -> Cote:
+    """Où se pose `piece` contre `appui`, axe par axe ; d’avant en arrière,
+    contre le bord avant de `butee` si elle en a une (elle cache celui de
+    l’appui)."""
     bp, br = piece.forme.BoundBox, appui.forme.BoundBox
     de_appui = de(nom(appui))
     au_contact = piece.designation in AU_CONTACT
+    au_pied = piece.designation in AU_PIED
     centre = _haut_du_contact(bp, br) if au_contact else _centre(bp)
-    parts, traits, valeurs = [], [], []
+    if au_pied:
+        centre = (bp.Center.x, bp.YMin, bp.ZMin)
+    parts, traits, valeurs, attaches = [], [], [], []
     for axe in range(3):
         p0, p1 = _bornes(bp, axe)
         r0, r1 = _bornes(br, axe)
         if abs(p0 - r1) < RAS or abs(p1 - r0) < RAS or axe in CONTRE.get(piece.designation, ()):
             continue  # posée contre l’appui selon cet axe
+        if axe == 1 and butee is not None:
+            if abs(p1 - butee.forme.BoundBox.YMin) >= RAS:
+                raise ValueError(f"{piece.nom} ne touche pas {butee.nom}")
+            parts.append(f"bord côté mur contre {le_bord(1, False, de(nom(butee)))}")
+            valeurs.append(0.0)
+            continue
         ecart, val, bord_r, maxi = min(
             (abs(p0 - r0), p0, r0, False), (abs(p1 - r1), p1, r1, True),
             (abs(p0 - r1), p0, r1, False), (abs(p1 - r0), p1, r0, True),
@@ -242,9 +258,12 @@ def position(piece: Piece, appui: Piece) -> Cote:
         valeurs.append(round(abs(d), 1))
         if abs(d) >= RAS:
             traits.append((_avec(centre, axe, bord_r), _avec(centre, axe, val)))
+            if au_pied:
+                coin = _avec((0, br.YMin, br.ZMax), axe, bord_r)
+                attaches += [(_avec(coin, 2, br.ZMin), coin), (coin, traits[-1][0])]
     texte = " ; ".join(parts) if parts else f"contre {nom(appui)}"
     return Cote(capitale(nom(piece)), texte, tuple(traits), centre, tuple(valeurs), (piece.nom,),
-                hors_loupe=au_contact)
+                hors_loupe=au_contact, attaches=tuple(attaches))
 
 
 def dimensions(piece: Piece) -> Cote:

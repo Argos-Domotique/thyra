@@ -44,6 +44,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from dataclasses import dataclass, replace
 from fractions import Fraction
 
@@ -68,15 +69,18 @@ from porte.chiffrage import (
 )
 from porte.cable import (
     BOUCLE,
+    LONGUEUR_RACCORD,
     PAS_ATTACHES,
     CheminCable,
     chemin_cable_bus,
     chemin_cable_capteurs,
+    rallonge_raccordee,
 )
 from porte import cotes as C
 from porte.cotes import Cote
 from porte.dessin import Polyligne, axes, formes, mm, projeter
 from porte.fixations import Emplacement, emplacements
+from porte.pdf import largeur_texte
 from porte.modele import CORNIERE, CORNIERE_EP, EQUERRE, MONTANT_Y, Modele
 from porte.piece import Piece, boite, depuis_forme
 
@@ -115,7 +119,7 @@ class SousEtape:
     vue: tuple[float, float, float] | None = None  # celle de l’étape si None
     apercu: str | None = None  # FINIE ou MUR_SEUL : une image de la première étape
     cable: str = ""  # le chemin de câble que l’image dessine (CABLES)
-    gros_plan: bool = False  # les pièces posées en grand, des deux côtés (image_gros_plan)
+    gros_plan: str = ""  # ce que l’image situe sur la porte, puis montre en gros plan (_image_gros_plan)
     cotes: tuple[str, ...] = ()  # cotes qui ne viennent pas d’une pièce (COTES_EN_PLUS)
 
 
@@ -251,14 +255,17 @@ ETAPES: list[Etape] = [
            "U, en face de l’aimant, à {ecart_capteurs} mm de lui. Percer l’aile avant du U à Ø 4,9 "
            "à travers les deux trous du haut, puis poser les rivets."),
           pieces=("Patte du capteur fermée 1", "Capteur reed fermée 1"),
-          quincaillerie=VISSERIE_CAPTEUR, gros_plan=True),
+          quincaillerie=VISSERIE_CAPTEUR, gros_plan="capteur « fermée »", vue=DEVANT),
         S(("Faire de même avec le capteur « ouverte » : percer sa patte, l’y visser, puis ouvrir "
            "le vantail à fond et riveter la patte au U, le capteur en face de l’aimant.",),
           pieces=("Patte du capteur ouverte 1", "Capteur reed ouverte 1"),
-          quincaillerie=VISSERIE_CAPTEUR, gros_plan=True),
+          quincaillerie=VISSERIE_CAPTEUR, gros_plan="capteur « ouverte »", vue=DEVANT),
         S(("Les fils des capteurs (300 mm) n’atteignent pas le boîtier : les prolonger par la "
            "rallonge, 1 m de câble à 4 conducteurs. Deux conducteurs par capteur, dans l’ordre "
            "que l’on veut ; noter la couleur de chaque paire.",
+           "Un raccord étanche est un manchon qui soude et isole deux fils quand on le chauffe : "
+           "l’anneau d’étain du milieu les soude, la colle des deux bouts empêche l’eau d’entrer. "
+           "Il en faut un par fil, quatre en tout.",
            "Mener les fils des deux capteurs jusqu’au milieu, devant le U. Glisser un manchon sur "
            "chaque fil, croiser les brins dénudés sous l’anneau d’étain et chauffer au décapeur "
            "jusqu’à ce que l’étain fonde et que la colle déborde aux deux bouts.",
@@ -287,8 +294,8 @@ ETAPES: list[Etape] = [
     Etape("Poser le support du boîtier", PORTE, (
         S(("Plier le support à angle droit sur un bord franc (étau, cornière serrée), ailes "
            "selon la planche 3/5.",
-           "Poser l’aile basse du support sur le dessus du U, au-dessus du passage, aile haute "
-           "côté protégé (position sur la planche 3/5)."),
+           "Poser l’aile basse du support sur le dessus du U, au-dessus du passage, contre le bord "
+           "du couvre-joint, aile haute côté protégé (position sur la planche 3/5)."),
           pieces=("Support du boîtier",)),
         S(("La riveter sur le U (4 rivets).",),
           montre=("Support du boîtier",),
@@ -521,6 +528,10 @@ APPUIS = {
     "Levier de débrayage": "Couvercle 1",
 }
 
+# La pièce contre laquelle une autre bute d’avant en arrière, quand elle cache
+# le bord de son appui.
+BUTEES = {"Support du boîtier": "Couvre-joint 1"}
+
 # Les règles de colle et de mastic : la pièce collée et le nom du cordon.
 COLLAGES = {
     "Crémaillère collée sur le chant haut du vantail": ("Crémaillère", "le cordon de colle époxy"),
@@ -545,7 +556,9 @@ def _cotes_pieces(modele: Modele, nouvelles, reunies, presentes) -> list[Cote]:
         if piece.nom in noms_reunies and nom_appui in noms_reunies:
             continue
         if nom_appui is not None and nom_appui in presentes and nom_appui != piece.nom:
-            sortie.append(C.position(piece, modele.piece(nom_appui)))
+            butee = BUTEES.get(piece.designation)
+            sortie.append(C.position(piece, modele.piece(nom_appui),
+                                     modele.piece(butee) if butee in presentes else None))
         else:
             sortie.append(C.dimensions(piece))
     return sortie
@@ -755,11 +768,12 @@ def _cotes_cable(modele: Modele) -> list[Cote]:
 
 
 # Les chemins de câble qu’une image dessine (SousEtape.cable) : celui du bus,
-# celui de la rallonge des capteurs, et sa seule partie posée avant le boîtier.
+# celui de la rallonge des capteurs, et sa seule partie posée avant le boîtier,
+# avec les fils des capteurs qu’elle prolonge.
 CABLES = {
     "bus": chemin_cable_bus,
     "capteurs": chemin_cable_capteurs,
-    "rallonge": lambda modele: chemin_cable_capteurs(modele).depuis_le_coin(),
+    "rallonge": rallonge_raccordee,
 }
 
 COTES_EN_PLUS = {
@@ -1019,9 +1033,9 @@ INTERLIGNE_REPERES = 24  # px
 # tête et la pièce, la vis plus loin.
 GENRES = (("TIRE-FOND", "vis"), ("VIS", "vis"), ("RIVET", "rivet"), ("RONDELLE", "rondelle"),
           ("ECROU", "écrou"), ("CHEVILLE", "cheville"), ("ENTRETOISE", "entretoise"),
-          ("ACCOUPLEMENT", "manchon"), ("RACCORD", "manchon"))
+          ("ACCOUPLEMENT", "manchon"), ("RACCORD", "raccord"))
 RECUL_PX = {"vis": 26, "rivet": 20, "rondelle": 12, "écrou": 14, "cheville": 16,
-            "entretoise": 14, "manchon": 0}
+            "entretoise": 14, "manchon": 0, "raccord": 0}
 
 
 def genre(reference: str) -> str:
@@ -1128,7 +1142,13 @@ def _visserie(posee: Posee, place, echelle, ecran, nouvelle: bool = True, reculs
         if recul:
             lignes.append(f'<path class="axe" d="M{_n(e[0])} {_n(e[1])} L{_n(p[0])} {_n(p[1])}" '
                           'stroke-width="0.7" stroke-dasharray="2 2"/>')
-        lignes += _symbole(type_, e, t)
+        if type_ == "raccord":  # à l’échelle, le long du U comme les fils qu’il relie
+            x, y, z = f.point
+            (ax, ay), (bx, by) = (place(*ecran((x + s * LONGUEUR_RACCORD / 2, y, z))) for s in (-1, 1))
+            lignes.append(f'<path d="M{_n(ax)} {_n(ay)} L{_n(bx)} {_n(by)}" stroke-width="5" '
+                          'stroke-linecap="butt"/>')
+        else:
+            lignes += _symbole(type_, e, t)
         lignes.append("</g>")
         positions.setdefault(reference, []).append(e)
     lignes.append("</g>")
@@ -1209,6 +1229,7 @@ def _vignette(posee: Posee) -> list[str]:
 LOUPE_SEUIL = 90  # px : visserie plus serrée que ça, dessinée dans une loupe
 LOUPE_RAYON = 105  # px
 LOUPE_FACTEUR = (1.8, 5.0)  # grossissement : moins, pas de loupe ; au plus
+FILS_LOUPE = 14  # mm de fil que la loupe montre au-delà de chaque raccord
 
 
 def _traits(classes, place, garder=None) -> list[str]:
@@ -1267,6 +1288,14 @@ def _loupe(posee: Posee, place, ecran):
     milieu = (sum(p[0] for p in points) / len(points), sum(p[1] for p in points) / len(points))
     points += [q for c in courtes if all(math.dist(q, milieu) < LOUPE_SEUIL / 2 for q in c)
                for q in c]
+    recul = max(RECUL_PX.values()) + 12
+    if posee.cable is not None and posee.cable.fils:
+        # Les raccords ne se comprennent qu’avec les fils qu’ils relient.
+        for fil in posee.cable.fils:
+            x, y, z = fil.points[-1]
+            dehors = math.copysign(FILS_LOUPE, x - posee.cable.bout[0])
+            points.append(place(*ecran((x + dehors, y, z))))
+        recul = 0  # un raccord se dessine sur place
     if len(points) < 2:
         return None
     xs, ys = [p[0] for p in points], [p[1] for p in points]
@@ -1277,7 +1306,7 @@ def _loupe(posee: Posee, place, ecran):
     # Toute la visserie, symboles compris (leur recul ne grossit pas), tient
     # dans la loupe.
     loin = max(max(math.dist(p, centre) for p in points), 1)
-    facteur = min(LOUPE_FACTEUR[1], (LOUPE_RAYON - max(RECUL_PX.values()) - 12) / loin)
+    facteur = min(LOUPE_FACTEUR[1], (LOUPE_RAYON - recul) / loin)
     if facteur < LOUPE_FACTEUR[0]:
         return None
     r = LOUPE_RAYON + 8
@@ -1292,15 +1321,15 @@ CABLE = "#2b8a3e"  # le chemin d’un câble
 
 def _cable(posee: Posee, place, ecran) -> list[str]:
     """Le chemin d’un câble par-dessus le dessin : la boucle sous son
-    presse-étoupe, ses attaches, une flèche et un mot à son bout ; et, sur le
-    mur, le passage nommé, que le câble n’approche pas."""
+    presse-étoupe, ses attaches, une flèche à son bout, et les fils qu’il
+    prolonge (ses mots : _mots_cable)."""
     chemin = posee.cable
     if chemin is None:
         return []
     points = [place(*ecran(p)) for p in chemin.points]
     d = "M" + " L".join(f"{_n(x)} {_n(y)}" for x, y in points)
     lignes = [
-        f'<g class="cable" font-family="sans-serif" font-size="{REPERE_TEXTE}" fill="{CABLE}">',
+        f'<g class="cable" fill="{CABLE}">',
         f'<defs><marker id="fleche-cable" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="5" '
         f'markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="{CABLE}"/></marker></defs>',
         f'<path class="chemin" d="{d}" fill="none" stroke="{CABLE}" stroke-width="3" '
@@ -1310,18 +1339,134 @@ def _cable(posee: Posee, place, ecran) -> list[str]:
         x, y = place(*ecran(p))
         lignes.append(f'<circle class="attache" cx="{_n(x)}" cy="{_n(y)}" r="4" fill="#ffffff" '
                       f'stroke="{CABLE}" stroke-width="1.5"/>')
-    if chemin.creux is not None:
-        x, y = place(*ecran(chemin.creux))
-        lignes.append(f'<text x="{_n(x)}" y="{_n(y + 20)}" text-anchor="middle">boucle d’égouttage</text>')
-    x, y = place(*ecran(chemin.bout))
-    lignes.append(f'<text x="{_n(x + 12)}" y="{_n(y + 4)}">{chemin.vers}</text>')
-    if posee.mur is not None:
-        o = posee.mur
-        x, y = place(*ecran((o.largeur / 2, MONTANT_Y, o.hauteur / 2)))
-        lignes.append(f'<text x="{_n(x)}" y="{_n(y)}" text-anchor="middle" '
-                      f'fill="#495057">passage</text>')
+    lignes += [_ligne_cable("fil", fil.points, place, ecran, 1) for fil in chemin.fils]
     lignes.append("</g>")
     return lignes
+
+
+def _ligne_cable(classe: str, points, place, ecran, epaisseur: float) -> str:
+    d = "M" + " L".join(f"{_n(x)} {_n(y)}" for x, y in (place(*ecran(p)) for p in points))
+    return (f'<path class="{classe}" d="{d}" fill="none" stroke="{CABLE}" '
+            f'stroke-width="{_n(epaisseur)}" stroke-linejoin="round"/>')
+
+
+def _fils_loupe(chemin: CheminCable, place, ecran, echelle) -> list[str]:
+    """Dans la loupe, la rallonge à son diamètre, ses conducteurs et les fils
+    des capteurs, jusqu’aux raccords."""
+    return ([_ligne_cable("rallonge", chemin.points, place, ecran, chemin.diametre * echelle)]
+            + [_ligne_cable("conducteur", f.conducteur, place, ecran, 1.6) for f in chemin.fils]
+            + [_ligne_cable("fil", f.points, place, ecran, 1.6) for f in chemin.fils])
+
+
+# --- Les mots sur le dessin --------------------------------------------------------
+
+ECART_MOT = 4  # px : entre un mot et le trait le plus proche
+PAS_MOT = 6  # px : entre deux essais de place, en s’éloignant
+LOIN_MOT = 420  # px : au plus, de ce qu’un mot nomme
+ECART_RALLONGE = 40  # mm : du bout de la rallonge au point que son mot désigne dans la loupe
+
+
+class _Mots:
+    """Les mots posés sur un dessin, chacun au plus près de ce qu’il nomme, où
+    il ne recouvre aucun trait, aucun cercle (x, y, rayon) ni un autre mot ; un
+    renvoi le relie à ce qu’il nomme."""
+
+    def __init__(self, bornes, traits=(), cercles=(), dans=None, corps: float = REPERE_TEXTE):
+        self.bornes = bornes  # (x0, y0, x1, y1)
+        self.segments = list(_segments(traits))
+        self.cercles = list(cercles)
+        self.dans = dans  # le cercle d’où les mots ne sortent pas (la loupe)
+        self.corps = corps
+        self.lignes: list[str] = []
+
+    def _libre(self, x0, y0, x1, y1) -> bool:
+        bx0, by0, bx1, by1 = self.bornes
+        if x0 < bx0 or y0 < by0 or x1 > bx1 or y1 > by1:
+            return False
+        if self.dans is not None:
+            cx, cy, r = self.dans
+            if any(math.dist((x, y), (cx, cy)) > r for x in (x0, x1) for y in (y0, y1)):
+                return False
+        for cx, cy, r in self.cercles:
+            if math.dist((cx, cy), (min(max(cx, x0), x1), min(max(cy, y0), y1))) < r:
+                return False
+        return not any(_traverse(a, b, x0, y0, x1, y1) for a, b in self.segments)
+
+    def poser(self, texte: str, vise, couleur: str, renvoi: bool = True, gras: bool = False) -> None:
+        """Pose `texte` au plus près du point `vise` (dessus, sans renvoi)."""
+        dx = largeur_texte(texte, self.corps, gras) / 2 + ECART_MOT
+        dy = self.corps / 2 + ECART_MOT
+        for rayon in range(3 * PAS_MOT if renvoi else 0, LOIN_MOT, PAS_MOT):
+            centres = [(vise[0] + rayon * math.cos(a * math.pi / 12),
+                        vise[1] + rayon * math.sin(a * math.pi / 12)) for a in range(24)]
+            libre = next(((x, y) for x, y in centres if self._libre(x - dx, y - dy, x + dx, y + dy)), None)
+            if libre is not None:
+                break
+        else:
+            raise ValueError(f"aucune place libre pour « {texte} » sur le dessin")
+        x, y = libre
+        x0, y0, x1, y1 = x - dx, y - dy, x + dx, y + dy
+        if renvoi:
+            ax = min(max(vise[0], x0 + ECART_MOT), x1 - ECART_MOT)
+            ay = min(max(vise[1], y0 + 2), y1 - 2)
+            self.segments.append(((ax, ay), vise))
+            self.lignes.append(f'<path class="renvoi" d="M{_n(ax)} {_n(ay)} L{_n(vise[0])} {_n(vise[1])}" '
+                               f'stroke="{couleur}" stroke-width="0.8" fill="none"/>')
+        graisse = ' font-weight="700"' if gras else ""
+        self.lignes.append(f'<text x="{_n(x)}" y="{_n(y + 0.3 * self.corps)}" text-anchor="middle" '
+                           f'font-size="{self.corps}"{graisse} fill="{couleur}">{_xml(texte)}</text>')
+        coins = [(x0, y0), (x1, y0), (x1, y1), (x0, y1), (x0, y0)]
+        self.segments += [*zip(coins, coins[1:]), ((x0, y0), (x1, y1))]
+
+    def groupe(self, classe: str = "etiquettes") -> list[str]:
+        return [f'<g class="{classe}" font-family="sans-serif">', *self.lignes, "</g>"]
+
+
+def _traverse(a, b, x0, y0, x1, y1) -> bool:
+    """Le segment a → b passe-t-il dans la boîte ?"""
+    (ax, ay), (bx, by) = a, b
+    if max(ax, bx) < x0 or min(ax, bx) > x1 or max(ay, by) < y0 or min(ay, by) > y1:
+        return False
+    t0, t1 = 0.0, 1.0
+    for p, q in ((ax - bx, ax - x0), (bx - ax, x1 - ax), (ay - by, ay - y0), (by - ay, y1 - ay)):
+        if p < 0:
+            t0 = max(t0, q / p)
+        elif p > 0:
+            t1 = min(t1, q / p)
+    return t0 <= t1
+
+
+def _en_pixels(traits, place) -> list:
+    return [[place(*p) for p in t] for t in traits]
+
+
+def _lignes_de_cote(cotes, place, ecran) -> list:
+    return [[place(*ecran(a)), place(*ecran(b))] for c in cotes if c is not None for a, b in c.traits]
+
+
+def _mots_cable(posee: Posee, mots: _Mots, place, ecran) -> None:
+    """Ce que sont le bout d’un câble et sa boucle ; et, sur le mur, le passage
+    nommé, que le câble n’approche pas."""
+    chemin = posee.cable
+    if posee.mur is not None:
+        o = posee.mur
+        mots.poser("passage", place(*ecran((o.largeur / 2, MONTANT_Y, o.hauteur / 2))), "#495057",
+                   renvoi=False)
+    mots.poser(chemin.vers, place(*ecran(chemin.bout)), CABLE)
+    if chemin.creux is not None:
+        mots.poser("boucle d’égouttage", place(*ecran(chemin.creux)), CABLE)
+
+
+def _mots_fils(chemin: CheminCable, mots: _Mots, place, ecran) -> None:
+    """Dans la loupe : la rallonge et les fils de chaque capteur."""
+    xb, yb, zb = chemin.bout
+    for capteur in dict.fromkeys(f.capteur for f in chemin.fils):
+        x, y, z = max((f.points[-1] for f in chemin.fils if f.capteur == capteur), key=lambda q: q[2])
+        dehors = math.copysign(FILS_LOUPE / 2, x - xb)
+        lieu = "fermée" if "fermée" in capteur else "ouverte"
+        mots.poser(f"fils « {lieu} »", place(*ecran((x + dehors, y, z))), CABLE)
+    sens = math.copysign(1, chemin.coin[0] - xb)
+    mots.poser("rallonge", place(*ecran((xb + sens * ECART_RALLONGE, yb, zb))), CABLE)
 
 
 # --- Les cotes sur l’image -------------------------------------------------------
@@ -1348,6 +1493,12 @@ def _couper(texte: str, n: int = CARACTERES_LIGNE) -> list[str]:
 
 def _xml(texte: str) -> str:
     return texte.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def hauteur_dessin(svg: str) -> float:
+    """La hauteur du dessin d’une image, sans le tableau des cotes dessous."""
+    tableau = re.search(r'<g class="tableau-cotes"[^>]*>\s*<path d="M[\d.]+ ([\d.]+) ', svg)
+    return float(tableau[1] if tableau else re.search(r'viewBox="0 0 [\d.]+ ([\d.]+)"', svg)[1])
 
 
 def hauteur_tableau(cotes) -> int:
@@ -1406,6 +1557,10 @@ def _cotes_dessin_numerotees(cotes, place, ecran, places: _Places) -> list[str]:
             lignes.append(f'<path d="M{_n(pa[0])} {_n(pa[1])} L{_n(pb[0])} {_n(pb[1])}" '
                           f'stroke="{COTE_TRAIT}" stroke-width="1" fill="none" '
                           'marker-start="url(#fleche-cote)" marker-end="url(#fleche-cote)"/>')
+        for a, b in cote.attaches:
+            (ax, ay), (bx, by) = place(*ecran(a)), place(*ecran(b))
+            lignes.append(f'<path class="attache-cote" d="M{_n(ax)} {_n(ay)} L{_n(bx)} {_n(by)}" '
+                          f'stroke="{COTE_TRAIT}" stroke-width="1.6" fill="none"/>')
         if traits:
             pa, pb = max(traits, key=lambda t: math.dist(*t))
             base = ((pa[0] + pb[0]) / 2, (pa[1] + pb[1]) / 2)
@@ -1503,6 +1658,26 @@ def image(posee: Posee) -> str:
     lignes.append('<g class="cotes">')
     lignes += _cotes_dessin_numerotees(hors_loupe, place, ecran, places)
     lignes.append("</g>")
+    traits = [*bord, *mur, *reste, *valeur, *cachees]
+    etiquettes: list[str] = []
+    if posee.cable is not None:
+        obstacles = _en_pixels(traits, place) + _lignes_de_cote(hors_loupe, place, ecran)
+        obstacles.append([place(*ecran(p)) for p in posee.cable.points])
+        cercles = [(*p, NUMERO_RAYON + 2) for p in places.prises]
+        cercles += [(*place(*ecran(p)), 6) for p in posee.cable.attaches]
+        cercles.append((*place(*ecran(posee.cable.bout)), 16))  # la flèche
+        if loupe is not None:
+            (cx, cy), facteur, (lx, ly) = loupe
+            cercles += [(cx, cy, LOUPE_RAYON / facteur + 2), (lx, ly, LOUPE_RAYON + 4)]
+            obstacles.append([(cx, cy), (lx, ly)])  # le trait qui les relie
+        if posee.autres:
+            x0, y0, x1, y1 = VIGNETTE
+            obstacles.append([(x0, y0), (x1, y0), (x1, y1), (x0, y1), (x0, y0)])
+        marge = COLONNE if posee.fixations else MARGE_IMAGE  # les colonnes sont aux repères
+        mots = _Mots((marge, MARGE_IMAGE, LARGEUR_SOUS - marge, HAUTEUR_SOUS - MARGE_IMAGE),
+                     obstacles, cercles)
+        _mots_cable(posee, mots, place, ecran)
+        etiquettes = mots.groupe()
     if loupe is not None:
         (cx, cy), facteur, (lx, ly) = loupe
 
@@ -1532,16 +1707,28 @@ def image(posee: Posee) -> str:
         ]
         lignes += _traits(classes, place_loupe, dans_la_loupe)
         lignes.append("</g>")
+        fils = posee.cable.fils if posee.cable is not None else ()
+        if fils:
+            lignes += _fils_loupe(posee.cable, place_loupe, ecran, echelle * facteur)
         visserie, positions = _visserie(posee, place_loupe, echelle * facteur, ecran)
         lignes += visserie
         places_loupe = _Places((lx - LOUPE_RAYON, ly - LOUPE_RAYON, lx + LOUPE_RAYON, ly + LOUPE_RAYON))
         lignes += _cotes_dessin_numerotees([c if any(c is d for d in dans_loupe) else None
                                             for c in posee.cotes],
                                            place_loupe, ecran, places_loupe)
+        if fils:
+            obstacles = _en_pixels(traits, place_loupe)
+            obstacles += [[place_loupe(*ecran(p)) for p in points]
+                          for points in (posee.cable.points, *(f.points + f.conducteur[::-1] for f in fils))]
+            mots = _Mots((lx - LOUPE_RAYON, ly - LOUPE_RAYON, lx + LOUPE_RAYON, ly + LOUPE_RAYON),
+                         obstacles, dans=(lx, ly, LOUPE_RAYON - 2))
+            _mots_fils(posee.cable, mots, place_loupe, ecran)
+            lignes += mots.groupe("etiquettes-loupe")
         lignes += ["</g>",
                    f'<circle cx="{_n(lx)}" cy="{_n(ly)}" r="{LOUPE_RAYON}" fill="none" '
                    f'stroke="{VISSERIE}" stroke-width="1.5"/>',
                    "</g>"]
+    lignes += etiquettes
     lignes += _reperes(positions, bool(posee.autres))
     lignes += _vignette(posee)
     lignes += _tableau_cotes(posee.cotes, HAUTEUR_SOUS)
@@ -1551,10 +1738,14 @@ def image(posee: Posee) -> str:
 
 # --- Le gros plan : de petites pièces, des deux côtés ------------------------------
 
-# Une sous-étape en gros plan dessine la porte en haut, petite, où un cercle dit
-# où se posent les pièces ; dessous, deux panneaux ne montrent que ces pièces
-# et le bout du U qui les porte, en grand, d’un côté puis de l’autre.
-BAS_PORTE = 190  # px : sous la porte en petit
+# Une sous-étape en gros plan dessine la porte entière en haut, aussi grande que
+# sur les autres images, où un cercle nommé dit où se posent les pièces ;
+# dessous, deux panneaux ne montrent que ces pièces et le bout du U qui les
+# porte, en grand, d’un côté puis de l’autre.
+RAYON_EMPLACEMENT = 26  # px
+CORPS_EMPLACEMENT = 15  # px
+EMPLACEMENT = "#d0ebff"  # le fond du cercle
+HAUTEUR_PANNEAU = 388  # px
 VUES_GROS_PLAN = (("Vu du côté protégé", (0.8, -2, 0.6)),
                   ("Vu du côté du vantail, le U retiré", (0.8, 2, -0.6)))
 BORD_U = 10  # mm de U dessinés de chaque côté des pièces
@@ -1614,30 +1805,46 @@ def _image_gros_plan(posee: Posee) -> str:
     def cotes(lieu: int) -> list[Cote | None]:
         return [c if ou(c) == lieu else None for c in posee.cotes]
 
-    lignes = _entete(f"Étape {posee.numero}.{posee.sous} : {posee.titre}", LARGEUR_SOUS,
-                     HAUTEUR_SOUS + hauteur_tableau(posee.cotes))
-    lignes.append(FLECHE_COTE)
-    # La porte, en petit, et où se posent les pièces.
-    cadre = (MARGE_IMAGE, MARGE_IMAGE, LARGEUR_SOUS - MARGE_IMAGE, BAS_PORTE)
+    # La porte entière, et où se posent les pièces.
     valeur, reste, _, scene = _classer(list(posee.en_valeur), list(posee.deja_posees), [], posee.vue)
+    _, v0, _, v1 = scene.boite()
+    _, echelle = _cadrage(scene.boite(), (COLONNE, MARGE_IMAGE, LARGEUR_SOUS - COLONNE,
+                                          HAUTEUR_SOUS - MARGE_IMAGE))
+    bas_porte = math.ceil(MARGE_IMAGE + (v1 - v0) * echelle)
+    cadre = (COLONNE, MARGE_IMAGE, LARGEUR_SOUS - COLONNE, bas_porte)
     place, _ = _cadrage(scene.boite(), cadre)
     ecran = _projete(posee.vue)
+    haut_panneau = bas_porte + 12
+    bas = haut_panneau + HAUTEUR_PANNEAU
+    hauteur = bas + MARGE_IMAGE // 2
+    lignes = _entete(f"Étape {posee.numero}.{posee.sous} : {posee.titre}", LARGEUR_SOUS,
+                     hauteur + hauteur_tableau(posee.cotes))
+    lignes.append(FLECHE_COTE)
+    x, y = place(*ecran((b.Center.x, b.Center.y, b.Center.z)))
+    lignes.append(f'<circle class="emplacement" cx="{_n(x)}" cy="{_n(y)}" r="{RAYON_EMPLACEMENT}" '
+                  f'fill="{EMPLACEMENT}" stroke="{VISSERIE}" stroke-width="2.5"/>')
     lignes.append('<g fill="none" stroke-linecap="round" stroke-linejoin="round">')
     lignes += _traits(((), [], reste, valeur, None, []), place)
     lignes.append("</g>")
-    x, y = place(*ecran((b.Center.x, b.Center.y, b.Center.z)))
-    lignes.append(f'<circle cx="{_n(x)}" cy="{_n(y)}" r="20" fill="none" stroke="{VISSERIE}" '
-                  'stroke-width="1.5"/>')
     lignes.append('<g class="cotes">')
-    lignes += _cotes_dessin_numerotees(cotes(0), place, ecran, _Places(cadre))
+    places = _Places(cadre)
+    r = RAYON_EMPLACEMENT - NUMERO_RAYON  # un numéro reste hors du cercle : il cacherait les pièces
+    places.prises = [(x, y), (x - r, y), (x + r, y), (x, y - r), (x, y + r)]
+    lignes += _cotes_dessin_numerotees(cotes(0), place, ecran, places)
     lignes.append("</g>")
+    mots = _Mots((MARGE_IMAGE, MARGE_IMAGE / 2, LARGEUR_SOUS - MARGE_IMAGE, bas_porte),
+                 _en_pixels([*reste, *valeur], place) + _lignes_de_cote(cotes(0), place, ecran),
+                 [(x, y, RAYON_EMPLACEMENT + 2), *((*p, NUMERO_RAYON + 2) for p in places.prises)],
+                 corps=CORPS_EMPLACEMENT)
+    mots.poser(posee.sous_etape.gros_plan, (x, y - RAYON_EMPLACEMENT), VISSERIE, gras=True)
+    lignes += mots.groupe()
     # Les deux panneaux.
     u = _bout_du_u(next(p for p in posee.deja_posees if p.designation == "U du haut"), posee.nouvelles)
-    milieu, bas = LARGEUR_SOUS / 2, HAUTEUR_SOUS - MARGE_IMAGE / 2
+    milieu = LARGEUR_SOUS / 2
     for i, (titre, (vx, vy, vz)) in enumerate(VUES_GROS_PLAN, 1):
         vue = (math.copysign(vx, posee.vue[0]), vy, vz)
         x0, x1 = (10, milieu - 5) if i == 1 else (milieu + 5, LARGEUR_SOUS - 10)
-        y0 = BAS_PORTE + 12
+        y0 = haut_panneau
         valeur, reste, _, scene = _classer(list(posee.nouvelles), [u] if i == 1 else [], [], vue)
         place, echelle = _cadrage(scene.boite(), (x0 + 130, y0 + 50, x1 - 70, bas - 45))
         ecran = _projete(vue)
@@ -1658,7 +1865,7 @@ def _image_gros_plan(posee: Posee) -> str:
         lignes.append("</g>")
         lignes += _reperes_panneau(positions, x0 + 10, y0 + 42)
         lignes.append("</g>")
-    lignes += _tableau_cotes(posee.cotes, HAUTEUR_SOUS)
+    lignes += _tableau_cotes(posee.cotes, hauteur)
     lignes += ["</svg>", ""]
     return "\n".join(lignes)
 

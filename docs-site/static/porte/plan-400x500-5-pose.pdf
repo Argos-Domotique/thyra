@@ -16,7 +16,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 1190.55 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
 endobj
 6 0 obj
-<< /Length 31416 >>
+<< /Length 31418 >>
 stream
 0 g 0 G 1 J 1 j
 1.42 w 0 G [] 0 d 42.52 28.35 m 1162.2 28.35 l 1162.2 813.54 l 42.52 813.54 l s
@@ -168,7 +168,7 @@ BT /F1 4.96 Tf 1 0 0 1 453.54 733.91 Tm (capteur) Tj ET
 BT /F2 4.96 Tf 1 0 0 1 419.53 724.61 Tm (7.2-6) Tj ET
 BT /F1 4.96 Tf 1 0 0 1 453.54 724.61 Tm (2 × RIVET-ALU-4,8x10 : dans la patte « ouverte » et le U, à 5 et 23 mm du bord gauche de la patte ; à 6 mm du haut de la patte) Tj ET
 BT /F2 4.96 Tf 1 0 0 1 419.53 715.31 Tm (7.3-1) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 453.54 715.31 Tm (4 × RACCORD-ETANCHE-0,25 : devant le U, à 234 et 258 mm du bord droit du U ; à 9 et 15 mm du bas du U) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 453.54 715.31 Tm (4 × RACCORD-ETANCHE-0,25 : devant le U, à 228 et 264 mm du bord droit du U ; à 8 et 16 mm du bas du U) Tj ET
 BT /F2 4.96 Tf 1 0 0 1 419.53 706 Tm (7.3-2) Tj ET
 BT /F1 4.96 Tf 1 0 0 1 453.54 706 Tm (Rallonge des capteurs : 1000 mm ; contre la face avant du U, son axe à 12 mm au-dessus du bas du U, sur 255,4 mm depuis les raccords ;) Tj ET
 BT /F1 4.96 Tf 1 0 0 1 453.54 698.56 Tm (744,5 mm restent libres pour le boîtier) Tj ET
@@ -195,7 +195,7 @@ BT /F2 4.96 Tf 1 0 0 1 419.53 592.53 Tm (8.3-3) Tj ET
 BT /F1 4.96 Tf 1 0 0 1 453.54 592.53 Tm (2 × RIVET-ALU-4,8x10 : dans l’équerre du bas de la cloison et la cloison, à 9 et 21 mm du bord avant de l’équerre ; à 13,5 mm du haut de) Tj ET
 BT /F1 4.96 Tf 1 0 0 1 453.54 585.09 Tm (l’équerre) Tj ET
 BT /F2 4.96 Tf 1 0 0 1 419.53 575.79 Tm (9.1-1) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 453.54 575.79 Tm (Support du boîtier : bord gauche 365 mm à droite du bord gauche du U ; bord côté mur 10 mm devant le bord côté mur du U) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 453.54 575.79 Tm (Support du boîtier : bord gauche 365 mm à droite du bord gauche du U ; bord côté mur contre le bord avant du couvre-joint) Tj ET
 BT /F2 4.96 Tf 1 0 0 1 419.53 566.49 Tm (9.2-1) Tj ET
 BT /F1 4.96 Tf 1 0 0 1 453.54 566.49 Tm (4 × RIVET-ALU-4,8x10 : dans le support du boîtier et le U, à 15 et 45 mm du bord gauche du support du boîtier ; à 8 et 22 mm du bord côté mur) Tj ET
 BT /F1 4.96 Tf 1 0 0 1 453.54 559.05 Tm (du support du boîtier) Tj ET
@@ -333,5 +333,5 @@ xref
 trailer
 << /Size 7 /Root 1 0 R >>
 startxref
-31931
+31933
 %%EOF
