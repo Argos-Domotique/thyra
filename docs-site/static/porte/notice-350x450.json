@@ -172,6 +172,64 @@
         "reference": "ALU-TOLE-3"
       },
       {
+        "designation": "Mousse du joint",
+        "section": "Mousse EPDM adhésive 30×3, serrée à 2 mm, lumière 10×14",
+        "materiau": "Mousse EPDM adhésive",
+        "quantite": 1,
+        "longueur_mm": 30,
+        "dimensions_mm": [
+          30
+        ],
+        "reference": "MOUSSE-EPDM-30x3"
+      },
+      {
+        "designation": "Patte du ressort",
+        "section": "Patte 48×45,5 pliée à 19,8, tôle aluminium 1,5 mm",
+        "materiau": "Aluminium 5754, tôle",
+        "quantite": 1,
+        "longueur_mm": 65,
+        "dimensions_mm": [
+          48,
+          66
+        ],
+        "reference": "ALU-TOLE-1,5"
+      },
+      {
+        "designation": "Axe du levier",
+        "section": "Rond Ø 8",
+        "materiau": "Acier inoxydable",
+        "quantite": 1,
+        "longueur_mm": 106,
+        "dimensions_mm": [
+          106
+        ],
+        "reference": "INOX-ROND-8"
+      },
+      {
+        "designation": "Manivelle",
+        "section": "Tôle 3 mm, téton à 18 mm de l’axe",
+        "materiau": "Aluminium 5754, tôle",
+        "quantite": 1,
+        "longueur_mm": 38,
+        "dimensions_mm": [
+          38,
+          28
+        ],
+        "reference": "ALU-TOLE-3"
+      },
+      {
+        "designation": "Levier de débrayage",
+        "section": "Tôle 3 mm, bouts ronds",
+        "materiau": "Aluminium 5754, tôle",
+        "quantite": 1,
+        "longueur_mm": 101,
+        "dimensions_mm": [
+          101,
+          26
+        ],
+        "reference": "ALU-TOLE-3"
+      },
+      {
         "designation": "Platine moteur",
         "section": "Platine adaptatrice, tôle 3 mm",
         "materiau": "Aluminium 5754, tôle",
@@ -184,13 +242,25 @@
         "reference": "ALU-TOLE-3"
       },
       {
+        "designation": "Berceau du moteur",
+        "section": "Berceau, tôle 3 mm",
+        "materiau": "Aluminium 5754, tôle",
+        "quantite": 1,
+        "longueur_mm": 141,
+        "dimensions_mm": [
+          141,
+          32
+        ],
+        "reference": "ALU-TOLE-3"
+      },
+      {
         "designation": "Arbre",
-        "section": "Rond Ø 8, accouplé à la sortie du réducteur",
+        "section": "Rond Ø 8, coupé dans la même barre que l’axe du levier",
         "materiau": "Acier inoxydable",
         "quantite": 1,
-        "longueur_mm": 60,
+        "longueur_mm": 64,
         "dimensions_mm": [
-          60
+          64
         ],
         "reference": "INOX-ROND-8"
       },
@@ -226,32 +296,38 @@
       {
         "nom": "Passage de l’arbre",
         "face": "fond",
-        "diametre_mm": 9
+        "diametre_mm": 9,
+        "course_mm": 4
       },
       {
         "nom": "Bouton local",
         "face": "couvercle",
-        "diametre_mm": 16
+        "diametre_mm": 16,
+        "course_mm": 0
       },
       {
         "nom": "LED tricolore",
         "face": "couvercle",
-        "diametre_mm": 8
+        "diametre_mm": 8,
+        "course_mm": 0
       },
       {
         "nom": "Axe du levier",
         "face": "couvercle",
-        "diametre_mm": 6
+        "diametre_mm": 16.5,
+        "course_mm": 0
       },
       {
         "nom": "Presse-étoupe câble",
         "face": "dessous",
-        "diametre_mm": 16.5
+        "diametre_mm": 16.5,
+        "course_mm": 0
       },
       {
         "nom": "Presse-étoupe capteurs",
         "face": "dessous",
-        "diametre_mm": 16.5
+        "diametre_mm": 16.5,
+        "course_mm": 0
       }
     ],
     "pliages": [
@@ -274,6 +350,16 @@
           60
         ],
         "angle_deg": 90
+      },
+      {
+        "piece": "Patte du ressort",
+        "section": "Patte 48×45,5 pliée à 19,8, tôle aluminium 1,5 mm",
+        "longueur_mm": 48,
+        "ailes_mm": [
+          46,
+          20
+        ],
+        "angle_deg": 90
       }
     ]
   },
@@ -288,7 +374,7 @@
           "image": "notice-350x450-01-1.svg",
           "consignes": [
             "Voici la porte finie, fixée sur le mur déjà percé, vue du côté protégé : le cadre, le vantail qui coulisse dans son guidage, le capot sur la zone de rangement et le boîtier au-dessus.",
-            "Chaque image cote ce qu’elle pose, en mm, depuis un bord ou un repère visible : les numéros renvoient au tableau sous l’image (gauche et droite vus du côté protégé). Toutes ces cotes sont aussi sur la planche 5/5."
+            "Chaque image cote ce qu’elle pose, en mm, depuis un bord ou un repère visible : les numéros renvoient au tableau sous l’image (gauche et droite vus du côté protégé). Toutes ces cotes sont aussi sur la planche 5/6."
           ],
           "pieces": [],
           "quincaillerie": [],
@@ -325,7 +411,7 @@
           "numero": 1,
           "image": "notice-350x450-02-1.svg",
           "consignes": [
-            "Avant de commencer, couper les profilés à la scie à métaux, d’équerre, et les ébavurer (débit sur la planche 3/5) ; les tôles s’achètent découpées.",
+            "Avant de commencer, couper les profilés à la scie à métaux, d’équerre, et les ébavurer (débit sur la planche 3/6) ; les tôles s’achètent découpées.",
             "Le U du haut est le rail de la porte : il guide et porte le haut du vantail.",
             "Y tracer la lumière, dans l’arête haute et avant, aux cotes de l’image. Le pignon du moteur et son arbre y passent pour atteindre la crémaillère, dans le U : sans elle, le moteur ne peut pas entraîner le vantail.",
             "La découper : percer à Ø 5 des trous qui se touchent le long du fond, dans l’âme et dans l’aile ; scier les deux côtés à la scie à métaux ; casser la languette et ébavurer."
@@ -486,7 +572,7 @@
           "numero": 4,
           "image": "notice-350x450-03-4.svg",
           "consignes": [
-            "Coller l’aimant sur la face protégée du vantail, à son bord arrière, à l’époxy (position sur la planche 2/5) : dos plat contre le vantail, bride et trous en bas."
+            "Coller l’aimant sur la face protégée du vantail, à son bord arrière, à l’époxy (position sur la planche 2/6) : dos plat contre le vantail, bride et trous en bas."
           ],
           "pieces": [
             {
@@ -1091,8 +1177,8 @@
           "numero": 1,
           "image": "notice-350x450-09-1.svg",
           "consignes": [
-            "Plier le support à angle droit sur un bord franc (étau, cornière serrée), ailes selon la planche 3/5.",
-            "Poser l’aile basse du support sur le dessus du U, au-dessus du passage, contre le bord du couvre-joint, aile haute côté protégé (position sur la planche 3/5)."
+            "Plier le support à angle droit sur un bord franc (étau, cornière serrée), ailes selon la planche 3/6.",
+            "Poser l’aile basse du support sur le dessus du U, au-dessus du passage, contre le bord du couvre-joint, aile haute côté protégé (position sur la planche 3/6)."
           ],
           "pieces": [
             {
@@ -1223,7 +1309,8 @@
           "numero": 1,
           "image": "notice-350x450-11-1.svg",
           "consignes": [
-            "Sur l’établi, percer la boîte et son couvercle selon la planche 4/5 (foret étagé), ébavurer."
+            "Sur l’établi, percer la boîte et son couvercle selon la planche 4/6 (foret étagé), ébavurer.",
+            "Le passage de l’arbre est une lumière, car l’arbre monte quand on débraye : percer deux trous Ø 9, l’un 4 mm au-dessus de l’autre, et limer ce qui reste entre eux."
           ],
           "pieces": [
             {
@@ -1238,12 +1325,12 @@
           "quincaillerie": [],
           "cotes": [
             "Boîte : 240 mm de gauche à droite, 87 mm d’avant en arrière, 190 mm de haut",
-            "Perçage « Passage de l’arbre », Ø 9 : dans le fond, à 127,5 mm du bord gauche de la boîte ; à 24 mm du bas de la boîte",
-            "Perçage « Bouton local », Ø 16 : dans le couvercle, à 100 mm du bord gauche de la boîte ; à 162 mm du bas de la boîte",
-            "Perçage « LED tricolore », Ø 8 : dans le couvercle, à 140 mm du bord gauche de la boîte ; à 162 mm du bas de la boîte",
-            "Perçage « Axe du levier », Ø 6 : dans le couvercle, à 154,5 mm du bord gauche de la boîte ; à 47 mm du bas de la boîte",
-            "Perçage « Presse-étoupe câble », Ø 16,5 : dans le dessous, à 196 mm du bord gauche de la boîte ; à 31 mm de la face avant du couvercle",
-            "Perçage « Presse-étoupe capteurs », Ø 16,5 : dans le dessous, à 196 mm du bord gauche de la boîte ; à 59 mm de la face avant du couvercle"
+            "Perçage « Passage de l’arbre », Ø 9, allongé de 4 mm vers le haut : dans le fond, à 127,5 mm du bord gauche de la boîte ; à 24 mm du bas de la boîte",
+            "Perçage « Bouton local », Ø 16 : dans le couvercle, à 100 mm du bord gauche de la boîte ; à 173 mm du bas de la boîte",
+            "Perçage « LED tricolore », Ø 8 : dans le couvercle, à 140 mm du bord gauche de la boîte ; à 173 mm du bas de la boîte",
+            "Perçage « Axe du levier », Ø 16,5 : dans le couvercle, à 155,5 mm du bord gauche de la boîte ; à 31,5 mm du bas de la boîte",
+            "Perçage « Presse-étoupe câble », Ø 16,5 : dans le dessous, à 211 mm du bord gauche de la boîte ; à 31 mm de la face avant du couvercle",
+            "Perçage « Presse-étoupe capteurs », Ø 16,5 : dans le dessous, à 211 mm du bord gauche de la boîte ; à 59 mm de la face avant du couvercle"
           ],
           "poses": [],
           "liaisons": []
@@ -1266,31 +1353,8 @@
           ],
           "quincaillerie": [],
           "cotes": [
-            "Presse-étoupe du câble : milieu 44 mm à gauche du bord droit de la boîte ; milieu 28 mm derrière le bord avant de la boîte",
-            "Presse-étoupe des capteurs : milieu 44 mm à gauche du bord droit de la boîte ; milieu 31 mm devant le bord côté mur de la boîte"
-          ],
-          "poses": [],
-          "liaisons": []
-        },
-        {
-          "numero": 3,
-          "image": "notice-350x450-11-3.svg",
-          "consignes": [
-            "Enfoncer le joint à lèvre dans le passage de l’arbre, au fond."
-          ],
-          "pieces": [
-            {
-              "designation": "Joint à lèvre",
-              "section": "Joint à lèvre 8×22×7",
-              "quantite": 1,
-              "references": [
-                "JOINT-LEVRE-8x22x7"
-              ]
-            }
-          ],
-          "quincaillerie": [],
-          "cotes": [
-            "Joint à lèvre : milieu 112,5 mm à gauche du bord droit de la boîte ; milieu 24 mm au-dessus du bas de la boîte"
+            "Presse-étoupe du câble : milieu 29 mm à gauche du bord droit de la boîte ; milieu 28 mm derrière le bord avant de la boîte",
+            "Presse-étoupe des capteurs : milieu 29 mm à gauche du bord droit de la boîte ; milieu 31 mm devant le bord côté mur de la boîte"
           ],
           "poses": [],
           "liaisons": []
@@ -1377,7 +1441,8 @@
           "numero": 1,
           "image": "notice-350x450-13-1.svg",
           "consignes": [
-            "Sur l’établi, percer la platine (passage de l’arbre, vis du moteur, des entretoises et du contact) en la présentant dans la boîte."
+            "Sur l’établi, découper la platine et sa fenêtre et percer ses trous selon la planche 6/6 (pivot, guidage, bout de l’axe du levier, contact).",
+            "Percer les trous des entretoises en y présentant les cartes."
           ],
           "pieces": [
             {
@@ -1400,7 +1465,58 @@
           "numero": 2,
           "image": "notice-350x450-13-2.svg",
           "consignes": [
-            "Visser le motoréducteur sur la platine, par le dos de la platine, sortie du réducteur vers l’arrière."
+            "Découper le berceau selon la planche 6/6. C’est la tôle qui porte le moteur : elle pivote de quelques degrés pour sortir le pignon des dents.",
+            "Graisser son dos et le poser sur la platine. Passer les deux vis par le dos de la platine : la plus loin de la fenêtre est le pivot, l’autre guide le berceau dans sa lumière.",
+            "Une rondelle et un écrou frein sur chacune : serrer, puis desserrer d’un quart de tour. Le berceau doit tourner à la main, sans ballotter."
+          ],
+          "pieces": [
+            {
+              "designation": "Berceau du moteur",
+              "section": "Berceau, tôle 3 mm",
+              "quantite": 1,
+              "references": [
+                "ALU-TOLE-3"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Pivot et guidage du berceau sur la platine (2 vis M4)",
+              "reference": "VIS-INOX-M4x16",
+              "article": "Vis tête cylindrique inox A2 M4×16",
+              "quantite": 2,
+              "mesure": "u"
+            },
+            {
+              "designation": "Rondelles du pivot et du guidage (2)",
+              "reference": "RONDELLE-INOX-M4",
+              "article": "Rondelle plate inox A2 M4",
+              "quantite": 2,
+              "mesure": "u"
+            },
+            {
+              "designation": "Écrous du pivot et du guidage (2)",
+              "reference": "ECROU-FREIN-M4",
+              "article": "Écrou frein inox A2 M4 (DIN 985)",
+              "quantite": 2,
+              "mesure": "u"
+            }
+          ],
+          "cotes": [
+            "Berceau : bord gauche 30 mm à droite du bord gauche de la platine ; bas 3 mm au-dessus du bas de la platine",
+            "2 × VIS-INOX-M4x16 : dans la platine et le berceau, à 37,5 et 140 mm du bord gauche de la platine ; à 14 et 19 mm du bas de la platine",
+            "2 × RONDELLE-INOX-M4 : dans le berceau et la platine, à 7,5 et 110 mm du bord gauche du berceau ; à 11 et 16 mm du bas du berceau",
+            "2 × ECROU-FREIN-M4 : dans le berceau et la platine, à 7,5 et 110 mm du bord gauche du berceau ; à 11 et 16 mm du bas du berceau"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 3,
+          "image": "notice-350x450-13-3.svg",
+          "consignes": [
+            "Visser le motoréducteur sur le berceau, par le dos, à travers la fenêtre de la platine, sortie du réducteur vers l’arrière.",
+            "Les têtes de ces vis et l’arbre montent dans la fenêtre avec le berceau : rien ne doit y toucher."
           ],
           "pieces": [
             {
@@ -1414,7 +1530,7 @@
           ],
           "quincaillerie": [
             {
-              "designation": "Moteur vissé sur la platine (4 vis M3)",
+              "designation": "Moteur vissé sur le berceau (4 vis M3)",
               "reference": "VIS-INOX-M3x10",
               "article": "Vis tête cylindrique inox A2 M3×10",
               "quantite": 4,
@@ -1422,22 +1538,22 @@
             }
           ],
           "cotes": [
-            "Motoréducteur : bord gauche 47,5 mm à droite du bord gauche de la platine ; bas 3 mm au-dessus du bas de la platine",
-            "4 × VIS-INOX-M3x10 : dans la platine et le motoréducteur, à 100,5 et 128,5 mm du bord gauche de la platine ; à 8 et 30 mm du bas de la platine"
+            "Motoréducteur : bord gauche 17,5 mm à droite du bord gauche du berceau ; bas au ras du bas du berceau",
+            "4 × VIS-INOX-M3x10 : dans le berceau et le motoréducteur, à 42,5 et 70,5 mm du bord droit du berceau ; à 5 et 27 mm du bas du berceau"
           ],
           "poses": [],
           "liaisons": []
         },
         {
-          "numero": 3,
-          "image": "notice-350x450-13-3.svg",
+          "numero": 4,
+          "image": "notice-350x450-13-4.svg",
           "consignes": [
             "Emmancher l’arbre dans l’accouplement et l’accouplement sur la sortie du réducteur ; serrer les vis de pression."
           ],
           "pieces": [
             {
               "designation": "Arbre",
-              "section": "Rond Ø 8, accouplé à la sortie du réducteur",
+              "section": "Rond Ø 8, coupé dans la même barre que l’axe du levier",
               "quantite": 1,
               "references": [
                 "INOX-ROND-8"
@@ -1946,12 +2062,12 @@
             }
           ],
           "cotes": [
-            "4 × ENTRETOISE-M3-10 : dans la platine et la carte principale, à 10,5 et 124,5 mm du bord gauche de la platine ; à 43 et 117 mm du bas de la platine",
-            "4 × ENTRETOISE-M3-10 : dans la platine et la carte de la réserve, à 11,5 et 93,5 mm du bord droit de la platine ; à 46 et 88 mm du haut de la platine",
-            "4 × ENTRETOISE-M3-10 : dans la platine et le chargeur, à 17 et 88 mm du bord droit de la platine ; à 44 et 79 mm du bas de la platine",
-            "4 × VIS-INOX-M3x6 : dans la platine et la carte principale, à 10,5 et 124,5 mm du bord gauche de la platine ; à 43 et 117 mm du bas de la platine",
-            "4 × VIS-INOX-M3x6 : dans la platine et la carte de la réserve, à 11,5 et 93,5 mm du bord droit de la platine ; à 46 et 88 mm du haut de la platine",
-            "4 × VIS-INOX-M3x6 : dans la platine et le chargeur, à 17 et 88 mm du bord droit de la platine ; à 44 et 79 mm du bas de la platine"
+            "4 × ENTRETOISE-M3-10 : dans la platine et la carte principale, à 10,5 et 124,5 mm du bord gauche de la platine ; à 45 et 119 mm du haut de la platine",
+            "4 × ENTRETOISE-M3-10 : dans la platine et la carte de la réserve, à 11,5 et 93,5 mm du bord droit de la platine ; à 28 et 70 mm du haut de la platine",
+            "4 × ENTRETOISE-M3-10 : dans la platine et le chargeur, à 17 et 88 mm du bord droit de la platine ; à 62 et 97 mm du bas de la platine",
+            "4 × VIS-INOX-M3x6 : dans la platine et la carte principale, à 10,5 et 124,5 mm du bord gauche de la platine ; à 45 et 119 mm du haut de la platine",
+            "4 × VIS-INOX-M3x6 : dans la platine et la carte de la réserve, à 11,5 et 93,5 mm du bord droit de la platine ; à 28 et 70 mm du haut de la platine",
+            "4 × VIS-INOX-M3x6 : dans la platine et le chargeur, à 17 et 88 mm du bord droit de la platine ; à 62 et 97 mm du bas de la platine"
           ],
           "poses": [],
           "liaisons": []
@@ -1975,9 +2091,9 @@
             }
           ],
           "cotes": [
-            "Carte principale : bord gauche 7,5 mm à droite du bord gauche de la platine ; bord côté mur 10 mm devant le bord avant de la platine ; bas 40 mm au-dessus du bas de la platine",
-            "Carte de la réserve : bord droit 7,5 mm à gauche du bord droit de la platine ; bord côté mur 10 mm devant le bord avant de la platine ; haut 42 mm sous le haut de la platine",
-            "Chargeur : bord droit 13 mm à gauche du bord droit de la platine ; bord côté mur 10 mm devant le bord avant de la platine ; bas 40 mm au-dessus du bas de la platine",
+            "Carte principale : bord gauche 7,5 mm à droite du bord gauche de la platine ; bord côté mur 10 mm devant le bord avant de la platine ; haut 42 mm sous le haut de la platine",
+            "Carte de la réserve : bord droit 7,5 mm à gauche du bord droit de la platine ; bord côté mur 10 mm devant le bord avant de la platine ; haut 24 mm sous le haut de la platine",
+            "Chargeur : bord droit 13 mm à gauche du bord droit de la platine ; bord côté mur 10 mm devant le bord avant de la platine ; bas 58 mm au-dessus du bas de la platine",
             "4 × VIS-INOX-M3x6 : dans la carte principale, à 3 et 117 mm du bord gauche de la carte principale ; à 3 et 77 mm du bas de la carte principale",
             "4 × VIS-INOX-M3x6 : dans la carte de la réserve, à 4 et 86 mm du bord gauche de la carte de la réserve ; à 4 et 46 mm du bas de la carte de la réserve",
             "4 × VIS-INOX-M3x6 : dans le chargeur, à 4 et 75 mm du bord gauche du chargeur ; à 4 et 39 mm du bas du chargeur"
@@ -2000,13 +2116,14 @@
           "numero": 13,
           "image": "notice-350x450-14-13.svg",
           "consignes": [
-            "Visser le contact « débrayée » à côté du réducteur, sous le levier, écrous derrière la platine.",
-            "Relier ses deux fils à J6."
+            "Couper la lame du contact « débrayée » à 32 mm de sa charnière, l’ébavurer.",
+            "Le visser debout au bout du berceau, la lame de son côté et vers le bas. Une rondelle entre lui et la platine à chaque vis : la lame passe ainsi devant le berceau sans le toucher. Écrous derrière la platine.",
+            "Relier J6 à ses cosses COM et NO : le contact se ferme quand le pignon est sorti des dents."
           ],
           "pieces": [
             {
               "designation": "Contact débrayée",
-              "section": "Micro-rupteur « débrayée »",
+              "section": "Micro-rupteur MS12L « débrayée », lame coupée",
               "quantite": 1,
               "references": [
                 "MICRO-RUPTEUR"
@@ -2015,24 +2132,32 @@
           ],
           "quincaillerie": [
             {
-              "designation": "Contact « débrayée » vissé sur la platine (2 vis M2)",
-              "reference": "VIS-INOX-M2x10",
-              "article": "Vis tête fraisée inox A4 M2×10",
+              "designation": "Contact « débrayée » vissé sur la platine (2 vis M3)",
+              "reference": "VIS-INOX-M3x20",
+              "article": "Vis tête cylindrique inox A2 M3×20 DIN 912",
+              "quantite": 2,
+              "mesure": "u"
+            },
+            {
+              "designation": "Rondelles entre le contact « débrayée » et la platine (2)",
+              "reference": "RONDELLE-INOX-M3",
+              "article": "Rondelle plate inox A2 M3",
               "quantite": 2,
               "mesure": "u"
             },
             {
               "designation": "Écrous du contact « débrayée » (2)",
-              "reference": "ECROU-INOX-M2",
-              "article": "Écrou hexagonal inox A2 M2",
+              "reference": "ECROU-FREIN-M3",
+              "article": "Écrou frein inox A2 M3",
               "quantite": 2,
               "mesure": "u"
             }
           ],
           "cotes": [
-            "Contact « débrayée » : milieu 80,5 mm à gauche du bord droit de la platine ; milieu 8 mm au-dessus du bas de la platine",
-            "2 × VIS-INOX-M2x10 : dans la platine et le contact « débrayée », à 74,5 et 86,5 mm du bord droit de la platine ; à 8 mm du bas de la platine",
-            "2 × ECROU-INOX-M2 : dans la platine, à 74,5 et 86,5 mm du bord droit de la platine ; à 8 mm du bas de la platine"
+            "Contact « débrayée » : bord droit 40,1 mm à gauche du bord droit de la platine ; milieu 5,6 mm devant le bord avant de la platine ; bas 9,2 mm au-dessus du bas de la platine",
+            "2 × VIS-INOX-M3x20 : dans le contact « débrayée » et la platine, à 9,4 et 19,7 mm du bord gauche du contact « débrayée » ; à 2,8 et 25 mm du haut du contact « débrayée »",
+            "2 × RONDELLE-INOX-M3 : dans la platine et le contact « débrayée », à 50,9 et 61,2 mm du bord droit de la platine ; à 26,8 et 49 mm du bas de la platine",
+            "2 × ECROU-FREIN-M3 : dans la platine, à 50,9 et 61,2 mm du bord droit de la platine ; à 26,8 et 49 mm du bas de la platine"
           ],
           "poses": [],
           "liaisons": [
@@ -2054,11 +2179,23 @@
           "numero": 1,
           "image": "notice-350x450-15-1.svg",
           "consignes": [
-            "Glisser l’arbre dans le joint à lèvre et dans la lumière du U ; poser la platine équipée au fond de la boîte."
+            "Graisser le joint à lèvre (graisse silicone) et le tenir dehors contre le fond de la boîte, devant la lumière de l’arbre, le côté du petit ressort vers le U.",
+            "Glisser l’arbre dans la lumière du fond, dans le joint, puis dans la lumière du U ; poser la platine équipée au fond de la boîte.",
+            "Le joint n’est pas fixé à la boîte : il monte et descend avec l’arbre, et couvre toujours toute la lumière."
           ],
-          "pieces": [],
+          "pieces": [
+            {
+              "designation": "Joint à lèvre",
+              "section": "Joint à lèvre 8×22×7",
+              "quantite": 1,
+              "references": [
+                "JOINT-LEVRE-8x22x7"
+              ]
+            }
+          ],
           "quincaillerie": [],
           "cotes": [
+            "Joint à lèvre : milieu 112,5 mm à gauche du bord droit de la boîte ; milieu 24 mm au-dessus du bas de la boîte",
             "Platine : bord gauche 5 mm à droite du bord gauche de la boîte ; bord côté mur 3 mm devant le bord côté mur de la boîte ; bas 5 mm au-dessus du bas de la boîte"
           ],
           "poses": [],
@@ -2139,7 +2276,8 @@
           "numero": 1,
           "image": "notice-350x450-17-1.svg",
           "consignes": [
-            "Plier le capot à angle droit sur un bord franc (étau, cornière serrée), ailes selon la planche 3/5.",
+            "Plier le capot à angle droit sur un bord franc (étau, cornière serrée), ailes selon la planche 3/6.",
+            "Coller un carré de mousse de 30 mm sur sa face avant, au milieu de la lumière de l’arbre, et découper la mousse au bord de cette lumière. Une fois le capot en place, elle presse le joint à lèvre contre la boîte : l’eau n’entre pas par le passage de l’arbre.",
             "Le poser sur la zone de rangement, l’arbre dans sa lumière ; sa face avant couvre le bord du montant côté rangement."
           ],
           "pieces": [
@@ -2150,11 +2288,20 @@
               "references": [
                 "ALU-TOLE-1,5"
               ]
+            },
+            {
+              "designation": "Mousse du joint",
+              "section": "Mousse EPDM adhésive 30×3, serrée à 2 mm, lumière 10×14",
+              "quantite": 1,
+              "references": [
+                "MOUSSE-EPDM-30x3"
+              ]
             }
           ],
           "quincaillerie": [],
           "cotes": [
-            "Capot : bord droit 12 mm à droite du bord gauche du montant côté rangement ; bord côté mur au ras du bord côté mur du montant côté rangement ; bas au ras du bas du montant côté rangement"
+            "Capot : bord droit 12 mm à droite du bord gauche du montant côté rangement ; bord côté mur au ras du bord côté mur du montant côté rangement ; bas au ras du bas du montant côté rangement",
+            "Mousse du joint : bord gauche 17 mm à droite du bord gauche du capot ; haut 2,5 mm sous le haut du capot"
           ],
           "poses": [],
           "liaisons": []
@@ -2214,7 +2361,7 @@
           "quincaillerie": [],
           "cotes": [
             "Couvercle : 240 mm de gauche à droite, 3 mm d’avant en arrière, 190 mm de haut",
-            "Bouton : milieu 100 mm à droite du bord gauche du couvercle ; milieu 28 mm sous le haut du couvercle"
+            "Bouton : milieu 100 mm à droite du bord gauche du couvercle ; milieu 17 mm sous le haut du couvercle"
           ],
           "poses": [],
           "liaisons": []
@@ -2238,7 +2385,7 @@
           ],
           "quincaillerie": [],
           "cotes": [
-            "LED : milieu 100 mm à gauche du bord droit du couvercle ; milieu 28 mm sous le haut du couvercle"
+            "LED : milieu 100 mm à gauche du bord droit du couvercle ; milieu 17 mm sous le haut du couvercle"
           ],
           "poses": [],
           "liaisons": []
@@ -2247,12 +2394,167 @@
           "numero": 3,
           "image": "notice-350x450-18-3.svg",
           "consignes": [
-            "Monter le levier de débrayage sur son axe, ressort en place."
+            "L’axe du levier traverse le couvercle par un presse-étoupe, serré sur l’axe : c’est lui qui garde la boîte étanche.",
+            "Passer le presse-étoupe par l’intérieur, son chapeau et son joint plat dedans.",
+            "Dehors, enfiler la patte du ressort (découpée et pliée selon la planche 6/6), le pli en haut, puis l’écrou. Serrer, la patte d’équerre avec le couvercle."
           ],
           "pieces": [
             {
+              "designation": "Presse-étoupe du levier",
+              "section": "Presse-étoupe M16, IP68, serre 5 à 10 mm",
+              "quantite": 1,
+              "references": [
+                "PRESSE-ETOUPE-M16"
+              ]
+            },
+            {
+              "designation": "Patte du ressort",
+              "section": "Patte 48×45,5 pliée à 19,8, tôle aluminium 1,5 mm",
+              "quantite": 1,
+              "references": [
+                "ALU-TOLE-1,5"
+              ]
+            }
+          ],
+          "quincaillerie": [],
+          "cotes": [
+            "Presse-étoupe du levier : milieu 84,5 mm à gauche du bord droit du couvercle ; bord avant 6,5 mm devant le bord avant du couvercle ; milieu 31,5 mm au-dessus du bas du couvercle",
+            "Patte du ressort : bord droit 70,5 mm à gauche du bord droit du couvercle ; bas 17,5 mm au-dessus du bas du couvercle"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 4,
+          "image": "notice-350x450-18-4.svg",
+          "consignes": [
+            "Couper l’axe et découper la manivelle selon la planche 6/6. Limer un petit méplat sur l’axe là où porte chaque vis de pression.",
+            "Visser le moyeu sur la manivelle (3 vis) et y monter le téton : une vis M4, son écrou frein bien serré. Fixer ce moyeu près du bout de l’axe, à la cote de l’image.",
+            "Enfiler la bague d’arrêt. Graisser l’axe et le passer par l’intérieur dans le presse-étoupe ; serrer la bague contre le chapeau : l’axe ne peut plus sortir.",
+            "Serrer le chapeau jusqu’à ce que l’axe tourne encore, mais en freinant un peu."
+          ],
+          "pieces": [
+            {
+              "designation": "Axe du levier",
+              "section": "Rond Ø 8",
+              "quantite": 1,
+              "references": [
+                "INOX-ROND-8"
+              ]
+            },
+            {
+              "designation": "Moyeu",
+              "section": "Moyeu Pololu 2693, alésage 8, Ø 25,4",
+              "quantite": 1,
+              "references": [
+                "MOYEU-8"
+              ]
+            },
+            {
+              "designation": "Manivelle",
+              "section": "Tôle 3 mm, téton à 18 mm de l’axe",
+              "quantite": 1,
+              "references": [
+                "ALU-TOLE-3"
+              ]
+            },
+            {
+              "designation": "Bague d’arrêt",
+              "section": "Bague d’arrêt 8×16×8, DIN 705",
+              "quantite": 1,
+              "references": [
+                "BAGUE-ARRET-8"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Moyeux vissés sur la manivelle et sur le levier (3 vis M3 chacun)",
+              "reference": "VIS-INOX-M3x6",
+              "article": "Vis tête cylindrique inox A2 M3×6",
+              "quantite": 3,
+              "mesure": "u"
+            },
+            {
+              "designation": "Téton de la manivelle (une vis M4)",
+              "reference": "VIS-INOX-M4x16",
+              "article": "Vis tête cylindrique inox A2 M4×16",
+              "quantite": 1,
+              "mesure": "u"
+            },
+            {
+              "designation": "Écrou du téton",
+              "reference": "ECROU-FREIN-M4",
+              "article": "Écrou frein inox A2 M4 (DIN 985)",
+              "quantite": 1,
+              "mesure": "u"
+            }
+          ],
+          "cotes": [
+            "Axe du levier : milieu 84,5 mm à gauche du bord droit du couvercle ; bord avant 19,7 mm devant le bord avant du couvercle ; milieu 31,5 mm au-dessus du bas du couvercle",
+            "Moyeu de la manivelle : bord côté mur 18,8 mm devant le bord côté mur de l’axe du levier",
+            "Manivelle : bord côté mur 15,8 mm devant le bord côté mur de l’axe du levier",
+            "Bague d’arrêt : bord avant 48,2 mm derrière le bord avant de l’axe du levier",
+            "3 × VIS-INOX-M3x6 : dans la manivelle et le moyeu de la manivelle, à 5,8, 14 et 22,2 mm du bord gauche de la manivelle ; à 4,5 et 18,8 mm du haut de la manivelle",
+            "1 × VIS-INOX-M4x16 : dans la manivelle, au milieu, à 14 mm du bord gauche de la manivelle ; à 6 mm du bas de la manivelle",
+            "1 × ECROU-FREIN-M4 : dans la manivelle, au milieu, à 14 mm du bord gauche de la manivelle ; à 6 mm du bas de la manivelle"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 5,
+          "image": "notice-350x450-18-5.svg",
+          "consignes": [
+            "Découper le levier selon la planche 6/6 et le visser sur le second moyeu (3 vis).",
+            "L’enfiler dehors au bout de l’axe, la longue poignée du côté opposé à la patte. Tourner l’axe pour que le téton de la manivelle soit juste dessous, le levier horizontal, puis serrer les vis de pression."
+          ],
+          "pieces": [
+            {
+              "designation": "Moyeu",
+              "section": "Moyeu Pololu 2693, alésage 8, Ø 25,4",
+              "quantite": 1,
+              "references": [
+                "MOYEU-8"
+              ]
+            },
+            {
               "designation": "Levier de débrayage",
-              "section": "Levier à ressort, débattement 4 mm",
+              "section": "Tôle 3 mm, bouts ronds",
+              "quantite": 1,
+              "references": [
+                "ALU-TOLE-3"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Moyeux vissés sur la manivelle et sur le levier (3 vis M3 chacun)",
+              "reference": "VIS-INOX-M3x6",
+              "article": "Vis tête cylindrique inox A2 M3×6",
+              "quantite": 3,
+              "mesure": "u"
+            }
+          ],
+          "cotes": [
+            "Moyeu du levier : bord avant 3 mm derrière le bord avant de l’axe du levier",
+            "Levier : bord droit 14,5 mm à gauche du bord droit du couvercle ; bord côté mur 16,7 mm devant le bord avant du couvercle ; bas 18,5 mm au-dessus du bas du couvercle",
+            "3 × VIS-INOX-M3x6 : dans le levier et le moyeu du levier, à 22,8, 31 et 39,2 mm du bord gauche du levier ; à 3,5 et 17,8 mm du haut du levier"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 6,
+          "image": "notice-350x450-18-6.svg",
+          "consignes": [
+            "Accrocher une boucle du ressort dans le trou du pli de la patte, l’autre dans le trou au bout court du levier.",
+            "Essayer : lever la poignée (flèche de l’image) tend le ressort ; lâchée, elle redescend seule."
+          ],
+          "pieces": [
+            {
+              "designation": "Ressort du levier",
+              "section": "Ressort de traction Ø 9, fil 0,8, 25,4 à vide",
               "quantite": 1,
               "references": [
                 "RESSORT-LEVIER"
@@ -2261,7 +2563,7 @@
           ],
           "quincaillerie": [],
           "cotes": [
-            "Levier : bord droit 79,5 mm à gauche du bord droit du couvercle ; bas 8 mm au-dessus du bas du couvercle"
+            "Ressort : une boucle dans le trou du pli de la patte, l’autre dans le trou au bout court du levier ; 30,4 mm d’une boucle à l’autre au repos, 50,5 mm levier levé"
           ],
           "poses": [],
           "liaisons": []
@@ -2328,7 +2630,7 @@
           "quincaillerie": [],
           "cotes": [
             "Boucle d’égouttage : creux à 60 mm sous le presse-étoupe du câble",
-            "Câble le long du capot : à 445 mm au-dessus du bas du capot ; 4 attaches, tous les 106,2 mm",
+            "Câble le long du capot : à 445 mm au-dessus du bas du capot ; 4 attaches, tous les 101,2 mm",
             "Câble le long du mur : au-delà du montant côté rangement ; 2 attaches, la première à 20 mm au-dessus de la course le long du capot, puis tous les 110 mm"
           ],
           "poses": [],
@@ -2360,7 +2662,7 @@
           "numero": 2,
           "image": "notice-350x450-20-2.svg",
           "consignes": [
-            "Fermer le couvercle : le levier doit appuyer sur l’ensemble moteur.",
+            "Fermer le couvercle : le bout de l’axe entre dans son trou de la platine, qui le guide. Bouger doucement le levier jusqu’à ce que le téton tombe dans la lumière du berceau, puis visser le couvercle.",
             "Brancher le 12 V. Après quelques minutes, la réserve doit mesurer 15 V et chaque cellule moins de 2,7 V."
           ],
           "pieces": [],
@@ -2375,8 +2677,9 @@
           "numero": 3,
           "image": "notice-350x450-20-3.svg",
           "consignes": [
-            "Débrayage : tirer le levier ; il soulève l’ensemble moteur-pignon de 4 mm.",
-            "Levier tiré, le vantail court à la main d’un bout à l’autre et le contact « débrayée » change d’état. Relâcher le levier : le pignon rentre dans les dents."
+            "Débrayage : lever la poignée du levier jusqu’en butée et la tenir. Le berceau pivote et lève le moteur et le pignon de 4 mm, hors des dents.",
+            "Levier levé, pousser le vantail à la main d’un bout à l’autre : c’est ainsi qu’on ouvre la porte sans courant. Le contact « débrayée » se ferme.",
+            "Lâcher le levier : le ressort rentre le pignon dans les dents et la porte est de nouveau bloquée. Si le levier ne redescend pas à fond, deux dents se touchent par la pointe : pousser le vantail de quelques millimètres."
           ],
           "pieces": [],
           "quincaillerie": [],

@@ -37,7 +37,7 @@ from porte.prix import Article
 
 V = FreeCAD.Vector
 
-# Triangulation : 16 facettes autour d’une tige (une vis M2 reste ronde), un
+# Triangulation : 16 facettes autour d’une tige (une vis M3 reste ronde), un
 # écart de corde de 0,1 mm au plus sur les grandes formes ; le fichier reste léger.
 TOLERANCE_MAILLAGE = 0.1  # mm
 ANGLE_MAILLAGE = 22.5  # degrés
@@ -135,7 +135,6 @@ def _empreinte_pozidriv(diametre: float, z_haut: float, profondeur: float) -> Pa
 
 HEXAGONALE = "hexagonale"
 CYLINDRIQUE_BTR = "cylindrique à six pans creux"
-FRAISEE_BTR = "fraisée à six pans creux"
 BOMBEE_POZIDRIV = "cylindrique bombée, empreinte Pozidriv"
 
 
@@ -162,22 +161,15 @@ def _vis(d: float, longueur: float, pas: float, tete: str, pointe: str,
          filetage: float | None = None, tete_d: float = 0, tete_k: float = 0,
          surplat: float = 0) -> tuple[Callable[[], Part.Shape], tuple[float, float, float]]:
     """La forme et l’encombrement d’une vis, pointe en z = 0 ; longueur sous
-    tête (hors tout pour une tête fraisée)."""
+    tête."""
     filetage = longueur if filetage is None else filetage
-    if tete == FRAISEE_BTR:
-        hauteur_tete = (tete_d - d) / 2  # fraisure à 90°
-        corps = longueur - hauteur_tete
-    else:
-        corps = longueur
+    corps = longueur
 
     def construire() -> Part.Shape:
         profil = _tige(d, corps, pas, min(filetage, corps - 0.5 * pas), pointe)
         if tete == HEXAGONALE:
             tige = _revolution(profil + [(0, corps)])
             return tige.fuse(_hexagone(surplat, corps, tete_k)).removeSplitter()
-        if tete == FRAISEE_BTR:
-            forme = _revolution(profil + [(tete_d / 2, longueur), (0, longueur)])
-            return forme.cut(_empreinte_six_pans(surplat, longueur, 0.6 * hauteur_tete + 0.3))
         haut = corps + tete_k
         if tete == CYLINDRIQUE_BTR:
             forme = _revolution(profil + [(tete_d / 2, corps), (tete_d / 2, haut - 0.1 * tete_k),
@@ -190,9 +182,6 @@ def _vis(d: float, longueur: float, pas: float, tete: str, pointe: str,
 
     if tete == HEXAGONALE:
         x, y, z = 2 * surplat / math.sqrt(3), surplat, corps + tete_k
-    elif tete == FRAISEE_BTR:
-        x = y = tete_d
-        z = longueur
     else:
         x = y = tete_d
         z = corps + tete_k
@@ -340,13 +329,13 @@ CATALOGUE: dict[str, Fiche] = {
         A2, "ISO 4762 (DIN 912)", "vis CHC M3x6 inox A2 ISO 4762",
         d=3, longueur=6, pas=0.5, tete=CYLINDRIQUE_BTR, pointe="métrique",
         tete_d=5.5, tete_k=3, surplat=2.5),
-    "VIS-INOX-M2x10": _fiche_vis(
-        "Vis à tête fraisée six pans creux M2 × 10",
-        [("Filetage", "M2 × 0,4, sur toute la longueur"), ("Longueur hors tout", "10 mm"),
-         ("Tête", "fraisée à 90°, Ø 4 mm"), ("Empreinte", "six pans creux de 1,3 mm")],
-        A4, "ISO 10642 (DIN 7991) pour la forme ; la norme commence à M3, cotes de tête du commerce",
-        "vis FHC M2x10 inox", d=2, longueur=10, pas=0.4, tete=FRAISEE_BTR, pointe="métrique",
-        tete_d=4, surplat=1.3),
+    "VIS-INOX-M3x20": _fiche_vis(
+        "Vis à tête cylindrique six pans creux M3 × 20",
+        [("Filetage", "M3 × 0,5, sur au moins 18 mm"), ("Longueur sous tête", "20 mm"),
+         ("Tête", "Ø 5,5 mm, hauteur 3 mm"), ("Empreinte", "six pans creux de 2,5 mm")],
+        A2, "ISO 4762 (DIN 912)", "vis CHC M3x20 inox A2 DIN 912",
+        d=3, longueur=20, pas=0.5, tete=CYLINDRIQUE_BTR, pointe="métrique",
+        tete_d=5.5, tete_k=3, surplat=2.5),
     "VIS-AUTOPERCEUSE-4,2x13": _fiche_vis(
         "Vis autoperceuse à tête cylindrique bombée 4,2 × 13",
         [("Diamètre", "4,2 mm (ST 4,2)"), ("Longueur sous tête", "13 mm"), ("Pas", "1,4 mm"),
@@ -372,11 +361,6 @@ CATALOGUE: dict[str, Fiche] = {
         [("Filetage", "M3 × 0,5"), ("Surplat", "5,5 mm"), ("Hauteur", "4 mm")],
         f"{A2}, bague polyamide", "DIN 985 (ISO 10511)", "écrou frein nylstop M3 inox A2 DIN 985",
         INOX, *_ecrou(3, 5.5, 4, True)),
-    "ECROU-INOX-M2": _fiche(
-        "Écrou hexagonal M2",
-        [("Filetage", "M2 × 0,4"), ("Surplat", "4 mm"), ("Hauteur", "1,6 mm (2 mm chez le vendeur cité)")],
-        A2, "ISO 4032 (DIN 934)", "écrou hexagonal M2 inox A2 ISO 4032",
-        INOX, *_ecrou(2, 4, 1.6, False)),
     "RONDELLE-INOX-M6": _fiche(
         "Rondelle plate large M6",
         [("Trou", "Ø 6,4 mm"), ("Extérieur", "Ø 18 mm"), ("Épaisseur", "1,6 mm")],

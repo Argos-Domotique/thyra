@@ -22,6 +22,7 @@ import Part
 
 from parametres import Parametres
 from porte import boitier
+from porte.debrayage import Mecanisme
 from porte.boitier import (
     ANGLE_PRESSION,
     ARBRE,
@@ -166,6 +167,8 @@ class Modele:
     # crémaillère, son boudin et l’aimant collé dessus) : l’animation de
     # l’accueil du site les fait glisser de `course` vers le côté de rangement.
     mobiles: frozenset[str] = frozenset()
+    # Le débrayage, en cotes dans la boîte (porte rangée à droite).
+    mecanisme: Mecanisme | None = None
 
     def groupes(self) -> list[str]:
         return [g for g in GROUPES if any(p.groupe == g for p in self.pieces)]
@@ -282,8 +285,9 @@ def _vis_patins(pieces: list[Piece], longueur: float, x0: float, z: float, y_ava
     return vis
 
 
-def construire(parametres: Parametres, position: str = "fermee") -> Modele:
-    """La porte, vantail fermé ou rangé (ouvert)."""
+def construire(parametres: Parametres, position: str = "fermee", debrayage: float = 0.0) -> Modele:
+    """La porte, vantail fermé ou rangé (ouvert) ; débrayage de 0 (embrayé, le
+    repos) à 1 (levier levé en butée, pignon sorti)."""
     if position not in POSITIONS:
         raise ValueError(f"position {position!r} : fermee ou ouverte")
     L, H, ep = parametres.largeur, parametres.hauteur, parametres.epaisseur_vantail
@@ -467,7 +471,7 @@ def construire(parametres: Parametres, position: str = "fermee") -> Modele:
         y_pignon=Y_VANTAIL, ecart_dent=dent - x_pignon,
         y_vantail_avant=face_vantail[0], x_aimant=x_aimant_ferme + decalage,
         x_aimant_ferme=x_aimant_ferme, course=course, z_appui=z_haut,
-        y_appui=y_couvre_joint, y_u_avant=y0,
+        y_appui=y_couvre_joint, y_u_avant=y0, pose=debrayage,
         miroir=parametres.cote_rangement == "gauche"))
     fixations.update(choisi.fixations)
     appuis.update(choisi.appuis)
@@ -484,7 +488,7 @@ def construire(parametres: Parametres, position: str = "fermee") -> Modele:
     mobiles = frozenset(p.nom for p in liste if p.groupe == "Vantail" or p.designation == "Aimant")
     return Modele(parametres, position, liste, trous, longueur_cadre, course, dents,
                   choisi.boite, percages, {cle: tuple(v) for cle, v in fixations.items()}, appuis,
-                  lumiere, mobiles)
+                  lumiere, mobiles, choisi.mecanisme)
 
 
 def _miroir(piece: Piece, largeur: float) -> Piece:

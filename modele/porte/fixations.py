@@ -4,7 +4,8 @@ entre dans la matière) par article compté par REGLES_QUINCAILLERIE.
 
 Le modèle ne dessine pas la visserie. Les rivets des équerres (dessinées dans
 le modèle), les vis des patins, les rivets des pattes des capteurs, la visserie qui tient les
-capteurs sur elles et les vis du capot sur le montant sont placés par le modèle lui-même
+capteurs sur elles, la visserie du débrayage (berceau, moteur, moyeux, téton, contact) et les
+vis du capot sur le montant sont placés par le modèle lui-même
 (Modele.fixations) ; les autres se déduisent des pièces qu’ils assemblent
 (leurs boîtes englobantes), selon les règles de l’art écrites ici, pas une
 note de calcul. Rangée à gauche, tout suit le miroir des pièces.
@@ -26,7 +27,10 @@ from __future__ import annotations
 
 import math
 
-from porte.boitier import ECROUS_CAPTEURS, RIVETS_PATTES, RONDELLES_CAPTEURS, VIS_CAPTEURS
+from porte.boitier import (ECROU_TETON, ECROUS_BERCEAU, ECROUS_CAPTEURS, ECROUS_CONTACT,
+                           RIVETS_PATTES, RONDELLES_BERCEAU, RONDELLES_CAPTEURS, RONDELLES_CONTACT,
+                           VIS_BERCEAU, VIS_CAPTEURS, VIS_CONTACT, VIS_MOTEUR, VIS_MOYEUX,
+                           VIS_TETON)
 from porte.cable import raccords_capteurs
 from porte.carte import CHARGEUR_VIS, ENTRETOISE, PLAQUES
 from porte.chiffrage import REGLES_QUINCAILLERIE
@@ -200,19 +204,6 @@ def _vis_platine(p: _Pieces) -> list[Emplacement]:
     return [_e((x, b.YMin, z), Y, "Platine moteur 1", "Boîte étanche 1") for x, z in _coins(b, 8)]
 
 
-def _vis_moteur(p: _Pieces) -> list[Emplacement]:
-    """Par le dos de la platine, dans la face du réducteur, autour de sa
-    sortie (le bout du moteur côté arbre)."""
-    platine = p.boite("Platine moteur 1")
-    m = p.boite("Moteur 1")
-    arbre = p.boite("Arbre 1")
-    s = 1 if arbre.Center.x > m.Center.x else -1
-    bout = m.XMax if s > 0 else m.XMin
-    xs = (bout - s * 6, bout - s * 34)
-    return [_e((x, platine.YMax, z), _moins(Y), "Platine moteur 1", "Moteur 1")
-            for x in xs for z in (m.ZMin + 5, m.ZMax - 5)]
-
-
 def _accouplement(p: _Pieces) -> list[Emplacement]:
     a = p.boite("Arbre 1")
     return [_e((a.Center.x, a.YMin, a.Center.z), Y, "Moteur 1", "Arbre 1")]
@@ -243,19 +234,6 @@ def _vis_entretoises(p: _Pieces) -> list[Emplacement]:
     return dos + dessus
 
 
-def _vis_contact(p: _Pieces) -> list[Emplacement]:
-    c = p.boite("Contact débrayée 1")
-    return [_e((x, c.YMin, c.Center.z), Y, "Platine moteur 1", "Contact débrayée 1")
-            for x in _reparties(c.XMin, c.XMax, 2, retrait=4)]
-
-
-def _ecrous_contact(p: _Pieces) -> list[Emplacement]:
-    c = p.boite("Contact débrayée 1")
-    platine = p.boite("Platine moteur 1")
-    return [_e((x, platine.YMax, c.Center.z), _moins(Y), "Platine moteur 1")
-            for x in _reparties(c.XMin, c.XMax, 2, retrait=4)]
-
-
 # --- Capteurs ----------------------------------------------------------------
 
 def _du_modele(cle: str):
@@ -283,12 +261,19 @@ PLACEMENTS = {
     "Écrous des vis du support (4)": _ecrous_support,
     "Rondelles des vis du support (2 par vis)": _rondelles_support,
     "Platine vissée dans les plots de la boîte (4 vis)": _vis_platine,
-    "Moteur vissé sur la platine (4 vis M3)": _vis_moteur,
+    "Moyeux vissés sur la manivelle et sur le levier (3 vis M3 chacun)": _du_modele(VIS_MOYEUX),
+    "Téton de la manivelle (une vis M4)": _du_modele(VIS_TETON),
+    "Écrou du téton": _du_modele(ECROU_TETON),
+    "Pivot et guidage du berceau sur la platine (2 vis M4)": _du_modele(VIS_BERCEAU),
+    "Rondelles du pivot et du guidage (2)": _du_modele(RONDELLES_BERCEAU),
+    "Écrous du pivot et du guidage (2)": _du_modele(ECROUS_BERCEAU),
+    "Moteur vissé sur le berceau (4 vis M3)": _du_modele(VIS_MOTEUR),
     "Accouplement de l’arbre sur la sortie du réducteur": _accouplement,
     "Entretoises des deux cartes et du chargeur sur la platine (4 chacun)": _entretoises,
     "Vis des entretoises (2 par entretoise)": _vis_entretoises,
-    "Contact « débrayée » vissé sur la platine (2 vis M2)": _vis_contact,
-    "Écrous du contact « débrayée » (2)": _ecrous_contact,
+    "Contact « débrayée » vissé sur la platine (2 vis M3)": _du_modele(VIS_CONTACT),
+    "Rondelles entre le contact « débrayée » et la platine (2)": _du_modele(RONDELLES_CONTACT),
+    "Écrous du contact « débrayée » (2)": _du_modele(ECROUS_CONTACT),
     "Pattes des capteurs rivetées sur l’aile avant du U (2 rivets par patte)": _du_modele(RIVETS_PATTES),
     "Capteurs reed vissés sur leur patte (2 vis M3 par capteur)": _du_modele(VIS_CAPTEURS),
     "Rondelles des vis des capteurs (2 par capteur)": _du_modele(RONDELLES_CAPTEURS),

@@ -16,7 +16,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 1190.55 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
 endobj
 6 0 obj
-<< /Length 34426 >>
+<< /Length 39108 >>
 stream
 0 g 0 G 1 J 1 j
 1.42 w 0 G [] 0 d 42.52 28.35 m 1162.2 28.35 l 1162.2 813.54 l 42.52 813.54 l s
@@ -26,7 +26,7 @@ stream
 BT /F1 6.8 Tf 1 0 0 1 660.47 131.81 Tm (Thyra — porte automatique \(écosystème ArgOS\)) Tj ET
 BT /F2 11.91 Tf 1 0 0 1 660.47 114.8 Tm (Positions de pose) Tj ET
 BT /F1 5.67 Tf 1 0 0 1 1109.44 130.39 Tm (Planche) Tj ET
-BT /F2 11.91 Tf 1 0 0 1 1110.91 114.8 Tm (5/5) Tj ET
+BT /F2 11.91 Tf 1 0 0 1 1110.91 114.8 Tm (5/6) Tj ET
 BT /F1 5.95 Tf 1 0 0 1 660.47 94.96 Tm (Porte 400 × 500 : passage 400 × 500 mm, rangée à droite \(vue du côté protégé\)) Tj ET
 BT /F1 5.95 Tf 1 0 0 1 660.47 84.76 Tm (Vantail aluminium 3 mm ; boîte Gewiss GW 44 208) Tj ET
 BT /F1 5.95 Tf 1 0 0 1 660.47 74.55 Tm (Cotes en mm ; échelle sous chaque vue) Tj ET
@@ -226,123 +226,168 @@ BT /F1 4.96 Tf 1 0 0 1 453.54 430.69 Tm (montant) Tj ET
 BT /F2 4.96 Tf 1 0 0 1 419.53 421.39 Tm (11.1-1) Tj ET
 BT /F1 4.96 Tf 1 0 0 1 453.54 421.39 Tm (Boîte : 240 mm de gauche à droite, 87 mm d’avant en arrière, 190 mm de haut) Tj ET
 BT /F2 4.96 Tf 1 0 0 1 419.53 412.09 Tm (11.1-2) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 453.54 412.09 Tm (Perçage « Passage de l’arbre », Ø 9 : dans le fond, à 127,5 mm du bord gauche de la boîte ; à 24 mm du bas de la boîte) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 419.53 402.79 Tm (11.1-3) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 453.54 402.79 Tm (Perçage « Bouton local », Ø 16 : dans le couvercle, à 100 mm du bord gauche de la boîte ; à 162 mm du bas de la boîte) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 419.53 393.48 Tm (11.1-4) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 453.54 393.48 Tm (Perçage « LED tricolore », Ø 8 : dans le couvercle, à 140 mm du bord gauche de la boîte ; à 162 mm du bas de la boîte) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 419.53 384.18 Tm (11.1-5) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 453.54 384.18 Tm (Perçage « Axe du levier », Ø 6 : dans le couvercle, à 154,5 mm du bord gauche de la boîte ; à 47 mm du bas de la boîte) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 419.53 374.88 Tm (11.1-6) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 453.54 374.88 Tm (Perçage « Presse-étoupe câble », Ø 16,5 : dans le dessous, à 196 mm du bord gauche de la boîte ; à 31 mm de la face avant du couvercle) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 419.53 365.58 Tm (11.1-7) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 453.54 365.58 Tm (Perçage « Presse-étoupe capteurs », Ø 16,5 : dans le dessous, à 196 mm du bord gauche de la boîte ; à 59 mm de la face avant du couvercle) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 419.53 356.28 Tm (11.2-1) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 453.54 356.28 Tm (Presse-étoupe du câble : milieu 44 mm à gauche du bord droit de la boîte ; milieu 28 mm derrière le bord avant de la boîte) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 419.53 346.98 Tm (11.2-2) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 453.54 346.98 Tm (Presse-étoupe des capteurs : milieu 44 mm à gauche du bord droit de la boîte ; milieu 31 mm devant le bord côté mur de la boîte) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 419.53 337.68 Tm (11.3-1) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 453.54 337.68 Tm (Joint à lèvre : milieu 112,5 mm à gauche du bord droit de la boîte ; milieu 24 mm au-dessus du bas de la boîte) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 419.53 328.38 Tm (12.1-1) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 453.54 328.38 Tm (Boîte : bord gauche 10 mm à gauche du bord gauche du support du boîtier ; bas 25 mm sous le bas du support du boîtier) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 419.53 319.07 Tm (12.2-1) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 453.54 319.07 Tm (4 × VIS-INOX-M4x16 : dans la boîte et le support du boîtier, à 25 et 75 mm du bord gauche de la boîte ; à 41 et 75 mm du bas de la boîte) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 419.53 309.77 Tm (12.2-2) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 453.54 309.77 Tm (4 × ECROU-FREIN-M4 : dans le support du boîtier, à 15 et 65 mm du bord gauche du support du boîtier ; à 10 et 44 mm du haut du support du) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 453.54 302.33 Tm (boîtier) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 419.53 293.03 Tm (12.2-3) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 453.54 293.03 Tm (4 × RONDELLE-INOX-M4 : dans la boîte et le support du boîtier, à 25 et 75 mm du bord gauche de la boîte ; à 41 et 75 mm du bas de la boîte) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 419.53 283.73 Tm (12.2-4) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 453.54 283.73 Tm (4 × RONDELLE-INOX-M4 : dans le support du boîtier, à 15 et 65 mm du bord gauche du support du boîtier ; à 10 et 44 mm du haut du support du) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 453.54 276.29 Tm (boîtier) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 419.53 266.99 Tm (12.2-5) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 453.54 266.99 Tm (Cordon de mastic-colle : 50 mm autour de chaque vis, côté intérieur de la boîte, aux positions des vis cotées ci-dessus) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 419.53 257.69 Tm (13.1-1) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 453.54 257.69 Tm (Platine : 230 mm de gauche à droite, 3 mm d’avant en arrière, 180 mm de haut) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 419.53 248.39 Tm (13.2-1) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 453.54 248.39 Tm (Motoréducteur : bord gauche 47,5 mm à droite du bord gauche de la platine ; bas 3 mm au-dessus du bas de la platine) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 419.53 239.08 Tm (13.2-2) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 453.54 239.08 Tm (4 × VIS-INOX-M3x10 : dans la platine et le motoréducteur, à 100,5 et 128,5 mm du bord gauche de la platine ; à 8 et 30 mm du bas de la platine) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 419.53 229.78 Tm (13.3-1) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 453.54 229.78 Tm (Arbre : milieu 12 mm à gauche du bord droit du motoréducteur ; milieu 16 mm au-dessus du bas du motoréducteur) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 419.53 220.48 Tm (13.3-2) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 453.54 220.48 Tm (1 × ACCOUPLEMENT-6x8 : dans le motoréducteur et l’arbre, à 12 mm du bord droit du motoréducteur ; au milieu, à 16 mm du bas du) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 453.54 213.04 Tm (motoréducteur) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 419.53 203.74 Tm (14.1-1) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 453.54 203.74 Tm (Carte principale : 120 mm de gauche à droite, 1,6 mm d’avant en arrière, 80 mm de haut) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 419.53 194.44 Tm (14.9-1) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 453.54 194.44 Tm (Carte de la réserve : 90 mm de gauche à droite, 1,6 mm d’avant en arrière, 50 mm de haut) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 419.53 185.14 Tm (14.10-1) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 453.54 185.14 Tm (Chargeur : 79 mm de gauche à droite, 26 mm d’avant en arrière, 43 mm de haut) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 419.53 175.84 Tm (14.11-1) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 453.54 175.84 Tm (4 × ENTRETOISE-M3-10 : dans la platine et la carte principale, à 10,5 et 124,5 mm du bord gauche de la platine ; à 43 et 117 mm du bas de la) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 453.54 168.4 Tm (platine) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 785.2 776.69 Tm (14.11-2) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 819.21 776.69 Tm (4 × ENTRETOISE-M3-10 : dans la platine et la carte de la réserve, à 11,5 et 93,5 mm du bord droit de la platine ; à 46 et 88 mm du haut de la) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 819.21 769.25 Tm (platine) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 785.2 759.95 Tm (14.11-3) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 819.21 759.95 Tm (4 × ENTRETOISE-M3-10 : dans la platine et le chargeur, à 17 et 88 mm du bord droit de la platine ; à 44 et 79 mm du bas de la platine) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 785.2 750.65 Tm (14.11-4) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 819.21 750.65 Tm (4 × VIS-INOX-M3x6 : dans la platine et la carte principale, à 10,5 et 124,5 mm du bord gauche de la platine ; à 43 et 117 mm du bas de la platine) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 785.2 741.35 Tm (14.11-5) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 819.21 741.35 Tm (4 × VIS-INOX-M3x6 : dans la platine et la carte de la réserve, à 11,5 et 93,5 mm du bord droit de la platine ; à 46 et 88 mm du haut de la platine) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 785.2 732.05 Tm (14.11-6) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 819.21 732.05 Tm (4 × VIS-INOX-M3x6 : dans la platine et le chargeur, à 17 et 88 mm du bord droit de la platine ; à 44 et 79 mm du bas de la platine) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 785.2 722.75 Tm (14.12-1) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 819.21 722.75 Tm (Carte principale : bord gauche 7,5 mm à droite du bord gauche de la platine ; bord côté mur 10 mm devant le bord avant de la platine ; bas 40) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 819.21 715.31 Tm (mm au-dessus du bas de la platine) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 785.2 706 Tm (14.12-2) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 819.21 706 Tm (Carte de la réserve : bord droit 7,5 mm à gauche du bord droit de la platine ; bord côté mur 10 mm devant le bord avant de la platine ; haut 42) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 819.21 698.56 Tm (mm sous le haut de la platine) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 785.2 689.26 Tm (14.12-3) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 819.21 689.26 Tm (Chargeur : bord droit 13 mm à gauche du bord droit de la platine ; bord côté mur 10 mm devant le bord avant de la platine ; bas 40 mm au-dessus) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 819.21 681.82 Tm (du bas de la platine) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 785.2 672.52 Tm (14.12-4) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 819.21 672.52 Tm (4 × VIS-INOX-M3x6 : dans la carte principale, à 3 et 117 mm du bord gauche de la carte principale ; à 3 et 77 mm du bas de la carte principale) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 785.2 663.22 Tm (14.12-5) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 819.21 663.22 Tm (4 × VIS-INOX-M3x6 : dans la carte de la réserve, à 4 et 86 mm du bord gauche de la carte de la réserve ; à 4 et 46 mm du bas de la carte de la) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 819.21 655.78 Tm (réserve) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 785.2 646.48 Tm (14.12-6) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 819.21 646.48 Tm (4 × VIS-INOX-M3x6 : dans le chargeur, à 4 et 75 mm du bord gauche du chargeur ; à 4 et 39 mm du bas du chargeur) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 785.2 637.18 Tm (14.13-1) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 819.21 637.18 Tm (Contact « débrayée » : milieu 80,5 mm à gauche du bord droit de la platine ; milieu 8 mm au-dessus du bas de la platine) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 785.2 627.87 Tm (14.13-2) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 819.21 627.87 Tm (2 × VIS-INOX-M2x10 : dans la platine et le contact « débrayée », à 74,5 et 86,5 mm du bord droit de la platine ; à 8 mm du bas de la platine) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 785.2 618.57 Tm (14.13-3) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 819.21 618.57 Tm (2 × ECROU-INOX-M2 : dans la platine, à 74,5 et 86,5 mm du bord droit de la platine ; à 8 mm du bas de la platine) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 785.2 609.27 Tm (15.1-1) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 819.21 609.27 Tm (Platine : bord gauche 5 mm à droite du bord gauche de la boîte ; bord côté mur 3 mm devant le bord côté mur de la boîte ; bas 5 mm au-dessus) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 819.21 601.83 Tm (du bas de la boîte) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 785.2 592.53 Tm (15.2-1) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 819.21 592.53 Tm (4 × VIS-TOLE-3,5x13 : dans la platine et la boîte, à 8 et 222 mm du bord gauche de la platine ; à 8 et 172 mm du bas de la platine) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 785.2 583.23 Tm (16.1-1) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 819.21 583.23 Tm (Pignon : milieu 15 mm à gauche du bord droit de la crémaillère ; milieu 5 mm derrière le bord avant de la crémaillère ; milieu 9 mm au-dessus du) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 819.21 575.79 Tm (haut de la crémaillère) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 785.2 566.49 Tm (17.1-1) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 819.21 566.49 Tm (Capot : bord droit 12 mm à droite du bord gauche du montant côté rangement ; bord côté mur au ras du bord côté mur du montant côté) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 819.21 559.05 Tm (rangement ; bas au ras du bas du montant côté rangement) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 785.2 549.74 Tm (17.2-1) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 819.21 549.74 Tm (5 × VIS-AUTOPERCEUSE-4,2x13 : dans le capot et le couvre-joint, la première à 15 mm du bord gauche du capot, puis tous les 117,2 mm, la) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 819.21 542.3 Tm (dernière à 27 mm du bord droit du capot ; à 15 mm du bord côté mur du capot) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 785.2 533 Tm (17.2-2) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 819.21 533 Tm (2 × VIS-AUTOPERCEUSE-4,2x13 : dans le capot et le montant côté rangement, à 6 mm du bord droit du capot ; à 15 et 555 mm du bas du capot) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 785.2 523.7 Tm (18.1-1) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 819.21 523.7 Tm (Couvercle : 240 mm de gauche à droite, 3 mm d’avant en arrière, 190 mm de haut) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 785.2 514.4 Tm (18.1-2) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 819.21 514.4 Tm (Bouton : milieu 100 mm à droite du bord gauche du couvercle ; milieu 28 mm sous le haut du couvercle) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 785.2 505.1 Tm (18.2-1) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 819.21 505.1 Tm (LED : milieu 100 mm à gauche du bord droit du couvercle ; milieu 28 mm sous le haut du couvercle) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 785.2 495.8 Tm (18.3-1) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 819.21 495.8 Tm (Levier : bord droit 79,5 mm à gauche du bord droit du couvercle ; bas 8 mm au-dessus du bas du couvercle) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 785.2 486.5 Tm (19.3-1) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 819.21 486.5 Tm (Boucle d’égouttage : creux à 60 mm sous le presse-étoupe du câble) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 785.2 477.19 Tm (19.3-2) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 819.21 477.19 Tm (Câble le long du capot : à 495 mm au-dessus du bas du capot ; 4 attaches, tous les 122,8 mm) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 785.2 467.89 Tm (19.3-3) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 819.21 467.89 Tm (Câble le long du mur : au-delà du montant côté rangement ; 2 attaches, la première à 20 mm au-dessus de la course le long du capot, puis tous) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 819.21 460.45 Tm (les 110 mm) Tj ET
-BT /F2 4.96 Tf 1 0 0 1 785.2 451.15 Tm (20.2-1) Tj ET
-BT /F1 4.96 Tf 1 0 0 1 819.21 451.15 Tm (Couvercle : bord gauche au ras du bord gauche de la boîte ; bas au ras du bas de la boîte) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 453.54 412.09 Tm (Perçage « Passage de l’arbre », Ø 9, allongé de 4 mm vers le haut : dans le fond, à 127,5 mm du bord gauche de la boîte ; à 24 mm du bas de la) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 453.54 404.65 Tm (boîte) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 419.53 395.34 Tm (11.1-3) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 453.54 395.34 Tm (Perçage « Bouton local », Ø 16 : dans le couvercle, à 100 mm du bord gauche de la boîte ; à 173 mm du bas de la boîte) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 419.53 386.04 Tm (11.1-4) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 453.54 386.04 Tm (Perçage « LED tricolore », Ø 8 : dans le couvercle, à 140 mm du bord gauche de la boîte ; à 173 mm du bas de la boîte) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 419.53 376.74 Tm (11.1-5) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 453.54 376.74 Tm (Perçage « Axe du levier », Ø 16,5 : dans le couvercle, à 155,5 mm du bord gauche de la boîte ; à 31,5 mm du bas de la boîte) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 419.53 367.44 Tm (11.1-6) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 453.54 367.44 Tm (Perçage « Presse-étoupe câble », Ø 16,5 : dans le dessous, à 211 mm du bord gauche de la boîte ; à 31 mm de la face avant du couvercle) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 419.53 358.14 Tm (11.1-7) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 453.54 358.14 Tm (Perçage « Presse-étoupe capteurs », Ø 16,5 : dans le dessous, à 211 mm du bord gauche de la boîte ; à 59 mm de la face avant du couvercle) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 419.53 348.84 Tm (11.2-1) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 453.54 348.84 Tm (Presse-étoupe du câble : milieu 29 mm à gauche du bord droit de la boîte ; milieu 28 mm derrière le bord avant de la boîte) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 419.53 339.54 Tm (11.2-2) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 453.54 339.54 Tm (Presse-étoupe des capteurs : milieu 29 mm à gauche du bord droit de la boîte ; milieu 31 mm devant le bord côté mur de la boîte) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 419.53 330.24 Tm (12.1-1) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 453.54 330.24 Tm (Boîte : bord gauche 10 mm à gauche du bord gauche du support du boîtier ; bas 25 mm sous le bas du support du boîtier) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 419.53 320.94 Tm (12.2-1) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 453.54 320.94 Tm (4 × VIS-INOX-M4x16 : dans la boîte et le support du boîtier, à 25 et 75 mm du bord gauche de la boîte ; à 41 et 75 mm du bas de la boîte) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 419.53 311.63 Tm (12.2-2) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 453.54 311.63 Tm (4 × ECROU-FREIN-M4 : dans le support du boîtier, à 15 et 65 mm du bord gauche du support du boîtier ; à 10 et 44 mm du haut du support du) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 453.54 304.19 Tm (boîtier) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 419.53 294.89 Tm (12.2-3) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 453.54 294.89 Tm (4 × RONDELLE-INOX-M4 : dans la boîte et le support du boîtier, à 25 et 75 mm du bord gauche de la boîte ; à 41 et 75 mm du bas de la boîte) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 419.53 285.59 Tm (12.2-4) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 453.54 285.59 Tm (4 × RONDELLE-INOX-M4 : dans le support du boîtier, à 15 et 65 mm du bord gauche du support du boîtier ; à 10 et 44 mm du haut du support du) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 453.54 278.15 Tm (boîtier) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 419.53 268.85 Tm (12.2-5) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 453.54 268.85 Tm (Cordon de mastic-colle : 50 mm autour de chaque vis, côté intérieur de la boîte, aux positions des vis cotées ci-dessus) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 419.53 259.55 Tm (13.1-1) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 453.54 259.55 Tm (Platine : 230 mm de gauche à droite, 3 mm d’avant en arrière, 180 mm de haut) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 419.53 250.25 Tm (13.2-1) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 453.54 250.25 Tm (Berceau : bord gauche 30 mm à droite du bord gauche de la platine ; bas 3 mm au-dessus du bas de la platine) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 419.53 240.94 Tm (13.2-2) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 453.54 240.94 Tm (2 × VIS-INOX-M4x16 : dans la platine et le berceau, à 37,5 et 140 mm du bord gauche de la platine ; à 14 et 19 mm du bas de la platine) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 419.53 231.64 Tm (13.2-3) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 453.54 231.64 Tm (2 × RONDELLE-INOX-M4 : dans le berceau et la platine, à 7,5 et 110 mm du bord gauche du berceau ; à 11 et 16 mm du bas du berceau) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 419.53 222.34 Tm (13.2-4) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 453.54 222.34 Tm (2 × ECROU-FREIN-M4 : dans le berceau et la platine, à 7,5 et 110 mm du bord gauche du berceau ; à 11 et 16 mm du bas du berceau) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 419.53 213.04 Tm (13.3-1) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 453.54 213.04 Tm (Motoréducteur : bord gauche 17,5 mm à droite du bord gauche du berceau ; bas au ras du bas du berceau) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 419.53 203.74 Tm (13.3-2) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 453.54 203.74 Tm (4 × VIS-INOX-M3x10 : dans le berceau et le motoréducteur, à 42,5 et 70,5 mm du bord droit du berceau ; à 5 et 27 mm du bas du berceau) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 419.53 194.44 Tm (13.4-1) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 453.54 194.44 Tm (Arbre : milieu 12 mm à gauche du bord droit du motoréducteur ; milieu 16 mm au-dessus du bas du motoréducteur) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 419.53 185.14 Tm (13.4-2) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 453.54 185.14 Tm (1 × ACCOUPLEMENT-6x8 : dans le motoréducteur et l’arbre, à 12 mm du bord droit du motoréducteur ; au milieu, à 16 mm du bas du) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 453.54 177.7 Tm (motoréducteur) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 419.53 168.4 Tm (14.1-1) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 453.54 168.4 Tm (Carte principale : 120 mm de gauche à droite, 1,6 mm d’avant en arrière, 80 mm de haut) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 785.2 776.69 Tm (14.9-1) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 776.69 Tm (Carte de la réserve : 90 mm de gauche à droite, 1,6 mm d’avant en arrière, 50 mm de haut) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 785.2 767.39 Tm (14.10-1) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 767.39 Tm (Chargeur : 79 mm de gauche à droite, 26 mm d’avant en arrière, 43 mm de haut) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 785.2 758.09 Tm (14.11-1) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 758.09 Tm (4 × ENTRETOISE-M3-10 : dans la platine et la carte principale, à 10,5 et 124,5 mm du bord gauche de la platine ; à 45 et 119 mm du haut de la) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 750.65 Tm (platine) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 785.2 741.35 Tm (14.11-2) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 741.35 Tm (4 × ENTRETOISE-M3-10 : dans la platine et la carte de la réserve, à 11,5 et 93,5 mm du bord droit de la platine ; à 28 et 70 mm du haut de la) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 733.91 Tm (platine) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 785.2 724.61 Tm (14.11-3) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 724.61 Tm (4 × ENTRETOISE-M3-10 : dans la platine et le chargeur, à 17 et 88 mm du bord droit de la platine ; à 62 et 97 mm du bas de la platine) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 785.2 715.31 Tm (14.11-4) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 715.31 Tm (4 × VIS-INOX-M3x6 : dans la platine et la carte principale, à 10,5 et 124,5 mm du bord gauche de la platine ; à 45 et 119 mm du haut de la platine) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 785.2 706 Tm (14.11-5) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 706 Tm (4 × VIS-INOX-M3x6 : dans la platine et la carte de la réserve, à 11,5 et 93,5 mm du bord droit de la platine ; à 28 et 70 mm du haut de la platine) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 785.2 696.7 Tm (14.11-6) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 696.7 Tm (4 × VIS-INOX-M3x6 : dans la platine et le chargeur, à 17 et 88 mm du bord droit de la platine ; à 62 et 97 mm du bas de la platine) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 785.2 687.4 Tm (14.12-1) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 687.4 Tm (Carte principale : bord gauche 7,5 mm à droite du bord gauche de la platine ; bord côté mur 10 mm devant le bord avant de la platine ; haut 42) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 679.96 Tm (mm sous le haut de la platine) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 785.2 670.66 Tm (14.12-2) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 670.66 Tm (Carte de la réserve : bord droit 7,5 mm à gauche du bord droit de la platine ; bord côté mur 10 mm devant le bord avant de la platine ; haut 24) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 663.22 Tm (mm sous le haut de la platine) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 785.2 653.92 Tm (14.12-3) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 653.92 Tm (Chargeur : bord droit 13 mm à gauche du bord droit de la platine ; bord côté mur 10 mm devant le bord avant de la platine ; bas 58 mm au-dessus) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 646.48 Tm (du bas de la platine) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 785.2 637.18 Tm (14.12-4) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 637.18 Tm (4 × VIS-INOX-M3x6 : dans la carte principale, à 3 et 117 mm du bord gauche de la carte principale ; à 3 et 77 mm du bas de la carte principale) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 785.2 627.87 Tm (14.12-5) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 627.87 Tm (4 × VIS-INOX-M3x6 : dans la carte de la réserve, à 4 et 86 mm du bord gauche de la carte de la réserve ; à 4 et 46 mm du bas de la carte de la) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 620.43 Tm (réserve) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 785.2 611.13 Tm (14.12-6) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 611.13 Tm (4 × VIS-INOX-M3x6 : dans le chargeur, à 4 et 75 mm du bord gauche du chargeur ; à 4 et 39 mm du bas du chargeur) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 785.2 601.83 Tm (14.13-1) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 601.83 Tm (Contact « débrayée » : bord droit 40,1 mm à gauche du bord droit de la platine ; milieu 5,6 mm devant le bord avant de la platine ; bas 9,2 mm) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 594.39 Tm (au-dessus du bas de la platine) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 785.2 585.09 Tm (14.13-2) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 585.09 Tm (2 × VIS-INOX-M3x20 : dans le contact « débrayée » et la platine, à 9,4 et 19,7 mm du bord gauche du contact « débrayée » ; à 2,8 et 25 mm du) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 577.65 Tm (haut du contact « débrayée ») Tj ET
+BT /F2 4.96 Tf 1 0 0 1 785.2 568.35 Tm (14.13-3) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 568.35 Tm (2 × RONDELLE-INOX-M3 : dans la platine et le contact « débrayée », à 50,9 et 61,2 mm du bord droit de la platine ; à 26,8 et 49 mm du bas de) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 560.91 Tm (la platine) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 785.2 551.6 Tm (14.13-4) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 551.6 Tm (2 × ECROU-FREIN-M3 : dans la platine, à 50,9 et 61,2 mm du bord droit de la platine ; à 26,8 et 49 mm du bas de la platine) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 785.2 542.3 Tm (15.1-1) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 542.3 Tm (Joint à lèvre : milieu 112,5 mm à gauche du bord droit de la boîte ; milieu 24 mm au-dessus du bas de la boîte) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 785.2 533 Tm (15.1-2) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 533 Tm (Platine : bord gauche 5 mm à droite du bord gauche de la boîte ; bord côté mur 3 mm devant le bord côté mur de la boîte ; bas 5 mm au-dessus) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 525.56 Tm (du bas de la boîte) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 785.2 516.26 Tm (15.2-1) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 516.26 Tm (4 × VIS-TOLE-3,5x13 : dans la platine et la boîte, à 8 et 222 mm du bord gauche de la platine ; à 8 et 172 mm du bas de la platine) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 785.2 506.96 Tm (16.1-1) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 506.96 Tm (Pignon : milieu 15 mm à gauche du bord droit de la crémaillère ; milieu 5 mm derrière le bord avant de la crémaillère ; milieu 9 mm au-dessus du) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 499.52 Tm (haut de la crémaillère) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 785.2 490.22 Tm (17.1-1) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 490.22 Tm (Capot : bord droit 12 mm à droite du bord gauche du montant côté rangement ; bord côté mur au ras du bord côté mur du montant côté) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 482.78 Tm (rangement ; bas au ras du bas du montant côté rangement) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 785.2 473.47 Tm (17.1-2) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 473.47 Tm (Mousse du joint : bord gauche 17 mm à droite du bord gauche du capot ; haut 2,5 mm sous le haut du capot) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 785.2 464.17 Tm (17.2-1) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 464.17 Tm (5 × VIS-AUTOPERCEUSE-4,2x13 : dans le capot et le couvre-joint, la première à 15 mm du bord gauche du capot, puis tous les 117,2 mm, la) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 456.73 Tm (dernière à 27 mm du bord droit du capot ; à 15 mm du bord côté mur du capot) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 785.2 447.43 Tm (17.2-2) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 447.43 Tm (2 × VIS-AUTOPERCEUSE-4,2x13 : dans le capot et le montant côté rangement, à 6 mm du bord droit du capot ; à 15 et 555 mm du bas du capot) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 785.2 438.13 Tm (18.1-1) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 438.13 Tm (Couvercle : 240 mm de gauche à droite, 3 mm d’avant en arrière, 190 mm de haut) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 785.2 428.83 Tm (18.1-2) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 428.83 Tm (Bouton : milieu 100 mm à droite du bord gauche du couvercle ; milieu 17 mm sous le haut du couvercle) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 785.2 419.53 Tm (18.2-1) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 419.53 Tm (LED : milieu 100 mm à gauche du bord droit du couvercle ; milieu 17 mm sous le haut du couvercle) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 785.2 410.23 Tm (18.3-1) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 410.23 Tm (Presse-étoupe du levier : milieu 84,5 mm à gauche du bord droit du couvercle ; bord avant 6,5 mm devant le bord avant du couvercle ; milieu 31,5) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 402.79 Tm (mm au-dessus du bas du couvercle) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 785.2 393.48 Tm (18.3-2) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 393.48 Tm (Patte du ressort : bord droit 70,5 mm à gauche du bord droit du couvercle ; bas 17,5 mm au-dessus du bas du couvercle) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 785.2 384.18 Tm (18.4-1) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 384.18 Tm (Axe du levier : milieu 84,5 mm à gauche du bord droit du couvercle ; bord avant 19,7 mm devant le bord avant du couvercle ; milieu 31,5 mm) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 376.74 Tm (au-dessus du bas du couvercle) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 785.2 367.44 Tm (18.4-2) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 367.44 Tm (Moyeu de la manivelle : bord côté mur 18,8 mm devant le bord côté mur de l’axe du levier) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 785.2 358.14 Tm (18.4-3) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 358.14 Tm (Manivelle : bord côté mur 15,8 mm devant le bord côté mur de l’axe du levier) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 785.2 348.84 Tm (18.4-4) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 348.84 Tm (Bague d’arrêt : bord avant 48,2 mm derrière le bord avant de l’axe du levier) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 785.2 339.54 Tm (18.4-5) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 339.54 Tm (3 × VIS-INOX-M3x6 : dans la manivelle et le moyeu de la manivelle, à 5,8, 14 et 22,2 mm du bord gauche de la manivelle ; à 4,5 et 18,8 mm du) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 332.1 Tm (haut de la manivelle) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 785.2 322.8 Tm (18.4-6) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 322.8 Tm (1 × VIS-INOX-M4x16 : dans la manivelle, au milieu, à 14 mm du bord gauche de la manivelle ; à 6 mm du bas de la manivelle) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 785.2 313.49 Tm (18.4-7) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 313.49 Tm (1 × ECROU-FREIN-M4 : dans la manivelle, au milieu, à 14 mm du bord gauche de la manivelle ; à 6 mm du bas de la manivelle) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 785.2 304.19 Tm (18.5-1) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 304.19 Tm (Moyeu du levier : bord avant 3 mm derrière le bord avant de l’axe du levier) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 785.2 294.89 Tm (18.5-2) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 294.89 Tm (Levier : bord droit 14,5 mm à gauche du bord droit du couvercle ; bord côté mur 16,7 mm devant le bord avant du couvercle ; bas 18,5 mm) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 287.45 Tm (au-dessus du bas du couvercle) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 785.2 278.15 Tm (18.5-3) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 278.15 Tm (3 × VIS-INOX-M3x6 : dans le levier et le moyeu du levier, à 22,8, 31 et 39,2 mm du bord gauche du levier ; à 3,5 et 17,8 mm du haut du levier) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 785.2 268.85 Tm (18.6-1) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 268.85 Tm (Ressort : une boucle dans le trou du pli de la patte, l’autre dans le trou au bout court du levier ; 30,4 mm d’une boucle à l’autre au repos, 50,5 mm) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 261.41 Tm (levier levé) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 785.2 252.11 Tm (19.3-1) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 252.11 Tm (Boucle d’égouttage : creux à 60 mm sous le presse-étoupe du câble) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 785.2 242.81 Tm (19.3-2) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 242.81 Tm (Câble le long du capot : à 495 mm au-dessus du bas du capot ; 4 attaches, tous les 117,8 mm) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 785.2 233.5 Tm (19.3-3) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 233.5 Tm (Câble le long du mur : au-delà du montant côté rangement ; 2 attaches, la première à 20 mm au-dessus de la course le long du capot, puis tous) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 226.06 Tm (les 110 mm) Tj ET
+BT /F2 4.96 Tf 1 0 0 1 785.2 216.76 Tm (20.2-1) Tj ET
+BT /F1 4.96 Tf 1 0 0 1 819.21 216.76 Tm (Couvercle : bord gauche au ras du bord gauche de la boîte ; bas au ras du bas de la boîte) Tj ET
 BT /F2 7.37 Tf 1 0 0 1 53.86 138.9 Tm (Notes) Tj ET
 BT /F1 5.95 Tf 1 0 0 1 53.86 126.14 Tm (Chaque ligne est une cote de la notice : « 4.2-3 » est la cote 3 de l’image de la sous-étape 4.2. Cotes en mm, mesurées depuis un bord ou un repère visible de la pièce déjà posée \(bord, bout, haut, bas, milieu\) ; gauche et) Tj ET
 BT /F1 5.95 Tf 1 0 0 1 53.86 116.91 Tm (droite vus du côté protégé, avant = côté protégé.) Tj ET
@@ -361,5 +406,5 @@ xref
 trailer
 << /Size 7 /Root 1 0 R >>
 startxref
-34941
+39623
 %%EOF

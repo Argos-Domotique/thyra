@@ -183,31 +183,6 @@
     "lien": "https://fr.rs-online.com/web/p/ecrous-hexagonaux/0521923"
   },
   {
-    "reference": "ECROU-INOX-M2",
-    "designation": "Écrou hexagonal M2",
-    "cotes": [
-      {
-        "cote": "Filetage",
-        "valeur": "M2 × 0,4"
-      },
-      {
-        "cote": "Surplat",
-        "valeur": "4 mm"
-      },
-      {
-        "cote": "Hauteur",
-        "valeur": "1,6 mm (2 mm chez le vendeur cité)"
-      }
-    ],
-    "matiere": "Acier inoxydable A2 (304)",
-    "norme": "ISO 4032 (DIN 934)",
-    "recherche": "écrou hexagonal M2 inox A2 ISO 4032",
-    "article": "Écrou hexagonal inox A2 M2",
-    "conditionnement": "sachet de 10",
-    "vendeur": "Audiophonics",
-    "lien": "https://www.audiophonics.fr/fr/visserie-ecrous/ecrou-hu-inox-a2-m2x2mm-x10-p-6658.html"
-  },
-  {
     "reference": "ENTRETOISE-M3-10",
     "designation": "Entretoise femelle-femelle M3 × 10",
     "cotes": [
@@ -473,35 +448,6 @@
     "lien": "https://www.rueducommerce.fr/p/m26029447015.html"
   },
   {
-    "reference": "VIS-INOX-M2x10",
-    "designation": "Vis à tête fraisée six pans creux M2 × 10",
-    "cotes": [
-      {
-        "cote": "Filetage",
-        "valeur": "M2 × 0,4, sur toute la longueur"
-      },
-      {
-        "cote": "Longueur hors tout",
-        "valeur": "10 mm"
-      },
-      {
-        "cote": "Tête",
-        "valeur": "fraisée à 90°, Ø 4 mm"
-      },
-      {
-        "cote": "Empreinte",
-        "valeur": "six pans creux de 1,3 mm"
-      }
-    ],
-    "matiere": "Acier inoxydable A4 (316)",
-    "norme": "ISO 10642 (DIN 7991) pour la forme ; la norme commence à M3, cotes de tête du commerce",
-    "recherche": "vis FHC M2x10 inox",
-    "article": "Vis tête fraisée inox A4 M2×10",
-    "conditionnement": "sachet de 10",
-    "vendeur": "Audiophonics",
-    "lien": "https://www.audiophonics.fr/en/countersunk-head-screw/screw-tfhc-countersunk-head-inox-a4-btr-m2x10mm-x10-p-6661.html"
-  },
-  {
     "reference": "VIS-INOX-M3x10",
     "designation": "Vis à tête cylindrique six pans creux M3 × 10",
     "cotes": [
@@ -529,6 +475,35 @@
     "conditionnement": "sachet de 10",
     "vendeur": "Audiophonics",
     "lien": "https://www.audiophonics.fr/en/cylindrical-head-screw/tchc-screw-cylindrical-head-inox-btr-m3x10mm-x10-p-6212.html"
+  },
+  {
+    "reference": "VIS-INOX-M3x20",
+    "designation": "Vis à tête cylindrique six pans creux M3 × 20",
+    "cotes": [
+      {
+        "cote": "Filetage",
+        "valeur": "M3 × 0,5, sur au moins 18 mm"
+      },
+      {
+        "cote": "Longueur sous tête",
+        "valeur": "20 mm"
+      },
+      {
+        "cote": "Tête",
+        "valeur": "Ø 5,5 mm, hauteur 3 mm"
+      },
+      {
+        "cote": "Empreinte",
+        "valeur": "six pans creux de 2,5 mm"
+      }
+    ],
+    "matiere": "Acier inoxydable A2 (304)",
+    "norme": "ISO 4762 (DIN 912)",
+    "recherche": "vis CHC M3x20 inox A2 DIN 912",
+    "article": "Vis tête cylindrique inox A2 M3×20 DIN 912",
+    "conditionnement": "lot de 10",
+    "vendeur": "Filimprimante3D",
+    "lien": "https://www.filimprimante3d.fr/products/vis-tchc-m3-x-20-mm-inox-a2-din-912-lot-de-10"
   },
   {
     "reference": "VIS-INOX-M3x6",

@@ -1,5 +1,5 @@
 """Écrit les livrables du modèle dans un dossier, par préréglage : une vue 3D
-.glb, vantail fermé, la liste des pièces chiffrée en CSV, les cinq plans A3
+.glb, vantail fermé, la liste des pièces chiffrée en CSV, les six plans A3
 de fabrication en PDF et leurs aperçus SVG, la fiche d’intégration en JSON et la notice de montage
 (JSON, une image SVG par sous-étape, le dessin coté du mur percé et la notice
 à imprimer en PDF A4) ; une fois

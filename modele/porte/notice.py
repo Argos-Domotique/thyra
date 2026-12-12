@@ -67,7 +67,7 @@ from porte.chiffrage import (
     Chiffrage,
     RegleQuincaillerie,
 )
-from porte import plan
+from porte import debrayage, plan
 from porte.carte import (
     CABLAGES,
     CARTE_PRINCIPALE,
@@ -94,8 +94,8 @@ from porte.cotes import Cote
 from porte.dessin import Polyligne, axes, formes, mm, projeter
 from porte.fixations import SUR_ENTRETOISES, Emplacement, emplacements
 from porte.pdf import largeur_texte
-from porte.modele import CORNIERE, CORNIERE_EP, EQUERRE, MONTANT_Y, Modele
-from porte.piece import Piece, boite, depuis_forme
+from porte.modele import CORNIERE, CORNIERE_EP, EQUERRE, MONTANT_Y, Modele, construire
+from porte.piece import Piece, Point, boite, depuis_forme
 
 FORMAT = 2  # version du format de la notice : change si un champ change de sens (2 : sous-étapes)
 
@@ -122,7 +122,7 @@ SIXIEME = Fraction(1, 6)
 TIERS = Fraction(1, 3)
 
 # Les pièces de tôle pliées : leur débit est un flan, longueur × somme des ailes.
-PLIEES = ("Capot", "Support du boîtier")
+PLIEES = ("Capot", "Support du boîtier", "Patte du ressort")
 
 
 @dataclass(frozen=True)
@@ -175,6 +175,8 @@ RALLONGE = "Rallonge des capteurs, des raccords à la carte (1 m)"
 RACCORDS = "Raccords étanches des fils des capteurs sur la rallonge (2 par capteur)"
 RALLONGE_COLLEE = "Rallonge collée sur la face avant du U (points de mastic)"
 VIS_ENTRETOISES = "Vis des entretoises (2 par entretoise)"
+VIS_MOYEUX = "Moyeux vissés sur la manivelle et sur le levier (3 vis M3 chacun)"
+LEVIER = "levier de débrayage"  # le gros plan du couvercle
 
 VISSERIE_CAPTEUR = tuple(_q(x, MOITIE) for x in (VIS_CAPTEURS, RONDELLES_CAPTEURS,
                                                  ECROUS_CAPTEURS, RIVETS_PATTES))
@@ -188,7 +190,7 @@ ETAPES: list[Etape] = [
            "boîtier au-dessus.",
            "Chaque image cote ce qu’elle pose, en mm, depuis un bord ou un repère visible : les "
            "numéros renvoient au tableau sous l’image (gauche et droite vus du côté protégé). "
-           "Toutes ces cotes sont aussi sur la planche 5/5."), apercu=FINIE, cotes=("passage",)),
+           "Toutes ces cotes sont aussi sur la planche 5/6."), apercu=FINIE, cotes=("passage",)),
         S(("On assemble d’abord la porte sur l’établi (étapes 2 à {avant_fixation}), puis on la "
            "fixe à ce mur, à l’étape {fixation}.",
            "Le boîtier se monte ensuite, morceau par morceau, sur la porte fixée au mur. "
@@ -199,7 +201,7 @@ ETAPES: list[Etape] = [
     )),
     Etape("Découper le U et y visser les patins", PORTE, (
         S(("Avant de commencer, couper les profilés à la scie à métaux, d’équerre, et les ébavurer "
-           "(débit sur la planche 3/5) ; les tôles s’achètent découpées.",
+           "(débit sur la planche 3/6) ; les tôles s’achètent découpées.",
            "Le U du haut est le rail de la porte : il guide et porte le haut du vantail.",
            "Y tracer la lumière, dans l’arête haute et avant, aux cotes de l’image. Le pignon du "
            "moteur et son arbre y passent pour atteindre la crémaillère, dans le U : sans elle, le "
@@ -229,7 +231,7 @@ ETAPES: list[Etape] = [
           pieces=("Boudin EPDM",),
           quincaillerie=(_q("Boudin EPDM collé sur le bord de fermeture"),)),
         S(("Coller l’aimant sur la face protégée du vantail, à son bord arrière, à l’époxy "
-           "(position sur la planche 2/5) : dos plat contre le vantail, bride et trous en bas.",),
+           "(position sur la planche 2/6) : dos plat contre le vantail, bride et trous en bas.",),
           pieces=("Aimant",),
           quincaillerie=(_q("Aimant collé sur le vantail"),)),
     )),
@@ -318,9 +320,9 @@ ETAPES: list[Etape] = [
     ), vue=DERRIERE),
     Etape("Poser le support du boîtier", PORTE, (
         S(("Plier le support à angle droit sur un bord franc (étau, cornière serrée), ailes "
-           "selon la planche 3/5.",
+           "selon la planche 3/6.",
            "Poser l’aile basse du support sur le dessus du U, au-dessus du passage, contre le bord "
-           "du couvre-joint, aile haute côté protégé (position sur la planche 3/5)."),
+           "du couvre-joint, aile haute côté protégé (position sur la planche 3/6)."),
           pieces=("Support du boîtier",)),
         S(("La riveter sur le U (4 rivets).",),
           montre=("Support du boîtier",),
@@ -346,13 +348,13 @@ ETAPES: list[Etape] = [
                          _q("Fixation au mur : une rondelle par tire-fond"))),
     ), au_mur=True),
     Etape("Préparer la boîte", BOITIER, (
-        S(("Sur l’établi, percer la boîte et son couvercle selon la planche 4/5 (foret étagé), "
-           "ébavurer.",),
+        S(("Sur l’établi, percer la boîte et son couvercle selon la planche 4/6 (foret étagé), "
+           "ébavurer.",
+           "Le passage de l’arbre est une lumière, car l’arbre monte quand on débraye : percer deux trous "
+           "Ø 9, l’un {debrayage} mm au-dessus de l’autre, et limer ce qui reste entre eux."),
           pieces=("Boîte étanche",), cotes=("perçages",)),
         S(("Visser les deux presse-étoupes dessous.",),
           pieces=("Presse-étoupe",), vue=DESSOUS),
-        S(("Enfoncer le joint à lèvre dans le passage de l’arbre, au fond.",),
-          pieces=("Joint à lèvre",)),
     )),
     Etape("Fixer la boîte sur son support", PORTE, (
         S(("Adosser le fond de la boîte à l’aile haute du support, le passage de l’arbre en face "
@@ -368,13 +370,25 @@ ETAPES: list[Etape] = [
                          _q("Étanchéité des vis du support dans le fond de la boîte"))),
     )),
     Etape("Monter le moteur sur la platine", PLATINE, (
-        S(("Sur l’établi, percer la platine (passage de l’arbre, vis du moteur, des entretoises "
-           "et du contact) en la présentant dans la boîte.",),
+        S(("Sur l’établi, découper la platine et sa fenêtre et percer ses trous selon la planche 6/6 "
+           "(pivot, guidage, bout de l’axe du levier, contact).",
+           "Percer les trous des entretoises en y présentant les cartes."),
           pieces=("Platine moteur",)),
-        S(("Visser le motoréducteur sur la platine, par le dos de la platine, sortie du "
-           "réducteur vers l’arrière.",),
+        S(("Découper le berceau selon la planche 6/6. C’est la tôle qui porte le moteur : elle pivote de "
+           "quelques degrés pour sortir le pignon des dents.",
+           "Graisser son dos et le poser sur la platine. Passer les deux vis par le dos de la platine : "
+           "la plus loin de la fenêtre est le pivot, l’autre guide le berceau dans sa lumière.",
+           "Une rondelle et un écrou frein sur chacune : serrer, puis desserrer d’un quart de tour. Le "
+           "berceau doit tourner à la main, sans ballotter."),
+          pieces=("Berceau du moteur",),
+          quincaillerie=(_q("Pivot et guidage du berceau sur la platine (2 vis M4)"),
+                         _q("Rondelles du pivot et du guidage (2)"),
+                         _q("Écrous du pivot et du guidage (2)"))),
+        S(("Visser le motoréducteur sur le berceau, par le dos, à travers la fenêtre de la platine, "
+           "sortie du réducteur vers l’arrière.",
+           "Les têtes de ces vis et l’arbre montent dans la fenêtre avec le berceau : rien ne doit y toucher."),
           pieces=("Moteur",),
-          quincaillerie=(_q("Moteur vissé sur la platine (4 vis M3)"),)),
+          quincaillerie=(_q("Moteur vissé sur le berceau (4 vis M3)"),)),
         S(("Emmancher l’arbre dans l’accouplement et l’accouplement sur la sortie du réducteur ; "
            "serrer les vis de pression.",),
           pieces=("Arbre",), vue=DERRIERE,
@@ -460,17 +474,24 @@ ETAPES: list[Etape] = [
            "{reserve}."),
           reunit=(CARTE, RESERVE), liaisons=("chargeur", "moteur"),
           quincaillerie=(_q(VIS_ENTRETOISES, MOITIE),)),
-        S(("Visser le contact « débrayée » à côté du réducteur, sous le levier, écrous derrière "
+        S(("Couper la lame du contact « débrayée » à 32 mm de sa charnière, l’ébavurer.",
+           "Le visser debout au bout du berceau, la lame de son côté et vers le bas. Une rondelle entre lui et la "
+           "platine à chaque vis : la lame passe ainsi devant le berceau sans le toucher. Écrous derrière "
            "la platine.",
-           "Relier ses deux fils à J6."),
+           "Relier J6 à ses cosses COM et NO : le contact se ferme quand le pignon est sorti des dents."),
           pieces=("Contact débrayée",), liaisons=("contact",),
-          quincaillerie=(_q("Contact « débrayée » vissé sur la platine (2 vis M2)"),
+          quincaillerie=(_q("Contact « débrayée » vissé sur la platine (2 vis M3)"),
+                         _q("Rondelles entre le contact « débrayée » et la platine (2)"),
                          _q("Écrous du contact « débrayée » (2)"))),
     )),
     Etape("Poser la platine dans la boîte", PORTE, (
-        S(("Glisser l’arbre dans le joint à lèvre et dans la lumière du U ; poser la platine "
-           "équipée au fond de la boîte.",),
-          reunit=(PLATINE,)),
+        S(("Graisser le joint à lèvre (graisse silicone) et le tenir dehors contre le fond de la boîte, "
+           "devant la lumière de l’arbre, le côté du petit ressort vers le U.",
+           "Glisser l’arbre dans la lumière du fond, dans le joint, puis dans la lumière du U ; poser la "
+           "platine équipée au fond de la boîte.",
+           "Le joint n’est pas fixé à la boîte : il monte et descend avec l’arbre, et couvre toujours "
+           "toute la lumière."),
+          pieces=("Joint à lèvre",), reunit=(PLATINE,)),
         S(("La visser dans les plots de la boîte (4 vis).",),
           montre=("Platine moteur",),
           quincaillerie=(_q("Platine vissée dans les plots de la boîte (4 vis)"),)),
@@ -484,10 +505,13 @@ ETAPES: list[Etape] = [
     ), vue=DESSUS),
     Etape("Poser le capot", PORTE, (
         S(("Plier le capot à angle droit sur un bord franc (étau, cornière serrée), ailes selon "
-           "la planche 3/5.",
+           "la planche 3/6.",
+           "Coller un carré de mousse de 30 mm sur sa face avant, au milieu de la lumière de l’arbre, et "
+           "découper la mousse au bord de cette lumière. Une fois le capot en place, elle presse le joint à "
+           "lèvre contre la boîte : l’eau n’entre pas par le passage de l’arbre.",
            "Le poser sur la zone de rangement, l’arbre dans sa lumière ; sa face avant couvre le "
            "bord du montant côté rangement."),
-          pieces=("Capot",)),
+          pieces=("Capot", "Mousse du joint")),
         S(("Le visser sur le couvre-joint tous les 150 mm et, par sa face avant, sur le montant "
            "côté rangement (2 vis).",),
           montre=("Capot",),
@@ -498,8 +522,32 @@ ETAPES: list[Etape] = [
           pieces=("Couvercle", "Bouton local")),
         S(("Monter la LED tricolore dans son support, puis dans son trou.",),
           pieces=("LED tricolore",)),
-        S(("Monter le levier de débrayage sur son axe, ressort en place.",),
-          pieces=("Levier de débrayage",)),
+        S(("L’axe du levier traverse le couvercle par un presse-étoupe, serré sur l’axe : c’est lui qui "
+           "garde la boîte étanche.",
+           "Passer le presse-étoupe par l’intérieur, son chapeau et son joint plat dedans.",
+           "Dehors, enfiler la patte du ressort (découpée et pliée selon la planche 6/6), le pli en haut, "
+           "puis l’écrou. Serrer, la patte d’équerre avec le couvercle."),
+          pieces=("Presse-étoupe du levier", "Patte du ressort"), gros_plan=LEVIER),
+        S(("Couper l’axe et découper la manivelle selon la planche 6/6. Limer un petit méplat sur l’axe là "
+           "où porte chaque vis de pression.",
+           "Visser le moyeu sur la manivelle (3 vis) et y monter le téton : une vis M4, son écrou frein "
+           "bien serré. Fixer ce moyeu près du bout de l’axe, à la cote de l’image.",
+           "Enfiler la bague d’arrêt. Graisser l’axe et le passer par l’intérieur dans le presse-étoupe ; "
+           "serrer la bague contre le chapeau : l’axe ne peut plus sortir.",
+           "Serrer le chapeau jusqu’à ce que l’axe tourne encore, mais en freinant un peu."),
+          pieces=("Axe du levier", "Moyeu de la manivelle 1", "Manivelle", "Bague d’arrêt"),
+          vue=DERRIERE, gros_plan=LEVIER,
+          quincaillerie=(_q(VIS_MOYEUX, MOITIE), _q("Téton de la manivelle (une vis M4)"),
+                         _q("Écrou du téton"))),
+        S(("Découper le levier selon la planche 6/6 et le visser sur le second moyeu (3 vis).",
+           "L’enfiler dehors au bout de l’axe, la longue poignée du côté opposé à la patte. Tourner l’axe pour que le téton de "
+           "la manivelle soit juste dessous, le levier horizontal, puis serrer les vis de pression."),
+          pieces=("Moyeu du levier 1", "Levier de débrayage"), gros_plan=LEVIER,
+          quincaillerie=(_q(VIS_MOYEUX, MOITIE),)),
+        S(("Accrocher une boucle du ressort dans le trou du pli de la patte, l’autre dans le trou au bout "
+           "court du levier.",
+           "Essayer : lever la poignée (flèche de l’image) tend le ressort ; lâchée, elle redescend seule."),
+          pieces=("Ressort du levier",), gros_plan=LEVIER),
     )),
     Etape("Câbler le boîtier", PORTE, (
         S(("Passer le câble du bus et la rallonge des capteurs par leurs presse-étoupes ; les "
@@ -537,13 +585,19 @@ ETAPES: list[Etape] = [
            "l’adresse est leur valeur binaire + 1, de {premiere_adresse} à {derniere_adresse}.",
            "Une adresse différente par porte du bus (voir le contrat d’API)."),
           montre=("Carte principale", "Micro-interrupteurs")),
-        S(("Fermer le couvercle : le levier doit appuyer sur l’ensemble moteur.",
+        S(("Fermer le couvercle : le bout de l’axe entre dans son trou de la platine, qui le guide. Bouger "
+           "doucement le levier jusqu’à ce que le téton tombe dans la lumière du berceau, puis visser le "
+           "couvercle.",
            "Brancher le 12 V. Après quelques minutes, la réserve doit mesurer 15 V et chaque cellule moins "
            "de 2,7 V."),
           reunit=(COUVERCLE,)),
-        S(("Débrayage : tirer le levier ; il soulève l’ensemble moteur-pignon de {debrayage} mm.",
-           "Levier tiré, le vantail court à la main d’un bout à l’autre et le contact « débrayée » "
-           "change d’état. Relâcher le levier : le pignon rentre dans les dents."),
+        S(("Débrayage : lever la poignée du levier jusqu’en butée et la tenir. Le berceau pivote et lève "
+           "le moteur et le pignon de {debrayage} mm, hors des dents.",
+           "Levier levé, pousser le vantail à la main d’un bout à l’autre : c’est ainsi qu’on ouvre la porte "
+           "sans courant. Le contact « débrayée » se ferme.",
+           "Lâcher le levier : le ressort rentre le pignon dans les dents et la porte est de nouveau bloquée. "
+           "Si le levier ne redescend pas à fond, deux dents se touchent par la pointe : pousser le vantail de "
+           "quelques millimètres."),
           montre=("Levier de débrayage",)),
         S(("Engrènement (pignon et crémaillère sous le capot) : commander une ouverture puis une fermeture. Le pignon (module "
            "{module}, {dents_pignon} dents) entre dans les dents de la crémaillère sur toute leur "
@@ -583,6 +637,8 @@ class Posee:
     cotes: tuple[Cote, ...] = ()  # où se pose ce qu’elle pose (porte/cotes.py)
     poses: tuple[Pose, ...] = ()  # les trous des composants qu’elle pose sur une carte
     liaisons: tuple[Liaison, ...] = ()  # ce qu’elle relie
+    leve: tuple[Piece, ...] = ()  # les mêmes pièces, levier levé : le second panneau du ressort
+    geste: tuple[Point, ...] = ()  # le chemin du bout de la poignée quand on lève le levier
 
     @property
     def titre(self) -> str:
@@ -618,7 +674,9 @@ APPUIS = {
     "Presse-étoupe": "Boîte étanche 1",
     "Joint à lèvre": "Boîte étanche 1",
     "Boîte étanche": "Support du boîtier 1",
-    "Moteur": "Platine moteur 1",
+    "Berceau du moteur": "Platine moteur 1",
+    "Moteur": "Berceau du moteur 1",
+    "Mousse du joint": "Capot 1",
     "Arbre": "Moteur 1",
     "Carte principale": "Platine moteur 1",
     "Carte de la réserve": "Platine moteur 1",
@@ -630,7 +688,14 @@ APPUIS = {
     "Couvercle": "Boîte étanche 1",
     "Bouton local": "Couvercle 1",
     "LED tricolore": "Couvercle 1",
+    "Presse-étoupe du levier": "Couvercle 1",
+    "Patte du ressort": "Couvercle 1",
+    "Axe du levier": "Couvercle 1",
+    "Manivelle": "Axe du levier 1",
+    "Moyeu": "Axe du levier 1",
+    "Bague d’arrêt": "Axe du levier 1",
     "Levier de débrayage": "Couvercle 1",
+    "Ressort du levier": "Patte du ressort 1",
 }
 
 # La pièce contre laquelle une autre bute d’avant en arrière, quand elle cache
@@ -657,6 +722,17 @@ def _cotes_pieces(modele: Modele, nouvelles, reunies, presentes) -> list[Cote]:
     noms_reunies = {p.nom for p in reunies}
     sortie = []
     for piece in list(nouvelles) + list(reunies):
+        if piece.designation == "Ressort du levier":
+            if piece not in nouvelles:
+                continue  # déjà accroché
+            m = modele.mecanisme
+            repos, leve = (m.longueur_ressort(a) for a in (0, m.levier_leve))
+            sortie.append(Cote(C.capitale(C.nom(piece)),
+                               "une boucle dans le trou du pli de la patte, l’autre dans le trou au bout court "
+                               f"du levier ; {mm(round(repos, 1))} mm d’une boucle à l’autre au repos, "
+                               f"{mm(round(leve, 1))} mm levier levé", (), tuple(piece.forme.BoundBox.Center),
+                               (round(repos, 1), round(leve, 1)), (piece.nom,)))
+            continue
         nom_appui = appui(modele, piece)
         if piece.nom in noms_reunies and nom_appui in noms_reunies:
             continue
@@ -841,7 +917,8 @@ def cotes_percages(modele: Modele) -> list[Cote]:
             point = (x.x_mm, y, x.h_mm)
             h, quoi = x.h_mm - b.ZMin, "du bas de la boîte"
             traits = (((b.XMin, y, x.h_mm), point), ((x.x_mm, y, b.ZMin), point))
-        sortie.append(Cote(f"Perçage « {x.nom} », Ø {mm(x.diametre_mm)}",
+        allonge = f", allongé de {mm(x.course_mm)} mm vers le haut" if x.course_mm else ""
+        sortie.append(Cote(f"Perçage « {x.nom} », Ø {mm(x.diametre_mm)}{allonge}",
                            f"dans {FACES_PERCAGE[x.face]}, à {mm(x.x_mm - b.XMin)} mm du bord gauche "
                            f"de la boîte ; à {mm(h)} mm {quoi}", traits, point,
                            (round(x.x_mm - b.XMin, 1), round(h, 1))))
@@ -926,6 +1003,18 @@ def _liaisons(se: SousEtape, modules: dict) -> tuple[Liaison, ...]:
     return tuple(sortie)
 
 
+def _levier_leve(modele: Modele, pieces: list[Piece]) -> dict:
+    """Les pièces du couvercle levier levé, et le chemin du bout de la poignée."""
+    noms = {p.nom for p in pieces}
+    leve = construire(modele.parametres, modele.position, debrayage=1.0)
+    m, axe = modele.mecanisme, modele.piece("Axe du levier 1").forme.BoundBox
+    sens = -1 if modele.parametres.cote_rangement == "gauche" else 1
+    rayon = debrayage.LEVIER_POIGNEE + debrayage.LEVIER_LARGEUR / 2 + 8
+    geste = [(axe.Center.x + sens * rayon * math.cos(a), axe.YMin, axe.Center.z + rayon * math.sin(a))
+             for a in (m.levier_leve * i / 12 for i in range(13))]
+    return {"leve": tuple(p for p in leve.pieces if p.nom in noms), "geste": tuple(geste)}
+
+
 def poser(modele: Modele, etapes: list[Etape] | None = None, modules: dict | None = None) -> list[Posee]:
     """Les sous-étapes sur le modèle, dans l’ordre ; refuse une pièce posée
     deux fois, une désignation qui ne pose rien, une pièce jamais posée et une
@@ -996,7 +1085,9 @@ def poser(modele: Modele, etapes: list[Etape] | None = None, modules: dict | Non
                 cotes=_cotes(modele, se, [p for p in nouvelles if p.nom not in sur_plan], reunies,
                              [p.nom for p in scene + reunies + nouvelles], fixations),
                 poses=tuple(poses(PLANS[se.plan], {p.nom for p in nouvelles}, modules)) if se.plan else (),
-                liaisons=_liaisons(se, modules)))
+                liaisons=_liaisons(se, modules),
+                **(_levier_leve(modele, scene + nouvelles)
+                   if any(p.designation == "Ressort du levier" for p in nouvelles) else {})))
             scene += reunies + nouvelles
             visserie_etape += [e for _, e in fixations]
     if restantes:
@@ -1336,7 +1427,7 @@ def _reperes(positions: dict[str, list], vignette: bool) -> list[str]:
 TITRE_VIGNETTE = {MUR_SEUL: "À assembler d’abord sur l’établi"}
 
 
-def _vignette(posee: Posee) -> list[str]:
+def _vignette(posee: Posee, bas: float = VIGNETTE[3]) -> list[str]:
     """Ce qui est déjà monté hors du dessin principal, en petit et en gris (le
     mur derrière la porte, une fois posée)."""
     if not posee.autres:
@@ -1346,6 +1437,7 @@ def _vignette(posee: Posee) -> list[str]:
         (math.copysign(DEVANT[0], posee.vue[0]),) + DEVANT[1:])
     _, reste, mur, scene = _classer([], list(posee.autres), murs, vue)
     x0, y0, x1, y1 = VIGNETTE
+    y0, y1 = y0 + bas - y1, bas
     place, _ = _cadrage(scene.boite(), (x0 + 6, y0 + 22, x1 - 6, y1 - 6))
     titre = TITRE_VIGNETTE.get(posee.apercu, "Déjà monté")
     lignes = [f'<g class="vignette">',
@@ -1970,6 +2062,9 @@ EMPLACEMENT = "#d0ebff"  # le fond du cercle
 HAUTEUR_PANNEAU = 388  # px
 VUES_GROS_PLAN = (("Vu du côté protégé", (0.8, -2, 0.6)),
                   ("Vu du côté du vantail, le U retiré", (0.8, 2, -0.6)))
+HAUT_GROS_PLAN = 330  # px : au plus, le dessin du haut quand une vignette l’accompagne
+VUES_LEVIER = ((0.9, -2, 1.0), (0.9, 2, 1.0))  # le couvercle de dehors, puis de dedans
+AUTOUR_LEVIER = 12  # mm de couvercle dessinés autour des pièces du débrayage
 BORD_U = 10  # mm de U dessinés de chaque côté des pièces
 RECUL_GROS_PLAN = {**RECUL_PX, "vis": 62, "rivet": 62, "rondelle": 36, "écrou": 70}
 
@@ -2005,8 +2100,106 @@ def _reperes_panneau(positions: dict[str, list], x: float, y: float) -> list[str
     return lignes
 
 
+@dataclass(frozen=True)
+class Panneau:
+    """Un panneau du gros plan : ce qu’il montre, et d’où."""
+
+    titre: str
+    vue: tuple[float, float, float]
+    valeur: tuple[Piece, ...]
+    gris: tuple[Piece, ...]
+    mots: tuple[tuple[str, Point], ...] = ()  # ce que sont les pièces
+    geste: tuple[Point, ...] = ()  # une flèche : le mouvement de la main
+
+
+def _vers(posee: Posee, vue) -> tuple[float, float, float]:
+    return (math.copysign(vue[0], posee.vue[0]), *vue[1:])
+
+
+def _panneaux_capteur(posee: Posee) -> list[Panneau]:
+    """Le capteur et sa patte sur le bout du U, des deux côtés."""
+    u = _bout_du_u(next(p for p in posee.deja_posees if p.designation == "U du haut"), posee.nouvelles)
+    return [Panneau(titre, _vers(posee, vue), posee.nouvelles, gris)
+            for (titre, vue), gris in zip(VUES_GROS_PLAN, ((u,), ()))]
+
+
+def _bout_visible(piece: Piece, vue) -> Point:
+    """Le sommet de la pièce le plus proche de qui la regarde."""
+    v = FreeCAD.Vector(*vue)
+    return tuple(max((s.Point for s in piece.forme.Vertexes), key=lambda p: round(p.dot(v), 3)))
+
+
+def _panneaux_levier(posee: Posee) -> list[Panneau]:
+    """Les pièces du débrayage que porte le couvercle : de dehors et de
+    dedans ; ou, pour le ressort, levier au repos puis levé."""
+    ailleurs = ("Couvercle", "Bouton local", "LED tricolore")
+    couvercle = next(p for p in posee.deja_posees if p.designation == "Couvercle")
+    avant = tuple(p for p in posee.deja_posees if p.designation not in ailleurs)
+    b = FreeCAD.BoundBox()
+    for p in (*avant, *posee.nouvelles):
+        if p.designation in ("Presse-étoupe du levier", "Patte du ressort"):
+            b.add(p.forme.BoundBox)
+    bc, a = couvercle.forme.BoundBox, AUTOUR_LEVIER
+    bout = depuis_forme(couvercle.nom, couvercle.groupe, couvercle.designation, couvercle.materiau,
+                        couvercle.section, couvercle.longueur_mm, couvercle.forme.common(
+                            boite(b.XMin - a, b.XMax + a, bc.YMin, bc.YMax,
+                                  max(b.ZMin - a, bc.ZMin), b.ZMax + a)))
+    dehors, dedans = (_vers(posee, v) for v in VUES_LEVIER)
+
+    def cote_dehors(p: Piece) -> bool:
+        return p.forme.BoundBox.Center.y < bc.Center.y
+
+    # De dehors, le couvercle cache ce qui est dans la boîte : pas dessiné.
+    avant_dehors = tuple(p for p in avant if cote_dehors(p) or p.designation in (
+        "Presse-étoupe du levier", "Axe du levier"))
+    if posee.leve:
+        leve = {p.nom: p for p in posee.leve}
+        ressort = posee.nouvelles
+        br = ressort[0].forme.BoundBox
+        boucles = (("trou de la patte", (br.Center.x, br.Center.y, br.ZMax)),
+                   ("trou du levier", (br.Center.x, br.Center.y, br.ZMin)))
+        return [
+            Panneau("Au repos : le pignon est dans les dents", dehors, ressort, (bout, *avant_dehors),
+                    (("ressort", tuple(br.Center)), *boucles, ("lever", posee.geste[6])), posee.geste),
+            Panneau("Levier levé : le pignon est sorti", dehors, tuple(leve[p.nom] for p in ressort),
+                    (bout, *(leve[p.nom] for p in avant_dehors)))]
+
+    # Le presse-étoupe se voit des deux côtés : son écrou, puis son chapeau.
+    presse = [p for p in posee.nouvelles if p.designation == "Presse-étoupe du levier"]
+    autres = [p for p in posee.nouvelles if p not in presse]
+
+    def mots(vue, pieces, nom_presse):
+        return (tuple((C.nom(p), _bout_visible(p, vue)) for p in pieces)
+                + tuple((nom_presse, _bout_visible(p, vue)) for p in presse))
+
+    if any(cote_dehors(p) for p in autres):
+        premier = Panneau("Vu de dehors", dehors, posee.nouvelles, (bout, *avant_dehors),
+                          mots(dehors, [p for p in autres if cote_dehors(p)], "l’écrou du presse-étoupe"))
+        second = Panneau("Vu de dedans", dedans, posee.nouvelles, (bout, *avant),
+                         mots(dedans, [p for p in autres if not cote_dehors(p)], "le chapeau du presse-étoupe"))
+        return [premier, second]
+    derriere = [p for p in autres if p.designation in ("Manivelle", "Axe du levier")]
+    devant = [p for p in autres if p not in derriere]
+    return [Panneau("Vu du couvercle, le couvercle retiré", dehors, posee.nouvelles, (),
+                    mots(dehors, devant, "")),
+            Panneau("Vu de dedans", dedans, posee.nouvelles, (bout, *avant), mots(dedans, derriere, ""))]
+
+
+def _geste(points, place, ecran) -> list[str]:
+    """Une flèche épaisse le long des points."""
+    pixels = [place(*ecran(p)) for p in points]
+    (ax, ay), (bx, by) = pixels[-2:]
+    longueur = math.dist((ax, ay), (bx, by))
+    ux, uy = (bx - ax) / longueur, (by - ay) / longueur
+    tete = [(bx + 14 * ux, by + 14 * uy), (bx - 7 * uy, by + 7 * ux), (bx + 7 * uy, by - 7 * ux)]
+    d = "M" + " L".join(f"{_n(x)} {_n(y)}" for x, y in pixels)
+    sommets = " ".join(f"{_n(x)},{_n(y)}" for x, y in tete)
+    return ['<g class="geste">', f'<path d="{d}" fill="none" stroke="{VISSERIE}" stroke-width="4"/>',
+            f'<polygon points="{sommets}" fill="{VISSERIE}"/>', "</g>"]
+
+
 def _image_gros_plan(posee: Posee) -> str:
-    """L’image d’une sous-étape en gros plan (voir VUES_GROS_PLAN). Chaque
+    """L’image d’une sous-étape en gros plan (ses panneaux : Panneau). Chaque
     fixation est dans le panneau du côté par lequel elle entre ; chaque cote là
     où elle se lit."""
     sens = {f.point: f.sens[1] for _, f in posee.fixations}
@@ -2033,6 +2226,8 @@ def _image_gros_plan(posee: Posee) -> str:
     _, echelle = _cadrage(scene.boite(), (COLONNE, MARGE_IMAGE, LARGEUR_SOUS - COLONNE,
                                           HAUTEUR_SOUS - MARGE_IMAGE))
     bas_porte = math.ceil(MARGE_IMAGE + (v1 - v0) * echelle)
+    if posee.autres:
+        bas_porte = min(bas_porte, HAUT_GROS_PLAN)
     cadre = (COLONNE, MARGE_IMAGE, LARGEUR_SOUS - COLONNE, bas_porte)
     place, _ = _cadrage(scene.boite(), cadre)
     ecran = _projete(posee.vue)
@@ -2060,21 +2255,24 @@ def _image_gros_plan(posee: Posee) -> str:
                  corps=CORPS_EMPLACEMENT)
     mots.poser(posee.sous_etape.gros_plan, (x, y - RAYON_EMPLACEMENT), VISSERIE, gras=True)
     lignes += mots.groupe()
+    lignes += _vignette(posee, bas_porte)
     # Les deux panneaux.
-    u = _bout_du_u(next(p for p in posee.deja_posees if p.designation == "U du haut"), posee.nouvelles)
+    panneaux = (_panneaux_levier if posee.sous_etape.gros_plan == LEVIER else _panneaux_capteur)(posee)
     milieu = LARGEUR_SOUS / 2
-    for i, (titre, (vx, vy, vz)) in enumerate(VUES_GROS_PLAN, 1):
-        vue = (math.copysign(vx, posee.vue[0]), vy, vz)
+    for i, panneau in enumerate(panneaux, 1):
         x0, x1 = (10, milieu - 5) if i == 1 else (milieu + 5, LARGEUR_SOUS - 10)
         y0 = haut_panneau
-        valeur, reste, _, scene = _classer(list(posee.nouvelles), [u] if i == 1 else [], [], vue)
-        place, echelle = _cadrage(scene.boite(), (x0 + 130, y0 + 50, x1 - 70, bas - 45))
-        ecran = _projete(vue)
+        valeur, reste, _, scene = _classer(list(panneau.valeur), list(panneau.gris), [], panneau.vue)
+        ecran = _projete(panneau.vue)
+        us, vs = zip(*((u, v) for u, v in (scene.boite()[:2], scene.boite()[2:],
+                                           *map(ecran, panneau.geste))))
+        place, echelle = _cadrage((min(us), min(vs), max(us), max(vs)),
+                                  (x0 + 130, y0 + 50, x1 - 70, bas - 45))
         lignes += ['<g class="gros-plan">',
                    f'<rect x="{_n(x0)}" y="{_n(y0)}" width="{_n(x1 - x0)}" height="{_n(bas - y0)}" '
                    f'rx="4" fill="#ffffff" stroke="{VISSERIE}" stroke-width="1"/>',
                    f'<text x="{_n(x0 + 10)}" y="{_n(y0 + 18)}" font-family="sans-serif" '
-                   f'font-size="13" font-weight="700" fill="#495057">{titre}</text>',
+                   f'font-size="13" font-weight="700" fill="#495057">{panneau.titre}</text>',
                    '<g fill="none" stroke-linecap="round" stroke-linejoin="round">']
         lignes += _traits(((), [], reste, valeur, None, []), place)
         lignes.append("</g>")
@@ -2083,9 +2281,23 @@ def _image_gros_plan(posee: Posee) -> str:
         visserie, positions = _visserie(d_ici, place, echelle, ecran, reculs=RECUL_GROS_PLAN)
         lignes += visserie
         lignes.append('<g class="cotes">')
-        lignes += _cotes_dessin_numerotees(cotes(i), place, ecran, _Places((x0 + 4, y0 + 26, x1 - 4, bas - 4)))
+        places = _Places((x0 + 4, y0 + 26, x1 - 4, bas - 4))
+        lignes += _cotes_dessin_numerotees(cotes(i), place, ecran, places)
         lignes.append("</g>")
         lignes += _reperes_panneau(positions, x0 + 10, y0 + 42)
+        if panneau.geste:
+            lignes += _geste(panneau.geste, place, ecran)
+        if panneau.mots:
+            obstacles = _en_pixels([*reste, *valeur], place) + _lignes_de_cote(cotes(i), place, ecran)
+            obstacles.append([place(*ecran(p)) for p in panneau.geste])
+            obstacles += [[(x0 + 10, y0 + 42 + k * INTERLIGNE_REPERES), q]
+                          for k, points in enumerate(positions.values()) for q in points]
+            cercles = [(*p, NUMERO_RAYON + 2) for p in places.prises]
+            cercles += [(*q, 8) for points in positions.values() for q in points]
+            mots = _Mots((x0 + 4, y0 + 26, x1 - 4, bas - 4), obstacles, cercles)
+            for texte, point in panneau.mots:
+                mots.poser(texte, place(*ecran(point)), COULEUR if texte != "lever" else VISSERIE, gras=True)
+            lignes += mots.groupe("etiquettes-panneau")
         lignes.append("</g>")
     lignes += _tableau_cotes(posee.cotes, hauteur)
     lignes += ["</svg>", ""]
@@ -2331,7 +2543,8 @@ def notice(prereglage: str, modele: Modele, chiffrage: Chiffrage, modules: dict 
             },
             "debit": _debit(modele, chiffrage),
             "trous_fixation": {"nombre": len(trous), "diametre_mm": _nombre(trous[0].diametre_mm)},
-            "percages_boitier": [{"nom": x.nom, "face": x.face, "diametre_mm": _nombre(x.diametre_mm)}
+            "percages_boitier": [{"nom": x.nom, "face": x.face, "diametre_mm": _nombre(x.diametre_mm),
+                                  "course_mm": _nombre(x.course_mm)}
                                  for x in modele.percages_boitier],
             "pliages": _pliages(modele),
         },

@@ -39,11 +39,15 @@ PETIT = 28  # mm : selon un axe où elle est au plus aussi longue, une pièce de
 RAS = 0.05  # mm : deux bords plus proches que ça sont au ras l’un de l’autre
 # Les petites pièces qu’on place par leur milieu (en face de l’aimant, dans un trou).
 MILIEU = {"Aimant", "Capteur reed", "Patte du capteur", "Presse-étoupe", "Bouton local", "LED tricolore",
-          "Joint à lèvre", "Pignon", "Arbre", "Contact débrayée"}
+          "Joint à lèvre", "Pignon", "Arbre", "Contact débrayée", "Axe du levier",
+          "Presse-étoupe du levier"}
 # Les axes selon lesquels une pièce s’appuie contre son appui sans que leurs
 # boîtes se touchent (le patin contre l’aile du U, le couvercle sur la boîte) :
 # pas de cote selon ceux-là.
 CONTRE = {"Patin PEHD": (1,)}
+# Les pièces enfilées sur l’axe du levier : seule compte leur place le long de
+# lui, depuis son bout le plus proche.
+ENFILEES = {"Bague d’arrêt", "Moyeu", "Manivelle"}
 # Les pièces bien plus longues que leur contact avec leur appui : leurs lignes
 # de cote se dessinent en haut de ce contact, pas au milieu de la pièce (celui
 # d’un montant tombe sur un trou de fixation au mur), et hors de la loupe,
@@ -97,7 +101,9 @@ NOMS = {
     "Couvercle": "le couvercle",
     "Presse-étoupe": "le presse-étoupe",
     "Joint à lèvre": "le joint à lèvre",
+    "Mousse du joint": "la mousse du joint",
     "Platine moteur": "la platine",
+    "Berceau du moteur": "le berceau",
     "Moteur": "le motoréducteur",
     "Arbre": "l’arbre",
     "Carte principale": "la carte principale",
@@ -109,6 +115,13 @@ NOMS = {
     "Bouton local": "le bouton",
     "LED tricolore": "la LED",
     "Levier de débrayage": "le levier",
+    "Axe du levier": "l’axe du levier",
+    "Ressort du levier": "le ressort",
+    "Patte du ressort": "la patte du ressort",
+    "Presse-étoupe du levier": "le presse-étoupe du levier",
+    "Bague d’arrêt": "la bague d’arrêt",
+    "Manivelle": "la manivelle",
+    "Moyeu": "le moyeu",
 }
 
 # Les pièces de même désignation, distinguées par leur nom.
@@ -131,6 +144,8 @@ PRECISIONS = {
     "Patte du capteur ouverte 1": "la patte « ouverte »",
     "Presse-étoupe câble 1": "le presse-étoupe du câble",
     "Presse-étoupe capteurs 1": "le presse-étoupe des capteurs",
+    "Moyeu du levier 1": "le moyeu du levier",
+    "Moyeu de la manivelle 1": "le moyeu de la manivelle",
     "Patin PEHD 1": "le patin avant",
     "Patin PEHD 2": "le patin arrière",
 }
@@ -231,6 +246,7 @@ def position(piece: Piece, appui: Piece, butee: Piece | None = None) -> Cote:
     de_appui = de(nom(appui))
     au_contact = piece.designation in AU_CONTACT
     au_pied = piece.designation in AU_PIED
+    enfilee = piece.designation in ENFILEES
     centre = _haut_du_contact(bp, br) if au_contact else _centre(bp)
     if au_pied:
         centre = (bp.Center.x, bp.YMin, bp.ZMin)
@@ -240,6 +256,8 @@ def position(piece: Piece, appui: Piece, butee: Piece | None = None) -> Cote:
         r0, r1 = _bornes(br, axe)
         if abs(p0 - r1) < RAS or abs(p1 - r0) < RAS or axe in CONTRE.get(piece.designation, ()):
             continue  # posée contre l’appui selon cet axe
+        if enfilee and axe != 1:
+            continue
         if axe == 1 and butee is not None:
             if abs(p1 - butee.forme.BoundBox.YMin) >= RAS:
                 raise ValueError(f"{piece.nom} ne touche pas {butee.nom}")

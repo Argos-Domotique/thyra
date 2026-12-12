@@ -16,7 +16,8 @@ n’est à imprimer en 3D.
   si l’article se vend à la mesure (unité d’achat « m » ou « m² »), en
   unités entières sinon (« barre de 1 m »). Des pièces qui tiennent dans
   une barre s’achètent en barres entières, sans chutes en plus : autant de
-  barres qu’il en faut pour les y loger.
+  barres qu’il en faut pour les y loger ; deux lignes de la même barre se la
+  partagent (la seconde en achète 0).
 - FOURNIES_AVEC : une pièce vendue avec une autre (le couvercle de la boîte)
   n’a pas de ligne.
 - DECOUPEES_DANS : une pièce coupée dans un article de quincaillerie (les
@@ -48,7 +49,7 @@ import datetime
 import io
 import math
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Callable, Iterable
 
 from porte.piece import Piece
@@ -94,13 +95,23 @@ REGLES: list[Regle] = [
     R("ALU-TOLE-1,5", "m²", "Cloison arrière", r"Tôle aluminium 1,5 mm.*"),
     R("ALU-TOLE-3", "m²", "Platine moteur", r".*tôle 3 mm"),
     R("ALU-TOLE-3", "m²", "Support du boîtier", r".*tôle 3 mm"),
+    R("ALU-TOLE-3", "m²", "Berceau du moteur", r".*tôle 3 mm"),
     # Vantail
     R("CREMAILLERE-M1-POM", "m", "Crémaillère", r"Crémaillère module 1, 10×10.*"),
     R("EPDM-BOUDIN-12", "m", "Boudin EPDM", r"Boudin Ø 12"),
     # Boîtier
     R("GEWISS-GW44208", "u", "Boîte étanche", r"Gewiss GW 44 208,.*"),
     R("JOINT-LEVRE-8x22x7", "u", "Joint à lèvre", r"Joint à lèvre 8×22×7"),
-    R("RESSORT-LEVIER", "u", "Levier de débrayage"),
+    R("MOUSSE-EPDM-30x3", "m", "Mousse du joint", r"Mousse EPDM adhésive 30×3,.*"),
+    # Le débrayage : des tôles à découper, un rond, et quatre articles.
+    R("PRESSE-ETOUPE-M16", "u", "Presse-étoupe du levier", r"Presse-étoupe M16.*"),
+    R("ALU-TOLE-1,5", "m²", "Patte du ressort", r".*tôle aluminium 1,5 mm"),
+    R("INOX-ROND-8", "m", "Axe du levier", r"Rond Ø 8"),
+    R("BAGUE-ARRET-8", "u", "Bague d’arrêt", r"Bague d’arrêt 8×16×8.*"),
+    R("ALU-TOLE-3", "m²", "Manivelle", r"Tôle 3 mm.*"),
+    R("ALU-TOLE-3", "m²", "Levier de débrayage", r"Tôle 3 mm.*"),
+    R("MOYEU-8", "u", "Moyeu", r"Moyeu Pololu 2693.*"),
+    R("RESSORT-LEVIER", "u", "Ressort du levier", r"Ressort de traction Ø 9, fil 0,8,.*"),
     R("BOUTON-ETANCHE-16", "u", "Bouton local"),
     R("LED-RGB-8", "u", "LED tricolore"),
     R("SUPPORT-LED-8", "u", "LED tricolore"),
@@ -267,7 +278,30 @@ def _pieces(pieces: list[Piece], prix: dict[str, Article], regles: list[Regle],
             lignes.append(Ligne(PIECES, groupe, designation, section, materiau, longueur,
                                 quantite, regle.mesure, besoin, regle.reference,
                                 article, _achat_pieces(article, besoin, longueur, quantite)))
-    return lignes
+    return _barres_partagees(lignes)
+
+
+def _barres_partagees(lignes: list[Ligne]) -> list[Ligne]:
+    """Deux lignes coupées dans la même référence de barre (l’axe du levier et
+    l’arbre, dans un rond de 1 m) : la seconde prend d’abord dans les chutes de
+    la première, et n’achète que les barres qui manquent."""
+    chutes: dict[str, list[float]] = {}  # ce qui reste de chaque barre achetée (mm)
+    sortie = []
+    for l in lignes:
+        a = l.article
+        if a is None or a.mesure != "m" or a.unite_achat == "m" or not (
+                0 < l.longueur_mm <= a.conditionnement * 1000):
+            sortie.append(l)
+            continue
+        restes, achetees = chutes.setdefault(l.reference, []), 0
+        for _ in range(l.quantite):
+            i = next((i for i, reste in enumerate(restes) if reste >= l.longueur_mm), None)
+            if i is None:
+                restes.append(a.conditionnement * 1000)
+                i, achetees = len(restes) - 1, achetees + 1
+            restes[i] -= l.longueur_mm
+        sortie.append(replace(l, quantite_achat=achetees))
+    return sortie
 
 
 def _article(prix: dict[str, Article], reference: str, mesure: str) -> Article | None:
@@ -371,7 +405,19 @@ REGLES_QUINCAILLERIE: list[RegleQuincaillerie] = [
       "MASTIC-COLLE-MS", "m", _fois(4 * CORDON_VIS_M, _n("Support du boîtier"))),
     Q("Motorisation", "Platine vissée dans les plots de la boîte (4 vis)",
       "VIS-TOLE-3,5x13", "u", _fois(4, _n("Platine moteur"))),
-    Q("Motorisation", "Moteur vissé sur la platine (4 vis M3)",
+    Q("Boîtier", "Moyeux vissés sur la manivelle et sur le levier (3 vis M3 chacun)",
+      "VIS-INOX-M3x6", "u", _fois(3, _n("Moyeu"))),
+    Q("Boîtier", "Téton de la manivelle (une vis M4)",
+      "VIS-INOX-M4x16", "u", _n("Manivelle")),
+    Q("Boîtier", "Écrou du téton",
+      "ECROU-FREIN-M4", "u", _n("Manivelle")),
+    Q("Motorisation", "Pivot et guidage du berceau sur la platine (2 vis M4)",
+      "VIS-INOX-M4x16", "u", _fois(2, _n("Berceau du moteur"))),
+    Q("Motorisation", "Rondelles du pivot et du guidage (2)",
+      "RONDELLE-INOX-M4", "u", _fois(2, _n("Berceau du moteur"))),
+    Q("Motorisation", "Écrous du pivot et du guidage (2)",
+      "ECROU-FREIN-M4", "u", _fois(2, _n("Berceau du moteur"))),
+    Q("Motorisation", "Moteur vissé sur le berceau (4 vis M3)",
       "VIS-INOX-M3x10", "u", _fois(4, _n("Moteur"))),
     Q("Motorisation", "Accouplement de l’arbre sur la sortie du réducteur",
       "ACCOUPLEMENT-6x8", "u", _n("Arbre")),
@@ -379,10 +425,12 @@ REGLES_QUINCAILLERIE: list[RegleQuincaillerie] = [
       "ENTRETOISE-M3-10", "u", _fois(4, _n(*SUR_ENTRETOISES))),
     Q("Électronique", "Vis des entretoises (2 par entretoise)",
       "VIS-INOX-M3x6", "u", _fois(8, _n(*SUR_ENTRETOISES))),
-    Q("Électronique", "Contact « débrayée » vissé sur la platine (2 vis M2)",
-      "VIS-INOX-M2x10", "u", _fois(2, _n("Contact débrayée"))),
+    Q("Électronique", "Contact « débrayée » vissé sur la platine (2 vis M3)",
+      "VIS-INOX-M3x20", "u", _fois(2, _n("Contact débrayée"))),
+    Q("Électronique", "Rondelles entre le contact « débrayée » et la platine (2)",
+      "RONDELLE-INOX-M3", "u", _fois(2, _n("Contact débrayée"))),
     Q("Électronique", "Écrous du contact « débrayée » (2)",
-      "ECROU-INOX-M2", "u", _fois(2, _n("Contact débrayée"))),
+      "ECROU-FREIN-M3", "u", _fois(2, _n("Contact débrayée"))),
     Q("Capteurs", "Pattes des capteurs rivetées sur l’aile avant du U (2 rivets par patte)",
       "RIVET-ALU-4,8x10", "u", _fois(2, _n("Patte du capteur"))),
     Q("Capteurs", "Capteurs reed vissés sur leur patte (2 vis M3 par capteur)",
@@ -445,7 +493,8 @@ REGLES_OUTILS: list[RegleOutil] = [
     RegleOutil("Guidage", "Poser les rivets aveugles", "PINCE-RIVETS"),
     RegleOutil("Vantail", "Poser le mastic-colle", "PISTOLET-MASTIC"),
     RegleOutil("Vantail", "Tenir la crémaillère pendant le collage", "SERRE-JOINTS"),
-    RegleOutil("Boîtier", "Percer la boîte (presse-étoupes, bouton, LED, arbre)", "FORET-ETAGE"),
+    RegleOutil("Boîtier", "Percer la boîte (presse-étoupes, levier, bouton, LED, arbre)", "FORET-ETAGE"),
+    RegleOutil("Boîtier", "Graisser le joint à lèvre, l’axe du levier et le berceau", "GRAISSE-SILICONE"),
     RegleOutil("Boîtier", "Serrer vis et écrous", "CLES-MIXTES"),
     RegleOutil("Guidage", "Visser les patins, puis dans la boîte", "TOURNEVIS"),
     RegleOutil("Électronique", "Souder les composants et les fils", "FER-A-SOUDER"),

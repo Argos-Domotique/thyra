@@ -1,4 +1,4 @@
-"""Les plans A3 de fabrication d’un préréglage : cinq planches, une par PDF
+"""Les plans A3 de fabrication d’un préréglage : six planches, une par PDF
 (et son aperçu SVG, la même page, pour le site), vues calculées par TechDraw
 (voir porte.dessin).
 
@@ -23,16 +23,19 @@ protégé : x vers la droite. Une porte rangée à gauche se dessine en miroir.
 
 from __future__ import annotations
 
+import math
 from collections import Counter
 
 import FreeCAD
 
-from porte.boitier import ARBRE
+from porte import debrayage as D
+from porte.boitier import ARBRE, BOITE_EP, DEBATTEMENT_DEBRAYAGE, PLATINE_EP
 from porte.cable import BOUCLE, PAS_ATTACHES, CheminCable, chemin_cable_bus
 from porte.dessin import (Case, Planche, Repere, couper, couper_lignes, echelle_pour, formes, mm,
                           projeter)
 from porte.modele import ENGAGEMENT, RAYON_ANGLES, Modele, construire
 from porte.piece import Piece
+from porte.piece import boite as _pave
 
 FACE = (0, -1, 0)  # depuis le côté protégé
 DROITE = (1, 0, 0)  # u vers le mur, v vers le haut
@@ -44,11 +47,12 @@ FACES = {"fond": "Fond", "couvercle": "Couvercle", "dessous": "Dessous"}
 # Clé → (titre, référence de la planche). La clé suit le nom du préréglage
 # dans le nom du PDF : plan-350x450-1-ensemble.pdf.
 PLANCHES = {
-    "1-ensemble": ("Ensemble", "1/5"),
-    "2-vantail": ("Vantail", "2/5"),
-    "3-cadre": ("Cadre", "3/5"),
-    "4-boitier": ("Perçages du boîtier", "4/5"),
-    "5-pose": ("Positions de pose", "5/5"),
+    "1-ensemble": ("Ensemble", "1/6"),
+    "2-vantail": ("Vantail", "2/6"),
+    "3-cadre": ("Cadre", "3/6"),
+    "4-boitier": ("Perçages du boîtier", "4/6"),
+    "5-pose": ("Positions de pose", "5/6"),
+    "6-debrayage": ("Débrayage", "6/6"),
 }
 
 
@@ -347,7 +351,8 @@ def _boitier(c: Contexte) -> Planche:
         for percage, (u, v) in zip(percages, positions):
             x, y = r.p(u, v)
             decalage = percage.diametre_mm / 2 / r.echelle + 0.8
-            planche.page.texte(x + decalage, y + decalage, f"Ø {mm(percage.diametre_mm)}",
+            decalage_v = decalage + percage.course_mm / r.echelle
+            planche.page.texte(x + decalage, y + decalage_v, f"Ø {mm(percage.diametre_mm)}",
                                taille=2.0)
         r.titre(titre, f"1:{n}", ecart=19)
 
@@ -355,7 +360,8 @@ def _boitier(c: Contexte) -> Planche:
     for x in m.percages_boitier:
         origine = b.YMin if x.face == "dessous" else b.ZMin
         lignes.append((x.nom, FACES[x.face], mm(x.x_mm - b.XMin), mm(x.h_mm - origine),
-                       f"Ø {mm(x.diametre_mm)}"))
+                       f"Ø {mm(x.diametre_mm)}" + (f" × {mm(x.diametre_mm + x.course_mm)}"
+                                                   if x.course_mm else "")))
     xt, yt = tableau_case.x0 + 4, tableau_case.y1 - 6
     planche.page.texte(xt, yt, "Perçages", taille=3.0, gras=True)
     planche.tableau(xt, yt - 3, ("Perçage", "Face", "x", "z ou y", "Ø"), lignes,
@@ -374,9 +380,11 @@ def _boitier(c: Contexte) -> Planche:
         f"l’eau goutte là), puis le long du capot et du montant côté rangement, et contre le "
         f"mur au-delà du montant ; une attache tous les {mm(PAS_ATTACHES)} mm au plus, sans "
         f"percer le capot. Jamais devant le passage.",
-        "L’axe du levier est à revoir avec la cinématique du débrayage. La boîte tient au "
-        "U du haut par le support du boîtier (planche 3/5), vissée contre son fond ; ces vis, "
-        "celles de la platine et toute la visserie sont cotées sur la planche 5/5.",
+        f"Le passage de l’arbre est une lumière : deux trous Ø {mm(ARBRE + 1)}, l’un "
+        f"{mm(DEBATTEMENT_DEBRAYAGE)} mm au-dessus de l’autre (z donne celui du bas), et la matière limée "
+        "entre eux. Le joint à lèvre, dehors, la couvre toujours. La boîte tient au "
+        "U du haut par le support du boîtier (planche 3/6), vissée contre son fond ; ces vis, "
+        "celles de la platine et toute la visserie sont cotées sur la planche 5/6.",
     ], titre="Notes", taille=2.1)
     return planche
 
@@ -470,22 +478,152 @@ def _pose(c: Contexte) -> Planche:
     return planche
 
 
+# --- 6 Débrayage ---------------------------------------------------------------
+
+
+def _trous_debrayage(c: Contexte) -> dict[str, list[tuple[str, tuple[float, float], str]]]:
+    """Les trous des tôles du débrayage : par pièce, (nom, (u, v), Ø ou
+    largeur × longueur), en cotes dans la boîte, au repos."""
+    m = c.modele.mecanisme
+    u, v = m.axe
+    queue, (g0, g1), (t0, t1) = (u - D.LEVIER_QUEUE, v), m.lumiere_guide, m.lumiere
+
+    def lumiere(largeur, a, b):
+        return f"{mm(largeur)} × {mm(round(largeur + math.dist(a, b), 1))}"
+
+    moyeu = [(f"Moyeu {i}", p, f"Ø {mm(D.TROU_M3)}") for i, p in enumerate(D.points_moyeu(m, 0), 1)]
+    milieu_guide = (g0[0], (g0[1] + g1[1]) / 2)
+    return {
+        "Levier de débrayage 1": [("Axe", (u, v), f"Ø {mm(D.TROU_AXE_TOLE)}"),
+                                  ("Ressort", queue, f"Ø {mm(D.TROU_RESSORT)}"), *moyeu],
+        "Manivelle 1": [("Axe", (u, v), f"Ø {mm(D.TROU_AXE_TOLE)}"),
+                        ("Téton", m.teton(0), f"Ø {mm(D.TROU_M4)}"), *moyeu],
+        "Berceau du moteur 1": [
+            ("Pivot", m.pivot, f"Ø {mm(D.TROU_M4)}"),
+            ("Sortie du moteur", (m.u_arbre, m.v_arbre), f"Ø {mm(D.TROU_ARBRE_BERCEAU)}"),
+            *((f"Vis du moteur {i}", p, f"Ø {mm(D.TROU_M3)}") for i, p in enumerate(m.vis_moteur, 1)),
+            ("Lumière du guidage (debout), milieu", milieu_guide, lumiere(D.LUMIERE_GUIDE, g0, g1)),
+            ("Lumière du téton (couchée), milieu", ((t0[0] + t1[0]) / 2, t0[1]),
+             lumiere(D.TETON + 0.2, t0, t1))],
+        "Platine moteur 1": [
+            ("Pivot", m.pivot, f"Ø {mm(D.TROU_M4)}"), ("Guidage", m.guide, f"Ø {mm(D.TROU_M4)}"),
+            ("Bout de l’axe du levier", m.axe, f"Ø {mm(D.TROU_AXE_PLATINE)}"),
+            *((f"Contact {i}", p, f"Ø {mm(D.TROU_M3)}") for i, p in enumerate(m.trous_contact, 1))],
+    }
+
+
+def _debrayage(c: Contexte) -> Planche:
+    """Le mécanisme embrayé et débrayé, puis chaque tôle à découper, ses bords
+    et ses trous cotés depuis son coin bas gauche."""
+    planche = c.planche("6-debrayage")
+    m, meca = c.modele, c.modele.mecanisme
+    coffret = m.piece("Boîte étanche 1").forme.BoundBox
+    gauche = c.p.cote_rangement == "gauche"
+
+    def place(u, v):  # des cotes dans la boîte au modèle
+        x = coffret.XMax - BOITE_EP - u if gauche else coffret.XMin + BOITE_EP + u
+        return x, coffret.ZMin + BOITE_EP + v
+
+    (haut,), (bas,) = planche.zone().grille(2, 1)
+    mecanisme, levier, manivelle, patte, pli = haut.grille(1, 5, poids=[95, 125, 55, 73, 36])[0]
+    (embraye,), (debraye,) = mecanisme.grille(2, 1)
+    berceau, platine, tableau = bas.grille(1, 3, poids=[108, 144, 132])[0]
+
+    # Le mécanisme, vu du côté protégé, couvercle et électronique retirés.
+    noms = ("Berceau du moteur 1", "Moteur 1", "Manivelle 1", "Contact débrayée 1", "Pignon 1")
+    leve = construire(c.p, debrayage=1.0)
+    b = c.boite("Berceau du moteur 1", "Contact débrayée 1", "Pignon 1", "Manivelle 1")
+    for modele, case, titre in ((m, embraye, "Embrayé : le pignon engrène"),
+                                (leve, debraye, "Débrayé : levier levé")):
+        cremaillere = modele.piece("Crémaillère 1").forme
+        vues = [modele.piece(n).forme for n in noms] + [cremaillere.common(
+            _pave(b.XMin - 2, b.XMax + 2, -500, 500, b.ZMin - 40, b.ZMax + 40))]
+        r = planche.placer(projeter(vues, FACE), case, marges=(5, 18, 5, 4))
+        ecart = modele.piece("Pignon 1").forme.BoundBox.ZMin - cremaillere.BoundBox.ZMax
+        r.titre(titre, f"1:{r.echelle} ; pignon {mm(abs(round(ecart, 1)))} mm "
+                f"{'au-dessus des' if ecart > 0 else 'dans les'} dents", ecart=10)
+
+    trous = _trous_debrayage(c)
+    lignes = []
+    for nom, case, titre, epaisseur in (
+            ("Levier de débrayage 1", levier, "Levier", D.LEVIER_EP),
+            ("Manivelle 1", manivelle, "Manivelle", D.MANIVELLE_EP),
+            ("Berceau du moteur 1", berceau, "Berceau du moteur", D.BERCEAU_EP),
+            ("Platine moteur 1", platine, "Platine", PLATINE_EP)):
+        forme = m.piece(nom).forme
+        bp = forme.BoundBox
+        r = planche.placer(projeter([forme], FACE), case, marges=(14, 26, 8, 6))
+        r.cote((bp.XMin, bp.ZMin), (bp.XMax, bp.ZMin), -6)
+        r.cote((bp.XMin, bp.ZMin), (bp.XMin, bp.ZMax), -6)
+        r.titre(titre, f"1:{r.echelle} ; tôle 5754, {mm(epaisseur)} mm", ecart=16)
+        for i, (quoi, point, diametre) in enumerate(trous[nom], 1):
+            x, z = place(*point)
+            lignes.append((titre if i == 1 else "", str(i), quoi, mm(round(x - bp.XMin, 1)),
+                           mm(round(z - bp.ZMin, 1)), diametre))
+            px, py = r.p(x, z)
+            planche.page.texte(px + 1.2, py + 1.2, str(i), taille=1.8, gras=True)
+
+    forme = m.piece("Patte du ressort 1").forme
+    bp = forme.BoundBox
+    r = planche.placer(projeter([forme], FACE), patte, marges=(14, 26, 6, 6))
+    r.cote((bp.XMin, bp.ZMin), (bp.XMax, bp.ZMin), -6)
+    r.cote((bp.XMin, bp.ZMin), (bp.XMin, bp.ZMax), -6)
+    r.titre("Patte du ressort", f"1:{r.echelle} ; tôle {mm(D.PATTE_EP)} mm", ecart=16)
+    r = planche.placer(projeter([forme], DROITE), pli, marges=(4, 26, 8, 6))
+    r.cote((bp.YMin, bp.ZMin), (bp.YMax, bp.ZMin), -6)
+    r.titre("De côté", f"1:{r.echelle}", ecart=16)
+    x, z = place(*meca.axe)
+    lignes.append(("Patte du ressort", "1", "Presse-étoupe", mm(round(x - bp.XMin, 1)),
+                   mm(round(z - bp.ZMin, 1)), f"Ø {mm(D.PERCAGE_LEVIER)}"))
+    x, _ = place(meca.axe[0] - D.LEVIER_QUEUE, 0)
+    lignes.append(("", "2", f"Ressort : dans le pli, à {mm(D.TROU_PLI)} mm du bord libre",
+                   mm(round(x - bp.XMin, 1)), "", f"Ø {mm(D.TROU_RESSORT)}"))
+
+    x, y = tableau.x0 + 4, tableau.y1 - 4
+    planche.page.texte(x, y, "Trous des tôles", taille=2.8, gras=True)
+    planche.tableau(x, y - 2.5, ("Pièce", "N°", "Trou", "x", "z", "Ø"), lignes,
+                    (25, 6, 54, 11, 11, 18), taille=1.75)
+
+    u0, u1, v0, v1 = meca.fenetre
+    bp = m.piece("Platine moteur 1").forme.BoundBox
+    xs = sorted(place(u, 0)[0] - bp.XMin for u in (u0, u1))
+    zs = [place(0, v)[1] - bp.ZMin for v in (v0, v1)]
+    cb = meca.contour_berceau
+    planche.notes(planche.bandeau(), [
+        "x et z depuis le coin bas gauche de chaque tôle, vue du côté protégé. Bords ébavurés.",
+        f"Platine : fenêtre de x = {mm(xs[0])} à {mm(xs[1])} et de z = {mm(zs[0])} à {mm(zs[1])} ; les "
+        "trous des entretoises se percent en présentant les cartes (planche 5/6).",
+        f"Berceau : {mm(cb['haut'] - cb['bas'])} mm de haut sur {mm(cb['coude'] - cb['gauche'])} mm du côté "
+        f"du pivot, puis {mm(cb['oreille'] - cb['bas'])} mm. Levier : barre de {mm(D.LEVIER_LARGEUR)} mm à "
+        f"bouts ronds, disque Ø {mm(2 * D.LEVIER_DISQUE)} autour de l’axe. Manivelle : disque "
+        f"Ø {mm(2 * D.MANIVELLE_DISQUE)}, bout R {mm(D.MANIVELLE_BOUT)} autour du téton.",
+        f"Axe : rond inox Ø {mm(D.AXE)}, {mm(m.piece('Axe du levier 1').longueur_mm)} mm, coupé dans la même "
+        f"barre que l’arbre ({mm(m.piece('Arbre 1').longueur_mm)} mm).",
+        f"Le levier se lève de {round(math.degrees(meca.levier_leve))}°, le berceau pivote de "
+        f"{mm(round(math.degrees(meca.berceau_leve), 1))}°. Le ressort s’allonge de "
+        f"{mm(round(meca.longueur_ressort(0), 1))} à {mm(round(meca.longueur_ressort(meca.levier_leve), 1))} "
+        f"mm. Contact : lame coupée à {mm(D.LAME_COUPEE)} mm de sa charnière.",
+    ], titre="Débrayage", taille=1.9)
+    return planche
+
+
 _CONSTRUCTEURS = {
     "1-ensemble": _ensemble,
     "2-vantail": _vantail,
     "3-cadre": _cadre,
     "4-boitier": _boitier,
     "5-pose": _pose,
+    "6-debrayage": _debrayage,
 }
 
 
 def dessiner_planches(modele: Modele, prereglage: str) -> dict[str, Planche]:
-    """Les cinq planches du préréglage, dans l’ordre de PLANCHES : chacune
+    """Les six planches du préréglage, dans l’ordre de PLANCHES : chacune
     s’écrit en PDF (octets) et en aperçu SVG (svg), que montre la page Plans."""
     contexte = Contexte(modele, prereglage)
     return {cle: _CONSTRUCTEURS[cle](contexte) for cle in PLANCHES}
 
 
 def planches(modele: Modele, prereglage: str) -> dict[str, bytes]:
-    """Les PDF des cinq planches du préréglage, dans l’ordre de PLANCHES."""
+    """Les PDF des six planches du préréglage, dans l’ordre de PLANCHES."""
     return {cle: p.octets() for cle, p in dessiner_planches(modele, prereglage).items()}

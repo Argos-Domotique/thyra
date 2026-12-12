@@ -24,7 +24,7 @@ LIVRABLES = sorted(["catalogue.glb", "catalogue.json",
                       for k in range(1, len(etape.sous_etapes) + 1)])
 
 
-def test_un_glb_un_csv_chiffre_cinq_plans_et_leurs_apercus_une_fiche_et_une_notice_par_prereglage_et_le_catalogue(tmp_path):
+def test_un_glb_un_csv_chiffre_six_plans_et_leurs_apercus_une_fiche_et_une_notice_par_prereglage_et_le_catalogue(tmp_path):
     ecrits = ecrire_livrables(tmp_path)
     assert sorted(c.name for c in ecrits) == LIVRABLES
     assert sorted(c.name for c in tmp_path.iterdir()) == LIVRABLES
@@ -35,7 +35,7 @@ def test_un_glb_un_csv_chiffre_cinq_plans_et_leurs_apercus_une_fiche_et_une_noti
     assert nom_fiche("350 × 450") == "integration-350x450.json"
     assert nom_notice("350 × 450") == "notice-350x450.json"
     assert nom_notice_pdf("350 × 450") == "notice-350x450.pdf"
-    assert len(PLANCHES) == 5
+    assert len(PLANCHES) == 6
 
 
 def test_deux_generations_donnent_les_memes_octets(tmp_path):

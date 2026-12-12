@@ -804,7 +804,7 @@ def test_la_reserve_se_charge_avant_le_montage_et_se_branche_en_dernier(nom):
     textes = [" ".join(se["consignes"]) for se in etape["sous_etapes"]]
     ordre = [next(i for i, t in enumerate(textes) if mot in t) for mot in
              ("Percer ses quatre trous", "Souder les borniers", "Relier au dos", "courts-circuits",
-              "cellules 2 à 6", "Visser quatre entretoises", "contact « débrayée » à côté")]
+              "cellules 2 à 6", "Visser quatre entretoises", "Couper la lame du contact « débrayée »")]
     assert ordre == sorted(set(ordre))
     cablage = next(e for e in etapes if e["titre"] == "Câbler le boîtier")
     branche = {(e["numero"], se["numero"]) for e in etapes for se in e["sous_etapes"]
@@ -812,3 +812,55 @@ def test_la_reserve_se_charge_avant_le_montage_et_se_branche_en_dernier(nom):
     assert branche == {(cablage["numero"], 2)}
     assert f"{cablage['numero']}.2" in " ".join(textes)
     assert "12 V est coupé" in cablage["sous_etapes"][1]["consignes"][0]
+
+
+COUVERCLE = "Équiper le couvercle"
+
+
+def _etape_couvercle(nom, cote="droite"):
+    return next(e for e in _notice(nom, cote)["etapes"] if e["titre"] == COUVERCLE)
+
+
+@pytest.mark.parametrize("cote", ["droite", "gauche"])
+@pytest.mark.parametrize("nom", PREREGLAGES)
+def test_le_debrayage_se_monte_en_gros_plan_piece_par_piece(nom, cote):
+    """Ticket #33 : où va chaque pièce, où s’accroche le ressort, dans quel
+    sens on actionne le levier."""
+    etape = _etape_couvercle(nom, cote)
+    images = {}
+    for numero, sous in enumerate(etape["sous_etapes"], 1):
+        _, svg = _image_de(nom, cote, COUVERCLE, numero)
+        if 'class="gros-plan"' in svg:
+            images[numero] = svg
+    assert list(images) == [3, 4, 5, 6]
+    for mots, svg in zip((("la patte du ressort", "l’écrou du presse-étoupe", "le chapeau du presse-étoupe"),
+                          ("la manivelle", "le moyeu de la manivelle", "l’axe du levier", "la bague d’arrêt"),
+                          ("le levier", "le moyeu du levier"),
+                          ("ressort", "trou de la patte", "trou du levier", "lever", "Au repos", "Levier levé")),
+                         images.values()):
+        panneaux = "".join(svg.split('class="tableau-cotes"')[0].split('<g class="gros-plan">')[1:])
+        for mot in mots:
+            assert mot in panneaux, mot
+    assert [svg.count('class="geste"') for svg in images.values()] == [0, 0, 0, 1]
+
+
+@pytest.mark.parametrize("cote", ["droite", "gauche"])
+def test_la_fleche_du_levier_monte_du_cote_du_rangement(cote):
+    _, svg = _image_de("350 × 450", cote, COUVERCLE, 6)
+    geste = svg.split('<g class="geste">')[1].split("</g>")[0]
+    points = [tuple(map(float, p.split())) for p in
+              re.search(r' d="M([^"]+)"', geste).group(1).split(" L")]
+    assert points[-1][1] < points[0][1] - 100  # vers le haut de l’image
+    milieu = sum(x for x, _ in points) / len(points)
+    ressort = float(re.search(r'<text x="([\d.]+)"[^>]*>trou de la patte<', svg).group(1))
+    assert (milieu > ressort) == (cote == "droite")
+
+
+@pytest.mark.parametrize("nom", PREREGLAGES)
+def test_la_notice_dit_comment_les_deux_axes_restent_etanches(nom):
+    """Ticket #33 : l’axe du levier par son presse-étoupe, l’arbre par le joint
+    à lèvre que presse la mousse du capot."""
+    couvercle = " ".join(c for s in _etape_couvercle(nom)["sous_etapes"] for c in s["consignes"])
+    assert "presse-étoupe, serré sur l’axe" in couvercle and "boîte étanche" in couvercle
+    toutes = " ".join(c for s in _sous_etapes(_notice(nom)) for c in s["consignes"])
+    assert "l’eau n’entre pas par le passage de l’arbre" in toutes

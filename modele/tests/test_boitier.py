@@ -30,20 +30,24 @@ from porte.boitier import (
     BoiteTropPetite,
     choisir_boite,
 )
+from porte.debrayage import BERCEAU_EP
 from porte.livrables import nom_fichier
 from porte.modele import MODULE, construire
 
 NOMS = list(PREREGLAGES)
 VIDE = 1e-6  # mm³
+RONDELLE_M3_EP = 0.5  # mm (ISO 7089)
 COMMITES = Path(__file__).resolve().parents[2] / "docs-site" / "static" / "porte"
 
 PIECES_NOMMEES = [
-    "Boîte étanche 1", "Couvercle 1", "Platine moteur 1", "Moteur 1", "Arbre 1",
+    "Boîte étanche 1", "Couvercle 1", "Platine moteur 1", "Berceau du moteur 1", "Moteur 1", "Arbre 1",
     "Joint à lèvre 1", "Pignon 1", "Levier de débrayage 1", "Contact débrayée 1",
     "Carte principale 1", "Carte de la réserve 1", "Chargeur 1", "Module ESP32-S3 U1 1",
     "Module DRV8871 U2 1", "Supercondensateur cellule 1 1", "Bornier J3 1", "Capteur reed fermée 1", "Capteur reed ouverte 1",
     "Patte du capteur fermée 1", "Patte du capteur ouverte 1", "Aimant 1", "LED tricolore 1", "Bouton local 1",
     "Presse-étoupe câble 1", "Presse-étoupe capteurs 1", "Support du boîtier 1",
+    "Axe du levier 1", "Ressort du levier 1", "Patte du ressort 1", "Presse-étoupe du levier 1",
+    "Bague d’arrêt 1", "Manivelle 1", "Moyeu du levier 1", "Moyeu de la manivelle 1", "Mousse du joint 1",
 ]
 NOUVEAUX_GROUPES = ("Boîtier", "Motorisation", "Électronique", "Capteurs")
 
@@ -179,8 +183,9 @@ def _ecart(a, b):
 
 def test_le_boitier_garde_la_marge_autour_du_moteur_et_des_modules(fermee):
     """Place libre sur les côtés, en haut, en bas et vers le couvercle ; au fond,
-    le moteur et le contact sont vissés sur la platine, les cartes et le chargeur
-    sur leurs entretoises."""
+    le moteur est vissé sur le berceau, le contact sur la platine, une rondelle
+    entre eux, les cartes et le chargeur sur leurs entretoises."""
+    au_fond = {"Moteur 1": BERCEAU_EP, "Contact débrayée 1": RONDELLE_M3_EP}
     assert MARGE_BOITIER > 0
     ep = BOITE_EP
     boite = _bb(fermee, "Boîte étanche 1")
@@ -201,7 +206,7 @@ def test_le_boitier_garde_la_marge_autour_du_moteur_et_des_modules(fermee):
         assert min(marges) >= MARGE_BOITIER - 1e-6, (nom_piece, marges)
         assert fermee.piece(nom_piece).forme.distToShape(
             fermee.piece("Platine moteur 1").forme)[0] == pytest.approx(
-                0 if nom_piece in ("Moteur 1", "Contact débrayée 1") else ENTRETOISE, abs=1e-6)
+                au_fond.get(nom_piece, ENTRETOISE), abs=1e-6)
         for autre, autres in blocs.items():
             if autre == nom_piece:
                 continue

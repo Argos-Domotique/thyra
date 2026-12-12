@@ -8,7 +8,7 @@
 <text x="660.47" y="710.08" font-size="6.8" fill="#000">Thyra — porte automatique (écosystème ArgOS)</text>
 <text x="660.47" y="727.09" font-size="11.91" fill="#000" font-weight="bold">Cadre</text>
 <text x="1109.44" y="711.5" font-size="5.67" fill="#000">Planche</text>
-<text x="1110.91" y="727.09" font-size="11.91" fill="#000" font-weight="bold">3/5</text>
+<text x="1110.91" y="727.09" font-size="11.91" fill="#000" font-weight="bold">3/6</text>
 <text x="660.47" y="746.93" font-size="5.95" fill="#000">Porte 350 × 450 : passage 350 × 450 mm, rangée à droite (vue du côté protégé)</text>
 <text x="660.47" y="757.13" font-size="5.95" fill="#000">Vantail aluminium 4 mm ; boîte Gewiss GW 44 208</text>
 <text x="660.47" y="767.34" font-size="5.95" fill="#000">Cotes en mm ; échelle sous chaque vue</text>
@@ -353,24 +353,24 @@
 <text x="596.04" y="656.19" font-size="9.07" fill="#000" font-weight="bold">Cloison arrière</text>
 <polyline points="596.04,658.46 658.55,658.46" stroke="#000" stroke-width="0.71"/>
 <text x="601.47" y="668.95" font-size="6.24" fill="#000">vue de droite, 1:20</text>
-<polyline points="760.02,588.16 760.02,554.14" stroke="#000" stroke-width="0.51"/>
-<polyline points="760.02,588.16 793.75,588.16" stroke="#000" stroke-width="0.51"/>
-<polyline points="760.02,554.14 761.72,554.14" stroke="#000" stroke-width="0.51"/>
-<polyline points="761.72,586.46 761.72,554.14" stroke="#000" stroke-width="0.51"/>
-<polyline points="761.72,586.46 793.75,586.46" stroke="#000" stroke-width="0.51"/>
-<polyline points="793.75,588.16 793.75,586.46" stroke="#000" stroke-width="0.51"/>
-<polyline points="760.02,591 760.02,608" stroke="#000" stroke-width="0.37"/>
-<polyline points="793.75,591 793.75,608" stroke="#000" stroke-width="0.37"/>
-<polyline points="760.02,605.17 793.75,605.17" stroke="#000" stroke-width="0.37"/>
-<polyline points="757.47,607.72 762.57,602.62" stroke="#000" stroke-width="0.85"/>
-<polyline points="791.2,607.72 796.3,602.62" stroke="#000" stroke-width="0.85"/>
-<text x="770.82" y="602.9" font-size="6.24" fill="#000">59,5</text>
-<polyline points="796.59,588.16 813.59,588.16" stroke="#000" stroke-width="0.37"/>
-<polyline points="796.59,554.14 813.59,554.14" stroke="#000" stroke-width="0.37"/>
-<polyline points="810.76,588.16 810.76,554.14" stroke="#000" stroke-width="0.37"/>
-<polyline points="808.21,590.71 813.31,585.61" stroke="#000" stroke-width="0.85"/>
-<polyline points="808.21,556.7 813.31,551.59" stroke="#000" stroke-width="0.85"/>
-<text x="808.49" y="574.62" font-size="6.24" fill="#000" transform="rotate(-90 808.49 574.62)">60</text>
+<polyline points="759.74,588.16 759.74,554.14" stroke="#000" stroke-width="0.51"/>
+<polyline points="759.74,588.16 794.04,588.16" stroke="#000" stroke-width="0.51"/>
+<polyline points="759.74,554.14 761.44,554.14" stroke="#000" stroke-width="0.51"/>
+<polyline points="761.44,586.46 761.44,554.14" stroke="#000" stroke-width="0.51"/>
+<polyline points="761.44,586.46 794.04,586.46" stroke="#000" stroke-width="0.51"/>
+<polyline points="794.04,588.16 794.04,586.46" stroke="#000" stroke-width="0.51"/>
+<polyline points="759.74,591 759.74,608" stroke="#000" stroke-width="0.37"/>
+<polyline points="794.04,591 794.04,608" stroke="#000" stroke-width="0.37"/>
+<polyline points="759.74,605.17 794.04,605.17" stroke="#000" stroke-width="0.37"/>
+<polyline points="757.19,607.72 762.29,602.62" stroke="#000" stroke-width="0.85"/>
+<polyline points="791.48,607.72 796.59,602.62" stroke="#000" stroke-width="0.85"/>
+<text x="770.82" y="602.9" font-size="6.24" fill="#000">60,5</text>
+<polyline points="796.87,588.16 813.88,588.16" stroke="#000" stroke-width="0.37"/>
+<polyline points="796.87,554.14 813.88,554.14" stroke="#000" stroke-width="0.37"/>
+<polyline points="811.04,588.16 811.04,554.14" stroke="#000" stroke-width="0.37"/>
+<polyline points="808.49,590.71 813.59,585.61" stroke="#000" stroke-width="0.85"/>
+<polyline points="808.49,556.7 813.59,551.59" stroke="#000" stroke-width="0.85"/>
+<text x="808.78" y="574.62" font-size="6.24" fill="#000" transform="rotate(-90 808.78 574.62)">60</text>
 <text x="738.94" y="636.35" font-size="9.07" fill="#000" font-weight="bold">Support du boîtier</text>
 <polyline points="738.94,638.62 814.83,638.62" stroke="#000" stroke-width="0.71"/>
 <text x="752.79" y="649.11" font-size="6.24" fill="#000">vue de droite, 1:5</text>

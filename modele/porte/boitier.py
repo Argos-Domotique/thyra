@@ -8,12 +8,15 @@ fait par modele.py.
 Le boîtier est une boîte étanche du commerce (série Gewiss 44), posée contre la
 face protégée du cadre, au-dessus du passage, à la limite entre le passage et
 la zone de rangement. Dedans, sur une platine adaptatrice en aluminium : le
-motoréducteur JGY-370 (vis sans fin, codeur à effet Hall), l’électronique
-(porte/carte.py : la carte principale, la carte de la réserve et le chargeur)
-et le contact « débrayée ». L’arbre traverse le fond de la boîte
-par un joint à lèvre, le capot et le U du haut par des lumières, et porte le
-pignon qui engrène la crémaillère du vantail. Le levier de débrayage soulève
-l’ensemble de DEBATTEMENT_DEBRAYAGE : le pignon sort de la crémaillère. Deux
+motoréducteur JGY-370 (vis sans fin, codeur à effet Hall) sur son berceau,
+l’électronique (porte/carte.py : la carte principale, la carte de la réserve et
+le chargeur) et le contact « débrayée ». L’arbre traverse le fond de la boîte,
+le capot et le U du haut par des lumières, et porte le pignon qui engrène la
+crémaillère du vantail. Le levier de débrayage soulève le moteur, l’arbre et le
+pignon de DEBATTEMENT_DEBRAYAGE (porte/debrayage.py) : le pignon sort de la
+crémaillère. Le joint à lèvre, enfilé sur l’arbre contre le dehors du fond,
+monte avec lui et couvre toujours la lumière du fond ; une mousse collée sur le
+capot l’y presse. Deux
 capteurs reed tiennent sous le U, chacun vissé sur une patte, l’aimant est
 collé sur le vantail. Deux presse-étoupes sous la boîte font entrer le câble du
 bus (12 V, 0 V, A, B) et le câble des capteurs. Une équerre, le support du boîtier, porte la boîte sur
@@ -36,7 +39,8 @@ import FreeCAD
 import Part
 
 from parametres import MARGE_BOITIER
-from porte import carte
+from porte import carte, debrayage
+from porte.debrayage import Mecanisme, Pose, Repere
 from porte.piece import Collecte, Emplacement, boite, emplacement
 
 GROUPES = ("Boîtier", "Motorisation", "Électronique", "Capteurs")
@@ -51,6 +55,7 @@ PBT = "PBT chargé de verre, noir"
 POLYCARBONATE = "Polycarbonate translucide"
 ALU_TOLE = "Aluminium 5754, tôle"
 POLYAMIDE = "Polyamide (presse-étoupe)"
+MOUSSE = "Mousse EPDM adhésive"
 
 # L’engrenage : crémaillère et pignon de module 1, flancs à 20°.
 MODULE = 1.0
@@ -65,14 +70,17 @@ ARBRE = 8  # diamètre de l’arbre du pignon
 # bouts de la course : le rayon de tête du pignon (11 mm) et plus d’une dent.
 MARGE_ENGRENEMENT = 15
 # Le levier soulève le pignon de plus que la hauteur d’une dent (2,25 mm).
-DEBATTEMENT_DEBRAYAGE = 4
+DEBATTEMENT_DEBRAYAGE = debrayage.COURSE_PIGNON
 JEU_PIGNON = 3  # entre le pignon (débrayé compris) et le U ou le capot
 
 # Boîte : parois et couvercle de BOITE_EP ; écartée du capot pour loger le
-# joint à lèvre.
+# joint à lèvre et la mousse qui le presse contre le fond.
 BOITE_EP = 3
-ECART_BOITE = 8
 JOINT_DIAMETRE, JOINT_EP = 22, 7
+MOUSSE_EP, MOUSSE_SERREE = 3, 2  # achetée ; une fois la boîte posée
+MOUSSE_COTE = 30  # carré, sous tout le chemin du joint
+ECART_BOITE = JOINT_EP + MOUSSE_SERREE
+JEU_ARBRE = 0.5  # autour de l’arbre, dans la lumière du fond
 PLATINE_EP = 3
 # Le support du boîtier : équerre en tôle d’aluminium pliée, son aile basse
 # vissée sur le dessus du U, son aile haute contre le fond de la boîte (vissée
@@ -92,15 +100,11 @@ CODEUR_DIAMETRE, CODEUR_LONG = 26, 10
 MOTEUR_DIAMETRE, MOTEUR_LONG = 24.4, 31
 REDUCTEUR = (46, 32, 25)  # x, z, y
 ARBRE_DEPUIS_BOUT = 12  # de l’axe de sortie au bout du réducteur
-AXE_MOTEUR_Y = 14  # de la platine à l’axe du moteur
-CONTACT = (20, 10, 6)  # micro-rupteur « débrayée » : x, z, y
+AXE_MOTEUR_Y = 14  # de la face du réducteur à l’axe du moteur
 
-LEVIER = (12, 45, 8)
 BOUTON_DIAMETRE, BOUTON_SAILLIE = 16, 10
 LED_DIAMETRE, LED_SAILLIE = 8, 6
-# L’axe du levier traverse le couvercle en haut du levier. Position à revoir
-# avec la cinématique du débrayage (pivot de la platine ou du boîtier).
-AXE_LEVIER = 6
+COMMANDES_HAUT = 14  # du bouton et de la LED au haut de la boîte : au-dessus des cartes
 # Presse-étoupes M16 sous la boîte : écrou-chapeau dehors, perçage de passage.
 PRESSE_ETOUPE = "M16"
 PERCAGE_PRESSE_ETOUPE = 16.5
@@ -138,6 +142,11 @@ PATTE_LARGEUR, PATTE_DEPASSE = 28, (1, 26)  # sous le capteur ; au-dessus du bas
 PERCAGE_M3 = 3.5
 PERCAGE_RIVET = 4.9
 RIVET_PATTE_X, RIVET_PATTE_HAUT = 9, 20
+VIS_BERCEAU, RONDELLES_BERCEAU = "vis du berceau", "rondelles du berceau"
+ECROUS_BERCEAU, VIS_MOTEUR = "écrous du berceau", "vis du moteur"
+VIS_MOYEUX, VIS_TETON, ECROU_TETON = "vis des moyeux", "téton", "écrou du téton"
+VIS_CONTACT, RONDELLES_CONTACT = "vis du contact", "rondelles du contact"
+ECROUS_CONTACT = "écrous du contact"
 RIVETS_PATTES = "rivets des pattes des capteurs"
 VIS_CAPTEURS, ECROUS_CAPTEURS = "vis des capteurs", "écrous des capteurs"
 RONDELLES_CAPTEURS = "rondelles des capteurs"
@@ -178,14 +187,16 @@ BOITES_GEWISS_44 = (
 
 @dataclass(frozen=True)
 class Percage:
-    """Un trou rond à percer dans la boîte (fond ou dessous) ou dans son
+    """Un trou à percer dans la boîte (fond ou dessous) ou dans son
     couvercle, dans le repère du modèle : sur le fond et le couvercle, x et z
-    de son axe (h = z) ; sur le dessous, x et y (h = y)."""
+    de son axe (h = z) ; sur le dessous, x et y (h = y). Rond, ou allongé vers
+    le haut de `course_mm` (la lumière de l’arbre, qui monte)."""
     nom: str
     face: str  # fond, couvercle ou dessous
     x_mm: float
     h_mm: float
     diametre_mm: float
+    course_mm: float = 0
 
 
 @dataclass(frozen=True)
@@ -193,8 +204,9 @@ class Boitier:
     """Ce que le boîtier rend au modèle : la boîte choisie et ses perçages."""
     boite: Boite
     percages: tuple[Percage, ...]
-    fixations: dict[str, list[Emplacement]]  # visserie des capteurs et de leurs pattes
+    fixations: dict[str, list[Emplacement]]  # visserie des capteurs, de leurs pattes et du débrayage
     appuis: dict[str, str]  # chaque capteur, sur sa patte
+    mecanisme: Mecanisme
 
 
 def choisir_boite(besoin: tuple[float, float, float]) -> Boite:
@@ -210,13 +222,24 @@ def choisir_boite(besoin: tuple[float, float, float]) -> Boite:
 
 
 # Le contenu de la boîte, en cotes intérieures (u le long de x depuis la paroi
-# de gauche, v le long de z depuis le fond) : moteur en bas, contact à sa
-# droite, l’électronique au-dessus ; MARGE_BOITIER autour de chacun.
+# de gauche, v le long de z depuis le fond) : moteur et débrayage en bas,
+# l’électronique au-dessus ; MARGE_BOITIER autour de chacun.
 MOTEUR_LONGUEUR = CODEUR_LONG + MOTEUR_LONG + REDUCTEUR[0]
 VOLUME_ELECTRONIQUE = carte.volume(MARGE_BOITIER)  # largeur, hauteur, profondeur (mm)
-BLOC_LARGEUR = max(DECALAGE_MOTEUR + MOTEUR_LONGUEUR + MARGE_BOITIER + CONTACT[0], VOLUME_ELECTRONIQUE[0])
-BLOC_HAUTEUR = REDUCTEUR[1] + MARGE_BOITIER + VOLUME_ELECTRONIQUE[1]
-PROFONDEUR_CONTENU = max(AXE_MOTEUR_Y + CODEUR_DIAMETRE / 2, VOLUME_ELECTRONIQUE[2], REDUCTEUR[2])
+
+
+def _mecanisme(u0: float) -> Mecanisme:
+    """Le débrayage, le contenu commençant en u0."""
+    u_moteur = u0 + DECALAGE_MOTEUR
+    u_bout = u_moteur + MOTEUR_LONGUEUR
+    return Mecanisme(u_moteur, u_bout, u_bout - ARBRE_DEPUIS_BOUT, MARGE_BOITIER + REDUCTEUR[1] / 2,
+                     REDUCTEUR[1] / 2)
+
+
+BLOC_LARGEUR = max(_mecanisme(0).droite, VOLUME_ELECTRONIQUE[0])
+BLOC_HAUTEUR = debrayage.HAUTEUR + MARGE_BOITIER + VOLUME_ELECTRONIQUE[1]
+PROFONDEUR_CONTENU = max(debrayage.BERCEAU_EP + AXE_MOTEUR_Y + CODEUR_DIAMETRE / 2,
+                         debrayage.BERCEAU_EP + REDUCTEUR[2], VOLUME_ELECTRONIQUE[2])
 BESOIN = (BLOC_LARGEUR + 2 * MARGE_BOITIER, BLOC_HAUTEUR + 2 * MARGE_BOITIER,
           PLATINE_EP + PROFONDEUR_CONTENU + MARGE_BOITIER)
 
@@ -283,7 +306,46 @@ class Implantation:
     z_appui: float  # dessus du U : l’aile basse du support s’y pose
     y_appui: float  # où s’arrête l’aile basse, du côté du mur (couvre-joint)
     y_u_avant: float  # face avant de l’aile avant du U : les pattes des capteurs s’y appuient
+    pose: float = 0.0  # le débrayage, de 0 (embrayé) à 1 (levier levé, pignon sorti)
     miroir: bool = False  # la porte sera retournée (rangée à gauche) : pas ses cartes
+
+
+def _tourne(centre, point, angle) -> tuple[float, float]:
+    """Un point (u, v) tourné autour d’un autre, de la droite vers le haut."""
+    du, dv = point[0] - centre[0], point[1] - centre[1]
+    return (centre[0] + du * math.cos(angle) - dv * math.sin(angle),
+            centre[1] + du * math.sin(angle) + dv * math.cos(angle))
+
+
+def _visserie_debrayage(rep: Repere, meca: Mecanisme, pose: Pose, berceau, manivelle, levier,
+                        moyeux, d_levier) -> dict[str, list[Emplacement]]:
+    """Les vis, rondelles et écrous du berceau, du moteur, des moyeux, du téton
+    et du contact."""
+    D, platine = debrayage, "Platine moteur 1"
+    vers_avant, vers_fond = (0, -1, 0), (0, 1, 0)
+
+    def poser(points, d, sens, *sur):
+        return [emplacement(tuple(rep.point(*p, d)), sens, *sur) for p in points]
+
+    pivots = [meca.pivot, meca.guide]
+    vis_moteur = [_tourne(meca.pivot, p, pose.berceau) for p in meca.vis_moteur]
+    autour = debrayage.points_moyeu(meca, pose.levier)
+    teton = [meca.teton(pose.levier)]
+    d_manivelle = D.MANIVELLE_D + D.MANIVELLE_EP
+    contact = "Contact débrayée 1"
+    return {
+        VIS_BERCEAU: poser(pivots, -PLATINE_EP, vers_avant, platine, berceau),
+        RONDELLES_BERCEAU: poser(pivots, D.BERCEAU_EP, vers_fond, berceau, platine),
+        ECROUS_BERCEAU: poser(pivots, D.BERCEAU_EP + 0.8, vers_fond, berceau, platine),
+        VIS_MOTEUR: poser(vis_moteur, 0, vers_avant, berceau, "Moteur 1"),
+        VIS_MOYEUX: poser(autour, D.MANIVELLE_D, vers_avant, manivelle, moyeux[0])
+        + poser(autour, d_levier + D.LEVIER_EP, vers_fond, levier, moyeux[1]),
+        VIS_TETON: poser(teton, d_manivelle, vers_fond, manivelle),
+        ECROU_TETON: poser(teton, D.MANIVELLE_D, vers_avant, manivelle),
+        VIS_CONTACT: poser(meca.trous_contact, D.CONTACT_D + D.CONTACT_CORPS[2], vers_fond, contact, platine),
+        RONDELLES_CONTACT: poser(meca.trous_contact, 0, vers_fond, platine, contact),
+        ECROUS_CONTACT: poser(meca.trous_contact, -PLATINE_EP, vers_avant, platine),
+    }
 
 
 def ajouter(pieces: Collecte, imp: Implantation) -> Boitier:
@@ -294,16 +356,17 @@ def ajouter(pieces: Collecte, imp: Implantation) -> Boitier:
     M = MARGE_BOITIER
     # Le bloc du contenu est centré en largeur, posé au fond (marge comprise).
     u0 = (larg_in - BLOC_LARGEUR) / 2
-    u_moteur = u0 + DECALAGE_MOTEUR
-    u_arbre = u_moteur + MOTEUR_LONGUEUR - ARBRE_DEPUIS_BOUT
-    v_arbre = M + REDUCTEUR[1] / 2
-    x0 = imp.x_axe - BOITE_EP - u_arbre  # bord gauche de la boîte
-    z0 = imp.z_axe - BOITE_EP - v_arbre  # dessous de la boîte
+    meca = _mecanisme(u0)
+    pose = meca.pose(imp.pose)
+    x0 = imp.x_axe - BOITE_EP - meca.u_arbre  # bord gauche de la boîte
+    z0 = imp.z_axe - BOITE_EP - meca.v_arbre  # dessous de la boîte
     x1, z1 = x0 + b.largeur, z0 + b.hauteur
     y_fond = imp.y_avant - ECART_BOITE  # face arrière de la boîte
     y_couvercle = y_fond - b.profondeur  # face avant du couvercle
     xi0, zi0 = x0 + BOITE_EP, z0 + BOITE_EP  # coin intérieur
     y_platine = y_fond - BOITE_EP - PLATINE_EP  # face avant de la platine
+    rep = Repere(xi0, zi0, y_platine)
+    d_couvercle = y_platine - (y_couvercle + BOITE_EP)  # de la platine au dedans du couvercle
 
     def u(v):
         return xi0 + v
@@ -311,21 +374,20 @@ def ajouter(pieces: Collecte, imp: Implantation) -> Boitier:
     def w(v):
         return zi0 + v
 
-    percages: list[Percage] = [Percage("Passage de l’arbre", "fond", imp.x_axe, imp.z_axe, ARBRE + 1)]
-    u_contact = u_moteur + MOTEUR_LONGUEUR + M
-    x_levier = u(u_contact + CONTACT[0] / 2)
-    z_commandes = z1 - BOITE_EP - 25
+    percages: list[Percage] = [Percage("Passage de l’arbre", "fond", imp.x_axe, imp.z_axe,
+                                       ARBRE + 2 * JEU_ARBRE, DEBATTEMENT_DEBRAYAGE)]
+    z_commandes = z1 - BOITE_EP - COMMANDES_HAUT
     x_milieu = (x0 + x1) / 2
     percages += [
         Percage("Bouton local", "couvercle", x_milieu - 20, z_commandes, BOUTON_DIAMETRE),
         Percage("LED tricolore", "couvercle", x_milieu + 20, z_commandes, LED_DIAMETRE),
-        Percage("Axe du levier", "couvercle", x_levier, w(M) + LEVIER[1] - LEVIER[0] / 2, AXE_LEVIER),
+        Percage("Axe du levier", "couvercle", u(meca.axe[0]), w(meca.axe[1]), debrayage.PERCAGE_LEVIER),
     ]
     # Les presse-étoupes, côte à côte en profondeur, au milieu de la place libre
     # à droite du contact, sous l’électronique : au-dessus de la zone de
     # rangement, jamais au-dessus du passage (la boîte n’est qu’à quelques mm
     # au-dessus de lui).
-    x_presse = u((u_contact + CONTACT[0] + u0 + BLOC_LARGEUR) / 2)
+    x_presse = u(round((meca.droite + u0 + BLOC_LARGEUR) / 2))
     y_milieu = (y_couvercle + y_fond) / 2
     ecart_presses = (PRESSE_ETOUPE_DIAMETRE + 6) / 2
     presses = (("câble", y_milieu - ecart_presses), ("capteurs", y_milieu + ecart_presses))
@@ -333,8 +395,17 @@ def ajouter(pieces: Collecte, imp: Implantation) -> Boitier:
                  for lieu, y in presses]
 
     def trous(face, y0, y1) -> list[Part.Shape]:
-        return [_cylindre_y(p.x_mm, p.h_mm, y0, y1, p.diametre_mm)
-                for p in percages if p.face == face]
+        sortie = []
+        for p in percages:
+            if p.face == face:
+                trou = _cylindre_y(p.x_mm, p.h_mm, y0, y1, p.diametre_mm)
+                if p.course_mm:
+                    r, haut = p.diametre_mm / 2, p.h_mm + p.course_mm
+                    trou = trou.fuse([_cylindre_y(p.x_mm, haut, y0, y1, p.diametre_mm),
+                                      boite(p.x_mm - r, p.x_mm + r, y0, y1, p.h_mm, haut)]
+                                     ).removeSplitter()
+                sortie.append(trou)
+        return sortie
 
     # La boîte, ouverte côté protégé, et son couvercle.
     corps = boite(x0, x1, y_couvercle + BOITE_EP, y_fond, z0, z1).cut(
@@ -363,16 +434,60 @@ def ajouter(pieces: Collecte, imp: Implantation) -> Boitier:
     pieces.ajouter("Boîtier", "Support du boîtier", ALU_TOLE,
                    f"Équerre pliée {round(imp.y_appui - y_fond):g}×{SUPPORT_HAUTEUR}, "
                    f"tôle {SUPPORT_EP} mm", SUPPORT_LARGEUR, support)
+    # L’arbre, le pignon et le joint montent avec le berceau.
+    u_mobile, v_mobile = _tourne(meca.pivot, (meca.u_arbre, meca.v_arbre), pose.berceau)
+    x_mobile, z_mobile = u(u_mobile), w(v_mobile)
     pieces.ajouter("Boîtier", "Joint à lèvre", NBR, f"Joint à lèvre {ARBRE}×{JOINT_DIAMETRE}×{JOINT_EP}",
-                   JOINT_EP, _cylindre_y(imp.x_axe, imp.z_axe, y_fond, y_fond + JOINT_EP, JOINT_DIAMETRE)
-                   .cut(_cylindre_y(imp.x_axe, imp.z_axe, y_fond - 1, y_fond + JOINT_EP + 1, ARBRE)))
+                   JOINT_EP, _cylindre_y(x_mobile, z_mobile, y_fond, y_fond + JOINT_EP, JOINT_DIAMETRE)
+                   .cut(_cylindre_y(x_mobile, z_mobile, y_fond - 1, y_fond + JOINT_EP + 1, ARBRE)))
+    # La mousse, collée sur le capot autour de sa lumière.
+    demi, z_mousse = MOUSSE_COTE / 2, imp.z_axe + DEBATTEMENT_DEBRAYAGE / 2
+    r_lumiere = ARBRE / 2 + 1
+    mousse = boite(imp.x_axe - demi, imp.x_axe + demi, imp.y_avant - MOUSSE_SERREE, imp.y_avant,
+                   z_mousse - demi, z_mousse + demi).cut(
+        boite(imp.x_axe - r_lumiere, imp.x_axe + r_lumiere, imp.y_avant - MOUSSE_SERREE - 1,
+              imp.y_avant + 1, imp.z_axe - r_lumiere, imp.z_axe + r_lumiere + DEBATTEMENT_DEBRAYAGE))
+    pieces.ajouter("Boîtier", "Mousse du joint", MOUSSE,
+                   f"Mousse EPDM adhésive {MOUSSE_COTE}×{MOUSSE_EP}, serrée à {MOUSSE_SERREE} mm, "
+                   f"lumière {2 * r_lumiere:g}×{2 * r_lumiere + DEBATTEMENT_DEBRAYAGE:g}",
+                   MOUSSE_COTE, mousse)
 
-    # Commandes sur la face avant du couvercle : levier devant le contact
-    # « débrayée », bouton et LED en haut.
-    pieces.ajouter("Boîtier", "Levier de débrayage", ALU_TOLE,
-                   f"Levier à ressort, débattement {DEBATTEMENT_DEBRAYAGE} mm", LEVIER[1],
-                   boite(x_levier - LEVIER[0] / 2, x_levier + LEVIER[0] / 2,
-                         y_couvercle - LEVIER[2], y_couvercle, w(M), w(M) + LEVIER[1]))
+    # Le levier de débrayage, sur la face avant du couvercle : son axe passe
+    # par un presse-étoupe, dont l’écrou serre la patte du ressort.
+    D = debrayage
+    d_dehors = d_couvercle + BOITE_EP
+    d_moyeu = d_dehors + D.PATTE_EP + D.ECROU_PRESSE[1] + D.JEU_MOYEU + D.MOYEU[1] + D.MOYEU[3]
+    d_bout = d_moyeu + D.LEVIER_EP
+    d_ressort = d_moyeu + D.LEVIER_EP / 2
+    pieces.ajouter("Boîtier", "Presse-étoupe du levier", POLYAMIDE,
+                   f"Presse-étoupe {PRESSE_ETOUPE}, IP68, serre 5 à 10 mm",
+                   D.PRESSE_LEVIER[1] + D.FILETAGE[1], D.presse_etoupe(rep, meca, d_couvercle, BOITE_EP))
+    u0_patte, u1_patte, v0_patte, v1_patte = meca.contour_patte
+    pli = d_ressort + D.PLI_AVANT - d_dehors
+    pieces.ajouter("Boîtier", "Patte du ressort", ALU_TOLE,
+                   f"Patte {u1_patte - u0_patte:g}×{v1_patte - v0_patte:g} pliée à {pli:g}, "
+                   f"tôle aluminium {D.PATTE_EP:g} mm".replace(".", ","),
+                   v1_patte - v0_patte + pli, D.patte(rep, meca, d_dehors, d_ressort))
+    pieces.ajouter("Boîtier", "Axe du levier", INOX, f"Rond Ø {D.AXE}", d_bout + D.BOUT_AXE,
+                   rep.cylindre(meca.axe, -D.BOUT_AXE, d_bout, D.AXE))
+    pieces.ajouter("Boîtier", "Bague d’arrêt", INOX,
+                   f"Bague d’arrêt {D.AXE}×{D.BAGUE[0]}×{D.BAGUE[1]}, DIN 705", D.BAGUE[1],
+                   D.bague(rep, meca, d_couvercle - D.PRESSE_LEVIER[1]))
+    manivelle = pieces.ajouter(
+        "Boîtier", "Manivelle", ALU_TOLE,
+        f"Tôle {D.MANIVELLE_EP} mm, téton à {D.RAYON_MANIVELLE} mm de l’axe",
+        D.MANIVELLE_DISQUE + D.RAYON_MANIVELLE + D.MANIVELLE_BOUT, D.manivelle(rep, meca, pose)).nom
+    levier = pieces.ajouter(
+        "Boîtier", "Levier de débrayage", ALU_TOLE, f"Tôle {D.LEVIER_EP} mm, bouts ronds",
+        D.LEVIER_QUEUE + D.LEVIER_POIGNEE + D.LEVIER_LARGEUR, D.levier(rep, meca, pose, d_moyeu)).nom
+    d_manivelle = D.MANIVELLE_D + D.MANIVELLE_EP
+    moyeux = [pieces.ajouter("Boîtier", "Moyeu", ALU_TOLE, "Moyeu Pololu 2693, alésage 8, Ø 25,4",
+                             D.MOYEU[1] + D.MOYEU[3], D.moyeu(rep, meca, pose, d, sens), lieu=lieu).nom
+              for lieu, d, sens in (("de la manivelle", d_manivelle, 1), ("du levier", d_moyeu, -1))]
+    pieces.ajouter("Boîtier", "Ressort du levier", INOX,
+                   f"Ressort de traction Ø {D.RESSORT_DIAMETRE:g}, fil {D.RESSORT_FIL:g}, "
+                   f"{D.RESSORT_VIDE:g} à vide".replace(".", ","), D.RESSORT_VIDE,
+                   D.ressort(rep, meca, pose, d_ressort))
     pieces.ajouter("Boîtier", "Bouton local", ABS, f"Bouton étanche Ø {BOUTON_DIAMETRE}",
                    BOUTON_SAILLIE, _cylindre_y(x_milieu - 20, z_commandes, y_couvercle - BOUTON_SAILLIE,
                                                y_couvercle, BOUTON_DIAMETRE))
@@ -386,35 +501,40 @@ def ajouter(pieces: Collecte, imp: Implantation) -> Boitier:
                                          FreeCAD.Vector(x_presse, y, z0 - PRESSE_ETOUPE_SAILLIE)),
                        lieu=lieu)
 
-    # Motorisation : platine, motoréducteur, arbre, pignon.
-    platine = boite(xi0 + 2, x1 - BOITE_EP - 2, y_platine, y_platine + PLATINE_EP,
-                    zi0 + 2, z1 - BOITE_EP - 2).cut(
-        _cylindre_y(imp.x_axe, imp.z_axe, y_platine - 1, y_platine + PLATINE_EP + 1, ARBRE + 4))
+    # Motorisation : platine, berceau, motoréducteur, arbre, pignon.
+    platine = debrayage.percer_platine(rep, meca, boite(
+        xi0 + 2, x1 - BOITE_EP - 2, y_platine, y_platine + PLATINE_EP, zi0 + 2, z1 - BOITE_EP - 2),
+        PLATINE_EP)
     pieces.ajouter("Motorisation", "Platine moteur", ALU_TOLE,
                    f"Platine adaptatrice, tôle {PLATINE_EP} mm", larg_in - 4, platine)
-    ux = u_moteur
-    codeur = Part.makeCylinder(CODEUR_DIAMETRE / 2, CODEUR_LONG,
-                               FreeCAD.Vector(u(ux), y_platine - AXE_MOTEUR_Y, imp.z_axe),
-                               FreeCAD.Vector(1, 0, 0))
-    moteur = Part.makeCylinder(MOTEUR_DIAMETRE / 2, MOTEUR_LONG,
-                               FreeCAD.Vector(u(ux + CODEUR_LONG), y_platine - AXE_MOTEUR_Y, imp.z_axe),
-                               FreeCAD.Vector(1, 0, 0))
-    reducteur = boite(u(ux + CODEUR_LONG + MOTEUR_LONG), u(ux + MOTEUR_LONGUEUR),
-                      y_platine - REDUCTEUR[2], y_platine, w(M), w(M) + REDUCTEUR[1])
+    bords = meca.contour_berceau
+    berceau = pieces.ajouter("Motorisation", "Berceau du moteur", ALU_TOLE,
+                             f"Berceau, tôle {D.BERCEAU_EP} mm", bords["droite"] - bords["gauche"],
+                             D.berceau(rep, meca, pose)).nom
+    uc, vc, dr = meca.u_moteur, meca.v_arbre, D.BERCEAU_EP
+
+    def cylindre_x(debut, longueur, diametre):
+        return Part.makeCylinder(diametre / 2, longueur, rep.point(debut, vc, dr + AXE_MOTEUR_Y),
+                                 FreeCAD.Vector(1, 0, 0))
+
+    moteur = cylindre_x(uc, CODEUR_LONG, CODEUR_DIAMETRE).fuse([
+        cylindre_x(uc + CODEUR_LONG, MOTEUR_LONG, MOTEUR_DIAMETRE),
+        rep.pave(meca.u_bout - REDUCTEUR[0], meca.u_bout, vc - REDUCTEUR[1] / 2, vc + REDUCTEUR[1] / 2,
+                 dr, dr + REDUCTEUR[2])]).removeSplitter()
     pieces.ajouter("Motorisation", "Moteur", ACIER,
                    "Motoréducteur JGY-370 12 V à vis sans fin, 10 tr/min, codeur à effet Hall",
-                   MOTEUR_LONGUEUR, codeur.fuse([moteur, reducteur]).removeSplitter())
-    y_bout = imp.y_pignon + LARGEUR_PIGNON / 2
-    pieces.ajouter("Motorisation", "Arbre", INOX, f"Rond Ø {ARBRE}, accouplé à la sortie du réducteur",
-                   y_bout - y_platine, _cylindre_y(imp.x_axe, imp.z_axe, y_platine, y_bout, ARBRE))
-    creux = -math.pi / 2 + imp.ecart_dent / RAYON_PRIMITIF
+                   MOTEUR_LONGUEUR, rep.tourner(moteur, meca.pivot, pose.berceau))
+    y_bout, y_sortie = imp.y_pignon + LARGEUR_PIGNON / 2, y_platine - dr
+    pieces.ajouter("Motorisation", "Arbre", INOX, f"Rond Ø {ARBRE}, coupé dans la même barre que l’axe du levier",
+                   y_bout - y_sortie, _cylindre_y(x_mobile, z_mobile, y_sortie, y_bout, ARBRE))
+    creux = -math.pi / 2 + imp.ecart_dent / RAYON_PRIMITIF + pose.berceau
     pieces.ajouter("Motorisation", "Pignon", ACIER, f"Pignon module 1, {DENTS_PIGNON} dents",
-                   LARGEUR_PIGNON, _pignon(imp.x_axe, imp.z_axe, imp.y_pignon - LARGEUR_PIGNON / 2, creux))
+                   LARGEUR_PIGNON, _pignon(x_mobile, z_mobile, imp.y_pignon - LARGEUR_PIGNON / 2, creux))
 
     appuis: dict[str, str] = {}
     # Électronique : au-dessus du moteur, les deux cartes et le chargeur, sur
     # leurs entretoises ; puis le contact « débrayée ».
-    v0 = M + REDUCTEUR[1] + M
+    v0 = M + D.HAUTEUR + M
     places = carte.blocs(M)
     for plaque in carte.PLAQUES:
         appuis.update({c.nom: plaque.nom for c in plaque.composants})
@@ -433,14 +553,14 @@ def ajouter(pieces: Collecte, imp: Implantation) -> Boitier:
                      w(v0 + dv), w(v0 + dv + haut_ch))
     pieces.ajouter("Électronique", "Chargeur", carte.CHARGEUR_MATERIAU, carte.CHARGEUR_SECTION,
                    long_ch, chargeur)
-    pieces.ajouter("Électronique", "Contact débrayée", ABS, "Micro-rupteur « débrayée »", CONTACT[0],
-                   boite(u(u_contact), u(u_contact + CONTACT[0]), y_platine - CONTACT[2], y_platine,
-                         w(M), w(M + CONTACT[1])))
+    pieces.ajouter("Électronique", "Contact débrayée", ABS, "Micro-rupteur MS12L « débrayée », lame coupée",
+                   D.CONTACT_CORPS[1], D.contact(rep, meca, pose))
 
     # Capteurs : derrière leur patte, sous le U, face à l’aimant à chaque bout
     # de course ; l’aimant collé sur le vantail, sa bride en bas comme eux.
     fixations: dict[str, list[Emplacement]] = {
         cle: [] for cle in (RIVETS_PATTES, VIS_CAPTEURS, RONDELLES_CAPTEURS, ECROUS_CAPTEURS)}
+    fixations.update(_visserie_debrayage(rep, meca, pose, berceau, manivelle, levier, moyeux, d_moyeu))
     z_haut = imp.hauteur - CAPTEUR_SOUS_U
     z_trous, z_rivets = z_haut - AXE_BRIDE, imp.hauteur + RIVET_PATTE_HAUT
     z_bas_patte = z_haut - CAPTEUR[2] - PATTE_DEPASSE[0]
@@ -474,4 +594,4 @@ def ajouter(pieces: Collecte, imp: Implantation) -> Boitier:
                 fixations[cle].append(emplacement((xv, y_ecrou, z_trous), (0, -1, 0), nom, nom_patte))
     pieces.ajouter("Capteurs", "Aimant", PBT, "Littelfuse 57140-000, aimant du 59140, 23×14×6",
                    CAPTEUR[0], _boitier_a_bride(imp.x_aimant, imp.y_vantail_avant, z_haut, -1))
-    return Boitier(b, tuple(percages), fixations, appuis)
+    return Boitier(b, tuple(percages), fixations, appuis, meca)

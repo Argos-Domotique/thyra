@@ -245,9 +245,11 @@ def test_la_quincaillerie_suit_les_pieces_du_modele(modeles, nom):
     # 2 vis par capteur, 4 par moteur, et des vis plus courtes pour les
     # entretoises : 2 par entretoise, 4 entretoises par carte et pour le chargeur
     assert q["VIS-INOX-M3x10"].besoin == 2 * n("Capteur reed") + 4 * n("Moteur")
-    assert q["VIS-INOX-M3x6"].besoin == 24 and q["ENTRETOISE-M3-10"].besoin == 12
-    assert q["ECROU-FREIN-M3"].besoin == 2 * n("Capteur reed")
-    assert q["RONDELLE-INOX-M3"].besoin == 2 * 2  # sous les écrous, contre la bride
+    # … et 3 par moyeu, sur la manivelle et sur le levier.
+    assert q["VIS-INOX-M3x6"].besoin == 24 + 3 * n("Moyeu") == 30 and q["ENTRETOISE-M3-10"].besoin == 12
+    assert q["VIS-INOX-M3x20"].besoin == 2 * n("Contact débrayée") == 2
+    assert q["ECROU-FREIN-M3"].besoin == 2 * n("Capteur reed") + 2 * n("Contact débrayée")
+    assert q["RONDELLE-INOX-M3"].besoin == 2 * 2 + 2  # sous les écrous des capteurs, sous le contact
     # Une rallonge de 1 m à 4 conducteurs, deux fils par capteur à raccorder.
     assert q["CABLE-4x0,22"].besoin == 1
     assert q["RACCORD-ETANCHE-0,25"].besoin == 2 * n("Capteur reed") == 4
@@ -324,3 +326,22 @@ def test_une_piece_qui_tient_dans_une_barre_n_achete_qu_une_barre():
     assert ligne.quantite_achat == 1
     trois, = chiffrer([piece("Crémaillère", 240)] * 3, prix, regles).lignes
     assert trois.quantite_achat == 2  # deux pièces par barre
+
+
+@pytest.mark.parametrize("nom", list(PREREGLAGES))
+def test_le_levier_son_axe_et_son_ressort_sont_chacun_dans_la_liste_d_achat(modeles, nom):
+    """Ticket #33 : chacun avec un lien, ou la matière où le découper ; l’arbre
+    et l’axe du levier se coupent dans la même barre, achetée une fois."""
+    chiffrage = chiffrer_tout(modeles[nom].pieces, table_versionnee())
+    lignes = {l.designation: l for l in chiffrage.lignes}
+    attendu = {"Levier de débrayage": "ALU-TOLE-3", "Manivelle": "ALU-TOLE-3",
+               "Axe du levier": "INOX-ROND-8", "Ressort du levier": "RESSORT-LEVIER",
+               "Patte du ressort": "ALU-TOLE-1,5", "Presse-étoupe du levier": "PRESSE-ETOUPE-M16",
+               "Moyeu": "MOYEU-8", "Bague d’arrêt": "BAGUE-ARRET-8", "Mousse du joint": "MOUSSE-EPDM-30x3"}
+    for designation, reference in attendu.items():
+        assert lignes[designation].reference == reference
+        assert lignes[designation].article.lien.startswith("https://"), designation
+    axe, arbre = lignes["Axe du levier"], lignes["Arbre"]
+    assert axe.reference == arbre.reference
+    assert axe.longueur_mm + arbre.longueur_mm < 1000 * axe.article.conditionnement
+    assert axe.quantite_achat + arbre.quantite_achat == 1

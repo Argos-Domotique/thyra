@@ -1,5 +1,5 @@
-"""Les plans A3 de fabrication : cinq planches par préréglage (ensemble,
-vantail, cadre, perçages du boîtier, positions de pose), PDF déterministes, cotes de fabrication
+"""Les plans A3 de fabrication : six planches par préréglage (ensemble,
+vantail, cadre, perçages du boîtier, positions de pose, débrayage), PDF déterministes, cotes de fabrication
 lisibles dans le texte des planches."""
 
 from dataclasses import replace
@@ -39,9 +39,9 @@ def _boite(modele, pieces) -> FreeCAD.BoundBox:
     return boite
 
 
-def test_cinq_planches_a3_paysage(pdf):
+def test_six_planches_a3_paysage(pdf):
     assert list(pdf) == list(PLANCHES) == ["1-ensemble", "2-vantail", "3-cadre", "4-boitier",
-                                           "5-pose"]
+                                           "5-pose", "6-debrayage"]
     for octets in pdf.values():
         verifier_structure(octets)
         assert formats(octets) == [pytest.approx((1190.55, 841.89), abs=0.01)]
@@ -136,7 +136,7 @@ def test_une_porte_rangee_a_gauche_a_ses_planches(nom):
 
 def test_la_planche_de_pose_reprend_mot_pour_mot_chaque_cote_de_la_notice(modele, pdf):
     """Concordance notice / plans : chaque cote d’une image de la notice est
-    sur la planche 5/5, sous son numéro (« 4.2-3 »), mot pour mot."""
+    sur la planche 5/6, sous son numéro (« 4.2-3 »), mot pour mot."""
     from porte.planches import lignes_pose
 
     texte = " ".join(textes(pdf["5-pose"]))
@@ -160,3 +160,39 @@ def test_les_cotes_de_la_notice_concordent_avec_les_planches_du_vantail_et_du_bo
     for cote in cotes_percages(modele):
         for valeur in cote.valeurs:
             assert mm(valeur) in boitier, cote.ligne
+
+
+def test_la_planche_du_debrayage_cote_chaque_tole_et_les_deux_positions(modele, pdf):
+    """Ticket #33 : de quoi découper le levier, la manivelle, le berceau, la
+    platine et la patte, et la longueur où couper l’axe."""
+    t = textes(pdf["6-debrayage"])
+    texte = " ".join(t)
+    for nom_piece in ("Levier de débrayage 1", "Manivelle 1", "Berceau du moteur 1", "Platine moteur 1",
+                      "Patte du ressort 1"):
+        b = modele.piece(nom_piece).forme.BoundBox
+        assert mm(b.XLength) in t and mm(b.ZLength) in t, nom_piece
+    assert "pignon 2 mm dans les dents" in texte and "pignon 2 mm au-dessus des dents" in texte
+    assert f"{mm(modele.piece('Axe du levier 1').longueur_mm)} mm, coupé dans la même barre" in texte
+    for trou in ("Téton", "Ressort", "Bout de l’axe du levier", "Lumière du téton (couchée), milieu"):
+        assert trou in t
+
+
+def test_les_trous_du_debrayage_tombent_sur_ceux_des_pieces(modele):
+    """Chaque trou coté est bien vide dans la tôle dessinée, et bordé de
+    matière."""
+    from porte.boitier import BOITE_EP
+    from porte.planches import Contexte, _trous_debrayage
+
+    boite = modele.piece("Boîte étanche 1").forme.BoundBox
+    for nom_piece, trous in _trous_debrayage(Contexte(modele, "")).items():
+        forme = modele.piece(nom_piece).forme
+        b = forme.BoundBox
+        for quoi, (u, v), diametre in trous:
+            centre = FreeCAD.Vector(boite.XMin + BOITE_EP + u, b.Center.y, boite.ZMin + BOITE_EP + v)
+            assert not forme.isInside(centre, 1e-6, True), (nom_piece, quoi)
+            largeur = float(diametre.removeprefix("Ø ").split(" × ")[0].replace(",", "."))
+            for sens in (1, -1):
+                # Les lumières couchées se mesurent debout, les autres à l’horizontale.
+                d = (FreeCAD.Vector(0, 0, sens) if "couchée" in quoi else FreeCAD.Vector(sens, 0, 0))
+                assert not forme.isInside(centre + d * (largeur / 2 - 0.1), 1e-6, True), (nom_piece, quoi)
+                assert forme.isInside(centre + d * (largeur / 2 + 0.1), 1e-6, True), (nom_piece, quoi)

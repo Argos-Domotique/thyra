@@ -11,7 +11,10 @@ CREMAILLERE-M1-POM;Crémaillère nylon module 1, largeur 10 mm, longueur 500 mm 
 EPDM-BOUDIN-12;Corde cellulaire EPDM Ø 12, au mètre;m;1;m;5,24;2026-12-11;Stand du Caoutchouc;https://www.standducaoutchouc.fr/achat/corde-cellulaire-epdm-%D8-12-mm-vendu-au-metre/CORD63CEEP12.htm
 GEWISS-GW44208;Boîte étanche Gewiss GW 44 208, 240×190×90, IP56;u;1;pièce;30,00;2026-12-12;estimation, aucun vendeur en ligne trouvé;
 JOINT-LEVRE-8x22x7;Joint SPI NBR 8×22×7;u;1;pièce;3,06;2026-12-11;123Roulement;https://www.123roulement.com/joint-etancheite/joint/joint-spi/oa-8x22x7-nbr
-RESSORT-LEVIER;Ressort de traction inox Ø 7, longueur 30 mm;u;1;pièce;4,13;2026-12-11;Deal Marine;https://www.deal-marine.fr/ressort/1636-ressort-traction-inox-d7mm-h30mm-3262070900797.html
+RESSORT-LEVIER;Ressort de traction inox ET4138, Ø 9, fil 0,8, 25,4 mm à vide, 0,40 N/mm (12,93 € HT affichés);u;1;pièce;15,52;2026-12-12;HPC Europe;https://shop.hpceurope.com/fr/produit.asp?prid=1381
+MOYEU-8;Paire de moyeux aluminium Pololu 2693, axe de 8 mm, six trous M3, vis de pression fournies;u;2;paire;15,80;2026-12-12;Go Tronic;https://www.gotronic.fr/art-2-moyeux-alu-8mm-40397.htm
+BAGUE-ARRET-8;Bague d’arrêt inox A2 DIN 705, axe de 8 mm, vis de pression;u;1;pièce;2,22;2026-12-12;Vis Express;https://www.vis-express.fr/bague-d-arret-1-vis-sans-tete-inox-a2-din705e/55578-anneau-avec-vis-sans-tete-six-pans-creux-sthc-diametre-interieur-8-inox-a2.html
+MOUSSE-EPDM-30x3;Bande de mousse EPDM adhésive 30 × 3 mm, rouleau de 10 m;m;10;rouleau de 10 m;14,97;2026-12-12;France Caoutchouc;https://france-caoutchouc.fr/produit/bande-mousse-epdm-adh-30x3-lg-10m/
 BOUTON-ETANCHE-16;Bouton-poussoir IP67 BP16W, perçage Ø 16, momentané (lumineux);u;1;pièce;7,20;2026-12-11;Go Tronic;https://www.gotronic.fr/art-bouton-poussoir-ip67-bp16w-29355.htm
 LED-RGB-8;LED RGB 5 mm diffusante RGB5-DIF;u;1;pièce;0,65;2026-12-11;Go Tronic;https://www.gotronic.fr/art-led-rgb-5-mm-rgb5-dif-2099.htm
 PRESSE-ETOUPE-M16;Presse-étoupe M16 nylon IP68 et contre-écrou, Hammond 1427NCG;u;1;pièce;2,54;2026-12-11;RS Components;https://fr.rs-online.com/web/p/presse-etoupes/2565610
@@ -59,14 +62,13 @@ VIS-INOX-M4x16;Vis tête cylindrique inox A2 M4×16;u;10;sachet de 10;0,90;2026-
 ECROU-FREIN-M4;Écrou frein inox A2 M4 (DIN 985);u;100;sachet de 100;18,76;2026-12-11;RS Components;https://fr.rs-online.com/web/p/ecrous-hexagonaux/0521923
 RONDELLE-INOX-M4;Rondelle plate inox A2 M4;u;10;sachet de 10;0,80;2026-12-11;Audiophonics;https://www.audiophonics.fr/fr/visserie-rondelles/rondelle-plate-acier-inoxydable-m4x05mm-x10-p-13713.html
 VIS-INOX-M3x10;Vis tête cylindrique inox A2 M3×10;u;10;sachet de 10;0,70;2026-12-11;Audiophonics;https://www.audiophonics.fr/en/cylindrical-head-screw/tchc-screw-cylindrical-head-inox-btr-m3x10mm-x10-p-6212.html
+VIS-INOX-M3x20;Vis tête cylindrique inox A2 M3×20 DIN 912;u;10;lot de 10;1,50;2026-12-12;Filimprimante3D;https://www.filimprimante3d.fr/products/vis-tchc-m3-x-20-mm-inox-a2-din-912-lot-de-10
 VIS-INOX-M3x6;Vis tête cylindrique inox A2 M3×6;u;10;sachet de 10;0,51;2026-12-12;Audiophonics;https://www.audiophonics.fr/fr/visserie-vis-tete-cylindrique/vis-tchc-tete-cylindrique-inox-a2-btr-m3x6mm-x10-p-14737.html
 RONDELLE-INOX-M3;Rondelle plate inox A2 M3;u;10;sachet de 10;0,70;2026-12-12;Audiophonics;https://www.audiophonics.fr/fr/visserie-rondelles/rondelle-plate-inox-m3x05mm-x10-p-12048.html
 CABLE-4x0,22;Câble blindé rond 4 × 0,22 mm², Ø 4,9, noir, au mètre (CBR422);m;1;m;1,95;2026-12-12;Go Tronic;https://www.gotronic.fr/art-cable-blinde-cbr422-5069.htm
 RACCORD-ETANCHE-0,25;Manchons thermorétractables à souder (anneaux d’étain et de colle), boîte de 50 dont 10 blancs de 0,25 à 0,34 mm²;u;10;boîte (10 blancs utiles);5,90;2026-12-12;Go Tronic;https://www.gotronic.fr/art-boite-50-joints-thermor--48905.htm
 ECROU-FREIN-M3;Écrou frein inox A2 M3;u;100;sachet de 100;12,68;2026-12-11;RS Components;https://fr.rs-online.com/web/p/ecrous-hexagonaux/0521917
 ENTRETOISE-M3-10;Entretoise nylon femelle-femelle M3×10;u;10;lot de 10;1,00;2026-12-11;Audiophonics;https://www.audiophonics.fr/fr/visserie-entretoises/entretoises-nylon-femelle-femelle-m3x10mm-x10-p-11664.html
-VIS-INOX-M2x10;Vis tête fraisée inox A4 M2×10;u;10;sachet de 10;1,90;2026-12-11;Audiophonics;https://www.audiophonics.fr/en/countersunk-head-screw/screw-tfhc-countersunk-head-inox-a4-btr-m2x10mm-x10-p-6661.html
-ECROU-INOX-M2;Écrou hexagonal inox A2 M2;u;10;sachet de 10;0,50;2026-12-11;Audiophonics;https://www.audiophonics.fr/fr/visserie-ecrous/ecrou-hu-inox-a2-m2x2mm-x10-p-6658.html
 MASTIC-COLLE-MS;Mastic-colle polymère intérieur-extérieur, cartouche 290 ml;m;12;cartouche 290 ml;7,49;2026-12-11;Brico Dépôt;https://www.bricodepot.fr/p/5059340615554/mastic-colle-polymere-interieur-exterieur-blanche-cartouche-290ml
 COLLE-EPOXY;Colle époxy bi-composant Araldite, seringue 24 ml;m;2;seringue 24 ml;11,90;2026-12-11;Castorama;https://www.castorama.fr/colle-haute-performance-epoxy-a-prise-rapide-araldite-materiaux-24-ml/7610598503000_CAFR.prd
 SCIE-METAUX;Scie à métaux avec lame acier carbone 300 mm;u;1;pièce;2,50;2026-12-11;Brico Dépôt;https://www.bricodepot.fr/p/3663602820161/scie-a-metaux-avec-lame-acier-carbone-300-mm
@@ -78,6 +80,7 @@ PINCE-RIVETS;Pince à riveter, rivets 2,4 à 4,8 mm;u;1;pièce;9,90;2026-12-11;B
 PISTOLET-MASTIC;Pistolet squelette pour cartouche 310 ml;u;1;pièce;3,89;2026-12-11;Brico Dépôt;https://www.bricodepot.fr/p/3663602820918/pistolet-squelette-pour-cartouche-310-ml
 LIME-EBAVUREUR;Ébavureur 135 mm, lame orientable;u;1;pièce;16,10;2026-12-11;Leroy Merlin;https://www.leroymerlin.fr/produits/ebavureur-135-mm-84940925.html
 CLES-MIXTES;Jeu de 8 clés mixtes;u;1;jeu;3,90;2026-12-11;Brico Dépôt;https://www.bricodepot.fr/p/3663602814207/jeu-de-8-cles-mixtes-tete-desaxee-plaquee-chrome
+GRAISSE-SILICONE;Graisse silicone pour joints, tube de 10 ml;u;1;tube;2,40;2026-12-12;Équipement Aquarium;https://equipement-aquarium.com/filtres-externes/114-graisse-a-joint.html
 TOURNEVIS;Jeu de 8 tournevis plats et cruciformes;u;1;jeu;9,99;2026-12-11;Brico Dépôt;https://www.bricodepot.fr/p/3663602818823/jeu-de-8-tournevis-plats-et-phillips
 METRE-RUBAN;Mètre ruban 5 m;u;1;pièce;2,70;2026-12-11;Brico Dépôt;https://www.bricodepot.fr/p/3663602816447/metre-ruban-simple-5-m-x-19-mm-ms48
 POINTEAU;Lot de 5 pointeaux;u;1;lot;4,49;2026-12-11;Brico Dépôt;https://www.bricodepot.fr/p/5059340432915/lot-de-5-pointeaux

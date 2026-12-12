@@ -7,7 +7,8 @@
 - **Cadre** — l’ensemble en aluminium qui porte glissières, crémaillère, boîtier, capteurs et capot, et se fixe par des trous cotés : l’interface de montage.
 - **Côté de rangement** — le côté (gauche ou droite), vu du côté protégé, où le vantail se range quand la porte est ouverte.
 - **Côté protégé** — le côté du mécanisme, du levier de débrayage et du bouton : celui qu’un prédateur n’atteint pas.
-- **Débrayage** — sortir le pignon de la crémaillère par le levier pour manœuvrer le vantail à la main.
+- **Débrayage** — sortir le pignon de la crémaillère par le levier pour manœuvrer le vantail à la main. On lève le levier et on le tient ; lâché, son ressort rengrène le pignon.
+- **Berceau** — la tôle qui porte le moteur et pivote sur la platine quand on débraye.
 - **État principal** — ce qu’on lit d’abord de la porte : ouverte, fermée, en mouvement ou alarme.
 - **Défaut** — le détail d’une alarme : bloquée, obstacle, débrayée, sur réserve, contact perdu. Un défaut verrouillé ne se lève que par « acquitter ».
 - **Réserve** — les supercondensateurs de la porte, qui lui permettent de fermer sans courant.
@@ -19,7 +20,7 @@
 - **Table de prix** — `modele/prix.csv`, tenue à la main : une ligne par article, avec son prix TTC et la date de son relevé.
 - **Liste des pièces chiffrée** — le CSV d’un préréglage qui relie chaque pièce du modèle à ses références et à leur prix ; une pièce sans prix y est signalée, le total est daté du relevé le plus ancien.
 - **Plans** — les quatre planches A3 PDF d’un préréglage (ensemble, vantail, cadre, perçages du boîtier), générées par le modèle.
-- **Perçage** — un trou rond à faire dans la boîte du boîtier ou son couvercle (passage de l’arbre, bouton, LED, axe du levier, presse-étoupes), coté sur la planche « Perçages du boîtier ».
+- **Perçage** — un trou rond (allongé pour le passage de l’arbre) à faire dans la boîte du boîtier ou son couvercle (passage de l’arbre, bouton, LED, axe du levier, presse-étoupes), coté sur la planche « Perçages du boîtier ».
 - **Carte** — la carte principale : la carte à pastilles du boîtier et ses modules du commerce ; son schéma KiCad est généré depuis `electronique/carte.py`.
 - **Carte de la réserve** — la petite carte à pastilles qui porte les six supercondensateurs, à côté de la carte principale.
 - **Chargeur** — le module qui charge la réserve depuis le 12 V, à courant limité ; vissé à part, jamais soudé sur une carte.
