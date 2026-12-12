@@ -21,7 +21,10 @@ import json
 import math
 from pathlib import Path
 
+from porte import carte
 from porte.boitier import (
+    BESOIN,
+    VOLUME_ELECTRONIQUE,
     ABS,
     ACIER,
     EPOXY,
@@ -57,6 +60,13 @@ DENSITES_G_CM3 = {
     ACIER: 7.85,
     INOX: 7.90,
     EPOXY: 1.85,
+    # L’électronique : des enveloppes, comptées à la masse annoncée ou estimée
+    # de leur contenu (une cellule de 100 F : ≈ 22 g ; le chargeur : ≈ 80 g).
+    carte.MODULE: 1.2,
+    carte.PLASTIQUE: 1.14,
+    carte.COMPOSANT: 1.85,
+    carte.CONDENSATEUR: 1.25,
+    carte.CHARGEUR_MATERIAU: 0.9,
     # Boîtier plein de PBT chargé à 20 % de verre ; l’aimant du 57140 compté de même.
     PBT: 1.45,
 }
@@ -69,10 +79,10 @@ REPERE = {
 }
 
 PERIMETRE_PRIX = ("pièces du modèle et leur quincaillerie (vis, rivets, chevilles, colle) ; "
-                  "ni l’outillage (chiffré à part), ni les câbles, ni la réserve "
-                  "(supercondensateurs) et son chargeur")
+                  "l’électronique, la réserve et son chargeur compris ; "
+                  "ni l’outillage (chiffré à part), ni le câble du bus")
 NOTE_MASSE = ("majorée : chaque pièce est comptée pleine dans son enveloppe du modèle "
-              "(le moteur et la carte surtout)")
+              "(le moteur surtout)")
 NOTE_VEILLE = ("Veille : porte immobile, réserve pleine, Wi-Fi allumé (pire cas). "
                "Pic : le plus fort des trois, borné par le courant du chargeur")
 
@@ -130,6 +140,13 @@ def _entree_cable(modele: Modele, modules: dict) -> dict:
     }
 
 
+def _volume(cotes) -> dict:
+    """Un volume dans la boîte : le long du passage, de haut en bas, d’avant en
+    arrière. L’intérieur nécessaire compte aussi le moteur, la platine et la
+    marge."""
+    return dict(zip(("largeur", "hauteur", "profondeur"), (_nombre(c) for c in cotes)))
+
+
 def _consommation(modules: dict) -> dict:
     c = modules["consommation_12V"]
     return {
@@ -171,6 +188,8 @@ def fiche(prereglage: str, ferme: Modele, ouvert: Modele, chiffrage: Chiffrage,
         "trous_fixation": [{"x_mm": _nombre(t.x_mm), "z_mm": _nombre(t.z_mm),
                             "diametre_mm": _nombre(t.diametre_mm)} for t in ferme.trous_fixation],
         "entree_cable": _entree_cable(ferme, modules),
+        "electronique": {"volume_necessaire_mm": _volume(VOLUME_ELECTRONIQUE),
+                         "interieur_necessaire_mm": _volume(BESOIN)},
         "masse_kg": _masse_kg(ferme),
         "masse_note": NOTE_MASSE,
         "consommation": _consommation(modules),

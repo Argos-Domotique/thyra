@@ -242,8 +242,10 @@ def test_la_quincaillerie_suit_les_pieces_du_modele(modeles, nom):
     modele = modeles[nom]
     q = _quincaillerie(modele)
     n = lambda d: sum(1 for p in modele.pieces if p.designation == d)
-    # 2 vis par capteur, 4 par moteur, 8 pour les entretoises de la carte
-    assert q["VIS-INOX-M3x10"].besoin == 2 * n("Capteur reed") + 4 * n("Moteur") + 8
+    # 2 vis par capteur, 4 par moteur, et des vis plus courtes pour les
+    # entretoises : 2 par entretoise, 4 entretoises par carte et pour le chargeur
+    assert q["VIS-INOX-M3x10"].besoin == 2 * n("Capteur reed") + 4 * n("Moteur")
+    assert q["VIS-INOX-M3x6"].besoin == 24 and q["ENTRETOISE-M3-10"].besoin == 12
     assert q["ECROU-FREIN-M3"].besoin == 2 * n("Capteur reed")
     assert q["RONDELLE-INOX-M3"].besoin == 2 * 2  # sous les écrous, contre la bride
     # Une rallonge de 1 m à 4 conducteurs, deux fils par capteur à raccorder.
@@ -266,7 +268,7 @@ def test_l_outillage_du_modele_est_liste_une_fois_hors_du_total(modeles, nom):
 # Articles qu’aucun vendeur français en ligne n’affiche au relevé du 11 décembre
 # 2026 : comptés à leur estimation et signalés « sans lien ». Un nouvel article
 # sans lien fait échouer le test.
-SANS_VENDEUR_CONNU = {"GEWISS-GW44207"}
+SANS_VENDEUR_CONNU = {"GEWISS-GW44208"}
 
 
 @pytest.mark.parametrize("nom", list(PREREGLAGES))

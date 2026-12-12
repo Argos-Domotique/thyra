@@ -8,8 +8,9 @@ fait par modele.py.
 Le boîtier est une boîte étanche du commerce (série Gewiss 44), posée contre la
 face protégée du cadre, au-dessus du passage, à la limite entre le passage et
 la zone de rangement. Dedans, sur une platine adaptatrice en aluminium : le
-motoréducteur JGY-370 (vis sans fin, codeur à effet Hall), la carte à pastilles
-des modules et le contact « débrayée ». L’arbre traverse le fond de la boîte
+motoréducteur JGY-370 (vis sans fin, codeur à effet Hall), l’électronique
+(porte/carte.py : la carte principale, la carte de la réserve et le chargeur)
+et le contact « débrayée ». L’arbre traverse le fond de la boîte
 par un joint à lèvre, le capot et le U du haut par des lumières, et porte le
 pignon qui engrène la crémaillère du vantail. Le levier de débrayage soulève
 l’ensemble de DEBATTEMENT_DEBRAYAGE : le pignon sort de la crémaillère. Deux
@@ -21,8 +22,9 @@ le dessus du U.
 Chaque trou à percer dans la boîte ou son couvercle est un Percage : les plans
 (porte/planches.py) les cotent.
 
-Les cotes du moteur et des modules sont approximatives (fiches des vendeurs) :
-à relever à l’essai (version essai-porte).
+Les cotes du moteur sont approximatives (fiches des vendeurs) : à relever à
+l’essai (version essai-porte). Celles de l’électronique ont leur source dans
+porte/carte.py.
 """
 
 from __future__ import annotations
@@ -34,6 +36,7 @@ import FreeCAD
 import Part
 
 from parametres import MARGE_BOITIER
+from porte import carte
 from porte.piece import Collecte, Emplacement, boite, emplacement
 
 GROUPES = ("Boîtier", "Motorisation", "Électronique", "Capteurs")
@@ -42,7 +45,7 @@ TECHNOPOLYMERE = "Technopolymère gris (boîte Gewiss)"
 ACIER = "Acier"
 INOX = "Acier inoxydable"
 NBR = "NBR"
-EPOXY = "Époxy (carte à pastilles)"
+EPOXY = carte.EPOXY
 ABS = "ABS"
 PBT = "PBT chargé de verre, noir"
 POLYCARBONATE = "Polycarbonate translucide"
@@ -76,9 +79,12 @@ PLATINE_EP = 3
 # par les trous de fixation du fond). Il tient au-dessus du passage, à
 # SUPPORT_BORD du bord de la boîte, et s’arrête avant le capot.
 SUPPORT_EP = 3
-SUPPORT_LARGEUR = 60
+SUPPORT_LARGEUR = 80
 SUPPORT_HAUTEUR = 60  # de l’aile haute, depuis le dessus du U
 SUPPORT_BORD = 10
+# L’arbre est au-dessus de la limite entre le passage et le capot : le moteur,
+# poussé vers la droite de la boîte, laisse au support toute sa largeur.
+DECALAGE_MOTEUR = 40
 
 # Motoréducteur JGY-370, couché le long du passage : codeur, moteur, réducteur ;
 # l’arbre de sortie sort du réducteur vers le mur.
@@ -87,7 +93,6 @@ MOTEUR_DIAMETRE, MOTEUR_LONG = 24.4, 31
 REDUCTEUR = (46, 32, 25)  # x, z, y
 ARBRE_DEPUIS_BOUT = 12  # de l’axe de sortie au bout du réducteur
 AXE_MOTEUR_Y = 14  # de la platine à l’axe du moteur
-CARTE = (90, 50, 26)  # carte à pastilles 9 × 5 cm et ses modules : x, z, y
 CONTACT = (20, 10, 6)  # micro-rupteur « débrayée » : x, z, y
 
 LEVIER = (12, 45, 8)
@@ -140,7 +145,7 @@ AIMANT_DEPUIS_BORD = 15  # du bord arrière du vantail au milieu de l’aimant
 
 
 class BoiteTropPetite(ValueError):
-    """Aucune boîte de la série ne laisse une taille au-dessus du besoin."""
+    """Aucune boîte de la série ne loge le besoin."""
 
 
 @dataclass(frozen=True)
@@ -157,9 +162,10 @@ class Boite:
                 self.profondeur - 2 * BOITE_EP)
 
 
-# Boîtes à parois lisses, de la plus petite à la plus grande. Le GW 44 207
-# est relevé (190 × 140 × 70) ; les autres cotes sont à confirmer au relevé
-# des prix.
+# Boîtes à parois lisses, de la plus petite à la plus grande. Les fiches de
+# Gewiss donnent ces cotes pour l’intérieur (dehors, le GW 44 208 fait
+# 254 × 200 × 98) : les compter dehors, comme ici, garde une marge de 6 mm par
+# axe. Le choix d’une boîte qu’un vendeur propose vraiment est à faire.
 BOITES_GEWISS_44 = (
     Boite("GW 44 204", 100, 100, 50),
     Boite("GW 44 205", 120, 80, 50),
@@ -192,25 +198,25 @@ class Boitier:
 
 
 def choisir_boite(besoin: tuple[float, float, float]) -> Boite:
-    """La taille au-dessus de la plus petite boîte dont l’intérieur loge le
-    besoin (largeur, hauteur, profondeur intérieures, mm)."""
-    for i, candidate in enumerate(BOITES_GEWISS_44):
+    """La plus petite boîte dont l’intérieur loge le besoin (largeur, hauteur,
+    profondeur intérieures, mm), marges comprises. Tout le contenu est dessiné
+    à ses cotes : plus besoin de prendre une taille au-dessus par précaution."""
+    for candidate in BOITES_GEWISS_44:
         if all(d >= b for d, b in zip(candidate.interieur(), besoin)):
-            if i + 1 < len(BOITES_GEWISS_44):
-                return BOITES_GEWISS_44[i + 1]
-            break
+            return candidate
     raise BoiteTropPetite(
         f"intérieur de {' × '.join(f'{b:g}' for b in besoin)} mm : aucune boîte "
-        "de la série Gewiss 44 n’en laisse une taille au-dessus")
+        "de la série Gewiss 44 ne le loge")
 
 
 # Le contenu de la boîte, en cotes intérieures (u le long de x depuis la paroi
 # de gauche, v le long de z depuis le fond) : moteur en bas, contact à sa
-# droite, carte au-dessus ; MARGE_BOITIER autour de chacun.
+# droite, l’électronique au-dessus ; MARGE_BOITIER autour de chacun.
 MOTEUR_LONGUEUR = CODEUR_LONG + MOTEUR_LONG + REDUCTEUR[0]
-BLOC_LARGEUR = max(MOTEUR_LONGUEUR + MARGE_BOITIER + CONTACT[0], CARTE[0])
-BLOC_HAUTEUR = REDUCTEUR[1] + MARGE_BOITIER + CARTE[1]
-PROFONDEUR_CONTENU = max(AXE_MOTEUR_Y + CODEUR_DIAMETRE / 2, CARTE[2], REDUCTEUR[2])
+VOLUME_ELECTRONIQUE = carte.volume(MARGE_BOITIER)  # largeur, hauteur, profondeur (mm)
+BLOC_LARGEUR = max(DECALAGE_MOTEUR + MOTEUR_LONGUEUR + MARGE_BOITIER + CONTACT[0], VOLUME_ELECTRONIQUE[0])
+BLOC_HAUTEUR = REDUCTEUR[1] + MARGE_BOITIER + VOLUME_ELECTRONIQUE[1]
+PROFONDEUR_CONTENU = max(AXE_MOTEUR_Y + CODEUR_DIAMETRE / 2, VOLUME_ELECTRONIQUE[2], REDUCTEUR[2])
 BESOIN = (BLOC_LARGEUR + 2 * MARGE_BOITIER, BLOC_HAUTEUR + 2 * MARGE_BOITIER,
           PLATINE_EP + PROFONDEUR_CONTENU + MARGE_BOITIER)
 
@@ -277,6 +283,7 @@ class Implantation:
     z_appui: float  # dessus du U : l’aile basse du support s’y pose
     y_appui: float  # où s’arrête l’aile basse, du côté du mur (couvre-joint)
     y_u_avant: float  # face avant de l’aile avant du U : les pattes des capteurs s’y appuient
+    miroir: bool = False  # la porte sera retournée (rangée à gauche) : pas ses cartes
 
 
 def ajouter(pieces: Collecte, imp: Implantation) -> Boitier:
@@ -287,7 +294,8 @@ def ajouter(pieces: Collecte, imp: Implantation) -> Boitier:
     M = MARGE_BOITIER
     # Le bloc du contenu est centré en largeur, posé au fond (marge comprise).
     u0 = (larg_in - BLOC_LARGEUR) / 2
-    u_arbre = u0 + MOTEUR_LONGUEUR - ARBRE_DEPUIS_BOUT
+    u_moteur = u0 + DECALAGE_MOTEUR
+    u_arbre = u_moteur + MOTEUR_LONGUEUR - ARBRE_DEPUIS_BOUT
     v_arbre = M + REDUCTEUR[1] / 2
     x0 = imp.x_axe - BOITE_EP - u_arbre  # bord gauche de la boîte
     z0 = imp.z_axe - BOITE_EP - v_arbre  # dessous de la boîte
@@ -304,7 +312,7 @@ def ajouter(pieces: Collecte, imp: Implantation) -> Boitier:
         return zi0 + v
 
     percages: list[Percage] = [Percage("Passage de l’arbre", "fond", imp.x_axe, imp.z_axe, ARBRE + 1)]
-    u_contact = u0 + MOTEUR_LONGUEUR + M
+    u_contact = u_moteur + MOTEUR_LONGUEUR + M
     x_levier = u(u_contact + CONTACT[0] / 2)
     z_commandes = z1 - BOITE_EP - 25
     x_milieu = (x0 + x1) / 2
@@ -313,10 +321,11 @@ def ajouter(pieces: Collecte, imp: Implantation) -> Boitier:
         Percage("LED tricolore", "couvercle", x_milieu + 20, z_commandes, LED_DIAMETRE),
         Percage("Axe du levier", "couvercle", x_levier, w(M) + LEVIER[1] - LEVIER[0] / 2, AXE_LEVIER),
     ]
-    # Les presse-étoupes, côte à côte en profondeur dans la bande libre à
-    # droite du contenu : au-dessus de la zone de rangement, jamais au-dessus
-    # du passage (la boîte n’est qu’à quelques mm au-dessus de lui).
-    x_presse = u(larg_in - u0 / 2)
+    # Les presse-étoupes, côte à côte en profondeur, au milieu de la place libre
+    # à droite du contact, sous l’électronique : au-dessus de la zone de
+    # rangement, jamais au-dessus du passage (la boîte n’est qu’à quelques mm
+    # au-dessus de lui).
+    x_presse = u((u_contact + CONTACT[0] + u0 + BLOC_LARGEUR) / 2)
     y_milieu = (y_couvercle + y_fond) / 2
     ecart_presses = (PRESSE_ETOUPE_DIAMETRE + 6) / 2
     presses = (("câble", y_milieu - ecart_presses), ("capteurs", y_milieu + ecart_presses))
@@ -383,7 +392,7 @@ def ajouter(pieces: Collecte, imp: Implantation) -> Boitier:
         _cylindre_y(imp.x_axe, imp.z_axe, y_platine - 1, y_platine + PLATINE_EP + 1, ARBRE + 4))
     pieces.ajouter("Motorisation", "Platine moteur", ALU_TOLE,
                    f"Platine adaptatrice, tôle {PLATINE_EP} mm", larg_in - 4, platine)
-    ux = u0
+    ux = u_moteur
     codeur = Part.makeCylinder(CODEUR_DIAMETRE / 2, CODEUR_LONG,
                                FreeCAD.Vector(u(ux), y_platine - AXE_MOTEUR_Y, imp.z_axe),
                                FreeCAD.Vector(1, 0, 0))
@@ -402,11 +411,28 @@ def ajouter(pieces: Collecte, imp: Implantation) -> Boitier:
     pieces.ajouter("Motorisation", "Pignon", ACIER, f"Pignon module 1, {DENTS_PIGNON} dents",
                    LARGEUR_PIGNON, _pignon(imp.x_axe, imp.z_axe, imp.y_pignon - LARGEUR_PIGNON / 2, creux))
 
-    # Électronique : carte à pastilles au-dessus du moteur, contact « débrayée ».
-    pieces.ajouter("Électronique", "Carte à pastilles", EPOXY,
-                   "Carte 9 × 5 cm et ses modules (ESP32-S3, DRV8871, INA219, RS-485, DS3231, abaisseur)",
-                   CARTE[0], boite(u(u0), u(u0 + CARTE[0]), y_platine - CARTE[2], y_platine,
-                                   w(M + REDUCTEUR[1] + M), w(M + REDUCTEUR[1] + M + CARTE[1])))
+    appuis: dict[str, str] = {}
+    # Électronique : au-dessus du moteur, les deux cartes et le chargeur, sur
+    # leurs entretoises ; puis le contact « débrayée ».
+    v0 = M + REDUCTEUR[1] + M
+    places = carte.blocs(M)
+    for plaque in carte.PLAQUES:
+        appuis.update({c.nom: plaque.nom for c in plaque.composants})
+        du, dv, _, _ = places[plaque.designation]
+        formes = carte.formes_plaque(plaque, u(u0 + du), w(v0 + dv), y_platine, imp.miroir)
+        pieces.ajouter("Électronique", plaque.designation, EPOXY, plaque.section, plaque.largeur,
+                       formes[plaque.nom])
+        for c in plaque.composants:
+            e = c.emprise
+            pieces.ajouter("Électronique", c.designation, c.materiau, c.section,
+                           max(e.x1 - e.x0, e.y1 - e.y0, e.h1 - e.h0), formes[c.nom],
+                           lieu=c.lieu or c.reference)
+    du, dv, long_ch, haut_ch = places["Chargeur"]
+    y_dos = y_platine - carte.ENTRETOISE
+    chargeur = boite(u(u0 + du), u(u0 + du + long_ch), y_dos - carte.CHARGEUR[2], y_dos,
+                     w(v0 + dv), w(v0 + dv + haut_ch))
+    pieces.ajouter("Électronique", "Chargeur", carte.CHARGEUR_MATERIAU, carte.CHARGEUR_SECTION,
+                   long_ch, chargeur)
     pieces.ajouter("Électronique", "Contact débrayée", ABS, "Micro-rupteur « débrayée »", CONTACT[0],
                    boite(u(u_contact), u(u_contact + CONTACT[0]), y_platine - CONTACT[2], y_platine,
                          w(M), w(M + CONTACT[1])))
@@ -415,7 +441,6 @@ def ajouter(pieces: Collecte, imp: Implantation) -> Boitier:
     # de course ; l’aimant collé sur le vantail, sa bride en bas comme eux.
     fixations: dict[str, list[Emplacement]] = {
         cle: [] for cle in (RIVETS_PATTES, VIS_CAPTEURS, RONDELLES_CAPTEURS, ECROUS_CAPTEURS)}
-    appuis: dict[str, str] = {}
     z_haut = imp.hauteur - CAPTEUR_SOUS_U
     z_trous, z_rivets = z_haut - AXE_BRIDE, imp.hauteur + RIVET_PATTE_HAUT
     z_bas_patte = z_haut - CAPTEUR[2] - PATTE_DEPASSE[0]

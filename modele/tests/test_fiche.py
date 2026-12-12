@@ -171,3 +171,13 @@ def test_le_json_est_deterministe_et_lisible(fiches):
     assert texte.endswith("}\n")
     assert "-0.0" not in texte
     assert json.loads(texte)["format"] == 1
+
+
+def test_la_fiche_dit_le_volume_que_demande_l_electronique(modeles, fiches):
+    """Ticket #32 : de quoi choisir une autre boîte, sans relire le modèle."""
+    for nom, fiche in fiches.items():
+        volume, interieur = (fiche["electronique"][c] for c in
+                             ("volume_necessaire_mm", "interieur_necessaire_mm"))
+        dedans = dict(zip(volume, modeles[nom][0].boite.interieur()))
+        for axe in dedans:
+            assert 0 < volume[axe] < interieur[axe] <= dedans[axe]

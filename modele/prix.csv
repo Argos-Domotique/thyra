@@ -9,7 +9,7 @@ ALU-TOLE-3;Tôle aluminium 5754 3 mm, largeur 1 m, découpe au cm;m²;1;m²;144,
 ALU-TOLE-1,5;Tôle aluminium 5754 1,5 mm, largeur 1 m, découpe au cm (pliage à faire);m²;1;m²;74,44;2026-12-11;Le Métal;https://lemetal.fr/tole-alu-ep-1-5-qualite-5754.html
 CREMAILLERE-M1-POM;Crémaillère nylon module 1, largeur 10 mm, longueur 500 mm (RS 521-7815);m;0,5;pièce de 500 mm;80,30;2026-12-11;RS Components;https://fr.rs-online.com/web/p/cremailleres/5217815
 EPDM-BOUDIN-12;Corde cellulaire EPDM Ø 12, au mètre;m;1;m;5,24;2026-12-11;Stand du Caoutchouc;https://www.standducaoutchouc.fr/achat/corde-cellulaire-epdm-%D8-12-mm-vendu-au-metre/CORD63CEEP12.htm
-GEWISS-GW44207;Boîte étanche Gewiss GW 44 207, 190×140×70, IP56;u;1;pièce;25,00;2026-12-11;estimation, aucun vendeur en ligne trouvé;
+GEWISS-GW44208;Boîte étanche Gewiss GW 44 208, 240×190×90, IP56;u;1;pièce;30,00;2026-12-12;estimation, aucun vendeur en ligne trouvé;
 JOINT-LEVRE-8x22x7;Joint SPI NBR 8×22×7;u;1;pièce;3,06;2026-12-11;123Roulement;https://www.123roulement.com/joint-etancheite/joint/joint-spi/oa-8x22x7-nbr
 RESSORT-LEVIER;Ressort de traction inox Ø 7, longueur 30 mm;u;1;pièce;4,13;2026-12-11;Deal Marine;https://www.deal-marine.fr/ressort/1636-ressort-traction-inox-d7mm-h30mm-3262070900797.html
 BOUTON-ETANCHE-16;Bouton-poussoir IP67 BP16W, perçage Ø 16, momentané (lumineux);u;1;pièce;7,20;2026-12-11;Go Tronic;https://www.gotronic.fr/art-bouton-poussoir-ip67-bp16w-29355.htm
@@ -18,13 +18,34 @@ PRESSE-ETOUPE-M16;Presse-étoupe M16 nylon IP68 et contre-écrou, Hammond 1427NC
 JGY-370-10;Motoréducteur JGY-370 12 V à vis sans fin, autobloquant, 10 tr/min (codeur à confirmer);u;1;pièce;19,98;2026-12-11;ManoMano;https://www.manomano.fr/p/jgy-370-worm-gear-reducer-motor-m8-screw-low-speed-motor-self-locking-motor-motor-shaft-length-33mm-can-be-sold-with-1010210153211-dc12v-10rpm-235052501
 INOX-ROND-8;Rond inox 304L Ø 8, barre de 1 m;m;1;barre de 1 m;9,00;2026-12-11;DMY Tôlerie;https://www.dmytolerie.fr/barre-rond-inox-1-metre/2890-barre-fer-rond-plein-en-inox-304-l-d-8-mm-longueur-1-metre-decoupe-sur-mesure-offerte.html
 PIGNON-M1-Z20;Pignon acier module 1, 20 dents, alésage 8, largeur 16 (RS 521-6244);u;1;pièce;18,28;2026-12-11;RS Components;https://fr.rs-online.com/web/p/engrenages-droits/5216244
+CARTE-PASTILLES-80x120;Carte d’essai époxy FR4 80 × 120 mm, pastilles et trous métallisés au pas de 2,54 (EE80120);u;1;pièce;3,80;2026-12-12;Go Tronic;https://www.gotronic.fr/art-carte-d-essai-ee80120-21096.htm
 CARTE-PASTILLES-9x5;Plaque d’essais à pastilles 50 × 100 mm, pas 2,54 (à recouper);u;1;pièce;1,40;2026-12-11;Go Tronic;https://www.gotronic.fr/art-plaque-d-essais-bcs050-6931.htm
+FILS-CABLAGE;Assortiment de 60 m de fil de câblage 0,20 mm², plusieurs couleurs (FCS60);u;1;assortiment;16,80;2026-12-12;Go Tronic;https://www.gotronic.fr/art-assortiment-fcs60-5211.htm
+FIL-0,5;Fil de câblage souple 0,5 mm², 2 m (chargeur, réserve et moteur) (FC50);u;1;lot de 2 m;0,80;2026-12-12;Go Tronic;https://www.gotronic.fr/art-fil-de-cablage-fc50r-5203.htm
+SUPPORT-1x24;Barrette femelle 1 × 24 contacts, pas 2,54, à couper à 22 (FH1x24);u;1;pièce;1,65;2026-12-12;Go Tronic;https://www.gotronic.fr/art-connecteur-fh1x24-35649.htm
 ESP32-S3-DEVKITC-1;Carte Espressif ESP32-S3-DevKitC-1 (8 Mo);u;1;pièce;23,90;2026-12-11;Go Tronic;https://www.gotronic.fr/art-carte-esp32-s3-devkitc-1-s3-8mb--37653.htm
-DRV8871;Module pilote de moteur DRV8871 3,6 A;u;1;pièce;10,95;2026-12-11;Fruugo;https://www.fruugo.fr/drv8871-motor-driver-module-portable-h-bridge-with-pulse-control-for-high-performance-motor-control/p-393206503-840795955
+DRV8871;Module pilote de moteur DRV8871 3,6 A (Adafruit 3190);u;1;pièce;9,36;2026-12-12;MCHobby;https://shop.mchobby.be/fr/controleur-moteur/2786-drv8871-controleur-1-moteur-continu-36a-6-a-45v-3232100027862-adafruit.html
 INA219;Module de mesure du courant INA219 (Adafruit 904);u;1;pièce;13,30;2026-12-11;Go Tronic;https://www.gotronic.fr/art-capteur-de-courant-ina219b-ada904-20701.htm
 RS485-3V3;Convertisseur UART ↔ RS-485 Joy-IT, 3,3 ou 5 V;u;1;pièce;4,50;2026-12-11;Go Tronic;https://www.gotronic.fr/art-convertisseur-uart-vers-rs485-34886.htm
 DS3231;Module horloge DS3231 (Adafruit 3013), pile CR1220 à part;u;1;pièce;21,95;2026-12-11;Go Tronic;https://www.gotronic.fr/art-module-rtc-i2c-ds3231-ada3013-24708.htm
-ABAISSEUR-12-5;Convertisseur abaisseur 7–24 V → 5 V, 4 A (DFRobot DFR0831);u;1;pièce;5,90;2026-12-11;Go Tronic;https://www.gotronic.fr/art-convertisseur-5v-4a--47642.htm
+PILE-CR1220;Pile lithium CR1220 (horloge DS3231);u;1;pièce;1,70;2026-12-12;Go Tronic;https://www.gotronic.fr/art-pile-au-lithium-eco-cr1220-5964.htm
+ABAISSEUR-5V;Convertisseur abaisseur 5 V, 0,6 A, Pololu D36V6F5;u;1;pièce;9,85;2026-12-12;Opencircuit;https://opencircuit.shop/product/5v-600ma-step-down-voltage-regulator-d36v6f5
+MOSFET-P;Transistor MOSFET canal P IRLML6402, SOT-23;u;1;pièce;0,86;2026-12-12;Reichelt;https://www.reichelt.com/fr/fr/shop/produit/mosfet_p-ch_-20v_-3_7a_0_065r_sot-23-108743
+ADAPTATEUR-SOT23;Adaptateur SOT-23 vers pas de 2,54 (RE 909);u;1;pièce;2,27;2026-12-12;Reichelt;https://www.reichelt.com/fr/fr/shop/produit/adaptateur_sot23-3_ecartement_0_95_mm_pas_2_54_mm-167706
+BORNIER-2;Bornier à vis 2 bornes, pas 5,08 (SC02-5.08), deux côte à côte font un bornier à quatre bornes;u;1;pièce;0,30;2026-12-12;Go Tronic;https://www.gotronic.fr/art-bornier-sc02-5-08-26023.htm
+SUPERCONDENSATEUR;Supercondensateur BIGCAP 100 F 2,8 V, Ø 22,4 × 45,5 (BRP002R8S107FA);u;1;pièce;4,35;2026-12-12;TME;https://www.tme.eu/fr/details/brp002r8s107fa/supercondensateurs/bigcap/
+CHARGEUR-ZK4KX;Convertisseur abaisseur-élévateur ZK-4KX à courant et tension constants, afficheur;u;1;pièce;19,14;2026-12-12;Ampul;https://ampul.eu/fr/convertisseurs-de-tension/6832-dc-dc-converter-zk-4kx-buck-boost-with-lcd-cc-cv-5-30v-to-05-30v-0-4a-50w
+RESISTANCE-330;Résistances 330 Ω, 1/4 W;u;10;lot de 10;0,20;2026-12-12;Go Tronic;https://www.gotronic.fr/art-10-resistances-1-4w-330-8486-2570.htm
+RESISTANCE-10K;Résistances 10 kΩ, 1/4 W;u;10;lot de 10;0,20;2026-12-12;Go Tronic;https://www.gotronic.fr/art-10-resistances-1-4w-10k-8486-19.htm
+RESISTANCE-47K;Résistances 47 kΩ, 1/4 W;u;10;lot de 10;0,20;2026-12-12;Go Tronic;https://www.gotronic.fr/art-10-resistances-1-4w-47k-8486-2588.htm
+RESISTANCE-100K;Résistances 100 kΩ, 1/4 W;u;10;lot de 10;0,20;2026-12-12;Go Tronic;https://www.gotronic.fr/art-10-resistances-1-4w-100k-8486-20.htm
+RESISTANCE-220K;Résistances 220 kΩ, 1/4 W;u;10;lot de 10;0,20;2026-12-12;Go Tronic;https://www.gotronic.fr/art-10-resistances-1-4w-220k-8486-2595.htm
+CONDENSATEUR-100N;Condensateur céramique multicouche 100 nF, pas 5,08;u;1;pièce;0,25;2026-12-12;Go Tronic;https://www.gotronic.fr/art-condensateur-multicouches-100-nf-3222.htm
+CONDENSATEUR-100U;Condensateur chimique radial 100 µF 25 V;u;1;pièce;0,20;2026-12-12;Go Tronic;https://www.gotronic.fr/art-condensateur-radial-100uf-25v-3375.htm
+FUSIBLE-PTC;Fusible réarmable Polyswitch RUEF185, 1,85 A, 30 V;u;1;pièce;0,60;2026-12-12;Go Tronic;https://www.gotronic.fr/art-polyswitch-ruef185-11362.htm
+DIODE-1N5822;Diode Schottky 1N5822, 3 A 40 V;u;1;pièce;0,50;2026-12-12;Go Tronic;https://www.gotronic.fr/art-1n5822-105.htm
+DIODE-1N4007;Diode 1N4007, 1 A;u;1;pièce;0,08;2026-12-12;Go Tronic;https://www.gotronic.fr/art-1n4007-107.htm
+DIP-4;Micro-interrupteurs DIP à 4 voies (DS04);u;1;pièce;1,20;2026-12-12;Go Tronic;https://www.gotronic.fr/art-dip-switch-ds04-4346.htm
 MICRO-RUPTEUR;Micro-rupteur à levier MS12L;u;1;pièce;2,50;2026-12-11;Go Tronic;https://www.gotronic.fr/art-microrupteur-ms12l-4327.htm
 REED-ETANCHE;Capteur reed Littelfuse 59140-010, à bride, IP67, fils de 300 mm;u;1;pièce;3,74;2026-12-12;Reichelt;https://www.reichelt.com/fr/fr/shop/produit/capteur_reed_serie_59140_1_contact_no_10_w-260413
 AIMANT-REED;Aimant Littelfuse 57140-000, à bride, pour le capteur 59140;u;1;pièce;2,33;2026-12-12;DigiKey;https://www.digikey.fr/fr/products/detail/littelfuse-inc/57140-000/43978
@@ -38,6 +59,7 @@ VIS-INOX-M4x16;Vis tête cylindrique inox A2 M4×16;u;10;sachet de 10;0,90;2026-
 ECROU-FREIN-M4;Écrou frein inox A2 M4 (DIN 985);u;100;sachet de 100;18,76;2026-12-11;RS Components;https://fr.rs-online.com/web/p/ecrous-hexagonaux/0521923
 RONDELLE-INOX-M4;Rondelle plate inox A2 M4;u;10;sachet de 10;0,80;2026-12-11;Audiophonics;https://www.audiophonics.fr/fr/visserie-rondelles/rondelle-plate-acier-inoxydable-m4x05mm-x10-p-13713.html
 VIS-INOX-M3x10;Vis tête cylindrique inox A2 M3×10;u;10;sachet de 10;0,70;2026-12-11;Audiophonics;https://www.audiophonics.fr/en/cylindrical-head-screw/tchc-screw-cylindrical-head-inox-btr-m3x10mm-x10-p-6212.html
+VIS-INOX-M3x6;Vis tête cylindrique inox A2 M3×6;u;10;sachet de 10;0,51;2026-12-12;Audiophonics;https://www.audiophonics.fr/fr/visserie-vis-tete-cylindrique/vis-tchc-tete-cylindrique-inox-a2-btr-m3x6mm-x10-p-14737.html
 RONDELLE-INOX-M3;Rondelle plate inox A2 M3;u;10;sachet de 10;0,70;2026-12-12;Audiophonics;https://www.audiophonics.fr/fr/visserie-rondelles/rondelle-plate-inox-m3x05mm-x10-p-12048.html
 CABLE-4x0,22;Câble blindé rond 4 × 0,22 mm², Ø 4,9, noir, au mètre (CBR422);m;1;m;1,95;2026-12-12;Go Tronic;https://www.gotronic.fr/art-cable-blinde-cbr422-5069.htm
 RACCORD-ETANCHE-0,25;Manchons thermorétractables à souder (anneaux d’étain et de colle), boîte de 50 dont 10 blancs de 0,25 à 0,34 mm²;u;10;boîte (10 blancs utiles);5,90;2026-12-12;Go Tronic;https://www.gotronic.fr/art-boite-50-joints-thermor--48905.htm

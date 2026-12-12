@@ -531,6 +531,39 @@
     "lien": "https://www.audiophonics.fr/en/cylindrical-head-screw/tchc-screw-cylindrical-head-inox-btr-m3x10mm-x10-p-6212.html"
   },
   {
+    "reference": "VIS-INOX-M3x6",
+    "designation": "Vis à tête cylindrique six pans creux M3 × 6",
+    "cotes": [
+      {
+        "cote": "Filetage",
+        "valeur": "M3 × 0,5, sur toute la longueur"
+      },
+      {
+        "cote": "Longueur sous tête",
+        "valeur": "6 mm"
+      },
+      {
+        "cote": "Tête",
+        "valeur": "Ø 5,5 mm, hauteur 3 mm"
+      },
+      {
+        "cote": "Empreinte",
+        "valeur": "six pans creux de 2,5 mm"
+      },
+      {
+        "cote": "Longueur",
+        "valeur": "6 mm, pas plus : deux vis se font face dans une entretoise de 10 mm"
+      }
+    ],
+    "matiere": "Acier inoxydable A2 (304)",
+    "norme": "ISO 4762 (DIN 912)",
+    "recherche": "vis CHC M3x6 inox A2 ISO 4762",
+    "article": "Vis tête cylindrique inox A2 M3×6",
+    "conditionnement": "sachet de 10",
+    "vendeur": "Audiophonics",
+    "lien": "https://www.audiophonics.fr/fr/visserie-vis-tete-cylindrique/vis-tchc-tete-cylindrique-inox-a2-btr-m3x6mm-x10-p-14737.html"
+  },
+  {
     "reference": "VIS-INOX-M4x16",
     "designation": "Vis à tête cylindrique six pans creux M4 × 16",
     "cotes": [

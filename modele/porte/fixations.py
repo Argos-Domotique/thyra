@@ -28,6 +28,7 @@ import math
 
 from porte.boitier import ECROUS_CAPTEURS, RIVETS_PATTES, RONDELLES_CAPTEURS, VIS_CAPTEURS
 from porte.cable import raccords_capteurs
+from porte.carte import CHARGEUR_VIS, ENTRETOISE, PLAQUES
 from porte.chiffrage import REGLES_QUINCAILLERIE
 from porte.modele import (RIVETS_EQUERRES_CLOISON, RIVETS_EQUERRES_GUIDAGE, VIS_CAPOT_MONTANT,
                           VIS_PATINS, Modele)
@@ -217,22 +218,28 @@ def _accouplement(p: _Pieces) -> list[Emplacement]:
     return [_e((a.Center.x, a.YMin, a.Center.z), Y, "Moteur 1", "Arbre 1")]
 
 
-ENTRETOISE = 10  # mm : la carte au-dessus de la platine
+# Ce qui se visse sur la platine par quatre entretoises, et à combien de mm de
+# ses bords sont ses trous.
+SUR_ENTRETOISES = {**{p.nom: p.vis[0][0] for p in PLAQUES}, "Chargeur 1": CHARGEUR_VIS}
+
+
+def _trous_entretoises(p: _Pieces) -> list[tuple[str, float, float]]:
+    return [(nom, x, z) for nom, retrait in SUR_ENTRETOISES.items()
+            for x, z in _coins(p.boite(nom), retrait)]
 
 
 def _entretoises(p: _Pieces) -> list[Emplacement]:
     platine = p.boite("Platine moteur 1")
-    carte = p.boite("Carte à pastilles 1")
-    return [_e((x, platine.YMin, z), Y, "Platine moteur 1") for x, z in _coins(carte, 4)]
+    return [_e((x, platine.YMin, z), Y, "Platine moteur 1", nom) for nom, x, z in _trous_entretoises(p)]
 
 
 def _vis_entretoises(p: _Pieces) -> list[Emplacement]:
-    """Quatre par le dos de la platine, puis quatre par-dessus la carte."""
+    """Une par entretoise par le dos de la platine, puis une par-dessus ce
+    qu’elle porte."""
     platine = p.boite("Platine moteur 1")
-    carte = p.boite("Carte à pastilles 1")
-    dos = [_e((x, platine.YMax, z), _moins(Y), "Platine moteur 1") for x, z in _coins(carte, 4)]
-    dessus = [_e((x, platine.YMin - ENTRETOISE, z), Y, "Carte à pastilles 1")
-              for x, z in _coins(carte, 4)]
+    trous = _trous_entretoises(p)
+    dos = [_e((x, platine.YMax, z), _moins(Y), "Platine moteur 1", nom) for nom, x, z in trous]
+    dessus = [_e((x, platine.YMin - ENTRETOISE, z), Y, nom) for nom, x, z in trous]
     return dos + dessus
 
 
@@ -278,8 +285,8 @@ PLACEMENTS = {
     "Platine vissée dans les plots de la boîte (4 vis)": _vis_platine,
     "Moteur vissé sur la platine (4 vis M3)": _vis_moteur,
     "Accouplement de l’arbre sur la sortie du réducteur": _accouplement,
-    "Entretoises de la carte sur la platine (4)": _entretoises,
-    "Vis des entretoises de la carte (2 par entretoise)": _vis_entretoises,
+    "Entretoises des deux cartes et du chargeur sur la platine (4 chacun)": _entretoises,
+    "Vis des entretoises (2 par entretoise)": _vis_entretoises,
     "Contact « débrayée » vissé sur la platine (2 vis M2)": _vis_contact,
     "Écrous du contact « débrayée » (2)": _ecrous_contact,
     "Pattes des capteurs rivetées sur l’aile avant du U (2 rivets par patte)": _du_modele(RIVETS_PATTES),

@@ -19,7 +19,7 @@ from moteur import (  # noqa: F401  (réexportés pour les tests et la page)
     resistance_ilim,
 )
 
-# Le banc : 6 × 100 F en série, chargé à 2,5 V par cellule (sous les 2,7 V
+# Le banc : 6 × 100 F en série, chargé à 2,5 V par cellule (sous les 2,8 V
 # annoncés, pour la durée de vie et le froid), utile jusqu’à 7 V (le DRV8871
 # s’arrête sous 6,5 V et l’abaisseur ne tient plus son 5 V).
 CELLULES = 6
@@ -33,7 +33,8 @@ DUREE_VEILLE_S = 24 * 3600
 
 # Conversions (annonces des vendeurs).
 RENDEMENT_ABAISSEUR = 0.85
-RENDEMENT_CHARGEUR = 0.90
+RENDEMENT_CHARGEUR = 0.88
+CHUTE_DIODE_V = 0.8  # D3, entre le chargeur et la réserve
 COURANT_RECHARGE_A = 0.5
 TENSION_ENTREE_V = 12.0
 TENSION_MOTEUR_V = 12.0  # MLI : le moteur voit 12 V moyens quelle que soit la réserve
@@ -61,7 +62,7 @@ def puissance_sur_reserve(mode: str, tension_reserve: float = TENSION_MOYENNE_V)
 
 
 def _au_12v(puissance_reserve: float) -> dict:
-    p = puissance_reserve / RENDEMENT_CHARGEUR + _courant("repos", (RAIL_12V,)) * TENSION_ENTREE_V
+    p = puissance_reserve * (1 + CHUTE_DIODE_V / TENSION_CHARGE_V) / RENDEMENT_CHARGEUR + _courant("repos", (RAIL_12V,)) * TENSION_ENTREE_V
     return {"puissance_W": round(p, 3), "courant_A": round(p / TENSION_ENTREE_V, 3)}
 
 

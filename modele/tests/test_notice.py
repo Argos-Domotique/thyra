@@ -15,6 +15,8 @@ import pytest
 
 from parametres import PREREGLAGES
 from porte.dessin import mm
+from porte.carte import PLAQUES
+from porte.fiche import lire_modules
 from porte.chiffrage import DECOUPEES_DANS, FOURNIES_AVEC, PIECES, QUINCAILLERIE, REGLES_QUINCAILLERIE, chiffrer
 from porte.fixations import emplacements
 from porte.modele import MONTANT_Y, construire
@@ -127,7 +129,9 @@ def test_l_image_montre_les_pieces_de_la_sous_etape_mises_en_valeur(nom, cote):
         assert svg.startswith("<svg ")
         if etape.apercu:
             continue
-        assert 'class="etape"' in svg, (nom, cote, etape.numero, etape.sous, etape.titre)
+        # Un plan de câblage ne pose rien : ce sont ses fils qui sont en valeur.
+        assert 'class="etape"' in svg or 'class="etape fil"' in svg, (
+            nom, cote, etape.numero, etape.sous, etape.titre)
         if etape.deja_posees:
             assert 'class="posee"' in svg, (nom, etape.numero, etape.sous)
 
@@ -408,12 +412,14 @@ def test_chaque_piece_et_chaque_fixation_de_chaque_sous_etape_a_sa_cote(nom, cot
     lignes = _sous_etapes(_notice(nom, cote))
     for ligne, (x, svg) in zip(lignes, _images(nom, cote)):
         cotees = {n for c in x.cotes for n in c.pieces}
+        cotees |= {n for p in x.poses for n in p.noms}  # sur une carte : ses trous
         for piece in x.nouvelles:
             assert piece.nom in cotees, (x.numero, x.sous, piece.nom)
         points = {tuple(round(v, 2) for v in q) for c in x.cotes for q in c.fixations}
         for _, e in x.fixations:
             assert tuple(round(v, 2) for v in e.point) in points, (x.numero, x.sous, e)
         assert ligne["cotes"] == [c.ligne for c in x.cotes]
+        assert ligne["poses"] == [p.ligne for p in x.poses]
         for n, c in enumerate(x.cotes, 1):
             assert re.search(r"\d", c.texte) or "au ras" in c.texte, c.ligne
             assert f'data-numero="{n}"' in svg, (x.numero, x.sous, n)
@@ -671,7 +677,7 @@ def test_chaque_capteur_se_situe_d_abord_sur_la_porte_entiere_en_grand(nom, cote
 
 @pytest.mark.parametrize("nom,cote", CAS)
 @pytest.mark.parametrize("titre,sous", [(CAPTEURS, 1), (CAPTEURS, 2), (CAPTEURS, 3),
-                                        ("Câbler le boîtier", 1), ("Câbler le boîtier", 2)])
+                                        ("Câbler le boîtier", 1), ("Câbler le boîtier", 3)])
 def test_aucun_texte_ne_recouvre_un_trait_du_dessin(nom, cote, titre, sous):
     _, svg = _image_de(nom, cote, titre, sous)
     dessin = re.split(r'<g class="(?:gros-plan|loupe|vignette|tableau-cotes)"', svg)[0]
@@ -740,3 +746,69 @@ def test_la_cote_du_support_part_du_bord_du_u_et_arrive_au_bord_du_support(nom, 
     assert svg.count('class="attache-cote"') == 2
     assert "contre le bord avant du couvre-joint" in c.texte
     assert "bord côté mur du U" not in c.texte
+
+
+# --- L’étape 14 : poser et câbler l’électronique (ticket #32) --------------------
+
+ELECTRONIQUE = "Monter l’électronique et le contact « débrayée »"
+
+
+@pytest.mark.parametrize("nom,cote", CAS)
+def test_chaque_composant_des_cartes_se_pose_dans_les_trous_que_dit_la_notice(nom, cote):
+    """Chaque composant d’une carte est posé sur un plan de cette carte, et le
+    tableau sous le plan dit ses trous."""
+    poses = {}
+    for x, svg in _images(nom, cote):
+        for p in x.poses:
+            assert html.escape(p.objet, quote=False) in svg
+            poses.update({n: p.texte for n in p.noms})
+    for plaque in PLAQUES:
+        for c in plaque.composants:
+            assert c.nom in poses
+            for _, point in c.broches:
+                if len(c.broches) <= 2 and point.trou:
+                    assert point.trou in poses[c.nom], (c.nom, point.trou)
+
+
+@pytest.mark.parametrize("nom,cote", CAS)
+def test_les_liaisons_de_toute_la_notice_refont_les_reseaux_du_schema(nom, cote):
+    groupes: list[set] = []
+    for x in poser(_modele(nom, cote)):
+        for l in x.liaisons:
+            broches = {(b.reference, b.numero) for b in l.broches}
+            touches = [g for g in groupes if g & broches]
+            groupes = [g for g in groupes if not g & broches] + [broches.union(*touches)]
+    schema = [{(b["reference"], b["numero"]) for b in liste}
+              for liste in lire_modules()["reseaux"].values()]
+    assert sorted(map(sorted, groupes)) == sorted(map(sorted, schema))
+
+
+def test_les_numeros_des_fils_du_plan_sont_ceux_du_tableau():
+    lignes = _sous_etapes(_notice("350 × 450"))
+    plans = 0
+    for ligne, (x, svg) in zip(lignes, _images("350 × 450")):
+        assert ligne["liaisons"] == [l.texte for l in x.liaisons]
+        if x.sous_etape.plan and any(l.points for l in x.liaisons):
+            plans += 1
+            assert re.findall(r'class="etape fil" data-numero="(\d+)"', svg) == [
+                str(n) for n in range(1, len(x.liaisons) + 1)]
+    assert plans == 5  # quatre câblages de la carte principale, la carte de la réserve
+
+
+@pytest.mark.parametrize("nom", PREREGLAGES)
+def test_la_reserve_se_charge_avant_le_montage_et_se_branche_en_dernier(nom):
+    """Poser, câbler, vérifier, charger, visser ; la réserve chargée ne touche
+    la carte qu’au câblage du boîtier, 12 V coupé."""
+    etapes = _notice(nom)["etapes"]
+    etape = next(e for e in etapes if e["titre"] == ELECTRONIQUE)
+    textes = [" ".join(se["consignes"]) for se in etape["sous_etapes"]]
+    ordre = [next(i for i, t in enumerate(textes) if mot in t) for mot in
+             ("Percer ses quatre trous", "Souder les borniers", "Relier au dos", "courts-circuits",
+              "cellules 2 à 6", "Visser quatre entretoises", "contact « débrayée » à côté")]
+    assert ordre == sorted(set(ordre))
+    cablage = next(e for e in etapes if e["titre"] == "Câbler le boîtier")
+    branche = {(e["numero"], se["numero"]) for e in etapes for se in e["sous_etapes"]
+               for l in se["liaisons"] if "J3, borne" in l}
+    assert branche == {(cablage["numero"], 2)}
+    assert f"{cablage['numero']}.2" in " ".join(textes)
+    assert "12 V est coupé" in cablage["sous_etapes"][1]["consignes"][0]

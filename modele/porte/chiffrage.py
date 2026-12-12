@@ -9,7 +9,7 @@ n’est à imprimer en 3D.
   et longueur) font une ligne.
 - REGLES relie une pièce à ses références : chaque règle dont la désignation
   et la section correspondent donne une ligne ; une pièce peut donc réunir
-  plusieurs articles (la carte et ses modules).
+  plusieurs articles (la LED et son support).
 - Le besoin se mesure à la pièce (u), au mètre (m, longueur de découpe) ou à
   la surface (m², tôle : la moitié de l’aire de la forme, faces avant et
   arrière). On achète CHUTES de plus au mètre et à la surface : au centime
@@ -98,7 +98,7 @@ REGLES: list[Regle] = [
     R("CREMAILLERE-M1-POM", "m", "Crémaillère", r"Crémaillère module 1, 10×10.*"),
     R("EPDM-BOUDIN-12", "m", "Boudin EPDM", r"Boudin Ø 12"),
     # Boîtier
-    R("GEWISS-GW44207", "u", "Boîte étanche", r"Gewiss GW 44 207,.*"),
+    R("GEWISS-GW44208", "u", "Boîte étanche", r"Gewiss GW 44 208,.*"),
     R("JOINT-LEVRE-8x22x7", "u", "Joint à lèvre", r"Joint à lèvre 8×22×7"),
     R("RESSORT-LEVIER", "u", "Levier de débrayage"),
     R("BOUTON-ETANCHE-16", "u", "Bouton local"),
@@ -109,14 +109,35 @@ REGLES: list[Regle] = [
     R("JGY-370-10", "u", "Moteur", r"Motoréducteur JGY-370 12 V.*10 tr/min.*"),
     R("INOX-ROND-8", "m", "Arbre", r"Rond Ø 8.*"),
     R("PIGNON-M1-Z20", "u", "Pignon", r"Pignon module 1, 20 dents"),
-    # Électronique : la carte et chacun des modules que nomme sa section
-    R("CARTE-PASTILLES-9x5", "u", "Carte à pastilles"),
-    R("ESP32-S3-DEVKITC-1", "u", "Carte à pastilles", r".*ESP32-S3.*"),
-    R("DRV8871", "u", "Carte à pastilles", r".*DRV8871.*"),
-    R("INA219", "u", "Carte à pastilles", r".*INA219.*"),
-    R("RS485-3V3", "u", "Carte à pastilles", r".*RS-485.*"),
-    R("DS3231", "u", "Carte à pastilles", r".*DS3231.*"),
-    R("ABAISSEUR-12-5", "u", "Carte à pastilles", r".*abaisseur.*"),
+    # Électronique : les deux cartes, les fils, chaque module et composant
+    R("CARTE-PASTILLES-80x120", "u", "Carte principale"),
+    R("FILS-CABLAGE", "u", "Carte principale"),
+    R("FIL-0,5", "u", "Carte principale"),
+    R("CARTE-PASTILLES-9x5", "u", "Carte de la réserve"),
+    R("ESP32-S3-DEVKITC-1", "u", "Module ESP32-S3"),
+    R("SUPPORT-1x24", "u", "Support de l’ESP32"),
+    R("DRV8871", "u", "Module DRV8871"),
+    R("INA219", "u", "Module INA219"),
+    R("RS485-3V3", "u", "Module RS-485"),
+    R("DS3231", "u", "Module DS3231"),
+    R("PILE-CR1220", "u", "Module DS3231"),
+    R("ABAISSEUR-5V", "u", "Abaisseur 5 V"),
+    R("MOSFET-P", "u", "Transistor de coupure"),
+    R("ADAPTATEUR-SOT23", "u", "Transistor de coupure"),
+    R("BORNIER-2", "u", "Bornier"),
+    R("SUPERCONDENSATEUR", "u", "Supercondensateur"),
+    R("CHARGEUR-ZK4KX", "u", "Chargeur"),
+    R("RESISTANCE-330", "u", "Résistance", r".*, 330 Ω"),
+    R("RESISTANCE-10K", "u", "Résistance", r".*, 10 kΩ"),
+    R("RESISTANCE-47K", "u", "Résistance", r".*, 47 kΩ"),
+    R("RESISTANCE-100K", "u", "Résistance", r".*, 100 kΩ"),
+    R("RESISTANCE-220K", "u", "Résistance", r".*, 220 kΩ"),
+    R("CONDENSATEUR-100N", "u", "Condensateur 100 nF"),
+    R("CONDENSATEUR-100U", "u", "Condensateur 100 µF"),
+    R("FUSIBLE-PTC", "u", "Fusible réarmable"),
+    R("DIODE-1N5822", "u", "Diode Schottky"),
+    R("DIODE-1N4007", "u", "Diode anti-retour"),
+    R("DIP-4", "u", "Micro-interrupteurs"),
     R("MICRO-RUPTEUR", "u", "Contact débrayée"),
     # Capteurs
     R("ALU-TOLE-1,5", "m²", "Patte du capteur", r".*tôle aluminium 1,5 mm.*"),
@@ -303,6 +324,7 @@ class RegleQuincaillerie:
 
 
 Q = RegleQuincaillerie
+SUR_ENTRETOISES = ("Carte principale", "Carte de la réserve", "Chargeur")
 GUIDES = ("U du haut", "Cornière de la fente basse")
 EQUERRE_M = 0.03  # une équerre : 30 mm coupés dans la cornière 30×30×3
 CORDON_VIS_M = 0.05  # mastic d’étanchéité autour d’une vis
@@ -353,10 +375,10 @@ REGLES_QUINCAILLERIE: list[RegleQuincaillerie] = [
       "VIS-INOX-M3x10", "u", _fois(4, _n("Moteur"))),
     Q("Motorisation", "Accouplement de l’arbre sur la sortie du réducteur",
       "ACCOUPLEMENT-6x8", "u", _n("Arbre")),
-    Q("Électronique", "Entretoises de la carte sur la platine (4)",
-      "ENTRETOISE-M3-10", "u", _fois(4, _n("Carte à pastilles"))),
-    Q("Électronique", "Vis des entretoises de la carte (2 par entretoise)",
-      "VIS-INOX-M3x10", "u", _fois(8, _n("Carte à pastilles"))),
+    Q("Électronique", "Entretoises des deux cartes et du chargeur sur la platine (4 chacun)",
+      "ENTRETOISE-M3-10", "u", _fois(4, _n(*SUR_ENTRETOISES))),
+    Q("Électronique", "Vis des entretoises (2 par entretoise)",
+      "VIS-INOX-M3x6", "u", _fois(8, _n(*SUR_ENTRETOISES))),
     Q("Électronique", "Contact « débrayée » vissé sur la platine (2 vis M2)",
       "VIS-INOX-M2x10", "u", _fois(2, _n("Contact débrayée"))),
     Q("Électronique", "Écrous du contact « débrayée » (2)",
@@ -426,7 +448,7 @@ REGLES_OUTILS: list[RegleOutil] = [
     RegleOutil("Boîtier", "Percer la boîte (presse-étoupes, bouton, LED, arbre)", "FORET-ETAGE"),
     RegleOutil("Boîtier", "Serrer vis et écrous", "CLES-MIXTES"),
     RegleOutil("Guidage", "Visser les patins, puis dans la boîte", "TOURNEVIS"),
-    RegleOutil("Électronique", "Souder les modules sur la carte", "FER-A-SOUDER"),
+    RegleOutil("Électronique", "Souder les composants et les fils", "FER-A-SOUDER"),
     RegleOutil("Électronique", "Soudure", "ETAIN"),
     RegleOutil("Électronique", "Dénuder les fils", "PINCE-DENUDER"),
     RegleOutil("Électronique", "Vérifier le câblage", "MULTIMETRE"),

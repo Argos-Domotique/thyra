@@ -39,6 +39,11 @@ def test_le_pdf_publie_est_celui_de_la_notice_et_de_ses_images(nom):
         assert cle not in octets
 
 
+def _imprime(texte):
+    """Ce que la police du PDF écrit à la place des caractères qu’elle n’a pas."""
+    return texte.replace("Ω", "ohm").replace("→", "->").replace("−", "-")
+
+
 @pytest.mark.parametrize("nom", PREREGLAGES)
 def test_le_pdf_a4_a_toutes_les_etapes_leurs_images_et_leurs_listes(nom):
     contenu, images = _contenu_et_images(nom)
@@ -57,12 +62,14 @@ def test_le_pdf_a4_a_toutes_les_etapes_leurs_images_et_leurs_listes(nom):
                f"{len(etape['sous_etapes'])}" in texte
         assert etape["titre"] in texte
         for consigne in se["consignes"]:
-            assert consigne in texte, consigne
+            assert _imprime(consigne) in texte, consigne
+        for ligne in se["poses"] + se["liaisons"]:
+            assert _imprime(ligne) in texte, ligne
         for ligne in se["cotes"]:
             objet, _, reste = ligne.partition(" : ")
             assert objet in texte and reste in texte, ligne
         for p in se["pieces"]:
-            assert f"{p['designation']} ({p['section']})" in texte
+            assert _imprime(f"{p['designation']} ({p['section']})") in texte
         for q in se["quincaillerie"]:
             assert q["designation"] in texte and q["reference"] in texte
     assert contenu["etapes"][-1]["titre"] == REGLAGES
@@ -120,7 +127,7 @@ def test_une_sous_etape_trop_longue_continue_sur_la_page_suivante():
              'height="600"><rect width="1000" height="600" fill="#ffffff"/></svg>')
     sous = {"numero": 1, "image": "a.svg", "consignes": ["Poser."],
             "cotes": [f"Pièce {i} : à {i} mm du bord gauche du U" for i in range(80)],
-            "pieces": [], "quincaillerie": []}
+            "poses": [], "liaisons": [], "pieces": [], "quincaillerie": []}
     contenu = {"prereglage": "350 × 450", "passage_mm": {"largeur": 350, "hauteur": 450},
                "cote_rangement": "droite",
                "avant_le_montage": {"ouverture": {

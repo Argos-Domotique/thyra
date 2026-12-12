@@ -14,7 +14,10 @@ import pytest
 
 from lecture_glb import lire
 from parametres import MARGE_BOITIER, PREREGLAGES
+from porte.carte import ENTRETOISE, PLAQUES
 from porte.boitier import (
+    BESOIN,
+    VOLUME_ELECTRONIQUE,
     BOITE_EP,
     BOITES_GEWISS_44,
     DEBATTEMENT_DEBRAYAGE,
@@ -37,7 +40,8 @@ COMMITES = Path(__file__).resolve().parents[2] / "docs-site" / "static" / "porte
 PIECES_NOMMEES = [
     "Boîte étanche 1", "Couvercle 1", "Platine moteur 1", "Moteur 1", "Arbre 1",
     "Joint à lèvre 1", "Pignon 1", "Levier de débrayage 1", "Contact débrayée 1",
-    "Carte à pastilles 1", "Capteur reed fermée 1", "Capteur reed ouverte 1",
+    "Carte principale 1", "Carte de la réserve 1", "Chargeur 1", "Module ESP32-S3 U1 1",
+    "Module DRV8871 U2 1", "Supercondensateur cellule 1 1", "Bornier J3 1", "Capteur reed fermée 1", "Capteur reed ouverte 1",
     "Patte du capteur fermée 1", "Patte du capteur ouverte 1", "Aimant 1", "LED tricolore 1", "Bouton local 1",
     "Presse-étoupe câble 1", "Presse-étoupe capteurs 1", "Support du boîtier 1",
 ]
@@ -166,41 +170,68 @@ def _boite_y(b, y0, y1):
     return Part.makeBox(b.XLength, y1 - y0, b.ZLength, FreeCAD.Vector(b.XMin, y0, b.ZMin))
 
 
+def _ecart(a, b):
+    """La distance entre deux boîtes englobantes."""
+    axes = (("XMin", "XMax"), ("YMin", "YMax"), ("ZMin", "ZMax"))
+    return sum(max(getattr(b, bas) - getattr(a, haut), getattr(a, bas) - getattr(b, haut), 0) ** 2
+               for bas, haut in axes) ** 0.5
+
+
 def test_le_boitier_garde_la_marge_autour_du_moteur_et_des_modules(fermee):
     """Place libre sur les côtés, en haut, en bas et vers le couvercle ; au fond,
-    le moteur et les modules sont vissés sur la platine."""
+    le moteur et le contact sont vissés sur la platine, les cartes et le chargeur
+    sur leurs entretoises."""
     assert MARGE_BOITIER > 0
     ep = BOITE_EP
     boite = _bb(fermee, "Boîte étanche 1")
     couvercle = _bb(fermee, "Couvercle 1")
-    contenu = ["Moteur 1", "Carte à pastilles 1", "Contact débrayée 1"]
-    for nom_piece in contenu:
+    # Chaque bloc : la carte avec tous ses composants, d’un seul tenant.
+    blocs = {"Moteur 1": ["Moteur 1"], "Contact débrayée 1": ["Contact débrayée 1"],
+             "Chargeur 1": ["Chargeur 1"],
+             **{p.nom: [p.nom, *(c.nom for c in p.composants)] for p in PLAQUES}}
+    assert {n for noms in blocs.values() for n in noms} == {"Moteur 1"} | {
+        p.nom for p in fermee.groupe("Électronique")}
+    for nom_piece, noms in blocs.items():
         b = _bb(fermee, nom_piece)
+        for n in noms:
+            b = b.united(_bb(fermee, n))
         marges = (b.XMin - (boite.XMin + ep), boite.XMax - ep - b.XMax,
                   b.ZMin - (boite.ZMin + ep), boite.ZMax - ep - b.ZMax,
                   b.YMin - couvercle.YMax)
         assert min(marges) >= MARGE_BOITIER - 1e-6, (nom_piece, marges)
         assert fermee.piece(nom_piece).forme.distToShape(
-            fermee.piece("Platine moteur 1").forme)[0] == pytest.approx(0, abs=1e-6)
-        forme = fermee.piece(nom_piece).forme
-        for autre in contenu:
-            if autre != nom_piece:
-                assert forme.distToShape(fermee.piece(autre).forme)[0] >= MARGE_BOITIER - 1e-6
+            fermee.piece("Platine moteur 1").forme)[0] == pytest.approx(
+                0 if nom_piece in ("Moteur 1", "Contact débrayée 1") else ENTRETOISE, abs=1e-6)
+        for autre, autres in blocs.items():
+            if autre == nom_piece:
+                continue
+            for n in noms:
+                for m in autres:
+                    ecart = _ecart(_bb(fermee, n), _bb(fermee, m))
+                    assert ecart >= MARGE_BOITIER - 1e-6, (n, m, ecart)
 
 
-def test_la_boite_est_la_taille_au_dessus_du_necessaire(fermee):
-    assert fermee.boite.reference == "GW 44 207"
-    assert (fermee.boite.largeur, fermee.boite.hauteur, fermee.boite.profondeur) == (190, 140, 70)
+def test_la_boite_est_la_plus_petite_qui_loge_le_moteur_et_l_electronique(fermee):
+    """Ticket #32 : le modèle calcule le volume nécessaire ; la boîte au-dessous
+    ne le loge pas."""
+    largeur, hauteur, profondeur = VOLUME_ELECTRONIQUE
+    assert BESOIN[0] >= largeur + 2 * MARGE_BOITIER
+    assert BESOIN[1] >= hauteur + 3 * MARGE_BOITIER
+    assert BESOIN[2] >= profondeur + MARGE_BOITIER
+    i = BOITES_GEWISS_44.index(fermee.boite)
+    assert all(d >= b for d, b in zip(fermee.boite.interieur(), BESOIN))
+    assert any(d < b for d, b in zip(BOITES_GEWISS_44[i - 1].interieur(), BESOIN))
+    assert fermee.boite.reference == "GW 44 208"
+    assert (fermee.boite.largeur, fermee.boite.hauteur, fermee.boite.profondeur) == (240, 190, 90)
     b = _bb(fermee, "Boîte étanche 1").united(_bb(fermee, "Couvercle 1"))
-    assert (round(b.XLength), round(b.ZLength), round(b.YLength)) == (190, 140, 70)
+    assert (round(b.XLength), round(b.ZLength), round(b.YLength)) == (240, 190, 90)
 
 
-def test_choisir_boite_prend_la_taille_au_dessus_de_la_plus_petite_qui_convient():
+def test_choisir_boite_prend_la_plus_petite_qui_convient():
     petite, suivante = BOITES_GEWISS_44[0], BOITES_GEWISS_44[1]
-    assert choisir_boite((1, 1, 1)) == suivante
-    assert choisir_boite(petite.interieur()) == suivante
-    with pytest.raises(BoiteTropPetite):
-        choisir_boite(BOITES_GEWISS_44[-1].interieur())
+    assert choisir_boite((1, 1, 1)) == petite
+    assert choisir_boite(petite.interieur()) == petite
+    assert choisir_boite((petite.interieur()[0] + 1, 1, 1)) == suivante
     with pytest.raises(BoiteTropPetite):
         choisir_boite((10_000, 1, 1))
 

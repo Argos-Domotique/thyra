@@ -15,6 +15,7 @@ import struct
 from array import array
 from dataclasses import dataclass
 
+from porte import carte
 from porte.boitier import (
     ABS,
     ACIER,
@@ -56,6 +57,11 @@ MATERIAUX = {
     INOX: Rendu((0.70, 0.70, 0.72), 0.9, 0.25),
     NBR: Rendu((0.05, 0.05, 0.05), 0.0, 0.80),
     EPOXY: Rendu((0.10, 0.35, 0.15), 0.0, 0.50),
+    carte.MODULE: Rendu((0.05, 0.12, 0.35), 0.0, 0.50),
+    carte.PLASTIQUE: Rendu((0.10, 0.45, 0.60), 0.0, 0.55),
+    carte.COMPOSANT: Rendu((0.60, 0.42, 0.22), 0.0, 0.50),
+    carte.CONDENSATEUR: Rendu((0.12, 0.10, 0.30), 0.2, 0.40),
+    carte.CHARGEUR_MATERIAU: Rendu((0.55, 0.10, 0.10), 0.2, 0.50),
     ABS: Rendu((0.08, 0.08, 0.09), 0.0, 0.50),
     POLYCARBONATE: Rendu((0.90, 0.30, 0.20), 0.0, 0.20),
     PBT: Rendu((0.10, 0.10, 0.11), 0.0, 0.60),

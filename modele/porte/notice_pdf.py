@@ -25,7 +25,7 @@ from __future__ import annotations
 import re
 import xml.etree.ElementTree as ET
 
-from porte.notice import (CABLE, COTE_TRAIT, COULEUR, FINIE_TRAIT, GRIS, MUR, VISSERIE,
+from porte.notice import (CABLE, COTE_TRAIT, COULEUR, FINIE_TRAIT, GRIS, LIAISONS_TITRE, MUR, POSES_TITRE, VISSERIE,
                           hauteur_dessin)
 from porte.pdf import A4_PORTRAIT, POINT, Document, Page, _chaine, _n, couleur_pdf, largeur_texte
 
@@ -491,7 +491,7 @@ def _sous_etape(mise: Mise, etape: dict, sous: dict, images: dict[str, str]) -> 
                     f"{sous['numero']} sur {total}", taille=3.0, couleur=TEXTE_GRIS)
     mise.y -= 3
     svg = images[sous["image"]]
-    mise.image(svg, hauteur_dessin(svg), sauter=("tableau-cotes",))
+    mise.image(svg, hauteur_dessin(svg), sauter=("tableau-cotes", "tableau-poses", "tableau-liaisons"))
     if etape["reprend"]:
         quelles = ", ".join(str(n) for n in etape["reprend"])
         mise.paragraphe([(f"Reprend l’ensemble monté "
@@ -515,6 +515,14 @@ def _sous_etape(mise: Mise, etape: dict, sous: dict, images: dict[str, str]) -> 
                     mise.place(INTERLIGNE)
                     mise.numero(MARGE + 2.5, n, mise.y - INTERLIGNE)
                 mise.ligne(morceaux, MARGE + 7)
+    for (titre, precision), lignes in ((POSES_TITRE, sous["poses"]), (LIAISONS_TITRE, sous["liaisons"])):
+        if not lignes:
+            continue
+        mise.y -= 2
+        mise.place(INTERLIGNE * 3)
+        mise.paragraphe([(f"{titre} ", True), (precision, False)])
+        for n, ligne in enumerate(lignes, 1):
+            mise.paragraphe([(ligne, False)], x=MARGE + 7, puce=f"{n}.")
     for titre, lignes in (
             ("Pièces", [(f"{p['quantite']} ×", f"{p['designation']} ({p['section']})",
                          _references(p)) for p in sous["pieces"]]),

@@ -467,7 +467,8 @@ def construire(parametres: Parametres, position: str = "fermee") -> Modele:
         y_pignon=Y_VANTAIL, ecart_dent=dent - x_pignon,
         y_vantail_avant=face_vantail[0], x_aimant=x_aimant_ferme + decalage,
         x_aimant_ferme=x_aimant_ferme, course=course, z_appui=z_haut,
-        y_appui=y_couvre_joint, y_u_avant=y0))
+        y_appui=y_couvre_joint, y_u_avant=y0,
+        miroir=parametres.cote_rangement == "gauche"))
     fixations.update(choisi.fixations)
     appuis.update(choisi.appuis)
 

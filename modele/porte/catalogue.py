@@ -332,6 +332,14 @@ CATALOGUE: dict[str, Fiche] = {
         A2, "ISO 4762 (DIN 912)", "vis CHC M3x10 inox A2 ISO 4762",
         d=3, longueur=10, pas=0.5, tete=CYLINDRIQUE_BTR, pointe="métrique",
         tete_d=5.5, tete_k=3, surplat=2.5),
+    "VIS-INOX-M3x6": _fiche_vis(
+        "Vis à tête cylindrique six pans creux M3 × 6",
+        [("Filetage", "M3 × 0,5, sur toute la longueur"), ("Longueur sous tête", "6 mm"),
+         ("Tête", "Ø 5,5 mm, hauteur 3 mm"), ("Empreinte", "six pans creux de 2,5 mm"),
+         ("Longueur", "6 mm, pas plus : deux vis se font face dans une entretoise de 10 mm")],
+        A2, "ISO 4762 (DIN 912)", "vis CHC M3x6 inox A2 ISO 4762",
+        d=3, longueur=6, pas=0.5, tete=CYLINDRIQUE_BTR, pointe="métrique",
+        tete_d=5.5, tete_k=3, surplat=2.5),
     "VIS-INOX-M2x10": _fiche_vis(
         "Vis à tête fraisée six pans creux M2 × 10",
         [("Filetage", "M2 × 0,4, sur toute la longueur"), ("Longueur hors tout", "10 mm"),

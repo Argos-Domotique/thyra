@@ -49,7 +49,7 @@ def test_en_metres_y_vers_le_haut(modele, document):
                 for n in document["nodes"] if "mesh" in n)
     assert y_max == pytest.approx(modele.boite_englobante().ZMax / 1000, abs=0.002)
     assert y_max == pytest.approx(modele.piece("Boîte étanche 1").forme.BoundBox.ZMax / 1000, abs=0.002)
-    assert 0.45 < y_max < 0.65
+    assert 0.45 < y_max < 0.70
 
 
 def test_la_scene_dit_le_prereglage_le_cote_et_les_trous_de_fixation(modele, document):

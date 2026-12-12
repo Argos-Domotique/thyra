@@ -34,7 +34,7 @@ Cette version livre, sans construire de porte ni écrire le programme de la cart
 
 ### Électronique
 
-- **Modules du commerce sur carte à pastilles**, sans circuit imprimé sur mesure : ESP32-S3 DevKitC-1 (Espressif), pilote DRV8871, mesure du courant INA219, émetteur-récepteur RS-485 en 3,3 V, horloge DS3231 sur pile, abaisseur 12 → 5 V, chargeur des supercondensateurs, détection de coupure du 12 V.
+- **Modules du commerce sur deux cartes à pastilles** (la carte principale, 120 × 80 mm, et celle de la réserve, 90 × 50 mm) et un chargeur à part, sans circuit imprimé sur mesure : ESP32-S3 DevKitC-1 (Espressif), pilote DRV8871, mesure du courant INA219, émetteur-récepteur RS-485 en 3,3 V, horloge DS3231 sur pile, abaisseur 12 → 5 V, chargeur des supercondensateurs, détection de coupure du 12 V.
 - **Commandes locales** : micro-interrupteurs d’adresse Modbus, une LED tricolore visible et un bouton local (côté protégé). LED : vert fixe au repos, vert clignotant en mouvement, rouge en alarme, orange sur réserve ou en perte de contact. Bouton : un appui court ouvre, ferme ou arrête ; un appui long acquitte. La porte est utilisable sans aucun contrôleur.
 - **Capteurs de position** : deux capteurs reed étanches (ouverte, fermée), aimant sur le vantail. L’état « fermée » vient du capteur, jamais du moteur.
 - **Réserve d’énergie** : supercondensateurs (≈ 6 × 100 F en série, ≈ 1 500 J utiles), dimensionnés pour une fermeture complète plus 24 h de veille, avec une marge ×2. Recharge limitée à ≈ 0,5 A par porte.

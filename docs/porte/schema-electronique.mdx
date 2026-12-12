@@ -7,7 +7,7 @@ import {BrochesEsp32, Bornier, Consommation12V, LimiteDeForce, ListeModules, Res
 
 # Schéma électronique
 
-La carte du boîtier : des modules du commerce sur une carte à pastilles. Deux étiquettes de même nom sont reliées ; une croix marque une broche libre.
+L’électronique du boîtier : des modules du commerce sur deux cartes à pastilles, et un chargeur. Deux étiquettes de même nom sont reliées ; une croix marque une broche libre.
 
 ![Le schéma électronique de la carte](/electronique/schema-electronique.svg)
 
@@ -50,8 +50,12 @@ Un seul câble à 4 conducteurs : l’alimentation et le bus Modbus, partagé pa
 
 ## À faire au montage
 
+L’étape 14 de [la notice](monter-la-porte.mdx) montre où poser chaque module et quels trous relier.
+
 - **DRV8871** : retirer la résistance de limite soudée sur le module (R3 la remplace).
-- **DS3231** : avec une pile CR2032, retirer la diode de charge.
+- **DS3231** : poser sa pile CR1220.
+- **Chargeur** : ne jamais relier son IN− à son OUT−.
+- **Réserve** : charger chaque supercondensateur seul à 2,5 V avant de brancher la réserve.
 - **DevKitC-1** : retirer la LED d’alimentation.
 - **RS-485** : terminaison sur la dernière porte seulement.
 
@@ -71,7 +75,7 @@ Elle doit fermer la porte après 24 h de veille, avec une marge de 2 : une coupu
 
 <Reserve />
 
-Chargé à 2,5 V par cellule (sous les 2,7 V annoncés) pour la durée de vie et le froid ; sous 7 V, le DRV8871 et l’abaisseur ne tiennent plus.
+Chargé à 2,5 V par cellule (sous les 2,8 V annoncés) pour la durée de vie et le froid ; sous 7 V, le DRV8871 et l’abaisseur ne tiennent plus.
 
 </details>
 
@@ -90,8 +94,7 @@ Ce plafond se calibre à l’essai ; la détection d’obstacle est logicielle, 
 <summary>Ce que le schéma ne dit pas encore</summary>
 
 - Consommations, fuite des supercondensateurs et données du moteur sont des annonces, à mesurer au premier essai ; R3 se calibre alors.
-- La réserve et le chargeur ne sont pas encore dans le modèle 3D ni chiffrés.
-- Les connecteurs et le plan de la carte à pastilles viendront avec la construction.
+- La place des trous de vis du chargeur est à relever sur le module : son fabricant ne la donne pas.
 - Passifs, capteurs, bouton, LED et micro-interrupteurs sont dans la liste des modules (JSON), rubrique « composants ».
 
 </details>

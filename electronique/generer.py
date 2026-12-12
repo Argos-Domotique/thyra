@@ -53,6 +53,11 @@ def liste_des_modules() -> dict:
         "modules": modules,
         "composants": [{"reference": c.reference, "valeur": c.valeur, "role": c.role}
                        for c in carte.COMPOSANTS],
+        # Chaque réseau et ses broches, « référence.nom » : ce que la notice câble.
+        "reseaux": {nom: [{"reference": ref, "numero": numero,
+                           "broche": next(b.nom for b in carte.composant(ref).broches if b.numero == numero)}
+                          for ref, numero in broches]
+                    for nom, broches in carte.reseaux().items()},
         "bornier": list(carte.BORNIER),
         "broches_esp32": [
             {"broche": nom, "connecteur": numero,

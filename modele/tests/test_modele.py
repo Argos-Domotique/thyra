@@ -14,6 +14,7 @@ import pytest
 
 from parametres import PREREGLAGES
 from porte.cable import chemin_cable_capteurs, forme_cable
+from porte.carte import PLAQUES
 from porte.modele import CAPOT_EP, ENGAGEMENT_MIN, JEU_FENTE, VIS_PATINS, construire
 
 NOMS = list(PREREGLAGES)
@@ -238,8 +239,17 @@ def test_le_cote_gauche_est_le_miroir_exact_du_cote_droit(nom, position):
     gauche = construire(replace(PREREGLAGES[nom], cote_rangement="gauche"), position=position)
     largeur = droite.parametres.largeur
     assert [p.nom for p in gauche.pieces] == [p.nom for p in droite.pieces]
+    # Une carte change de côté avec la porte, mais garde son sens : ses composants
+    # ne se retournent pas, on ne soude qu’une seule carte.
+    carte = {c.nom: plaque.nom for plaque in PLAQUES for c in plaque.composants}
     for d, g in zip(droite.pieces, gauche.pieces):
         bd, bg = d.forme.BoundBox, g.forme.BoundBox
+        if d.nom in carte:
+            cd, cg = (m.piece(carte[d.nom]).forme.BoundBox for m in (droite, gauche))
+            assert bg.XMin - cg.XMin == pytest.approx(bd.XMin - cd.XMin, abs=1e-6), d.nom
+            assert (bg.ZMin, bg.YMin) == pytest.approx((bd.ZMin, bd.YMin), abs=1e-6), d.nom
+            assert g.forme.Volume == pytest.approx(d.forme.Volume, rel=1e-9), d.nom
+            continue
         assert bg.XMin == pytest.approx(largeur - bd.XMax, abs=1e-6), d.nom
         assert bg.XMax == pytest.approx(largeur - bd.XMin, abs=1e-6), d.nom
         for axe in ("YMin", "YMax", "ZMin", "ZMax"):

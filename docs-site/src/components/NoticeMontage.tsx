@@ -169,6 +169,33 @@ function QuincaillerieEtape({lignes: articles}: {lignes: Quincaillerie[]}): Reac
   );
 }
 
+/** Les trous et les fils d’une carte, en texte : les tableaux de l’image, pour
+ *  les copier ou les suivre au lecteur d’écran. */
+function TrousEtFils({sous}: {sous: SousEtape}): ReactNode {
+  const listes: [string, string[]][] = [
+    ['À poser', sous.poses],
+    ['À relier', sous.liaisons],
+  ];
+  if (!listes.some(([, lignes]) => lignes.length)) return null;
+  return (
+    <details>
+      <summary>Les trous et les fils, en texte</summary>
+      {listes
+        .filter(([, lignes]) => lignes.length)
+        .map(([titre, lignes]) => (
+          <div key={titre}>
+            <h4 className={styles.titreListe}>{titre}</h4>
+            <ol>
+              {lignes.map((l) => (
+                <li key={l}>{l}</li>
+              ))}
+            </ol>
+          </div>
+        ))}
+    </details>
+  );
+}
+
 /** Une sous-étape : son image, ses consignes, ses pièces et sa visserie. */
 function EtapeNotice({etape, sous}: {etape: Etape; sous: SousEtape}): ReactNode {
   const src = useBaseUrl(`/porte/${sous.image}`);
@@ -197,6 +224,7 @@ function EtapeNotice({etape, sous}: {etape: Etape; sous: SousEtape}): ReactNode 
           <li key={c}>{c}</li>
         ))}
       </ol>
+      <TrousEtFils sous={sous} />
       <PiecesEtape pieces={sous.pieces as PieceEtape[]} />
       <QuincaillerieEtape lignes={sous.quincaillerie} />
     </section>

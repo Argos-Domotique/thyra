@@ -233,11 +233,12 @@ def gabarits() -> dict[str, Gabarit]:
 BLOCS = {
     "Alimentation": (15.24, 25.4, 1, 71.12),
     "ESP32-S3": (86.36, 25.4, 1, 91.44),
-    "Bus et horloge": (86.36, 129.54, 1, 91.44),
+    "Bus et horloge": (86.36, 99.06, 1, 91.44),
+    "Réserve": (86.36, 149.86, 2, 45.72),
     "Moteur": (177.8, 25.4, 1, 78.74),
     "Commandes et capteurs": (256.54, 25.4, 2, 76.2),
 }
-ECART = 2 * PAS  # entre deux composants d’une colonne
+ECART = PAS  # entre deux composants d’une colonne
 TITRE_BLOC = 3.0
 
 
@@ -317,7 +318,7 @@ def _connexions(p: Place) -> list:
     return sortie
 
 
-NOTES = (15.24, 215.9)  # coin haut gauche du bloc de notes
+NOTES = (15.24, 226.06)  # coin haut gauche du bloc de notes
 
 
 def notes() -> list[str]:

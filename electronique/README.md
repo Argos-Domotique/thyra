@@ -8,7 +8,7 @@ Le projet KiCad de la carte de la porte, **généré** depuis Python : un seul f
 | `moteur.py` | Le moteur et sa course : vitesse, course la plus longue et sa durée maximale, données annoncées du JGY-370, force au calage et choix de la résistance de limite du DRV8871 (`resistance_ilim`, série E24). |
 | `bilan.py` | La consommation (par mode, sur la réserve et au 12 V) et le dimensionnement de la réserve : une fermeture plus 24 h de veille, marge ×2. |
 | `kicad.py` | Écrit le schéma (`.kicad_sch`, A3, une étiquette de réseau par broche), la bibliothèque de symboles (`thyra.kicad_sym`) et sa table (`sym-lib-table`). UUID tirés des références : deux générations donnent le même fichier. |
-| `generer.py` | Écrit `thyra.kicad_sch`, `thyra.kicad_pro`, `thyra.kicad_sym`, `sym-lib-table` et `docs-site/static/electronique/modules.json` (la liste des modules, lisible par machine). |
+| `generer.py` | Écrit `thyra.kicad_sch`, `thyra.kicad_pro`, `thyra.kicad_sym`, `sym-lib-table` et `docs-site/static/electronique/modules.json` (la liste des modules, lisible par machine, et les réseaux, `reseaux`, dont la notice tire ses liaisons). |
 | `exporter.py` | Exporte le schéma en PDF et en SVG avec `kicad-cli` vers `docs-site/static/electronique/schema-electronique.{pdf,svg}`, date retirée ; `--verifier` lance l’ERC de KiCad et compare aux exports commités. |
 
 ## Régénérer

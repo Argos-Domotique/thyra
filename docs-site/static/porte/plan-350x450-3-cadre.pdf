@@ -28,7 +28,7 @@ BT /F2 11.91 Tf 1 0 0 1 660.47 114.8 Tm (Cadre) Tj ET
 BT /F1 5.67 Tf 1 0 0 1 1109.44 130.39 Tm (Planche) Tj ET
 BT /F2 11.91 Tf 1 0 0 1 1110.91 114.8 Tm (3/5) Tj ET
 BT /F1 5.95 Tf 1 0 0 1 660.47 94.96 Tm (Porte 350 × 450 : passage 350 × 450 mm, rangée à droite \(vue du côté protégé\)) Tj ET
-BT /F1 5.95 Tf 1 0 0 1 660.47 84.76 Tm (Vantail aluminium 4 mm ; boîte Gewiss GW 44 207) Tj ET
+BT /F1 5.95 Tf 1 0 0 1 660.47 84.76 Tm (Vantail aluminium 4 mm ; boîte Gewiss GW 44 208) Tj ET
 BT /F1 5.95 Tf 1 0 0 1 660.47 74.55 Tm (Cotes en mm ; échelle sous chaque vue) Tj ET
 BT /F1 5.95 Tf 1 0 0 1 660.47 64.35 Tm (Généré par modele/generer.py depuis modele/parametres.py) Tj ET
 BT /F1 5.95 Tf 1 0 0 1 660.47 54.14 Tm (Choix de dessin à revoir à l’essai \(version essai-porte\)) Tj ET
@@ -494,7 +494,7 @@ BT /F1 5.1 Tf 1 0 0 1 445.04 49.32 Tm (Aluminium 5754) Tj ET
 0.28 w 0 G [] 0 d 53.86 46.49 m 640.63 46.49 l S
 BT /F1 5.1 Tf 1 0 0 1 56.69 40.65 Tm (Support du boîtier) Tj ET
 BT /F1 5.1 Tf 1 0 0 1 181.42 40.65 Tm (Équerre pliée 60×60, tôle 3 mm) Tj ET
-BT /F1 5.1 Tf 1 0 0 1 379.84 40.65 Tm (60) Tj ET
+BT /F1 5.1 Tf 1 0 0 1 379.84 40.65 Tm (80) Tj ET
 BT /F1 5.1 Tf 1 0 0 1 419.53 40.65 Tm (1) Tj ET
 BT /F1 5.1 Tf 1 0 0 1 445.04 40.65 Tm (Aluminium 5754) Tj ET
 0.28 w 0 G [] 0 d 53.86 37.81 m 640.63 37.81 l S

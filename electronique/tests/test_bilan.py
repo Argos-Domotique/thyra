@@ -54,7 +54,7 @@ def test_la_recharge_est_limitee_a_0_5_a_et_borne_le_pic_au_12_v():
     b = bilan_12v()
     assert b["recharge"]["courant_A"] >= b["mouvement"]["courant_A"] >= b["repos"]["courant_A"]
     assert b["pic"] == b["recharge"]
-    assert b["recharge"]["puissance_W"] == pytest.approx(15 * 0.5 / 0.9 + 12 * 0.005, rel=1e-3)
+    assert b["recharge"]["puissance_W"] == pytest.approx(15.8 * 0.5 / 0.88 + 12 * 0.020, rel=1e-3)
 
 
 def test_la_resistance_de_limite_tient_la_force_sous_le_plafond():

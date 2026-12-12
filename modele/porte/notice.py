@@ -67,6 +67,19 @@ from porte.chiffrage import (
     Chiffrage,
     RegleQuincaillerie,
 )
+from porte import plan
+from porte.carte import (
+    CABLAGES,
+    CARTE_PRINCIPALE,
+    CARTE_RESERVE,
+    FILS,
+    Liaison,
+    Pose,
+    liaisons_fils,
+    liaisons_module,
+    liaisons_plaque,
+    poses,
+)
 from porte.cable import (
     BOUCLE,
     LONGUEUR_RACCORD,
@@ -79,7 +92,7 @@ from porte.cable import (
 from porte import cotes as C
 from porte.cotes import Cote
 from porte.dessin import Polyligne, axes, formes, mm, projeter
-from porte.fixations import Emplacement, emplacements
+from porte.fixations import SUR_ENTRETOISES, Emplacement, emplacements
 from porte.pdf import largeur_texte
 from porte.modele import CORNIERE, CORNIERE_EP, EQUERRE, MONTANT_Y, Modele
 from porte.piece import Piece, boite, depuis_forme
@@ -93,8 +106,11 @@ DESSOUS = (1, -2, -1.2)  # côté protégé, par en dessous (l’intérieur du U
 DERRIERE = (1, 2, 1.2)  # côté du mur, au-dessus (avant la pose : le mur cacherait tout)
 DESSUS = (1, -1, 2.5)  # côté protégé, de haut (la porte posée, mur derrière)
 
-PORTE, VANTAIL, PLATINE, BOITIER, COUVERCLE = (
-    "porte", "vantail", "platine", "boîtier", "couvercle")
+PORTE, VANTAIL, PLATINE, BOITIER, COUVERCLE, CARTE, RESERVE = (
+    "porte", "vantail", "platine", "boîtier", "couvercle", "carte principale", "carte de la réserve")
+
+# Les ensembles qui sont une carte à pastilles : leurs images sont des plans.
+PLANS = {CARTE: CARTE_PRINCIPALE, RESERVE: CARTE_RESERVE}
 
 # Les deux images de la première étape, qui ne pose rien.
 FINIE = "finie"  # la porte finie sur le mur percé
@@ -121,6 +137,9 @@ class SousEtape:
     cable: str = ""  # le chemin de câble que l’image dessine (CABLES)
     gros_plan: str = ""  # ce que l’image situe sur la porte, puis montre en gros plan (_image_gros_plan)
     cotes: tuple[str, ...] = ()  # cotes qui ne viennent pas d’une pièce (COTES_EN_PLUS)
+    ensemble: str | None = None  # celui de l’étape si None
+    plan: str = ""  # l’image est le plan de cette carte (PLANS)
+    liaisons: tuple[str, ...] = ()  # ce qu’elle relie : CABLAGES, FILS, « module », « carte de la réserve »
 
 
 @dataclass(frozen=True)
@@ -136,6 +155,12 @@ def _q(designation: str, part: Fraction = TOUT) -> tuple[str, Fraction]:
     return designation, part
 
 
+def _noms(designation: str, sauf: str = "") -> tuple[str, ...]:
+    """Les composants de la carte principale de cette désignation."""
+    return tuple(c.nom for c in CARTE_PRINCIPALE.composants
+                 if c.designation == designation and c.reference != sauf)
+
+
 S = SousEtape
 
 # Les règles de quincaillerie, par leur désignation (porte/chiffrage.py).
@@ -149,7 +174,7 @@ RIVETS_CLOISON = "Rivets des équerres de la cloison arrière (4 par équerre)"
 RALLONGE = "Rallonge des capteurs, des raccords à la carte (1 m)"
 RACCORDS = "Raccords étanches des fils des capteurs sur la rallonge (2 par capteur)"
 RALLONGE_COLLEE = "Rallonge collée sur la face avant du U (points de mastic)"
-VIS_ENTRETOISES = "Vis des entretoises de la carte (2 par entretoise)"
+VIS_ENTRETOISES = "Vis des entretoises (2 par entretoise)"
 
 VISSERIE_CAPTEUR = tuple(_q(x, MOITIE) for x in (VIS_CAPTEURS, RONDELLES_CAPTEURS,
                                                  ECROUS_CAPTEURS, RIVETS_PATTES))
@@ -355,21 +380,90 @@ ETAPES: list[Etape] = [
           pieces=("Arbre",), vue=DERRIERE,
           quincaillerie=(_q("Accouplement de l’arbre sur la sortie du réducteur"),)),
     )),
-    Etape("Monter la carte et le contact « débrayée »", PLATINE, (
-        S(("Visser les quatre entretoises sur la platine, au-dessus du moteur, vis par le dos "
-           "de la platine.",),
+    Etape("Monter l’électronique et le contact « débrayée »", PLATINE, (
+        S(("Dessiner les repères de l’image au feutre fin sur la carte : lettres le long des deux grands "
+           "côtés, numéros le long des deux petits. Au dos, les lettres vont de droite à gauche.",
+           "Percer ses quatre trous d’angle à Ø 3,2 mm. Couper les deux supports de l’ESP32 à 22 contacts.",
+           "Poser chaque pièce du côté des pastilles repérées, pattes dans les trous du tableau. Retourner "
+           "la carte, souder chaque patte, couper ce qui dépasse.",
+           "Ces résistances et ces condensateurs n’ont pas de sens. Lire la valeur d’une résistance au "
+           "multimètre avant de la souder."),
+          pieces=("Carte principale", "Support de l’ESP32", *_noms("Résistance", sauf="R3"),
+                  "Condensateur 100 nF"), ensemble=CARTE, plan=CARTE),
+        S(("Souder les borniers au bord de la carte, l’entrée des fils vers l’extérieur. Un bornier à "
+           "quatre bornes est fait de deux borniers de deux, côte à côte.",
+           "Souder les deux diodes, le fusible, le condensateur de 100 µF et les micro-interrupteurs. "
+           "Les diodes et ce condensateur ont un sens : l’anneau et la patte + se placent comme le dit "
+           "le tableau."),
+          pieces=(*_noms("Bornier"), "Fusible réarmable", "Diode Schottky", "Diode anti-retour",
+                  "Condensateur 100 µF", "Micro-interrupteurs"), ensemble=CARTE, plan=CARTE),
+        S(("Souder d’abord sa barrette sous chaque module, puis le module sur la carte, dans les trous du "
+           "tableau. Le transistor se soude sur son adaptateur avant.",
+           "Sur le DRV8871, retirer la résistance de limite de courant et souder R3 à sa place : elle "
+           "borne la force du moteur. Y monter son bornier du moteur.",
+           "Mettre la pile CR1220 dans le DS3231. L’ESP32 attend la sous-étape 14.8."),
+          pieces=("Module DRV8871", "Résistance R3 1", "Module INA219", "Module DS3231", "Module RS-485",
+                  "Abaisseur 5 V", "Transistor de coupure"), ensemble=CARTE, plan=CARTE,
+          liaisons=("module",)),
+        S(("Relier au dos de la carte, avec du fil isolé, les trous de chaque ligne du tableau, dans "
+           "l’ordre. Les mots disent la pièce, la parenthèse son trou.",
+           "Ici, prendre le fil de 0,5 mm² : c’est le courant du moteur et de la réserve.",
+           "Ne jamais relier le 0 V du câble (J1, J2 IN−) au 0 V de la carte : le chargeur ne limiterait "
+           "plus son courant."),
+          montre=("Carte principale",), ensemble=CARTE, plan=CARTE, liaisons=("alimentation",)),
+        S(("Faire de même, au fil fin, pour le 0 V de la carte et le 3,3 V : une couleur de fil par ligne.",
+           "Le 0 V passe par beaucoup de trous : cocher chaque trou une fois soudé."),
+          montre=("Carte principale",), ensemble=CARTE, plan=CARTE, liaisons=("0 V et 3,3 V",)),
+        S(("Relier le pilote du moteur, le codeur, l’horloge, la mesure de courant et le bus.",
+           "Les broches A et B du module RS-485 sont deux pastilles à son bout droit : y souder un fil "
+           "directement."),
+          montre=("Carte principale",), ensemble=CARTE, plan=CARTE, liaisons=("moteur, horloge et bus",)),
+        S(("Relier les capteurs, le contact « débrayée », le bouton, la LED et les micro-interrupteurs.",),
+          montre=("Carte principale",), ensemble=CARTE, plan=CARTE, liaisons=("capteurs et commandes",)),
+        S(("Rien n’est branché. Multimètre sur « continuité » : chaque ligne des quatre tableaux "
+           "précédents doit sonner d’un bout à l’autre.",
+           "Puis chercher les courts-circuits : J3 + et J3 − ne doivent pas sonner, ni J1 12V et J1 0V, "
+           "ni le 3,3 V ({trou_3v3}) et le 0 V ({trou_0v}), ni le 5 V ({trou_5v}) et le 0 V. Un bip bref qui s’arrête est un "
+           "condensateur qui se charge.",
+           "J1 0V et J3 − ne doivent pas sonner non plus.",
+           "Tout est bon : retirer la LED d’alimentation de l’ESP32, qui viderait la réserve, puis "
+           "l’enficher dans ses deux supports, antenne au bord gauche."),
+          pieces=("Module ESP32-S3",), ensemble=CARTE, plan=CARTE),
+        S(("Recouper la plaque de 100 × 50 à 90 mm et y tracer les repères de l’image. Percer les quatre "
+           "trous d’angle à Ø 3,2 mm et agrandir à Ø 2 mm les trous des supercondensateurs.",
+           "Les supercondensateurs sont neufs et vides. Chacun a un sens : la patte − est du côté de la bande "
+           "imprimée. Les poser comme le dit le tableau, puis souder.",
+           "Au dos, souder les six résistances entre les deux pattes de chaque cellule, puis les fils du "
+           "tableau, en fil de 0,5 mm². Ne rien brancher sur J8."),
+          pieces=("Carte de la réserve", "Supercondensateur", "Résistance", "Bornier J8 1"),
+          ensemble=RESERVE, plan=RESERVE, liaisons=("carte de la réserve",)),
+        S(("Attention : une réserve chargée ne pique pas, mais un court-circuit fait fondre un outil. "
+           "Retirer bagues et bracelets, garder la carte sur du bois, ne rien poser dessus.",
+           "Brancher le 12 V sur IN+ et IN− du chargeur, rien sur OUT. Le régler à 2,50 V et 0,50 A, "
+           "puis couper sa sortie.",
+           "Relier OUT+ à la patte + de la cellule 1 et OUT− à sa patte −, puis allumer la sortie. "
+           "Attendre que le courant tombe presque à zéro (une dizaine de minutes), couper la sortie. "
+           "Faire de même pour les cellules 2 à 6, une par une.",
+           "Mesurer chaque cellule : 2,5 V, jamais plus de 2,7 V. Toute la réserve fait alors 15 V.",
+           "Régler enfin le chargeur à 15,0 V et 0,50 A, sortie allumée dès qu’il reçoit du courant "
+           "(réglage « OPEN » sur ON), puis le débrancher. Couvrir la carte de la réserve."),
+          pieces=("Chargeur",), montre=("Supercondensateur",), ensemble=RESERVE),
+        S(("Visser quatre entretoises par carte et quatre pour le chargeur, au-dessus du moteur, vis par "
+           "le dos de la platine.",
+           "Relever d’abord la place des trous sur le chargeur lui-même : son fabricant ne la donne pas."),
           montre=("Platine moteur",),
-          quincaillerie=(_q("Entretoises de la carte sur la platine (4)"),
+          quincaillerie=(_q("Entretoises des deux cartes et du chargeur sur la platine (4 chacun)"),
                          _q(VIS_ENTRETOISES, MOITIE))),
-        S(("Souder les modules sur la carte à pastilles et la câbler selon le schéma électronique.",
-           "Vérifier au multimètre qu’il n’y a pas de court-circuit entre 12 V et 0 V avant de "
-           "brancher.",
-           "Visser la carte sur ses entretoises."),
-          pieces=("Carte à pastilles",),
+        S(("Visser la carte principale, le chargeur et la carte de la réserve sur leurs entretoises.",
+           "Brancher le chargeur et le moteur selon le tableau, en fil de 0,5 mm² (le codeur en fil fin).",
+           "Ne pas relier la réserve : elle est chargée. J8 se branche en dernier, à la sous-étape "
+           "{reserve}."),
+          reunit=(CARTE, RESERVE), liaisons=("chargeur", "moteur"),
           quincaillerie=(_q(VIS_ENTRETOISES, MOITIE),)),
         S(("Visser le contact « débrayée » à côté du réducteur, sous le levier, écrous derrière "
-           "la platine.",),
-          pieces=("Contact débrayée",),
+           "la platine.",
+           "Relier ses deux fils à J6."),
+          pieces=("Contact débrayée",), liaisons=("contact",),
           quincaillerie=(_q("Contact « débrayée » vissé sur la platine (2 vis M2)"),
                          _q("Écrous du contact « débrayée » (2)"))),
     )),
@@ -409,12 +503,18 @@ ETAPES: list[Etape] = [
     )),
     Etape("Câbler le boîtier", PORTE, (
         S(("Passer le câble du bus et la rallonge des capteurs par leurs presse-étoupes ; les "
-           "brancher selon le schéma électronique (bornier, capteurs).",
+           "brancher selon le tableau. Le câble du bus va au bornier J1 : 12 V, 0 V, A et B, dans cet ordre.",
            "La rallonge sort du capot par son bout ouvert, au-dessus du passage, longe le capot "
            "sous la boîte et fait sa propre boucle d’égouttage avant de monter à son presse-étoupe.",
            "Brancher le bouton et la LED. Laisser le couvercle ouvert : l’adresse Modbus se "
            "règle à l’étape suivante."),
-          montre=("Presse-étoupe", "Carte à pastilles"), cable="capteurs"),
+          montre=("Presse-étoupe", "Carte principale"), cable="capteurs", liaisons=("boîtier",)),
+        S(("Vérifier que le 12 V est coupé. Couper et dénuder les deux fils de la réserve, en 0,5 mm² : "
+           "un rouge, un noir.",
+           "Les visser d’abord sur J3 de la carte principale, puis sur J8 de la carte de la réserve : le − "
+           "d’abord, le + ensuite. Les deux bouts libres ne doivent jamais se toucher.",
+           "Rouge sur + aux deux bouts, noir sur − : inversée, la réserve détruirait la carte."),
+          montre=("Carte de la réserve", "Carte principale"), liaisons=("réserve",)),
         S(("Les presse-étoupes sont sous la boîte pour que l’eau ne remonte pas le long des câbles "
            "jusque dans la boîte : elle coule vers le bas et goutte avant de les atteindre.",
            "Dehors, laisser le câble du bus descendre sous son presse-étoupe en une boucle "
@@ -436,9 +536,10 @@ ETAPES: list[Etape] = [
         S(("Adresse Modbus : régler les {interrupteurs} micro-interrupteurs de la carte ; "
            "l’adresse est leur valeur binaire + 1, de {premiere_adresse} à {derniere_adresse}.",
            "Une adresse différente par porte du bus (voir le contrat d’API)."),
-          montre=("Carte à pastilles",)),
+          montre=("Carte principale", "Micro-interrupteurs")),
         S(("Fermer le couvercle : le levier doit appuyer sur l’ensemble moteur.",
-           "Brancher le 12 V."),
+           "Brancher le 12 V. Après quelques minutes, la réserve doit mesurer 15 V et chaque cellule moins "
+           "de 2,7 V."),
           reunit=(COUVERCLE,)),
         S(("Débrayage : tirer le levier ; il soulève l’ensemble moteur-pignon de {debrayage} mm.",
            "Levier tiré, le vantail court à la main d’un bout à l’autre et le contact « débrayée » "
@@ -480,6 +581,8 @@ class Posee:
     fixations_posees: tuple[Emplacement, ...] = ()  # posée aux sous-étapes précédentes de l’étape
     cable: CheminCable | None = None  # le chemin de câble à dessiner
     cotes: tuple[Cote, ...] = ()  # où se pose ce qu’elle pose (porte/cotes.py)
+    poses: tuple[Pose, ...] = ()  # les trous des composants qu’elle pose sur une carte
+    liaisons: tuple[Liaison, ...] = ()  # ce qu’elle relie
 
     @property
     def titre(self) -> str:
@@ -517,7 +620,9 @@ APPUIS = {
     "Boîte étanche": "Support du boîtier 1",
     "Moteur": "Platine moteur 1",
     "Arbre": "Moteur 1",
-    "Carte à pastilles": "Platine moteur 1",
+    "Carte principale": "Platine moteur 1",
+    "Carte de la réserve": "Platine moteur 1",
+    "Chargeur": "Platine moteur 1",
     "Contact débrayée": "Platine moteur 1",
     "Platine moteur": "Boîte étanche 1",
     "Pignon": "Crémaillère 1",
@@ -575,9 +680,11 @@ def _cotes_fixations(modele: Modele, fixations) -> list[Cote]:
     l’on perce (les chevilles : sur le mur, depuis le coin de l’ouverture)."""
     groupes: dict[tuple, list[Emplacement]] = {}
     for reference, e in fixations:
-        groupes.setdefault((reference, e.sur[0], e.sens), []).append(e)
+        # Dans la platine, une cote par carte : ses quatre trous font un rectangle.
+        porte = e.sur[1] if len(e.sur) > 1 and e.sur[1] in SUR_ENTRETOISES else ""
+        groupes.setdefault((reference, e.sur[0], e.sens, porte), []).append(e)
     sortie = []
-    for (reference, sur, _), groupe in groupes.items():
+    for (reference, sur, _, _), groupe in groupes.items():
         piece = modele.piece(sur)
         if reference.startswith("CHEVILLE"):
             g = _gabarit_ouverture(modele)
@@ -795,11 +902,36 @@ def _cotes(modele: Modele, se: SousEtape, nouvelles=(), reunies=(), presentes=()
     return tuple(sortie)
 
 
-def poser(modele: Modele, etapes: list[Etape] | None = None) -> list[Posee]:
+def _modules(modules: dict | None) -> dict:
+    if modules is not None:
+        return modules
+    from porte.fiche import lire_modules
+    return lire_modules()
+
+
+def _liaisons(se: SousEtape, modules: dict) -> tuple[Liaison, ...]:
+    """Les liaisons de la sous-étape, lues dans le schéma électronique."""
+    sortie: list[Liaison] = []
+    for cle in se.liaisons:
+        if cle in CABLAGES:
+            sortie += liaisons_plaque(CARTE_PRINCIPALE, modules, CABLAGES[cle])
+        elif cle in FILS:
+            sortie += liaisons_fils(cle, modules)
+        elif cle == "module":
+            sortie += liaisons_module(modules)
+        elif cle == RESERVE:
+            sortie += liaisons_plaque(CARTE_RESERVE, modules)
+        else:
+            raise KeyError(f"aucune liaison {cle!r}")
+    return tuple(sortie)
+
+
+def poser(modele: Modele, etapes: list[Etape] | None = None, modules: dict | None = None) -> list[Posee]:
     """Les sous-étapes sur le modèle, dans l’ordre ; refuse une pièce posée
     deux fois, une désignation qui ne pose rien, une pièce jamais posée et une
     part de visserie qui ne fait pas un nombre entier d’articles."""
     etapes = ETAPES if etapes is None else etapes
+    modules = _modules(modules)
     places = emplacements(modele)
     prises: dict[str, int] = {}
     restantes = list(modele.pieces)
@@ -814,6 +946,7 @@ def poser(modele: Modele, etapes: list[Etape] | None = None) -> list[Posee]:
             mur = ouverture(modele)
         visserie_etape: list[Emplacement] = []  # posée aux sous-étapes précédentes
         for sous, se in enumerate(etape.sous_etapes, 1):
+            ensemble = se.ensemble or etape.ensemble
             x, y, z = se.vue or etape.vue
             vue = (-x if gauche else x, y, z)
             if se.apercu == FINIE:
@@ -833,7 +966,7 @@ def poser(modele: Modele, etapes: list[Etape] | None = None) -> list[Posee]:
                 nouvelles += trouvees
                 restantes = [p for p in restantes if not _designe(p, (cle,))]
             reunies = [p for e in se.reunit for p in ensembles.pop(e)]
-            scene = ensembles.setdefault(etape.ensemble, [])
+            scene = ensembles.setdefault(ensemble, [])
             montrees = [p for p in scene if _designe(p, se.montre)]
             deja = [p for p in scene if not _designe(p, se.montre)]
             fixations = []
@@ -849,17 +982,21 @@ def poser(modele: Modele, etapes: list[Etape] | None = None) -> list[Posee]:
                 prises[designation] = debut + int(nombre)
                 reference = _regle(designation).reference
                 fixations += [(reference, e) for e in liste[debut:debut + int(nombre)]]
-            autres = [p for e, ps in ensembles.items() if e != etape.ensemble for p in ps]
-            porte_ailleurs = etape.ensemble != PORTE and bool(ensembles.get(PORTE))
+            autres = [p for e, ps in ensembles.items() if e != ensemble for p in ps]
+            porte_ailleurs = ensemble != PORTE and bool(ensembles.get(PORTE))
+            # Un composant d’une carte se pose dans ses trous : pas de cote de plus.
+            sur_plan = {c.nom for c in PLANS[se.plan].composants} if se.plan else set()
             posees.append(Posee(
                 numero, sous, etape, se, tuple(nouvelles), tuple(nouvelles + reunies + montrees),
-                tuple(deja), vue, mur if etape.ensemble in au_mur else None,
+                tuple(deja), vue, mur if ensemble in au_mur else None,
                 reunies=tuple(reunies), autres=tuple(autres),
                 mur_vignette=mur if porte_ailleurs and PORTE in au_mur else None,
                 fixations=tuple(fixations), fixations_posees=tuple(visserie_etape),
                 cable=CABLES[se.cable](modele) if se.cable else None,
-                cotes=_cotes(modele, se, nouvelles, reunies,
-                             [p.nom for p in scene + reunies + nouvelles], fixations)))
+                cotes=_cotes(modele, se, [p for p in nouvelles if p.nom not in sur_plan], reunies,
+                             [p.nom for p in scene + reunies + nouvelles], fixations),
+                poses=tuple(poses(PLANS[se.plan], {p.nom for p in nouvelles}, modules)) if se.plan else (),
+                liaisons=_liaisons(se, modules)))
             scene += reunies + nouvelles
             visserie_etape += [e for _, e in fixations]
     if restantes:
@@ -1496,13 +1633,13 @@ def _xml(texte: str) -> str:
 
 
 def hauteur_dessin(svg: str) -> float:
-    """La hauteur du dessin d’une image, sans le tableau des cotes dessous."""
-    tableau = re.search(r'<g class="tableau-cotes"[^>]*>\s*<path d="M[\d.]+ ([\d.]+) ', svg)
+    """La hauteur du dessin d’une image, sans les tableaux dessous."""
+    tableau = re.search(r'<g class="tableau-\w+"[^>]*>\s*<path d="M[\d.]+ ([\d.]+) ', svg)
     return float(tableau[1] if tableau else re.search(r'viewBox="0 0 [\d.]+ ([\d.]+)"', svg)[1])
 
 
 def hauteur_tableau(cotes) -> int:
-    """La hauteur du tableau des cotes sous le dessin (0 sans cotes)."""
+    """La hauteur d’un tableau sous le dessin (0 sans lignes)."""
     if not cotes:
         return 0
     lignes = sum(len(_couper(f"{c.ligne}")) for c in cotes)
@@ -1609,6 +1746,51 @@ def _tableau_cotes(cotes, y0: float) -> list[str]:
     return lignes
 
 
+def _tableau_lignes(classe: str, titre: str, precision: str, elements, y0: float) -> list[str]:
+    """Un tableau de poses ou de liaisons, numéroté, dessiné comme celui des cotes."""
+    if not elements:
+        return []
+    lignes = [f'<g class="tableau-{classe}" font-family="sans-serif" font-size="12.5" fill="#212529">',
+              f'<path d="M{MARGE_IMAGE} {_n(y0)} L{LARGEUR_SOUS - MARGE_IMAGE} {_n(y0)}" '
+              f'stroke="{GRIS}" stroke-width="0.8"/>',
+              f'<text x="{MARGE_IMAGE}" y="{_n(y0 + 20)}" font-weight="700">{titre} '
+              f'<tspan font-weight="400" fill="#495057">{precision}</tspan></text>']
+    y = y0 + 34
+    for n, element in enumerate(elements, 1):
+        for k, morceau in enumerate(_couper(element)):
+            if k == 0:
+                lignes.append(f'<text x="{MARGE_IMAGE + 12}" y="{_n(y + LIGNE_TABLEAU / 2 + 3)}" '
+                              f'text-anchor="end" font-weight="700">{n}</text>')
+            lignes.append(f'<text x="{MARGE_IMAGE + 25}" y="{_n(y + LIGNE_TABLEAU / 2 + 3)}">'
+                          f'{_xml(morceau)}</text>')
+            y += LIGNE_TABLEAU
+    lignes.append("</g>")
+    return lignes
+
+
+POSES_TITRE = ("À poser", "(trou : colonne en lettres, rangée en chiffres)")
+LIAISONS_TITRE = ("À relier", "(une ligne : un même fil, dans cet ordre)")
+
+
+def _tableaux(posee: Posee, y: float) -> list[str]:
+    """Sous le dessin : les cotes, puis ce qui se pose, puis ce qui se relie."""
+    poses_, liaisons = [p.ligne for p in posee.poses], [l.texte for l in posee.liaisons]
+    lignes = _tableau_cotes(posee.cotes, y)
+    y += hauteur_tableau(posee.cotes)
+    lignes += _tableau_lignes("poses", *POSES_TITRE, poses_, y)
+    y += _hauteur_lignes(poses_)
+    return lignes + _tableau_lignes("liaisons", *LIAISONS_TITRE, liaisons, y)
+
+
+def _hauteur_lignes(elements) -> int:
+    return 34 + sum(len(_couper(e)) for e in elements) * LIGNE_TABLEAU + 8 if elements else 0
+
+
+def _hauteur_tableaux(posee: Posee) -> int:
+    return (hauteur_tableau(posee.cotes) + _hauteur_lignes([p.ligne for p in posee.poses])
+            + _hauteur_lignes([l.texte for l in posee.liaisons]))
+
+
 FLECHE_COTE = (f'<defs><marker id="fleche-cote" viewBox="0 0 10 10" refX="9" refY="5" '
                f'markerWidth="5" markerHeight="5" orient="auto-start-reverse">'
                f'<path d="M0 1 L10 5 L0 9 z" fill="{COTE_TRAIT}"/></marker></defs>')
@@ -1620,6 +1802,8 @@ def image(posee: Posee) -> str:
     et son nombre (dans une loupe si elle est serrée), le mur percé (une fois
     l’ensemble posé) en trait fin, lignes cachées retirées ; et, en vignette,
     ce qui est déjà monté ailleurs."""
+    if posee.sous_etape.plan:
+        return _image_plan(posee)
     if posee.sous_etape.gros_plan:
         return _image_gros_plan(posee)
     murs = [forme_mur(posee.mur)] if posee.mur is not None else []
@@ -1636,7 +1820,7 @@ def image(posee: Posee) -> str:
     ecran = _projete(posee.vue)
     loupe = _loupe(posee, place, ecran)
 
-    hauteur = HAUTEUR_SOUS + hauteur_tableau(posee.cotes)
+    hauteur = HAUTEUR_SOUS + _hauteur_tableaux(posee)
     lignes = _entete(f"Étape {posee.numero}.{posee.sous} : {posee.titre}", LARGEUR_SOUS, hauteur)
     if posee.cotes:
         lignes.append(FLECHE_COTE)
@@ -1731,7 +1915,45 @@ def image(posee: Posee) -> str:
     lignes += etiquettes
     lignes += _reperes(positions, bool(posee.autres))
     lignes += _vignette(posee)
-    lignes += _tableau_cotes(posee.cotes, HAUTEUR_SOUS)
+    lignes += _tableaux(posee, HAUTEUR_SOUS)
+    lignes += ["</svg>", ""]
+    return "\n".join(lignes)
+
+
+# --- Le plan d’une carte -----------------------------------------------------------
+
+HAUTEUR_PLAN = HAUTEUR_SOUS  # px
+
+
+def _image_plan(posee: Posee) -> str:
+    """Le plan de la carte que la sous-étape équipe ou câble, vu du côté des
+    composants : ceux qu’elle pose en orange, les fils qu’elle soude en
+    couleur, et dessous les trous de chacun ; en vignette, la porte."""
+    plaque = PLANS[posee.sous_etape.plan]
+    hauteur = HAUTEUR_PLAN + _hauteur_tableaux(posee)
+    lignes = _entete(f"Étape {posee.numero}.{posee.sous} : {posee.titre}", LARGEUR_SOUS, hauteur)
+    if posee.cotes:
+        lignes.append(FLECHE_COTE)
+    droite = VIGNETTE[0] - 8
+    nouvelles = {p.nom for p in posee.nouvelles}
+    posees = {p.nom for p in posee.en_valeur + posee.deja_posees} - nouvelles
+    lignes += plan.dessiner(plaque, posees, nouvelles, list(posee.liaisons),
+                            (10, 30, droite, HAUTEUR_PLAN - 10))
+    lignes.append(f'<text x="10" y="20" font-family="sans-serif" font-size="13" font-weight="700" '
+                  f'fill="#212529">{plaque.designation}, vue du côté des composants'
+                  '<tspan font-weight="400" fill="#495057"> (au dos, gauche et droite s’échangent)'
+                  '</tspan></text>')
+    x, y = VIGNETTE[0], 60
+    legende = [(plan.ETAPE, "à poser ici")] if posee.poses else []
+    legende += [(plan.POSEE, "déjà posé")] if posees - {plaque.nom} else []
+    legende += [(plan.FILS[0], "fils à souder, numérotés")] if any(l.points for l in posee.liaisons) else []
+    for couleur, texte in legende:
+        lignes.append(f'<path d="M{x} {y} L{x + 18} {y}" stroke="{couleur}" stroke-width="3"/>')
+        lignes.append(f'<text x="{x + 25}" y="{y + 4}" font-family="sans-serif" font-size="12" '
+                      f'fill="#212529">{texte}</text>')
+        y += 20
+    lignes += _vignette(posee)
+    lignes += _tableaux(posee, HAUTEUR_PLAN)
     lignes += ["</svg>", ""]
     return "\n".join(lignes)
 
@@ -2070,10 +2292,8 @@ def notice(prereglage: str, modele: Modele, chiffrage: Chiffrage, modules: dict 
     """La notice d’un préréglage, porte fermée : avant le montage, les étapes
     et leurs sous-étapes (une image chacune, nommée par nom_image) et les
     réglages du premier essai."""
-    if modules is None:
-        from porte.fiche import lire_modules
-        modules = lire_modules()
-    posees = poser(modele) if posees is None else posees
+    modules = _modules(modules)
+    posees = poser(modele, modules=modules) if posees is None else posees
     articles = _articles(chiffrage)
     p = modele.parametres
     trous = modele.trous_fixation
@@ -2082,7 +2302,10 @@ def notice(prereglage: str, modele: Modele, chiffrage: Chiffrage, modules: dict 
     cotes = {"largeur": o.largeur, "hauteur": o.hauteur, "retrait": o.retrait_montant,
              "fixation": fixation, "avant_fixation": fixation - 1,
              "boucle": BOUCLE, "pas_attaches": PAS_ATTACHES,
-             "reglages": next(x.numero for x in posees if x.titre == REGLAGES)}
+             "reglages": next(x.numero for x in posees if x.titre == REGLAGES),
+             "reserve": next(f"{x.numero}.{x.sous}" for x in posees if x.sous_etape.liaisons == ("réserve",))}
+    for cle, numero in (("trou_3v3", "J1-1"), ("trou_5v", "J1-21"), ("trou_0v", "J1-22")):
+        cotes[cle] = CARTE_PRINCIPALE.points("U1", numero)[0].trou
     r = _reglages(modele, modules)
     cotes.update(module=r["engrenement"]["module"], dents_pignon=r["engrenement"]["dents_pignon"],
                  marge_engrenement=r["engrenement"]["marge_mm"], debrayage=mm(r["debrayage_mm"]),
@@ -2123,6 +2346,8 @@ def notice(prereglage: str, modele: Modele, chiffrage: Chiffrage, modules: dict 
                 "pieces": _pieces(x, chiffrage),
                 "quincaillerie": _quincaillerie(x, modele, articles),
                 "cotes": [c.ligne for c in x.cotes],
+                "poses": [p.ligne for p in x.poses],
+                "liaisons": [l.texte for l in x.liaisons],
             } for x in posees if x.numero == numero],
         } for numero in numeros],
         "reglages": r,

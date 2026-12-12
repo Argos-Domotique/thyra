@@ -98,3 +98,31 @@ def test_chaque_module_annonce_sa_consommation():
         assert module.consommation is not None, module.reference
         c = module.consommation
         assert c.repos_mA >= 0 and c.mouvement_mA >= 0 and c.veille_mA >= 0
+
+
+def test_le_0_v_du_cable_et_celui_de_la_carte_ne_se_joignent_que_dans_le_chargeur():
+    """Le manuel du ZK-4KX interdit de relier IN− à OUT− : sa limite de courant ne marcherait plus."""
+    chargeur = composant("U7")
+    assert chargeur.broche("IN−").reseau == composant("J1").broche("0V").reseau == "0V_BORNIER"
+    assert chargeur.broche("OUT−").reseau == "GND"
+    ponts = [c.reference for c in COMPOSANTS if {"GND", "0V_BORNIER"} <= {b.reseau for b in c.broches}]
+    assert ponts == ["J2", "U7"]  # le bornier du chargeur et lui
+
+
+def test_la_reserve_ne_se_vide_pas_dans_le_chargeur():
+    assert [b.reseau for b in composant("D3").broches] == ["V_CHARGE", "V_RESERVE"]
+    assert composant("U7").broche("OUT+").reseau == "V_CHARGE"
+
+
+def test_chaque_cellule_a_sa_resistance_d_equilibrage():
+    noeuds = [b.reseau for b in composant("U8").broches]
+    assert len(noeuds) == 7
+    couples = [tuple(b.reseau for b in composant(f"R{n}").broches) for n in range(18, 24)]
+    assert couples == list(zip(noeuds, noeuds[1:]))
+
+
+def test_le_rs485_ne_se_croise_pas():
+    """Module Joy-IT à sens automatique : TXD au TX de l’ESP32, RXD à son RX (manuel)."""
+    u4 = composant("U4")
+    assert u4.broche("TXD").reseau == AFFECTATION_ESP32["GPIO17"][0] == "RS485_TX"
+    assert u4.broche("RXD").reseau == AFFECTATION_ESP32["GPIO18"][0] == "RS485_RX"

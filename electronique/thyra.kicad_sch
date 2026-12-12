@@ -408,7 +408,148 @@
 				)
 			)
 		)
-		(symbol "thyra:Chargeur_des_supercondensateurs"
+		(symbol "thyra:Bornier_du_chargeur"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.508)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "J"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "Bornier_du_chargeur_0_1"
+				(rectangle
+					(start -7.62 7.62)
+					(end 7.62 -7.62)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "Bornier_du_chargeur_1_1"
+				(pin passive line
+					(at 10.16 5.08 180)
+					(length 2.54)
+					(name "IN+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 2.54 180)
+					(length 2.54)
+					(name "IN−"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 0 180)
+					(length 2.54)
+					(name "OUT+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 -2.54 180)
+					(length 2.54)
+					(name "OUT−"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+		)
+		(symbol "thyra:Chargeur_ZK-4KX"
 			(pin_numbers
 				(hide yes)
 			)
@@ -461,7 +602,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "Chargeur_des_supercondensateurs_0_1"
+			(symbol "Chargeur_ZK-4KX_0_1"
 				(rectangle
 					(start -7.62 5.08)
 					(end 7.62 -5.08)
@@ -474,7 +615,7 @@
 					)
 				)
 			)
-			(symbol "Chargeur_des_supercondensateurs_1_1"
+			(symbol "Chargeur_ZK-4KX_1_1"
 				(pin passive line
 					(at -10.16 2.54 0)
 					(length 2.54)
@@ -549,7 +690,7 @@
 				)
 			)
 		)
-		(symbol "thyra:Banc_de_supercondensateurs_6_100_F"
+		(symbol "thyra:Bornier_de_la_reserve"
 			(pin_numbers
 				(hide yes)
 			)
@@ -559,7 +700,7 @@
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
-			(property "Reference" "U"
+			(property "Reference" "J"
 				(at 0 0 0)
 				(effects
 					(font
@@ -602,7 +743,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "Banc_de_supercondensateurs_6_100_F_0_1"
+			(symbol "Bornier_de_la_reserve_0_1"
 				(rectangle
 					(start -7.62 5.08)
 					(end 7.62 -5.08)
@@ -615,9 +756,9 @@
 					)
 				)
 			)
-			(symbol "Banc_de_supercondensateurs_6_100_F_1_1"
+			(symbol "Bornier_de_la_reserve_1_1"
 				(pin passive line
-					(at -10.16 2.54 0)
+					(at 10.16 2.54 180)
 					(length 2.54)
 					(name "+"
 						(effects
@@ -635,7 +776,7 @@
 					)
 				)
 				(pin passive line
-					(at -10.16 0 0)
+					(at 10.16 0 180)
 					(length 2.54)
 					(name "−"
 						(effects
@@ -654,7 +795,7 @@
 				)
 			)
 		)
-		(symbol "thyra:Abaisseur_12_5_V"
+		(symbol "thyra:Abaisseur_D36V6F5"
 			(pin_numbers
 				(hide yes)
 			)
@@ -707,7 +848,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "Abaisseur_12_5_V_0_1"
+			(symbol "Abaisseur_D36V6F5_0_1"
 				(rectangle
 					(start -7.62 5.08)
 					(end 7.62 -5.08)
@@ -720,11 +861,11 @@
 					)
 				)
 			)
-			(symbol "Abaisseur_12_5_V_1_1"
+			(symbol "Abaisseur_D36V6F5_1_1"
 				(pin passive line
 					(at -10.16 2.54 0)
 					(length 2.54)
-					(name "IN+"
+					(name "SHDN"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -742,7 +883,7 @@
 				(pin passive line
 					(at -10.16 0 0)
 					(length 2.54)
-					(name "IN−"
+					(name "VIN"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -758,9 +899,9 @@
 					)
 				)
 				(pin passive line
-					(at 10.16 2.54 180)
+					(at -10.16 -2.54 0)
 					(length 2.54)
-					(name "OUT+"
+					(name "GND"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -776,9 +917,9 @@
 					)
 				)
 				(pin passive line
-					(at 10.16 0 180)
+					(at 10.16 2.54 180)
 					(length 2.54)
-					(name "OUT−"
+					(name "VOUT"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1979,7 +2120,7 @@
 				(pin passive line
 					(at -10.16 5.08 0)
 					(length 2.54)
-					(name "RO"
+					(name "VCC"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1997,7 +2138,7 @@
 				(pin passive line
 					(at -10.16 2.54 0)
 					(length 2.54)
-					(name "RE"
+					(name "TXD"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2015,7 +2156,7 @@
 				(pin passive line
 					(at -10.16 0 0)
 					(length 2.54)
-					(name "DE"
+					(name "RXD"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2033,7 +2174,7 @@
 				(pin passive line
 					(at -10.16 -2.54 0)
 					(length 2.54)
-					(name "DI"
+					(name "GND"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2051,7 +2192,7 @@
 				(pin passive line
 					(at 10.16 5.08 180)
 					(length 2.54)
-					(name "VCC"
+					(name "A"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2077,42 +2218,6 @@
 						)
 					)
 					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 10.16 0 180)
-					(length 2.54)
-					(name "A"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 10.16 -2.54 180)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "8"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2177,8 +2282,8 @@
 			)
 			(symbol "DS3231_0_1"
 				(rectangle
-					(start -7.62 5.08)
-					(end 7.62 -5.08)
+					(start -7.62 7.62)
+					(end 7.62 -7.62)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -2190,9 +2295,9 @@
 			)
 			(symbol "DS3231_1_1"
 				(pin passive line
-					(at -10.16 2.54 0)
+					(at -10.16 5.08 0)
 					(length 2.54)
-					(name "SQW"
+					(name "VIN"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2200,6 +2305,24 @@
 						)
 					)
 					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -10.16 2.54 0)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2217,7 +2340,7 @@
 							)
 						)
 					)
-					(number "2"
+					(number "3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2235,24 +2358,6 @@
 							)
 						)
 					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 10.16 2.54 180)
-					(length 2.54)
-					(name "VCC"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
 					(number "4"
 						(effects
 							(font
@@ -2262,9 +2367,9 @@
 					)
 				)
 				(pin passive line
-					(at 10.16 0 180)
+					(at 10.16 5.08 180)
 					(length 2.54)
-					(name "GND"
+					(name "BAT"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2280,7 +2385,7 @@
 					)
 				)
 				(pin passive line
-					(at 10.16 -2.54 180)
+					(at 10.16 2.54 180)
 					(length 2.54)
 					(name "32K"
 						(effects
@@ -2290,6 +2395,342 @@
 						)
 					)
 					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 0 180)
+					(length 2.54)
+					(name "SQW"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 -2.54 180)
+					(length 2.54)
+					(name "RST"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+		)
+		(symbol "thyra:Bornier_du_banc"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.508)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "J"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "Bornier_du_banc_0_1"
+				(rectangle
+					(start -7.62 5.08)
+					(end 7.62 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "Bornier_du_banc_1_1"
+				(pin passive line
+					(at -10.16 2.54 0)
+					(length 2.54)
+					(name "+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -10.16 0 0)
+					(length 2.54)
+					(name "−"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+		)
+		(symbol "thyra:Banc_de_supercondensateurs_6_100_F"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.508)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "Banc_de_supercondensateurs_6_100_F_0_1"
+				(rectangle
+					(start -7.62 10.16)
+					(end 7.62 -10.16)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "Banc_de_supercondensateurs_6_100_F_1_1"
+				(pin passive line
+					(at -10.16 7.62 0)
+					(length 2.54)
+					(name "+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -10.16 5.08 0)
+					(length 2.54)
+					(name "N5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -10.16 2.54 0)
+					(length 2.54)
+					(name "N4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -10.16 0 0)
+					(length 2.54)
+					(name "N3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -10.16 -2.54 0)
+					(length 2.54)
+					(name "N2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -10.16 -5.08 0)
+					(length 2.54)
+					(name "N1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -10.16 -7.62 0)
+					(length 2.54)
+					(name "−"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2441,7 +2882,7 @@
 				(pin passive line
 					(at 10.16 5.08 180)
 					(length 2.54)
-					(name "VIN+"
+					(name "VIN−"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2459,7 +2900,7 @@
 				(pin passive line
 					(at 10.16 2.54 180)
 					(length 2.54)
-					(name "VIN−"
+					(name "VIN+"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3020,7 +3461,148 @@
 				)
 			)
 		)
-		(symbol "thyra:AO3401"
+		(symbol "thyra:Bornier_du_codeur"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.508)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "J"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "Bornier_du_codeur_0_1"
+				(rectangle
+					(start -7.62 7.62)
+					(end 7.62 -7.62)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "Bornier_du_codeur_1_1"
+				(pin passive line
+					(at -10.16 5.08 0)
+					(length 2.54)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -10.16 2.54 0)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -10.16 0 0)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -10.16 -2.54 0)
+					(length 2.54)
+					(name "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+		)
+		(symbol "thyra:IRLML6402"
 			(pin_numbers
 				(hide yes)
 			)
@@ -3073,7 +3655,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "AO3401_0_1"
+			(symbol "IRLML6402_0_1"
 				(rectangle
 					(start -7.62 5.08)
 					(end 7.62 -5.08)
@@ -3086,7 +3668,7 @@
 					)
 				)
 			)
-			(symbol "AO3401_1_1"
+			(symbol "IRLML6402_1_1"
 				(pin passive line
 					(at -10.16 2.54 0)
 					(length 2.54)
@@ -3134,6 +3716,429 @@
 						)
 					)
 					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+		)
+		(symbol "thyra:Bornier_des_capteurs"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.508)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "J"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "Bornier_des_capteurs_0_1"
+				(rectangle
+					(start -10.16 7.62)
+					(end 10.16 -7.62)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "Bornier_des_capteurs_1_1"
+				(pin passive line
+					(at 12.7 5.08 180)
+					(length 2.54)
+					(name "FERMÉE"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 2.54 180)
+					(length 2.54)
+					(name "0V"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 0 180)
+					(length 2.54)
+					(name "OUVERTE"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 -2.54 180)
+					(length 2.54)
+					(name "0V"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+		)
+		(symbol "thyra:Bornier_des_commandes"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.508)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "J"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "Bornier_des_commandes_0_1"
+				(rectangle
+					(start -10.16 7.62)
+					(end 10.16 -7.62)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "Bornier_des_commandes_1_1"
+				(pin passive line
+					(at 12.7 5.08 180)
+					(length 2.54)
+					(name "DÉBRAYÉE"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 2.54 180)
+					(length 2.54)
+					(name "0V"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 0 180)
+					(length 2.54)
+					(name "BOUTON"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 -2.54 180)
+					(length 2.54)
+					(name "0V"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+		)
+		(symbol "thyra:Bornier_de_la_LED"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.508)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "J"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "Bornier_de_la_LED_0_1"
+				(rectangle
+					(start -7.62 7.62)
+					(end 7.62 -7.62)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "Bornier_de_la_LED_1_1"
+				(pin passive line
+					(at 10.16 5.08 180)
+					(length 2.54)
+					(name "R"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 2.54 180)
+					(length 2.54)
+					(name "G"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 0 180)
+					(length 2.54)
+					(name "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 -2.54 180)
+					(length 2.54)
+					(name "K"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3847,7 +4852,7 @@
 	)
 	(text "Bus et horloge"
 		(exclude_from_sim no)
-		(at 86.36 132.54 0)
+		(at 86.36 102.06 0)
 		(effects
 			(font
 				(size 2.54 2.54)
@@ -3856,6 +4861,18 @@
 			(justify left bottom)
 		)
 		(uuid "0988d26f-7952-58a6-ac91-8330d54014a9")
+	)
+	(text "Réserve"
+		(exclude_from_sim no)
+		(at 86.36 152.86 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "baa09955-9d4f-5017-8d9c-f50deaa5a668")
 	)
 	(text "Moteur"
 		(exclude_from_sim no)
@@ -3883,7 +4900,7 @@
 	)
 	(text "Notes"
 		(exclude_from_sim no)
-		(at 15.24 215.9 0)
+		(at 15.24 226.06 0)
 		(effects
 			(font
 				(size 2.54 2.54)
@@ -3895,7 +4912,7 @@
 	)
 	(text "R3 = 220kΩ : limite du DRV8871 = 64 / R3 (kΩ) A, force au calage sous 50 N au bord du vantail (à calibrer à l’essai)."
 		(exclude_from_sim no)
-		(at 15.24 219.686 0)
+		(at 15.24 229.846 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3906,7 +4923,7 @@
 	)
 	(text "Tout passe par la réserve : le chargeur (U7, 0,5 A) borne le courant pris au 12 V ; le moteur est piloté en MLI à 12 V moyens."
 		(exclude_from_sim no)
-		(at 15.24 221.972 0)
+		(at 15.24 232.132 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3917,7 +4934,7 @@
 	)
 	(text "Rappels de 100 kΩ côté câble, filtres 10 kΩ / 100 nF côté broche ; contacts au 0 V. Adresse Modbus = valeur des micro-interrupteurs + 1."
 		(exclude_from_sim no)
-		(at 15.24 224.258 0)
+		(at 15.24 234.418 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3926,9 +4943,9 @@
 		)
 		(uuid "9f96f2bf-6a7d-52f7-91db-8caa139a070f")
 	)
-	(text "U1 (ESP32-S3 DevKitC-1) : retirer la LED d’alimentation, qui tirerait plus que toute la carte endormie."
+	(text "U7 (Chargeur ZK-4KX) : ne jamais relier IN− à OUT− ailleurs que dans lui : sa limite de courant ne marcherait plus."
 		(exclude_from_sim no)
-		(at 15.24 226.544 0)
+		(at 15.24 236.704 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3937,9 +4954,9 @@
 		)
 		(uuid "082edba6-92e8-5e73-8036-ae01f72e9ffd")
 	)
-	(text "U2 (DRV8871) : retirer la résistance ILIM soudée sur le module."
+	(text "U8 (Banc de supercondensateurs 6 × 100 F) : aucune cellule au-dessus de 2,7 V à pleine charge : la mesurer, rééquilibrer sinon."
 		(exclude_from_sim no)
-		(at 15.24 228.83 0)
+		(at 15.24 238.99 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3948,9 +4965,9 @@
 		)
 		(uuid "70ac732c-f697-5334-b17a-bc8bd404cfb9")
 	)
-	(text "U4 (RS-485 3,3 V) : garder la terminaison 120 Ω du module sur la dernière porte du bus seulement."
+	(text "U1 (ESP32-S3 DevKitC-1) : retirer la LED d’alimentation, qui tirerait plus que toute la carte endormie."
 		(exclude_from_sim no)
-		(at 15.24 231.116 0)
+		(at 15.24 241.276 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3959,9 +4976,9 @@
 		)
 		(uuid "f8e0f04f-b693-537a-a7ec-cccbe4892252")
 	)
-	(text "U5 (DS3231) : avec une pile CR2032, retirer la diode de charge du module (prévue pour une LIR2032)."
+	(text "U2 (DRV8871) : retirer la résistance de limite soudée sur le module et souder R3 à sa place."
 		(exclude_from_sim no)
-		(at 15.24 233.402 0)
+		(at 15.24 243.562 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3969,6 +4986,28 @@
 			(justify left bottom)
 		)
 		(uuid "7d3fbe87-c1a8-58e5-9110-52f731e4750f")
+	)
+	(text "U4 (RS-485 3,3 V) : TXD va au TX de la carte et RXD à son RX, sans croiser ; 120 Ω entre A et B sur la dernière porte du bus seulement."
+		(exclude_from_sim no)
+		(at 15.24 245.848 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e94acd87-1512-5a9e-8264-d1ae7c95814a")
+	)
+	(text "U5 (DS3231) : poser la pile CR1220 avant de fermer le boîtier."
+		(exclude_from_sim no)
+		(at 15.24 248.134 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1424948e-9b03-5701-9f27-54f26d0ac2dc")
 	)
 	(wire
 		(pts
@@ -4002,7 +5041,7 @@
 		)
 		(uuid "6d3eb34e-2375-530f-b00f-995ee08971e1")
 	)
-	(label "GND"
+	(label "0V_BORNIER"
 		(at 66.04 38.1 0)
 		(effects
 			(font
@@ -4056,8 +5095,8 @@
 	)
 	(wire
 		(pts
-			(xy 46.99 60.96)
-			(xy 41.91 60.96)
+			(xy 46.99 58.42)
+			(xy 41.91 58.42)
 		)
 		(stroke
 			(width 0)
@@ -4066,7 +5105,7 @@
 		(uuid "1d424f10-5c09-50f5-a403-f29584278456")
 	)
 	(label "+12V_BORNIER"
-		(at 41.91 60.96 180)
+		(at 41.91 58.42 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4077,8 +5116,8 @@
 	)
 	(wire
 		(pts
-			(xy 54.61 60.96)
-			(xy 59.69 60.96)
+			(xy 54.61 58.42)
+			(xy 59.69 58.42)
 		)
 		(stroke
 			(width 0)
@@ -4087,7 +5126,7 @@
 		(uuid "ca1db4d9-5300-5991-9d2c-51fbf3886ea5")
 	)
 	(label "+12V_FUSIBLE"
-		(at 59.69 60.96 0)
+		(at 59.69 58.42 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4098,8 +5137,8 @@
 	)
 	(wire
 		(pts
-			(xy 46.99 76.2)
-			(xy 41.91 76.2)
+			(xy 46.99 71.12)
+			(xy 41.91 71.12)
 		)
 		(stroke
 			(width 0)
@@ -4108,7 +5147,7 @@
 		(uuid "c93f459b-165b-5777-b7dc-34dabe8b5012")
 	)
 	(label "+12V_FUSIBLE"
-		(at 41.91 76.2 180)
+		(at 41.91 71.12 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4119,8 +5158,8 @@
 	)
 	(wire
 		(pts
-			(xy 54.61 76.2)
-			(xy 59.69 76.2)
+			(xy 54.61 71.12)
+			(xy 59.69 71.12)
 		)
 		(stroke
 			(width 0)
@@ -4129,7 +5168,7 @@
 		(uuid "6c312054-3cb9-5f64-8552-52fcbcdb130f")
 	)
 	(label "+12V"
-		(at 59.69 76.2 0)
+		(at 59.69 71.12 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4140,45 +5179,66 @@
 	)
 	(wire
 		(pts
-			(xy 40.64 91.44)
-			(xy 35.56 91.44)
+			(xy 60.96 83.82)
+			(xy 66.04 83.82)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "2a04a33d-3a3f-506e-a332-d94a70f015ab")
+		(uuid "bbf20773-a02c-5ca4-b7f3-5741d0b2ef90")
 	)
 	(label "+12V"
-		(at 35.56 91.44 180)
+		(at 66.04 83.82 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
-		(uuid "cdd311fc-3938-515c-997b-2cee297a14fd")
+		(uuid "439ec3f8-16ba-5264-8156-84fed7a3d287")
 	)
 	(wire
 		(pts
-			(xy 40.64 93.98)
-			(xy 35.56 93.98)
+			(xy 60.96 86.36)
+			(xy 66.04 86.36)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "7bc3da75-66b0-533c-a8ff-f8ab1716452d")
+		(uuid "682cacf6-7040-5b2f-8cfc-920f06f038ed")
 	)
-	(label "GND"
-		(at 35.56 93.98 180)
+	(label "0V_BORNIER"
+		(at 66.04 86.36 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
-		(uuid "026941b9-dd9f-542a-bb50-9cc3bb312ae6")
+		(uuid "7f52819f-fb46-578c-a7dd-f40663c5bcf6")
+	)
+	(wire
+		(pts
+			(xy 60.96 88.9)
+			(xy 66.04 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7847934e-2b60-5b29-8b9b-efba27dc8be0")
+	)
+	(label "V_CHARGE"
+		(at 66.04 88.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "138f9666-4b69-519e-bb80-ea3d4fdb6a35")
 	)
 	(wire
 		(pts
@@ -4189,10 +5249,73 @@
 			(width 0)
 			(type default)
 		)
+		(uuid "4de66c72-39de-5019-9a32-e83b7d9759a9")
+	)
+	(label "GND"
+		(at 66.04 91.44 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "07feae19-fe8d-5bdd-96b6-2963c9de7486")
+	)
+	(wire
+		(pts
+			(xy 40.64 106.68)
+			(xy 35.56 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2a04a33d-3a3f-506e-a332-d94a70f015ab")
+	)
+	(label "+12V"
+		(at 35.56 106.68 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "cdd311fc-3938-515c-997b-2cee297a14fd")
+	)
+	(wire
+		(pts
+			(xy 40.64 109.22)
+			(xy 35.56 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7bc3da75-66b0-533c-a8ff-f8ab1716452d")
+	)
+	(label "0V_BORNIER"
+		(at 35.56 109.22 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "026941b9-dd9f-542a-bb50-9cc3bb312ae6")
+	)
+	(wire
+		(pts
+			(xy 60.96 106.68)
+			(xy 66.04 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
 		(uuid "43f578ef-dbbb-555a-a0c6-c3f9f839b0bd")
 	)
-	(label "V_RESERVE"
-		(at 66.04 91.44 0)
+	(label "V_CHARGE"
+		(at 66.04 106.68 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4203,8 +5326,8 @@
 	)
 	(wire
 		(pts
-			(xy 60.96 93.98)
-			(xy 66.04 93.98)
+			(xy 60.96 109.22)
+			(xy 66.04 109.22)
 		)
 		(stroke
 			(width 0)
@@ -4213,7 +5336,7 @@
 		(uuid "f525b764-4207-5769-bbe0-311afbdd4fee")
 	)
 	(label "GND"
-		(at 66.04 93.98 0)
+		(at 66.04 109.22 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4224,71 +5347,96 @@
 	)
 	(wire
 		(pts
-			(xy 40.64 111.76)
-			(xy 35.56 111.76)
+			(xy 46.99 124.46)
+			(xy 41.91 124.46)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "0cb05a52-dcad-5669-823b-44ef06504d84")
+		(uuid "a32bfbed-becb-5642-a85a-3eb2a5241673")
 	)
-	(label "V_RESERVE"
-		(at 35.56 111.76 180)
+	(label "V_CHARGE"
+		(at 41.91 124.46 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right bottom)
 		)
-		(uuid "6501cee2-80b7-5812-8d9f-1ffbd9815e75")
+		(uuid "acaa4ab0-0a73-56bb-a7d7-f18c6a6b20d2")
 	)
 	(wire
 		(pts
-			(xy 40.64 114.3)
-			(xy 35.56 114.3)
+			(xy 54.61 124.46)
+			(xy 59.69 124.46)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "54f48864-aaae-5af5-b6fe-85d8a9e8cc27")
+		(uuid "e4c7cc3b-880e-54ec-b6ed-6c0b37b850e8")
+	)
+	(label "V_RESERVE"
+		(at 59.69 124.46 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0f6a76a8-bd50-573a-94bd-ada305d50466")
+	)
+	(wire
+		(pts
+			(xy 60.96 137.16)
+			(xy 66.04 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9d81c6d5-2c29-56b9-8d05-510cb9944fc6")
+	)
+	(label "V_RESERVE"
+		(at 66.04 137.16 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "988c2a9e-f14b-5413-9c3a-102e9c8c6fa7")
+	)
+	(wire
+		(pts
+			(xy 60.96 139.7)
+			(xy 66.04 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "012e178e-897c-5b31-909b-736b1ec45526")
 	)
 	(label "GND"
-		(at 35.56 114.3 180)
+		(at 66.04 139.7 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
-		(uuid "68bf659b-83ab-5c36-b737-d12f5b655f13")
+		(uuid "18234665-cfef-582b-9788-902f4acf80b5")
+	)
+	(no_connect
+		(at 40.64 154.94)
+		(uuid "2ca507d4-efab-524c-9bf2-16deabef31e8")
 	)
 	(wire
 		(pts
-			(xy 40.64 132.08)
-			(xy 35.56 132.08)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ae90e71d-eefa-598b-90a5-920b9f4763c3")
-	)
-	(label "V_RESERVE"
-		(at 35.56 132.08 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "2d3447a6-ccee-5c6a-b35d-b7305e7bd516")
-	)
-	(wire
-		(pts
-			(xy 40.64 134.62)
-			(xy 35.56 134.62)
+			(xy 40.64 157.48)
+			(xy 35.56 157.48)
 		)
 		(stroke
 			(width 0)
@@ -4296,8 +5444,8 @@
 		)
 		(uuid "c1f8c041-97ba-5de6-815d-33ca65f61e85")
 	)
-	(label "GND"
-		(at 35.56 134.62 180)
+	(label "V_RESERVE"
+		(at 35.56 157.48 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4308,8 +5456,8 @@
 	)
 	(wire
 		(pts
-			(xy 60.96 132.08)
-			(xy 66.04 132.08)
+			(xy 40.64 160.02)
+			(xy 35.56 160.02)
 		)
 		(stroke
 			(width 0)
@@ -4317,20 +5465,20 @@
 		)
 		(uuid "e51339b6-284b-520a-b04a-e0117dc6e8af")
 	)
-	(label "+5V"
-		(at 66.04 132.08 0)
+	(label "GND"
+		(at 35.56 160.02 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "f7632dbf-1343-5ab3-af89-5210020d6dfd")
 	)
 	(wire
 		(pts
-			(xy 60.96 134.62)
-			(xy 66.04 134.62)
+			(xy 60.96 154.94)
+			(xy 66.04 154.94)
 		)
 		(stroke
 			(width 0)
@@ -4338,8 +5486,8 @@
 		)
 		(uuid "a5ced9d5-11e6-50d0-bf4b-980891871e84")
 	)
-	(label "GND"
-		(at 66.04 134.62 0)
+	(label "+5V"
+		(at 66.04 154.94 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4350,8 +5498,8 @@
 	)
 	(wire
 		(pts
-			(xy 46.99 152.4)
-			(xy 41.91 152.4)
+			(xy 46.99 172.72)
+			(xy 41.91 172.72)
 		)
 		(stroke
 			(width 0)
@@ -4360,7 +5508,7 @@
 		(uuid "51b6cad3-9eca-5a80-a2b7-e317439ef008")
 	)
 	(label "+12V"
-		(at 41.91 152.4 180)
+		(at 41.91 172.72 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4371,8 +5519,8 @@
 	)
 	(wire
 		(pts
-			(xy 54.61 152.4)
-			(xy 59.69 152.4)
+			(xy 54.61 172.72)
+			(xy 59.69 172.72)
 		)
 		(stroke
 			(width 0)
@@ -4381,7 +5529,7 @@
 		(uuid "97947117-aa22-5299-8183-f43674b7d8d9")
 	)
 	(label "PRESENCE_12V"
-		(at 59.69 152.4 0)
+		(at 59.69 172.72 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4392,8 +5540,8 @@
 	)
 	(wire
 		(pts
-			(xy 46.99 167.64)
-			(xy 41.91 167.64)
+			(xy 46.99 185.42)
+			(xy 41.91 185.42)
 		)
 		(stroke
 			(width 0)
@@ -4402,7 +5550,7 @@
 		(uuid "be906ac3-fa56-5fad-ad4f-1b7612bc4e52")
 	)
 	(label "PRESENCE_12V"
-		(at 41.91 167.64 180)
+		(at 41.91 185.42 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4413,8 +5561,8 @@
 	)
 	(wire
 		(pts
-			(xy 54.61 167.64)
-			(xy 59.69 167.64)
+			(xy 54.61 185.42)
+			(xy 59.69 185.42)
 		)
 		(stroke
 			(width 0)
@@ -4423,7 +5571,7 @@
 		(uuid "8d8e8196-4fb1-5f93-bfa5-61b044622389")
 	)
 	(label "GND"
-		(at 59.69 167.64 0)
+		(at 59.69 185.42 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4434,8 +5582,8 @@
 	)
 	(wire
 		(pts
-			(xy 46.99 182.88)
-			(xy 41.91 182.88)
+			(xy 46.99 198.12)
+			(xy 41.91 198.12)
 		)
 		(stroke
 			(width 0)
@@ -4444,7 +5592,7 @@
 		(uuid "a9cf6be3-b6f0-521a-9c2b-e06e7de93487")
 	)
 	(label "PRESENCE_12V"
-		(at 41.91 182.88 180)
+		(at 41.91 198.12 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4455,8 +5603,8 @@
 	)
 	(wire
 		(pts
-			(xy 54.61 182.88)
-			(xy 59.69 182.88)
+			(xy 54.61 198.12)
+			(xy 59.69 198.12)
 		)
 		(stroke
 			(width 0)
@@ -4465,7 +5613,7 @@
 		(uuid "86887b8a-cc18-581e-9710-526827aaaa1d")
 	)
 	(label "GND"
-		(at 59.69 182.88 0)
+		(at 59.69 198.12 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4657,7 +5805,7 @@
 		)
 		(uuid "fb8d9222-1096-590c-8aa9-c151057b70eb")
 	)
-	(label "RS485_DI"
+	(label "RS485_TX"
 		(at 114.3 58.42 180)
 		(effects
 			(font
@@ -4678,7 +5826,7 @@
 		)
 		(uuid "09ab0fa5-148b-5dac-9eb2-d1458c01c094")
 	)
-	(label "RS485_RO"
+	(label "RS485_RX"
 		(at 114.3 60.96 180)
 		(effects
 			(font
@@ -5068,26 +6216,9 @@
 		(at 144.78 73.66)
 		(uuid "4490b224-be80-5c06-9c07-2118f4d02b3e")
 	)
-	(wire
-		(pts
-			(xy 144.78 76.2)
-			(xy 149.86 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6197f9e0-c667-5e9c-84d0-9d85649f6a84")
-	)
-	(label "RS485_DE_RE"
-		(at 149.86 76.2 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "f75465e4-af99-5877-b676-8bd39dcd34c1")
+	(no_connect
+		(at 144.78 76.2)
+		(uuid "4799c903-ab9c-59fe-899b-df35e3eb63ed")
 	)
 	(wire
 		(pts
@@ -5162,8 +6293,8 @@
 	)
 	(wire
 		(pts
-			(xy 121.92 139.7)
-			(xy 116.84 139.7)
+			(xy 121.92 109.22)
+			(xy 116.84 109.22)
 		)
 		(stroke
 			(width 0)
@@ -5171,8 +6302,8 @@
 		)
 		(uuid "0c70a4f9-d91a-5a7d-9a4a-b9b64dbda08a")
 	)
-	(label "RS485_RO"
-		(at 116.84 139.7 180)
+	(label "+3V3_PERIPH"
+		(at 116.84 109.22 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5183,8 +6314,8 @@
 	)
 	(wire
 		(pts
-			(xy 121.92 142.24)
-			(xy 116.84 142.24)
+			(xy 121.92 111.76)
+			(xy 116.84 111.76)
 		)
 		(stroke
 			(width 0)
@@ -5192,8 +6323,8 @@
 		)
 		(uuid "f85b01b1-8889-5c3a-9914-f49f478a28d7")
 	)
-	(label "RS485_DE_RE"
-		(at 116.84 142.24 180)
+	(label "RS485_TX"
+		(at 116.84 111.76 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5204,8 +6335,8 @@
 	)
 	(wire
 		(pts
-			(xy 121.92 144.78)
-			(xy 116.84 144.78)
+			(xy 121.92 114.3)
+			(xy 116.84 114.3)
 		)
 		(stroke
 			(width 0)
@@ -5213,8 +6344,8 @@
 		)
 		(uuid "203651af-cf70-5a6c-9bfa-6268a14fdb89")
 	)
-	(label "RS485_DE_RE"
-		(at 116.84 144.78 180)
+	(label "RS485_RX"
+		(at 116.84 114.3 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5225,8 +6356,8 @@
 	)
 	(wire
 		(pts
-			(xy 121.92 147.32)
-			(xy 116.84 147.32)
+			(xy 121.92 116.84)
+			(xy 116.84 116.84)
 		)
 		(stroke
 			(width 0)
@@ -5234,8 +6365,8 @@
 		)
 		(uuid "8a799a14-bd51-521d-88a8-97e0c0aa76b9")
 	)
-	(label "RS485_DI"
-		(at 116.84 147.32 180)
+	(label "GND"
+		(at 116.84 116.84 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5246,8 +6377,8 @@
 	)
 	(wire
 		(pts
-			(xy 142.24 139.7)
-			(xy 147.32 139.7)
+			(xy 142.24 109.22)
+			(xy 147.32 109.22)
 		)
 		(stroke
 			(width 0)
@@ -5255,8 +6386,8 @@
 		)
 		(uuid "3d02a2c3-287b-55a1-9860-147f262b7987")
 	)
-	(label "+3V3_PERIPH"
-		(at 147.32 139.7 0)
+	(label "RS485_A"
+		(at 147.32 109.22 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5267,8 +6398,8 @@
 	)
 	(wire
 		(pts
-			(xy 142.24 142.24)
-			(xy 147.32 142.24)
+			(xy 142.24 111.76)
+			(xy 147.32 111.76)
 		)
 		(stroke
 			(width 0)
@@ -5277,7 +6408,7 @@
 		(uuid "90f9c558-1cad-5405-b683-88634e521e34")
 	)
 	(label "RS485_B"
-		(at 147.32 142.24 0)
+		(at 147.32 111.76 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5288,50 +6419,8 @@
 	)
 	(wire
 		(pts
-			(xy 142.24 144.78)
-			(xy 147.32 144.78)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d76e4750-5436-50cd-85ee-17b43496a1fe")
-	)
-	(label "RS485_A"
-		(at 147.32 144.78 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "551dc41e-ed08-5f23-a749-cf4961c749f0")
-	)
-	(wire
-		(pts
-			(xy 142.24 147.32)
-			(xy 147.32 147.32)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "11a7110a-3fe7-5c96-8959-66a70559df70")
-	)
-	(label "GND"
-		(at 147.32 147.32 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "8e5cbc9d-0b38-5c7e-9d91-5542d2c9139d")
-	)
-	(wire
-		(pts
-			(xy 121.92 165.1)
-			(xy 116.84 165.1)
+			(xy 121.92 132.08)
+			(xy 116.84 132.08)
 		)
 		(stroke
 			(width 0)
@@ -5339,8 +6428,8 @@
 		)
 		(uuid "861695e7-a477-5b48-83ae-7462d0d34e16")
 	)
-	(label "RTC_ALARME"
-		(at 116.84 165.1 180)
+	(label "+3V3"
+		(at 116.84 132.08 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5351,8 +6440,8 @@
 	)
 	(wire
 		(pts
-			(xy 121.92 167.64)
-			(xy 116.84 167.64)
+			(xy 121.92 134.62)
+			(xy 116.84 134.62)
 		)
 		(stroke
 			(width 0)
@@ -5360,8 +6449,8 @@
 		)
 		(uuid "03024a72-643f-53ac-8243-6ec3fce00ffb")
 	)
-	(label "I2C_SCL"
-		(at 116.84 167.64 180)
+	(label "GND"
+		(at 116.84 134.62 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5372,8 +6461,8 @@
 	)
 	(wire
 		(pts
-			(xy 121.92 170.18)
-			(xy 116.84 170.18)
+			(xy 121.92 137.16)
+			(xy 116.84 137.16)
 		)
 		(stroke
 			(width 0)
@@ -5381,8 +6470,8 @@
 		)
 		(uuid "131676a3-4733-56b4-b491-41b739259c3b")
 	)
-	(label "I2C_SDA"
-		(at 116.84 170.18 180)
+	(label "I2C_SCL"
+		(at 116.84 137.16 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5393,8 +6482,8 @@
 	)
 	(wire
 		(pts
-			(xy 142.24 165.1)
-			(xy 147.32 165.1)
+			(xy 121.92 139.7)
+			(xy 116.84 139.7)
 		)
 		(stroke
 			(width 0)
@@ -5402,40 +6491,489 @@
 		)
 		(uuid "40ea78e1-b886-581b-9462-8b8d6672a800")
 	)
-	(label "+3V3"
-		(at 147.32 165.1 0)
+	(label "I2C_SDA"
+		(at 116.84 139.7 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "b79bc32e-1422-5df8-84c7-2ceee6e54585")
 	)
+	(no_connect
+		(at 142.24 132.08)
+		(uuid "6f99acab-0196-50b6-b8b1-fa6de56844da")
+	)
+	(no_connect
+		(at 142.24 134.62)
+		(uuid "f79264cf-5b7a-5c71-a59e-60eb237acab1")
+	)
 	(wire
 		(pts
-			(xy 142.24 167.64)
-			(xy 147.32 167.64)
+			(xy 142.24 137.16)
+			(xy 147.32 137.16)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "b3f9ea17-b35f-5779-9fd7-5743f37246b3")
+		(uuid "add7f44f-c6a3-5170-8e06-3792a6589d85")
 	)
-	(label "GND"
-		(at 147.32 167.64 0)
+	(label "RTC_ALARME"
+		(at 147.32 137.16 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "b6adebbc-6e54-5a43-91d8-4d58fbf5d4b9")
+		(uuid "550b03d0-7cfb-548f-85ca-bab134c74919")
 	)
 	(no_connect
-		(at 142.24 170.18)
-		(uuid "f79264cf-5b7a-5c71-a59e-60eb237acab1")
+		(at 142.24 139.7)
+		(uuid "5a2575fe-7beb-5c41-9b74-03037f7aa229")
+	)
+	(wire
+		(pts
+			(xy 99.06 160.02)
+			(xy 93.98 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "985fb1c1-0649-5a02-89bf-e908fbb7a6f1")
+	)
+	(label "V_RESERVE"
+		(at 93.98 160.02 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a9da045b-30cd-5465-a9a2-78cf070b577c")
+	)
+	(wire
+		(pts
+			(xy 99.06 162.56)
+			(xy 93.98 162.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c018c11c-eab2-5914-bd3b-3269b21e7001")
+	)
+	(label "GND"
+		(at 93.98 162.56 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "9a497d4d-94a8-563c-a134-16966284f499")
+	)
+	(wire
+		(pts
+			(xy 144.78 160.02)
+			(xy 139.7 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0cb05a52-dcad-5669-823b-44ef06504d84")
+	)
+	(label "V_RESERVE"
+		(at 139.7 160.02 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6501cee2-80b7-5812-8d9f-1ffbd9815e75")
+	)
+	(wire
+		(pts
+			(xy 144.78 162.56)
+			(xy 139.7 162.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "54f48864-aaae-5af5-b6fe-85d8a9e8cc27")
+	)
+	(label "RESERVE_5"
+		(at 139.7 162.56 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "68bf659b-83ab-5c36-b737-d12f5b655f13")
+	)
+	(wire
+		(pts
+			(xy 144.78 165.1)
+			(xy 139.7 165.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9bbb036d-95ad-5900-9b05-25409491e4ce")
+	)
+	(label "RESERVE_4"
+		(at 139.7 165.1 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "2f96634a-a3fc-52d1-bc6a-a1a313759a8e")
+	)
+	(wire
+		(pts
+			(xy 144.78 167.64)
+			(xy 139.7 167.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bd8bad7c-96db-5f9c-98a4-0d63ec0ef350")
+	)
+	(label "RESERVE_3"
+		(at 139.7 167.64 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "be76476a-69a0-5de2-84c0-98ab8ec76130")
+	)
+	(wire
+		(pts
+			(xy 144.78 170.18)
+			(xy 139.7 170.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ab7bbc1e-33d5-5708-a93e-3d14dfd721b2")
+	)
+	(label "RESERVE_2"
+		(at 139.7 170.18 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "8691da09-5f39-5140-938b-e55b0104d286")
+	)
+	(wire
+		(pts
+			(xy 144.78 172.72)
+			(xy 139.7 172.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "26f06fe6-c1bf-5184-8c49-10ea703feeda")
+	)
+	(label "RESERVE_1"
+		(at 139.7 172.72 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "7e7ca574-893e-5ed2-9102-e1f62d0b9877")
+	)
+	(wire
+		(pts
+			(xy 144.78 175.26)
+			(xy 139.7 175.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "293395cf-bd5f-5e1d-aefc-77477917fcc4")
+	)
+	(label "GND"
+		(at 139.7 175.26 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c653dab2-cccd-5db8-b76c-b5864cffd0f1")
+	)
+	(wire
+		(pts
+			(xy 105.41 177.8)
+			(xy 100.33 177.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5735404a-482d-5ff0-9f23-939162a69df1")
+	)
+	(label "V_RESERVE"
+		(at 100.33 177.8 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6fab2234-7a2b-5b1f-8baa-5494e7ff31fc")
+	)
+	(wire
+		(pts
+			(xy 113.03 177.8)
+			(xy 118.11 177.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "12a78bd2-680d-5051-bcae-6c5be9450f31")
+	)
+	(label "RESERVE_5"
+		(at 118.11 177.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5c3009c2-582c-5305-8ed6-e073d45f59f9")
+	)
+	(wire
+		(pts
+			(xy 151.13 187.96)
+			(xy 146.05 187.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c6b647fe-35d5-5ad2-9da4-26de472e8422")
+	)
+	(label "RESERVE_5"
+		(at 146.05 187.96 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a88f6577-e352-58b7-b3f3-76acfa7b35ef")
+	)
+	(wire
+		(pts
+			(xy 158.75 187.96)
+			(xy 163.83 187.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b6c866ae-3bf9-5c9d-bde6-7587e2af3dad")
+	)
+	(label "RESERVE_4"
+		(at 163.83 187.96 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "38a00611-d296-532b-8f37-8014aa665f41")
+	)
+	(wire
+		(pts
+			(xy 105.41 190.5)
+			(xy 100.33 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9f109301-4b87-5608-a4fd-f98fac67244a")
+	)
+	(label "RESERVE_4"
+		(at 100.33 190.5 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f0c98057-8127-56c1-af1b-0d8a987e9f2f")
+	)
+	(wire
+		(pts
+			(xy 113.03 190.5)
+			(xy 118.11 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b85f1ecb-5a87-5a68-b2af-e32b0f922926")
+	)
+	(label "RESERVE_3"
+		(at 118.11 190.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9f157499-e862-5dfc-b62f-6c04a36e0d18")
+	)
+	(wire
+		(pts
+			(xy 151.13 200.66)
+			(xy 146.05 200.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2ba7eea1-63bd-5884-ac4b-15444eed1bd1")
+	)
+	(label "RESERVE_3"
+		(at 146.05 200.66 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "30e6cc78-411c-53ce-bd20-0e6043d8025b")
+	)
+	(wire
+		(pts
+			(xy 158.75 200.66)
+			(xy 163.83 200.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "24a6190e-48c1-5022-ae70-4a6859cb2069")
+	)
+	(label "RESERVE_2"
+		(at 163.83 200.66 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "dea34a41-3248-5cec-b168-65e159b29571")
+	)
+	(wire
+		(pts
+			(xy 105.41 203.2)
+			(xy 100.33 203.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aade9b31-0da7-5f61-8b17-c47baecb4459")
+	)
+	(label "RESERVE_2"
+		(at 100.33 203.2 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "54508cb2-8347-54fb-9ee0-c76a65ed179c")
+	)
+	(wire
+		(pts
+			(xy 113.03 203.2)
+			(xy 118.11 203.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fd9a541f-bfe8-51d4-8b58-cc0be442be4f")
+	)
+	(label "RESERVE_1"
+		(at 118.11 203.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "dd24a05b-1b2c-5320-82e9-1da98f36e0cb")
+	)
+	(wire
+		(pts
+			(xy 151.13 213.36)
+			(xy 146.05 213.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "21c7b129-17e6-5f75-b4d7-af78aacc23f7")
+	)
+	(label "RESERVE_1"
+		(at 146.05 213.36 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5bd7a38c-3053-5334-8a08-8171d0c6b814")
+	)
+	(wire
+		(pts
+			(xy 158.75 213.36)
+			(xy 163.83 213.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "998c737b-5014-5d45-aa39-9f2eb14b7a4a")
+	)
+	(label "GND"
+		(at 163.83 213.36 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "cf6f8593-e7b2-55cb-bc8e-97b2ef60fe45")
 	)
 	(wire
 		(pts
@@ -5532,7 +7070,7 @@
 		)
 		(uuid "d1662941-edb0-53e3-88f7-0d00a232bfb8")
 	)
-	(label "V_RESERVE"
+	(label "V_MOTEUR"
 		(at 233.68 35.56 0)
 		(effects
 			(font
@@ -5553,7 +7091,7 @@
 		)
 		(uuid "a0274cc8-d7f6-5293-8fef-4ed91a1b3a7e")
 	)
-	(label "V_MOTEUR"
+	(label "V_RESERVE"
 		(at 233.68 38.1 0)
 		(effects
 			(font
@@ -5565,8 +7103,8 @@
 	)
 	(wire
 		(pts
-			(xy 208.28 60.96)
-			(xy 203.2 60.96)
+			(xy 208.28 58.42)
+			(xy 203.2 58.42)
 		)
 		(stroke
 			(width 0)
@@ -5575,7 +7113,7 @@
 		(uuid "e4522064-1390-55fb-a271-acae8e3dab51")
 	)
 	(label "MOTEUR_IN1"
-		(at 203.2 60.96 180)
+		(at 203.2 58.42 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5586,8 +7124,8 @@
 	)
 	(wire
 		(pts
-			(xy 208.28 63.5)
-			(xy 203.2 63.5)
+			(xy 208.28 60.96)
+			(xy 203.2 60.96)
 		)
 		(stroke
 			(width 0)
@@ -5596,7 +7134,7 @@
 		(uuid "5dbeee60-3a24-53dc-8814-cf3cfb79365d")
 	)
 	(label "MOTEUR_IN2"
-		(at 203.2 63.5 180)
+		(at 203.2 60.96 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5607,8 +7145,8 @@
 	)
 	(wire
 		(pts
-			(xy 208.28 66.04)
-			(xy 203.2 66.04)
+			(xy 208.28 63.5)
+			(xy 203.2 63.5)
 		)
 		(stroke
 			(width 0)
@@ -5617,7 +7155,7 @@
 		(uuid "62285e49-d4a2-5a3c-85fb-f0700dcf40d7")
 	)
 	(label "DRV_ILIM"
-		(at 203.2 66.04 180)
+		(at 203.2 63.5 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5628,8 +7166,8 @@
 	)
 	(wire
 		(pts
-			(xy 208.28 68.58)
-			(xy 203.2 68.58)
+			(xy 208.28 66.04)
+			(xy 203.2 66.04)
 		)
 		(stroke
 			(width 0)
@@ -5638,7 +7176,7 @@
 		(uuid "e23c900a-511e-5e02-b172-7d741224cbdf")
 	)
 	(label "GND"
-		(at 203.2 68.58 180)
+		(at 203.2 66.04 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5649,8 +7187,8 @@
 	)
 	(wire
 		(pts
-			(xy 228.6 60.96)
-			(xy 233.68 60.96)
+			(xy 228.6 58.42)
+			(xy 233.68 58.42)
 		)
 		(stroke
 			(width 0)
@@ -5659,7 +7197,7 @@
 		(uuid "4bb80ab2-5dc2-55fa-b608-72a8e6adadc2")
 	)
 	(label "V_MOTEUR"
-		(at 233.68 60.96 0)
+		(at 233.68 58.42 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5670,8 +7208,8 @@
 	)
 	(wire
 		(pts
-			(xy 228.6 63.5)
-			(xy 233.68 63.5)
+			(xy 228.6 60.96)
+			(xy 233.68 60.96)
 		)
 		(stroke
 			(width 0)
@@ -5680,7 +7218,7 @@
 		(uuid "2913d5e5-ac03-5412-b1f1-109def042c41")
 	)
 	(label "MOTEUR_OUT1"
-		(at 233.68 63.5 0)
+		(at 233.68 60.96 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5691,8 +7229,8 @@
 	)
 	(wire
 		(pts
-			(xy 228.6 66.04)
-			(xy 233.68 66.04)
+			(xy 228.6 63.5)
+			(xy 233.68 63.5)
 		)
 		(stroke
 			(width 0)
@@ -5701,7 +7239,7 @@
 		(uuid "64096005-5aa2-552f-86b7-c215864353d7")
 	)
 	(label "MOTEUR_OUT2"
-		(at 233.68 66.04 0)
+		(at 233.68 63.5 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5712,8 +7250,8 @@
 	)
 	(wire
 		(pts
-			(xy 214.63 86.36)
-			(xy 209.55 86.36)
+			(xy 214.63 81.28)
+			(xy 209.55 81.28)
 		)
 		(stroke
 			(width 0)
@@ -5722,7 +7260,7 @@
 		(uuid "bed9d93d-5748-5834-8f43-eb4a7e7ef723")
 	)
 	(label "DRV_ILIM"
-		(at 209.55 86.36 180)
+		(at 209.55 81.28 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5733,8 +7271,8 @@
 	)
 	(wire
 		(pts
-			(xy 222.25 86.36)
-			(xy 227.33 86.36)
+			(xy 222.25 81.28)
+			(xy 227.33 81.28)
 		)
 		(stroke
 			(width 0)
@@ -5743,7 +7281,7 @@
 		(uuid "7471312b-c804-54f8-8d4a-01a9bbab539c")
 	)
 	(label "GND"
-		(at 227.33 86.36 0)
+		(at 227.33 81.28 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5754,8 +7292,8 @@
 	)
 	(wire
 		(pts
-			(xy 214.63 101.6)
-			(xy 209.55 101.6)
+			(xy 214.63 93.98)
+			(xy 209.55 93.98)
 		)
 		(stroke
 			(width 0)
@@ -5764,7 +7302,7 @@
 		(uuid "ac00f0e9-7a6f-56f4-bc82-92fabbbee31a")
 	)
 	(label "V_MOTEUR"
-		(at 209.55 101.6 180)
+		(at 209.55 93.98 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5775,8 +7313,8 @@
 	)
 	(wire
 		(pts
-			(xy 222.25 101.6)
-			(xy 227.33 101.6)
+			(xy 222.25 93.98)
+			(xy 227.33 93.98)
 		)
 		(stroke
 			(width 0)
@@ -5785,7 +7323,7 @@
 		(uuid "b89b51d1-a593-5045-bfa1-861a8410ddf7")
 	)
 	(label "GND"
-		(at 227.33 101.6 0)
+		(at 227.33 93.98 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5796,8 +7334,8 @@
 	)
 	(wire
 		(pts
-			(xy 208.28 116.84)
-			(xy 203.2 116.84)
+			(xy 208.28 106.68)
+			(xy 203.2 106.68)
 		)
 		(stroke
 			(width 0)
@@ -5806,7 +7344,7 @@
 		(uuid "e80cb8d5-8e6b-5f5b-902c-f8034367c039")
 	)
 	(label "MOTEUR_OUT1"
-		(at 203.2 116.84 180)
+		(at 203.2 106.68 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5817,8 +7355,8 @@
 	)
 	(wire
 		(pts
-			(xy 208.28 119.38)
-			(xy 203.2 119.38)
+			(xy 208.28 109.22)
+			(xy 203.2 109.22)
 		)
 		(stroke
 			(width 0)
@@ -5827,7 +7365,7 @@
 		(uuid "f31c4022-8e27-553c-819a-52c9a87358fb")
 	)
 	(label "MOTEUR_OUT2"
-		(at 203.2 119.38 180)
+		(at 203.2 109.22 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5838,8 +7376,8 @@
 	)
 	(wire
 		(pts
-			(xy 228.6 116.84)
-			(xy 233.68 116.84)
+			(xy 228.6 106.68)
+			(xy 233.68 106.68)
 		)
 		(stroke
 			(width 0)
@@ -5848,7 +7386,7 @@
 		(uuid "7570aa8b-eaee-5992-b7e5-d4bb6e44ac11")
 	)
 	(label "+3V3_PERIPH"
-		(at 233.68 116.84 0)
+		(at 233.68 106.68 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5859,8 +7397,8 @@
 	)
 	(wire
 		(pts
-			(xy 228.6 119.38)
-			(xy 233.68 119.38)
+			(xy 228.6 109.22)
+			(xy 233.68 109.22)
 		)
 		(stroke
 			(width 0)
@@ -5869,7 +7407,7 @@
 		(uuid "93ab065c-f93e-5f50-9df1-088ef7220475")
 	)
 	(label "GND"
-		(at 233.68 119.38 0)
+		(at 233.68 109.22 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5880,8 +7418,8 @@
 	)
 	(wire
 		(pts
-			(xy 228.6 121.92)
-			(xy 233.68 121.92)
+			(xy 228.6 111.76)
+			(xy 233.68 111.76)
 		)
 		(stroke
 			(width 0)
@@ -5890,7 +7428,7 @@
 		(uuid "6b9bcfa5-3121-531c-92be-af83e4a7a73f")
 	)
 	(label "CODEUR_A"
-		(at 233.68 121.92 0)
+		(at 233.68 111.76 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5901,8 +7439,8 @@
 	)
 	(wire
 		(pts
-			(xy 228.6 124.46)
-			(xy 233.68 124.46)
+			(xy 228.6 114.3)
+			(xy 233.68 114.3)
 		)
 		(stroke
 			(width 0)
@@ -5911,7 +7449,7 @@
 		(uuid "f1c99bd6-aec1-5149-aeec-a4d466062e75")
 	)
 	(label "CODEUR_B"
-		(at 233.68 124.46 0)
+		(at 233.68 114.3 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5922,8 +7460,92 @@
 	)
 	(wire
 		(pts
-			(xy 214.63 142.24)
-			(xy 209.55 142.24)
+			(xy 208.28 129.54)
+			(xy 203.2 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "33673f96-2b12-5a5c-8778-89123df53bcb")
+	)
+	(label "+3V3_PERIPH"
+		(at 203.2 129.54 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "88be8ad8-278a-54fd-be33-edd317bb7b19")
+	)
+	(wire
+		(pts
+			(xy 208.28 132.08)
+			(xy 203.2 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "375bb578-9507-5361-bdcb-6d351d56a947")
+	)
+	(label "GND"
+		(at 203.2 132.08 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a7595600-15cf-5f1b-8e6a-5ee24b4697f8")
+	)
+	(wire
+		(pts
+			(xy 208.28 134.62)
+			(xy 203.2 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8913d4bf-9724-53ea-b1ee-46dcfb4fa85d")
+	)
+	(label "CODEUR_A"
+		(at 203.2 134.62 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "e0ae9d7f-599b-5c3b-8944-7f2b1db6e8b8")
+	)
+	(wire
+		(pts
+			(xy 208.28 137.16)
+			(xy 203.2 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dac90bad-6b2e-5a92-9f91-dad425baa4e1")
+	)
+	(label "CODEUR_B"
+		(at 203.2 137.16 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "cc84702f-60c3-54e0-a53d-528e46efcc8f")
+	)
+	(wire
+		(pts
+			(xy 214.63 152.4)
+			(xy 209.55 152.4)
 		)
 		(stroke
 			(width 0)
@@ -5932,7 +7554,7 @@
 		(uuid "aa299eaa-2895-5bb4-9a65-8d60d4fab753")
 	)
 	(label "+3V3_PERIPH"
-		(at 209.55 142.24 180)
+		(at 209.55 152.4 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5943,8 +7565,8 @@
 	)
 	(wire
 		(pts
-			(xy 222.25 142.24)
-			(xy 227.33 142.24)
+			(xy 222.25 152.4)
+			(xy 227.33 152.4)
 		)
 		(stroke
 			(width 0)
@@ -5953,7 +7575,7 @@
 		(uuid "8b250844-26c8-5883-ab64-7c79a29c2fad")
 	)
 	(label "CODEUR_A"
-		(at 227.33 142.24 0)
+		(at 227.33 152.4 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5964,8 +7586,8 @@
 	)
 	(wire
 		(pts
-			(xy 214.63 157.48)
-			(xy 209.55 157.48)
+			(xy 214.63 165.1)
+			(xy 209.55 165.1)
 		)
 		(stroke
 			(width 0)
@@ -5974,7 +7596,7 @@
 		(uuid "9ed5c9a0-c413-5c53-867c-8f304579a438")
 	)
 	(label "+3V3_PERIPH"
-		(at 209.55 157.48 180)
+		(at 209.55 165.1 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5985,8 +7607,8 @@
 	)
 	(wire
 		(pts
-			(xy 222.25 157.48)
-			(xy 227.33 157.48)
+			(xy 222.25 165.1)
+			(xy 227.33 165.1)
 		)
 		(stroke
 			(width 0)
@@ -5995,7 +7617,7 @@
 		(uuid "95bbcb98-db37-5c09-8c9c-0d2e6ce565ba")
 	)
 	(label "CODEUR_B"
-		(at 227.33 157.48 0)
+		(at 227.33 165.1 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6006,8 +7628,8 @@
 	)
 	(wire
 		(pts
-			(xy 208.28 172.72)
-			(xy 203.2 172.72)
+			(xy 208.28 177.8)
+			(xy 203.2 177.8)
 		)
 		(stroke
 			(width 0)
@@ -6016,7 +7638,7 @@
 		(uuid "572629dd-dbd9-529a-9366-92a1a66cb3af")
 	)
 	(label "ALIM_PERIPH"
-		(at 203.2 172.72 180)
+		(at 203.2 177.8 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6027,8 +7649,8 @@
 	)
 	(wire
 		(pts
-			(xy 228.6 172.72)
-			(xy 233.68 172.72)
+			(xy 228.6 177.8)
+			(xy 233.68 177.8)
 		)
 		(stroke
 			(width 0)
@@ -6037,7 +7659,7 @@
 		(uuid "841d0283-f9d2-5420-b2d6-b5ef5fc8e2d4")
 	)
 	(label "+3V3"
-		(at 233.68 172.72 0)
+		(at 233.68 177.8 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6048,8 +7670,8 @@
 	)
 	(wire
 		(pts
-			(xy 228.6 175.26)
-			(xy 233.68 175.26)
+			(xy 228.6 180.34)
+			(xy 233.68 180.34)
 		)
 		(stroke
 			(width 0)
@@ -6058,7 +7680,7 @@
 		(uuid "dbd6bbca-8739-578e-ad32-61b4d81a2ee8")
 	)
 	(label "+3V3_PERIPH"
-		(at 233.68 175.26 0)
+		(at 233.68 180.34 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6069,8 +7691,8 @@
 	)
 	(wire
 		(pts
-			(xy 214.63 193.04)
-			(xy 209.55 193.04)
+			(xy 214.63 195.58)
+			(xy 209.55 195.58)
 		)
 		(stroke
 			(width 0)
@@ -6079,7 +7701,7 @@
 		(uuid "277119ec-1024-5334-bd31-488e4f7b5e32")
 	)
 	(label "+3V3"
-		(at 209.55 193.04 180)
+		(at 209.55 195.58 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6090,8 +7712,8 @@
 	)
 	(wire
 		(pts
-			(xy 222.25 193.04)
-			(xy 227.33 193.04)
+			(xy 222.25 195.58)
+			(xy 227.33 195.58)
 		)
 		(stroke
 			(width 0)
@@ -6100,7 +7722,7 @@
 		(uuid "519f0771-366e-59f1-90b6-9115496c8fdb")
 	)
 	(label "ALIM_PERIPH"
-		(at 227.33 193.04 0)
+		(at 227.33 195.58 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6111,8 +7733,260 @@
 	)
 	(wire
 		(pts
-			(xy 290.83 35.56)
-			(xy 285.75 35.56)
+			(xy 307.34 35.56)
+			(xy 312.42 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ac337ebd-dfe2-548b-86b8-3e72f9bbe0ef")
+	)
+	(label "REED_FERMEE"
+		(at 312.42 35.56 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "83d93d2d-0de9-5fb8-82b6-bf8e11c93208")
+	)
+	(wire
+		(pts
+			(xy 307.34 38.1)
+			(xy 312.42 38.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a4f95ae6-7e09-55fb-89fd-892230c4a422")
+	)
+	(label "GND"
+		(at 312.42 38.1 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ddb4aabb-eb03-5d52-b6e6-9155f5c27ff5")
+	)
+	(wire
+		(pts
+			(xy 307.34 40.64)
+			(xy 312.42 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e55e28c5-9757-5ad6-8650-55f7718e4467")
+	)
+	(label "REED_OUVERTE"
+		(at 312.42 40.64 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b7cb71d2-0cff-5b01-9dea-637808e154e3")
+	)
+	(wire
+		(pts
+			(xy 307.34 43.18)
+			(xy 312.42 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e8d15a5f-e8c7-549e-ad50-0baf3b3823b3")
+	)
+	(label "GND"
+		(at 312.42 43.18 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "00d34466-cc61-5821-89c8-f760e16664ca")
+	)
+	(wire
+		(pts
+			(xy 383.54 35.56)
+			(xy 388.62 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "df95015a-ccef-59be-a16f-4c045360cdd1")
+	)
+	(label "CONTACT_DEBRAYAGE"
+		(at 388.62 35.56 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "47e6c989-2d58-5caf-8181-8b6177a741b4")
+	)
+	(wire
+		(pts
+			(xy 383.54 38.1)
+			(xy 388.62 38.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "665dcf07-3080-546b-be55-564409541402")
+	)
+	(label "GND"
+		(at 388.62 38.1 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "556b3921-ab7a-5b44-822d-b5fad4e6ee33")
+	)
+	(wire
+		(pts
+			(xy 383.54 40.64)
+			(xy 388.62 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fc91f843-b365-53c2-845f-08dc9cd91260")
+	)
+	(label "BOUTON_CONTACT"
+		(at 388.62 40.64 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c9f1d785-6e81-534a-9916-119f98680ba2")
+	)
+	(wire
+		(pts
+			(xy 383.54 43.18)
+			(xy 388.62 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7c761013-72a5-59dd-8f4d-9d68ccc3934c")
+	)
+	(label "GND"
+		(at 388.62 43.18 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e8cba1a0-73cc-573f-8a88-77fe29052fd2")
+	)
+	(wire
+		(pts
+			(xy 304.8 58.42)
+			(xy 309.88 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "719b4f73-6918-5672-86d4-8dbaa7799888")
+	)
+	(label "LED_ROUGE_A"
+		(at 309.88 58.42 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7ee3aec4-d681-560e-9be0-d1066f36ac23")
+	)
+	(wire
+		(pts
+			(xy 304.8 60.96)
+			(xy 309.88 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0ed96120-001f-57d5-a24d-554776b3a46b")
+	)
+	(label "LED_VERTE_A"
+		(at 309.88 60.96 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2803c9d5-f22f-5d90-bdb6-4145a36e0078")
+	)
+	(wire
+		(pts
+			(xy 304.8 63.5)
+			(xy 309.88 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cf87175e-fb76-52ba-8622-6037b7b49421")
+	)
+	(label "LED_BLEUE_A"
+		(at 309.88 63.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ac45a5bf-74a4-5a0d-a0bb-24f8559f009c")
+	)
+	(wire
+		(pts
+			(xy 304.8 66.04)
+			(xy 309.88 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c7f2580a-ae20-54c1-a449-340119bcafa0")
+	)
+	(label "GND"
+		(at 309.88 66.04 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ba72e276-b739-5c75-9f16-46026c76f433")
+	)
+	(wire
+		(pts
+			(xy 367.03 58.42)
+			(xy 361.95 58.42)
 		)
 		(stroke
 			(width 0)
@@ -6121,7 +7995,7 @@
 		(uuid "d4ce9a30-f0a2-5339-bc00-9c5d9bb80f55")
 	)
 	(label "REED_FERMEE"
-		(at 285.75 35.56 180)
+		(at 361.95 58.42 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6132,8 +8006,8 @@
 	)
 	(wire
 		(pts
-			(xy 298.45 35.56)
-			(xy 303.53 35.56)
+			(xy 374.65 58.42)
+			(xy 379.73 58.42)
 		)
 		(stroke
 			(width 0)
@@ -6142,7 +8016,7 @@
 		(uuid "c3045b7b-110f-519e-a410-d0291d790a0b")
 	)
 	(label "GND"
-		(at 303.53 35.56 0)
+		(at 379.73 58.42 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6153,8 +8027,8 @@
 	)
 	(wire
 		(pts
-			(xy 367.03 35.56)
-			(xy 361.95 35.56)
+			(xy 367.03 71.12)
+			(xy 361.95 71.12)
 		)
 		(stroke
 			(width 0)
@@ -6163,7 +8037,7 @@
 		(uuid "69334f77-a388-5fad-8837-6e9401a173d5")
 	)
 	(label "+3V3"
-		(at 361.95 35.56 180)
+		(at 361.95 71.12 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6174,8 +8048,8 @@
 	)
 	(wire
 		(pts
-			(xy 374.65 35.56)
-			(xy 379.73 35.56)
+			(xy 374.65 71.12)
+			(xy 379.73 71.12)
 		)
 		(stroke
 			(width 0)
@@ -6184,7 +8058,7 @@
 		(uuid "713b0cbb-360f-5a25-938a-9683a909cf68")
 	)
 	(label "REED_FERMEE"
-		(at 379.73 35.56 0)
+		(at 379.73 71.12 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6195,8 +8069,8 @@
 	)
 	(wire
 		(pts
-			(xy 290.83 50.8)
-			(xy 285.75 50.8)
+			(xy 290.83 81.28)
+			(xy 285.75 81.28)
 		)
 		(stroke
 			(width 0)
@@ -6205,7 +8079,7 @@
 		(uuid "e046eab6-1948-5d2b-b649-2615960e56bc")
 	)
 	(label "REED_FERMEE"
-		(at 285.75 50.8 180)
+		(at 285.75 81.28 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6216,8 +8090,8 @@
 	)
 	(wire
 		(pts
-			(xy 298.45 50.8)
-			(xy 303.53 50.8)
+			(xy 298.45 81.28)
+			(xy 303.53 81.28)
 		)
 		(stroke
 			(width 0)
@@ -6226,7 +8100,7 @@
 		(uuid "1a4a1cb8-5682-5bc2-8240-6b8da8d41fd2")
 	)
 	(label "CAPTEUR_FERMEE"
-		(at 303.53 50.8 0)
+		(at 303.53 81.28 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6237,8 +8111,8 @@
 	)
 	(wire
 		(pts
-			(xy 367.03 50.8)
-			(xy 361.95 50.8)
+			(xy 367.03 83.82)
+			(xy 361.95 83.82)
 		)
 		(stroke
 			(width 0)
@@ -6247,7 +8121,7 @@
 		(uuid "b59a4f08-a9d4-58f4-bec0-6d620ef2f4b8")
 	)
 	(label "CAPTEUR_FERMEE"
-		(at 361.95 50.8 180)
+		(at 361.95 83.82 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6258,8 +8132,8 @@
 	)
 	(wire
 		(pts
-			(xy 374.65 50.8)
-			(xy 379.73 50.8)
+			(xy 374.65 83.82)
+			(xy 379.73 83.82)
 		)
 		(stroke
 			(width 0)
@@ -6268,7 +8142,7 @@
 		(uuid "22f520e4-9833-58e5-82cf-3e968177981b")
 	)
 	(label "GND"
-		(at 379.73 50.8 0)
+		(at 379.73 83.82 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6279,8 +8153,8 @@
 	)
 	(wire
 		(pts
-			(xy 290.83 66.04)
-			(xy 285.75 66.04)
+			(xy 290.83 93.98)
+			(xy 285.75 93.98)
 		)
 		(stroke
 			(width 0)
@@ -6289,7 +8163,7 @@
 		(uuid "a8edeac6-1082-5e40-91f1-eb8fe042ce0a")
 	)
 	(label "REED_OUVERTE"
-		(at 285.75 66.04 180)
+		(at 285.75 93.98 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6300,8 +8174,8 @@
 	)
 	(wire
 		(pts
-			(xy 298.45 66.04)
-			(xy 303.53 66.04)
+			(xy 298.45 93.98)
+			(xy 303.53 93.98)
 		)
 		(stroke
 			(width 0)
@@ -6310,7 +8184,7 @@
 		(uuid "4f5811d2-ab24-53af-8304-2fd4ffdea3c4")
 	)
 	(label "GND"
-		(at 303.53 66.04 0)
+		(at 303.53 93.98 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6321,8 +8195,8 @@
 	)
 	(wire
 		(pts
-			(xy 367.03 66.04)
-			(xy 361.95 66.04)
+			(xy 367.03 96.52)
+			(xy 361.95 96.52)
 		)
 		(stroke
 			(width 0)
@@ -6331,7 +8205,7 @@
 		(uuid "9fa14afc-5254-5f59-a770-ae979a5f353a")
 	)
 	(label "+3V3"
-		(at 361.95 66.04 180)
+		(at 361.95 96.52 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6342,8 +8216,8 @@
 	)
 	(wire
 		(pts
-			(xy 374.65 66.04)
-			(xy 379.73 66.04)
+			(xy 374.65 96.52)
+			(xy 379.73 96.52)
 		)
 		(stroke
 			(width 0)
@@ -6352,7 +8226,7 @@
 		(uuid "31869bae-2896-59e7-a9f9-17c6e087a463")
 	)
 	(label "REED_OUVERTE"
-		(at 379.73 66.04 0)
+		(at 379.73 96.52 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6363,8 +8237,8 @@
 	)
 	(wire
 		(pts
-			(xy 290.83 81.28)
-			(xy 285.75 81.28)
+			(xy 290.83 106.68)
+			(xy 285.75 106.68)
 		)
 		(stroke
 			(width 0)
@@ -6373,7 +8247,7 @@
 		(uuid "fb50b102-1d15-56b3-9beb-ea5445a1f948")
 	)
 	(label "REED_OUVERTE"
-		(at 285.75 81.28 180)
+		(at 285.75 106.68 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6384,8 +8258,8 @@
 	)
 	(wire
 		(pts
-			(xy 298.45 81.28)
-			(xy 303.53 81.28)
+			(xy 298.45 106.68)
+			(xy 303.53 106.68)
 		)
 		(stroke
 			(width 0)
@@ -6394,7 +8268,7 @@
 		(uuid "0d4939fb-823d-5fc4-9eea-710ae4e67fa3")
 	)
 	(label "CAPTEUR_OUVERTE"
-		(at 303.53 81.28 0)
+		(at 303.53 106.68 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6405,8 +8279,8 @@
 	)
 	(wire
 		(pts
-			(xy 367.03 81.28)
-			(xy 361.95 81.28)
+			(xy 367.03 109.22)
+			(xy 361.95 109.22)
 		)
 		(stroke
 			(width 0)
@@ -6415,7 +8289,7 @@
 		(uuid "ba82e5d9-5075-54c0-b3c2-21f59084d128")
 	)
 	(label "CAPTEUR_OUVERTE"
-		(at 361.95 81.28 180)
+		(at 361.95 109.22 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6426,8 +8300,8 @@
 	)
 	(wire
 		(pts
-			(xy 374.65 81.28)
-			(xy 379.73 81.28)
+			(xy 374.65 109.22)
+			(xy 379.73 109.22)
 		)
 		(stroke
 			(width 0)
@@ -6436,7 +8310,7 @@
 		(uuid "c5931a32-0ab2-5523-b5ac-918fa39981fb")
 	)
 	(label "GND"
-		(at 379.73 81.28 0)
+		(at 379.73 109.22 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6447,8 +8321,8 @@
 	)
 	(wire
 		(pts
-			(xy 290.83 96.52)
-			(xy 285.75 96.52)
+			(xy 290.83 119.38)
+			(xy 285.75 119.38)
 		)
 		(stroke
 			(width 0)
@@ -6457,7 +8331,7 @@
 		(uuid "d46a6162-1011-524f-85c7-0b95b2732fe9")
 	)
 	(label "CONTACT_DEBRAYAGE"
-		(at 285.75 96.52 180)
+		(at 285.75 119.38 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6468,8 +8342,8 @@
 	)
 	(wire
 		(pts
-			(xy 298.45 96.52)
-			(xy 303.53 96.52)
+			(xy 298.45 119.38)
+			(xy 303.53 119.38)
 		)
 		(stroke
 			(width 0)
@@ -6478,7 +8352,7 @@
 		(uuid "ea1280b5-164a-56bb-9eab-57136784f7b5")
 	)
 	(label "GND"
-		(at 303.53 96.52 0)
+		(at 303.53 119.38 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6489,8 +8363,8 @@
 	)
 	(wire
 		(pts
-			(xy 367.03 96.52)
-			(xy 361.95 96.52)
+			(xy 367.03 121.92)
+			(xy 361.95 121.92)
 		)
 		(stroke
 			(width 0)
@@ -6499,7 +8373,7 @@
 		(uuid "4101925b-a6ea-5107-825b-c292e4955000")
 	)
 	(label "+3V3"
-		(at 361.95 96.52 180)
+		(at 361.95 121.92 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6510,8 +8384,8 @@
 	)
 	(wire
 		(pts
-			(xy 374.65 96.52)
-			(xy 379.73 96.52)
+			(xy 374.65 121.92)
+			(xy 379.73 121.92)
 		)
 		(stroke
 			(width 0)
@@ -6520,7 +8394,7 @@
 		(uuid "1dec448b-b33e-589f-975c-e2e84918df48")
 	)
 	(label "CONTACT_DEBRAYAGE"
-		(at 379.73 96.52 0)
+		(at 379.73 121.92 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6531,8 +8405,8 @@
 	)
 	(wire
 		(pts
-			(xy 290.83 111.76)
-			(xy 285.75 111.76)
+			(xy 290.83 132.08)
+			(xy 285.75 132.08)
 		)
 		(stroke
 			(width 0)
@@ -6541,7 +8415,7 @@
 		(uuid "1baa380a-7875-5751-b66b-5c0a4b9479fc")
 	)
 	(label "CONTACT_DEBRAYAGE"
-		(at 285.75 111.76 180)
+		(at 285.75 132.08 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6552,8 +8426,8 @@
 	)
 	(wire
 		(pts
-			(xy 298.45 111.76)
-			(xy 303.53 111.76)
+			(xy 298.45 132.08)
+			(xy 303.53 132.08)
 		)
 		(stroke
 			(width 0)
@@ -6562,7 +8436,7 @@
 		(uuid "80cc2920-3955-5437-959c-c4f0f5562f84")
 	)
 	(label "DEBRAYEE"
-		(at 303.53 111.76 0)
+		(at 303.53 132.08 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6573,8 +8447,8 @@
 	)
 	(wire
 		(pts
-			(xy 367.03 111.76)
-			(xy 361.95 111.76)
+			(xy 367.03 134.62)
+			(xy 361.95 134.62)
 		)
 		(stroke
 			(width 0)
@@ -6583,7 +8457,7 @@
 		(uuid "2a7ab12a-3768-5f08-bf76-d295b9f3bdc9")
 	)
 	(label "DEBRAYEE"
-		(at 361.95 111.76 180)
+		(at 361.95 134.62 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6594,8 +8468,8 @@
 	)
 	(wire
 		(pts
-			(xy 374.65 111.76)
-			(xy 379.73 111.76)
+			(xy 374.65 134.62)
+			(xy 379.73 134.62)
 		)
 		(stroke
 			(width 0)
@@ -6604,7 +8478,7 @@
 		(uuid "4c7cc8c4-5f23-5e1c-90e1-e11a00995bc0")
 	)
 	(label "GND"
-		(at 379.73 111.76 0)
+		(at 379.73 134.62 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6615,8 +8489,8 @@
 	)
 	(wire
 		(pts
-			(xy 290.83 127)
-			(xy 285.75 127)
+			(xy 290.83 144.78)
+			(xy 285.75 144.78)
 		)
 		(stroke
 			(width 0)
@@ -6625,7 +8499,7 @@
 		(uuid "8bc6e52f-52fe-558e-a6f2-07e54d78b282")
 	)
 	(label "BOUTON_CONTACT"
-		(at 285.75 127 180)
+		(at 285.75 144.78 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6636,8 +8510,8 @@
 	)
 	(wire
 		(pts
-			(xy 298.45 127)
-			(xy 303.53 127)
+			(xy 298.45 144.78)
+			(xy 303.53 144.78)
 		)
 		(stroke
 			(width 0)
@@ -6646,7 +8520,7 @@
 		(uuid "01fe4c70-9f58-5283-b9d7-468a765b9dcb")
 	)
 	(label "GND"
-		(at 303.53 127 0)
+		(at 303.53 144.78 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6657,8 +8531,8 @@
 	)
 	(wire
 		(pts
-			(xy 367.03 127)
-			(xy 361.95 127)
+			(xy 367.03 147.32)
+			(xy 361.95 147.32)
 		)
 		(stroke
 			(width 0)
@@ -6667,7 +8541,7 @@
 		(uuid "f035d460-6fc0-521b-8939-f0c419fdb895")
 	)
 	(label "+3V3"
-		(at 361.95 127 180)
+		(at 361.95 147.32 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6678,8 +8552,8 @@
 	)
 	(wire
 		(pts
-			(xy 374.65 127)
-			(xy 379.73 127)
+			(xy 374.65 147.32)
+			(xy 379.73 147.32)
 		)
 		(stroke
 			(width 0)
@@ -6688,7 +8562,7 @@
 		(uuid "810eb076-6097-526e-b8fc-fe66e974ff6a")
 	)
 	(label "BOUTON_CONTACT"
-		(at 379.73 127 0)
+		(at 379.73 147.32 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6699,8 +8573,8 @@
 	)
 	(wire
 		(pts
-			(xy 290.83 142.24)
-			(xy 285.75 142.24)
+			(xy 290.83 157.48)
+			(xy 285.75 157.48)
 		)
 		(stroke
 			(width 0)
@@ -6709,7 +8583,7 @@
 		(uuid "9bae067e-61c4-5ce5-8002-d3a3fc54674c")
 	)
 	(label "BOUTON_CONTACT"
-		(at 285.75 142.24 180)
+		(at 285.75 157.48 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6720,8 +8594,8 @@
 	)
 	(wire
 		(pts
-			(xy 298.45 142.24)
-			(xy 303.53 142.24)
+			(xy 298.45 157.48)
+			(xy 303.53 157.48)
 		)
 		(stroke
 			(width 0)
@@ -6730,7 +8604,7 @@
 		(uuid "126fa70a-f3fc-5842-b213-22ca5a75d1b8")
 	)
 	(label "BOUTON"
-		(at 303.53 142.24 0)
+		(at 303.53 157.48 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6741,8 +8615,8 @@
 	)
 	(wire
 		(pts
-			(xy 367.03 142.24)
-			(xy 361.95 142.24)
+			(xy 367.03 160.02)
+			(xy 361.95 160.02)
 		)
 		(stroke
 			(width 0)
@@ -6751,7 +8625,7 @@
 		(uuid "6df82115-d282-576e-9e4c-4201ff02ddd3")
 	)
 	(label "BOUTON"
-		(at 361.95 142.24 180)
+		(at 361.95 160.02 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6762,8 +8636,8 @@
 	)
 	(wire
 		(pts
-			(xy 374.65 142.24)
-			(xy 379.73 142.24)
+			(xy 374.65 160.02)
+			(xy 379.73 160.02)
 		)
 		(stroke
 			(width 0)
@@ -6772,7 +8646,7 @@
 		(uuid "085bf613-a173-5196-9e53-a4892597e9f9")
 	)
 	(label "GND"
-		(at 379.73 142.24 0)
+		(at 379.73 160.02 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6783,8 +8657,8 @@
 	)
 	(wire
 		(pts
-			(xy 284.48 157.48)
-			(xy 279.4 157.48)
+			(xy 284.48 170.18)
+			(xy 279.4 170.18)
 		)
 		(stroke
 			(width 0)
@@ -6793,7 +8667,7 @@
 		(uuid "b65fe236-43eb-53b6-98c1-e2e49ade62a3")
 	)
 	(label "LED_ROUGE_A"
-		(at 279.4 157.48 180)
+		(at 279.4 170.18 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6804,8 +8678,8 @@
 	)
 	(wire
 		(pts
-			(xy 284.48 160.02)
-			(xy 279.4 160.02)
+			(xy 284.48 172.72)
+			(xy 279.4 172.72)
 		)
 		(stroke
 			(width 0)
@@ -6814,7 +8688,7 @@
 		(uuid "e0f79698-4cb8-5a76-a6ab-d42d3e25318d")
 	)
 	(label "LED_VERTE_A"
-		(at 279.4 160.02 180)
+		(at 279.4 172.72 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6825,8 +8699,8 @@
 	)
 	(wire
 		(pts
-			(xy 284.48 162.56)
-			(xy 279.4 162.56)
+			(xy 284.48 175.26)
+			(xy 279.4 175.26)
 		)
 		(stroke
 			(width 0)
@@ -6835,7 +8709,7 @@
 		(uuid "6cec9fda-96fa-5da5-9ffa-f11365ed20ba")
 	)
 	(label "LED_BLEUE_A"
-		(at 279.4 162.56 180)
+		(at 279.4 175.26 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6846,8 +8720,8 @@
 	)
 	(wire
 		(pts
-			(xy 304.8 157.48)
-			(xy 309.88 157.48)
+			(xy 304.8 170.18)
+			(xy 309.88 170.18)
 		)
 		(stroke
 			(width 0)
@@ -6856,7 +8730,7 @@
 		(uuid "470f9cf9-f942-5ca4-b5a9-12f35b105985")
 	)
 	(label "GND"
-		(at 309.88 157.48 0)
+		(at 309.88 170.18 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6867,8 +8741,8 @@
 	)
 	(wire
 		(pts
-			(xy 367.03 157.48)
-			(xy 361.95 157.48)
+			(xy 367.03 172.72)
+			(xy 361.95 172.72)
 		)
 		(stroke
 			(width 0)
@@ -6877,7 +8751,7 @@
 		(uuid "57c0f26d-99ba-5f3b-b421-253861199b78")
 	)
 	(label "LED_ROUGE"
-		(at 361.95 157.48 180)
+		(at 361.95 172.72 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6888,8 +8762,8 @@
 	)
 	(wire
 		(pts
-			(xy 374.65 157.48)
-			(xy 379.73 157.48)
+			(xy 374.65 172.72)
+			(xy 379.73 172.72)
 		)
 		(stroke
 			(width 0)
@@ -6898,7 +8772,7 @@
 		(uuid "d81306d7-c366-5179-8267-8ba8095e6362")
 	)
 	(label "LED_ROUGE_A"
-		(at 379.73 157.48 0)
+		(at 379.73 172.72 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6909,8 +8783,8 @@
 	)
 	(wire
 		(pts
-			(xy 367.03 172.72)
-			(xy 361.95 172.72)
+			(xy 367.03 185.42)
+			(xy 361.95 185.42)
 		)
 		(stroke
 			(width 0)
@@ -6919,7 +8793,7 @@
 		(uuid "f1e75f3b-f896-54be-b582-31270a5603d4")
 	)
 	(label "LED_VERTE"
-		(at 361.95 172.72 180)
+		(at 361.95 185.42 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6930,8 +8804,8 @@
 	)
 	(wire
 		(pts
-			(xy 374.65 172.72)
-			(xy 379.73 172.72)
+			(xy 374.65 185.42)
+			(xy 379.73 185.42)
 		)
 		(stroke
 			(width 0)
@@ -6940,7 +8814,7 @@
 		(uuid "44734d77-b4df-5ca2-9187-a7971647aa04")
 	)
 	(label "LED_VERTE_A"
-		(at 379.73 172.72 0)
+		(at 379.73 185.42 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6951,8 +8825,8 @@
 	)
 	(wire
 		(pts
-			(xy 290.83 177.8)
-			(xy 285.75 177.8)
+			(xy 290.83 187.96)
+			(xy 285.75 187.96)
 		)
 		(stroke
 			(width 0)
@@ -6961,7 +8835,7 @@
 		(uuid "30bd3666-2dfc-5ce9-9bf8-640c850ee3d5")
 	)
 	(label "LED_BLEUE"
-		(at 285.75 177.8 180)
+		(at 285.75 187.96 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6972,8 +8846,8 @@
 	)
 	(wire
 		(pts
-			(xy 298.45 177.8)
-			(xy 303.53 177.8)
+			(xy 298.45 187.96)
+			(xy 303.53 187.96)
 		)
 		(stroke
 			(width 0)
@@ -6982,7 +8856,7 @@
 		(uuid "8a6307a5-78b2-5b86-8b00-ba1ccaa954e7")
 	)
 	(label "LED_BLEUE_A"
-		(at 303.53 177.8 0)
+		(at 303.53 187.96 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6993,8 +8867,8 @@
 	)
 	(wire
 		(pts
-			(xy 360.68 187.96)
-			(xy 355.6 187.96)
+			(xy 360.68 198.12)
+			(xy 355.6 198.12)
 		)
 		(stroke
 			(width 0)
@@ -7003,7 +8877,7 @@
 		(uuid "acf55178-d2e6-5d59-b1cd-330ee454eb66")
 	)
 	(label "ADRESSE_0"
-		(at 355.6 187.96 180)
+		(at 355.6 198.12 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7014,8 +8888,8 @@
 	)
 	(wire
 		(pts
-			(xy 360.68 190.5)
-			(xy 355.6 190.5)
+			(xy 360.68 200.66)
+			(xy 355.6 200.66)
 		)
 		(stroke
 			(width 0)
@@ -7024,7 +8898,7 @@
 		(uuid "c5c3707b-6c65-5084-a0cb-bca1956770b5")
 	)
 	(label "ADRESSE_1"
-		(at 355.6 190.5 180)
+		(at 355.6 200.66 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7035,8 +8909,8 @@
 	)
 	(wire
 		(pts
-			(xy 360.68 193.04)
-			(xy 355.6 193.04)
+			(xy 360.68 203.2)
+			(xy 355.6 203.2)
 		)
 		(stroke
 			(width 0)
@@ -7045,7 +8919,7 @@
 		(uuid "4c291914-13f8-5b6f-b173-5180ad7eb3b2")
 	)
 	(label "ADRESSE_2"
-		(at 355.6 193.04 180)
+		(at 355.6 203.2 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7056,8 +8930,8 @@
 	)
 	(wire
 		(pts
-			(xy 360.68 195.58)
-			(xy 355.6 195.58)
+			(xy 360.68 205.74)
+			(xy 355.6 205.74)
 		)
 		(stroke
 			(width 0)
@@ -7066,7 +8940,7 @@
 		(uuid "bfacb133-92b2-5bbf-8c23-3dd31ef335a2")
 	)
 	(label "ADRESSE_3"
-		(at 355.6 195.58 180)
+		(at 355.6 205.74 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7077,8 +8951,8 @@
 	)
 	(wire
 		(pts
-			(xy 381 187.96)
-			(xy 386.08 187.96)
+			(xy 381 198.12)
+			(xy 386.08 198.12)
 		)
 		(stroke
 			(width 0)
@@ -7087,7 +8961,7 @@
 		(uuid "b7ea036a-9994-5f59-9e9c-c6b6a6881c0b")
 	)
 	(label "GND"
-		(at 386.08 187.96 0)
+		(at 386.08 198.12 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7098,8 +8972,8 @@
 	)
 	(wire
 		(pts
-			(xy 381 190.5)
-			(xy 386.08 190.5)
+			(xy 381 200.66)
+			(xy 386.08 200.66)
 		)
 		(stroke
 			(width 0)
@@ -7108,7 +8982,7 @@
 		(uuid "514307c3-ebb9-593f-b6be-31cfbf789312")
 	)
 	(label "GND"
-		(at 386.08 190.5 0)
+		(at 386.08 200.66 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7119,8 +8993,8 @@
 	)
 	(wire
 		(pts
-			(xy 381 193.04)
-			(xy 386.08 193.04)
+			(xy 381 203.2)
+			(xy 386.08 203.2)
 		)
 		(stroke
 			(width 0)
@@ -7129,7 +9003,7 @@
 		(uuid "4c1b3c1e-d924-5e90-be20-53c10112382a")
 	)
 	(label "GND"
-		(at 386.08 193.04 0)
+		(at 386.08 203.2 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7140,8 +9014,8 @@
 	)
 	(wire
 		(pts
-			(xy 381 195.58)
-			(xy 386.08 195.58)
+			(xy 381 205.74)
+			(xy 386.08 205.74)
 		)
 		(stroke
 			(width 0)
@@ -7150,7 +9024,7 @@
 		(uuid "ff719da5-c7fc-5ce4-afa5-39e59cd276a1")
 	)
 	(label "GND"
-		(at 386.08 195.58 0)
+		(at 386.08 205.74 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7234,7 +9108,7 @@
 	)
 	(symbol
 		(lib_id "thyra:F")
-		(at 50.8 60.96 0)
+		(at 50.8 58.42 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7242,15 +9116,15 @@
 		(dnp no)
 		(uuid "f8d407fe-ef2e-5b0b-b09a-d64689decd83")
 		(property "Reference" "F1"
-			(at 50.8 57.658 0)
+			(at 50.8 55.118 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "Fusible réarmable 1,5 A"
-			(at 50.8 64.262 0)
+		(property "Value" "Fusible réarmable 1,85 A"
+			(at 50.8 61.722 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7258,7 +9132,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 50.8 60.96 0)
+			(at 50.8 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7267,7 +9141,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 50.8 60.96 0)
+			(at 50.8 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7276,7 +9150,7 @@
 			)
 		)
 		(property "Description" "Protège le câble et la carte"
-			(at 50.8 60.96 0)
+			(at 50.8 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7301,7 +9175,7 @@
 	)
 	(symbol
 		(lib_id "thyra:D")
-		(at 50.8 76.2 0)
+		(at 50.8 71.12 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7309,7 +9183,7 @@
 		(dnp no)
 		(uuid "3c454eed-a92d-59fe-8221-f0436c0e70d1")
 		(property "Reference" "D1"
-			(at 50.8 72.898 0)
+			(at 50.8 67.818 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7317,7 +9191,7 @@
 			)
 		)
 		(property "Value" "Diode Schottky 3 A"
-			(at 50.8 79.502 0)
+			(at 50.8 74.422 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7325,7 +9199,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 50.8 76.2 0)
+			(at 50.8 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7334,7 +9208,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 50.8 76.2 0)
+			(at 50.8 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7343,7 +9217,7 @@
 			)
 		)
 		(property "Description" "Protège d’une inversion du 12 V"
-			(at 50.8 76.2 0)
+			(at 50.8 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7367,24 +9241,24 @@
 		)
 	)
 	(symbol
-		(lib_id "thyra:Chargeur_des_supercondensateurs")
-		(at 50.8 93.98 0)
+		(lib_id "thyra:Bornier_du_chargeur")
+		(at 50.8 88.9 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "cf2d48a0-4b07-5650-aa92-08f3c80dba69")
-		(property "Reference" "U7"
-			(at 50.8 87.376 0)
+		(uuid "74ea219e-53e4-5b05-8be2-26512e11dcde")
+		(property "Reference" "J2"
+			(at 50.8 79.756 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "Chargeur des supercondensateurs"
-			(at 50.8 101.092 0)
+		(property "Value" "Bornier du chargeur"
+			(at 50.8 98.552 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7392,7 +9266,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 50.8 93.98 0)
+			(at 50.8 88.9 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7401,7 +9275,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 50.8 93.98 0)
+			(at 50.8 88.9 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7409,8 +9283,81 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Chargeur des supercondensateurs : élévateur à courant et tension constants, 15 V, recharge limitée à 0,5 A"
-			(at 50.8 93.98 0)
+		(property "Description" "Bornier : les quatre fils du chargeur U7"
+			(at 50.8 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "22334927-42ca-5bff-9a97-05ff1a588f2d")
+		)
+		(pin "2"
+			(uuid "39bc394a-3f07-5a7c-ab5b-32696862fa08")
+		)
+		(pin "3"
+			(uuid "a1fd76c8-a98e-5a62-8bdb-705e5e826e28")
+		)
+		(pin "4"
+			(uuid "e33b11a0-4a8b-508e-b9f7-5e7df26ecaa5")
+		)
+		(instances
+			(project "thyra"
+				(path "/dd5a5f04-7d49-5b57-9eeb-13be117ccc36"
+					(reference "J2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "thyra:Chargeur_ZK-4KX")
+		(at 50.8 109.22 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "cf2d48a0-4b07-5650-aa92-08f3c80dba69")
+		(property "Reference" "U7"
+			(at 50.8 102.616 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Chargeur ZK-4KX"
+			(at 50.8 116.332 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 50.8 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 50.8 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Chargeur des supercondensateurs : abaisseur-élévateur à courant et tension constants, 15 V, recharge limitée à 0,5 A"
+			(at 50.8 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7440,24 +9387,24 @@
 		)
 	)
 	(symbol
-		(lib_id "thyra:Banc_de_supercondensateurs_6_100_F")
-		(at 50.8 114.3 0)
+		(lib_id "thyra:D")
+		(at 50.8 124.46 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "bd45bc83-6fe0-5f13-bfb1-c53efb186804")
-		(property "Reference" "U8"
-			(at 50.8 107.696 0)
+		(uuid "587c2a0b-3a65-51e4-bbf3-7bc9fae4d570")
+		(property "Reference" "D3"
+			(at 50.8 121.158 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "Banc de supercondensateurs 6 × 100 F"
-			(at 50.8 121.412 0)
+		(property "Value" "1N4007"
+			(at 50.8 127.762 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7465,7 +9412,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 50.8 114.3 0)
+			(at 50.8 124.46 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7474,7 +9421,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 50.8 114.3 0)
+			(at 50.8 124.46 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7482,8 +9429,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Réserve : 6 × 100 F (2,7 V) en série avec carte d’équilibrage, chargés à 15 V"
-			(at 50.8 114.3 0)
+		(property "Description" "Empêche la réserve de se vider dans le chargeur"
+			(at 50.8 124.46 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7492,39 +9439,39 @@
 			)
 		)
 		(pin "1"
-			(uuid "a650b76c-8167-5de5-88d4-9d2c744eaab3")
+			(uuid "f4d1a6ca-043e-58af-ac84-b0c152455272")
 		)
 		(pin "2"
-			(uuid "433865a6-2e01-51cd-be55-1391704c7f7e")
+			(uuid "a71bc8d9-84c3-5e22-a8e8-3067336b3834")
 		)
 		(instances
 			(project "thyra"
 				(path "/dd5a5f04-7d49-5b57-9eeb-13be117ccc36"
-					(reference "U8")
+					(reference "D3")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "thyra:Abaisseur_12_5_V")
-		(at 50.8 134.62 0)
+		(lib_id "thyra:Bornier_de_la_reserve")
+		(at 50.8 139.7 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "1f223dab-2793-53c1-ae10-b5f46b3eba4b")
-		(property "Reference" "U6"
-			(at 50.8 128.016 0)
+		(uuid "79c0838c-b566-5f27-8f70-0024c37377da")
+		(property "Reference" "J3"
+			(at 50.8 133.096 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "Abaisseur 12 → 5 V"
-			(at 50.8 141.732 0)
+		(property "Value" "Bornier de la réserve"
+			(at 50.8 146.812 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7532,7 +9479,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 50.8 134.62 0)
+			(at 50.8 139.7 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7541,7 +9488,74 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 50.8 134.62 0)
+			(at 50.8 139.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Bornier : fils de la carte de la réserve"
+			(at 50.8 139.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "221cf020-5106-558b-bd09-8694b7731f6e")
+		)
+		(pin "2"
+			(uuid "249d2b00-02e8-5e14-9148-6af41e2c635a")
+		)
+		(instances
+			(project "thyra"
+				(path "/dd5a5f04-7d49-5b57-9eeb-13be117ccc36"
+					(reference "J3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "thyra:Abaisseur_D36V6F5")
+		(at 50.8 157.48 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1f223dab-2793-53c1-ae10-b5f46b3eba4b")
+		(property "Reference" "U6"
+			(at 50.8 150.876 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Abaisseur D36V6F5"
+			(at 50.8 164.592 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 50.8 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 50.8 157.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7550,7 +9564,7 @@
 			)
 		)
 		(property "Description" "Abaisseur 12 → 5 V à faible courant de repos : alimente la DevKitC-1 (sa broche 5V)"
-			(at 50.8 134.62 0)
+			(at 50.8 157.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7581,7 +9595,7 @@
 	)
 	(symbol
 		(lib_id "thyra:R")
-		(at 50.8 152.4 0)
+		(at 50.8 172.72 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7589,7 +9603,7 @@
 		(dnp no)
 		(uuid "ec4f2063-d62a-5bc6-a05d-7d1bd1f8adcd")
 		(property "Reference" "R1"
-			(at 50.8 149.098 0)
+			(at 50.8 169.418 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7597,7 +9611,7 @@
 			)
 		)
 		(property "Value" "47k"
-			(at 50.8 155.702 0)
+			(at 50.8 176.022 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7605,7 +9619,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 50.8 152.4 0)
+			(at 50.8 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7614,7 +9628,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 50.8 152.4 0)
+			(at 50.8 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7623,7 +9637,7 @@
 			)
 		)
 		(property "Description" "Détection de coupure du 12 V : diviseur, haut"
-			(at 50.8 152.4 0)
+			(at 50.8 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7648,7 +9662,7 @@
 	)
 	(symbol
 		(lib_id "thyra:R")
-		(at 50.8 167.64 0)
+		(at 50.8 185.42 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7656,7 +9670,7 @@
 		(dnp no)
 		(uuid "69804172-e289-58dc-917c-4793f7f88a7d")
 		(property "Reference" "R2"
-			(at 50.8 164.338 0)
+			(at 50.8 182.118 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7664,7 +9678,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 50.8 170.942 0)
+			(at 50.8 188.722 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7672,7 +9686,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 50.8 167.64 0)
+			(at 50.8 185.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7681,7 +9695,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 50.8 167.64 0)
+			(at 50.8 185.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7690,7 +9704,7 @@
 			)
 		)
 		(property "Description" "Détection de coupure du 12 V : diviseur, bas"
-			(at 50.8 167.64 0)
+			(at 50.8 185.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7715,7 +9729,7 @@
 	)
 	(symbol
 		(lib_id "thyra:C")
-		(at 50.8 182.88 0)
+		(at 50.8 198.12 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7723,7 +9737,7 @@
 		(dnp no)
 		(uuid "b4d40619-dd2d-5ef5-9ecb-c680a980a6b7")
 		(property "Reference" "C1"
-			(at 50.8 179.578 0)
+			(at 50.8 194.818 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7731,7 +9745,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 50.8 186.182 0)
+			(at 50.8 201.422 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7739,7 +9753,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 50.8 182.88 0)
+			(at 50.8 198.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7748,7 +9762,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 50.8 182.88 0)
+			(at 50.8 198.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7757,7 +9771,7 @@
 			)
 		)
 		(property "Description" "Détection de coupure du 12 V : filtre"
-			(at 50.8 182.88 0)
+			(at 50.8 198.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7975,7 +9989,7 @@
 	)
 	(symbol
 		(lib_id "thyra:RS-485_3_3_V")
-		(at 132.08 144.78 0)
+		(at 132.08 114.3 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7983,7 +9997,7 @@
 		(dnp no)
 		(uuid "be4e5737-c0a1-5218-bbcc-2fab4ad2a3ea")
 		(property "Reference" "U4"
-			(at 132.08 135.636 0)
+			(at 132.08 105.156 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7991,7 +10005,7 @@
 			)
 		)
 		(property "Value" "RS-485 3,3 V"
-			(at 132.08 154.432 0)
+			(at 132.08 123.952 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7999,7 +10013,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 132.08 144.78 0)
+			(at 132.08 114.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8008,7 +10022,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 132.08 144.78 0)
+			(at 132.08 114.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8016,8 +10030,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Émetteur-récepteur RS-485 en 3,3 V (MAX3485) : Modbus RTU"
-			(at 132.08 144.78 0)
+		(property "Description" "Émetteur-récepteur RS-485 en 3,3 V, sens automatique : Modbus RTU"
+			(at 132.08 114.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8043,12 +10057,6 @@
 		(pin "6"
 			(uuid "23235e48-ea84-56df-ac0b-fe1d48b222be")
 		)
-		(pin "7"
-			(uuid "5928b562-8ba3-51f3-9f6f-6b96741d8697")
-		)
-		(pin "8"
-			(uuid "ed5926ae-8473-5e75-a7a4-8d67fec28f9b")
-		)
 		(instances
 			(project "thyra"
 				(path "/dd5a5f04-7d49-5b57-9eeb-13be117ccc36"
@@ -8060,7 +10068,7 @@
 	)
 	(symbol
 		(lib_id "thyra:DS3231")
-		(at 132.08 167.64 0)
+		(at 132.08 137.16 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -8068,7 +10076,7 @@
 		(dnp no)
 		(uuid "654ec959-8681-5b8e-bf7f-53b4dcc7345a")
 		(property "Reference" "U5"
-			(at 132.08 161.036 0)
+			(at 132.08 128.016 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8076,7 +10084,7 @@
 			)
 		)
 		(property "Value" "DS3231"
-			(at 132.08 174.752 0)
+			(at 132.08 146.812 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8084,7 +10092,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 132.08 167.64 0)
+			(at 132.08 137.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8093,7 +10101,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 132.08 167.64 0)
+			(at 132.08 137.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8101,8 +10109,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Horloge DS3231 sur pile CR2032 : heure et alarme du crépuscule"
-			(at 132.08 167.64 0)
+		(property "Description" "Horloge DS3231 sur pile CR1220 : heure et alarme du crépuscule"
+			(at 132.08 137.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8128,10 +10136,567 @@
 		(pin "6"
 			(uuid "682931a9-8cbd-5f83-89e3-ea827d20ea61")
 		)
+		(pin "7"
+			(uuid "186b131e-5fb3-52d6-8c46-db62fb8b2edd")
+		)
+		(pin "8"
+			(uuid "a0020d01-a535-50f1-b831-4d6020d1e810")
+		)
 		(instances
 			(project "thyra"
 				(path "/dd5a5f04-7d49-5b57-9eeb-13be117ccc36"
 					(reference "U5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "thyra:Bornier_du_banc")
+		(at 109.22 162.56 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b122a0e1-065e-5652-9f5d-a9471957ec3f")
+		(property "Reference" "J8"
+			(at 109.22 155.956 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Bornier du banc"
+			(at 109.22 169.672 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 109.22 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 109.22 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Bornier sur la carte de la réserve : vers J3"
+			(at 109.22 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "47350e2a-9789-5dec-9608-657e86875876")
+		)
+		(pin "2"
+			(uuid "2d09ee2f-600c-566e-b650-436a72e853f7")
+		)
+		(instances
+			(project "thyra"
+				(path "/dd5a5f04-7d49-5b57-9eeb-13be117ccc36"
+					(reference "J8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "thyra:Banc_de_supercondensateurs_6_100_F")
+		(at 154.94 167.64 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "bd45bc83-6fe0-5f13-bfb1-c53efb186804")
+		(property "Reference" "U8"
+			(at 154.94 155.956 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Banc de supercondensateurs 6 × 100 F"
+			(at 154.94 179.832 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 154.94 167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 154.94 167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Réserve : 6 × 100 F (2,8 V) en série, chargés à 15 V, équilibrés à 2,5 V un par un puis tenus par R18 à R23"
+			(at 154.94 167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "a650b76c-8167-5de5-88d4-9d2c744eaab3")
+		)
+		(pin "2"
+			(uuid "433865a6-2e01-51cd-be55-1391704c7f7e")
+		)
+		(pin "3"
+			(uuid "d8248568-e32c-5414-8a3d-70bd8cd585e7")
+		)
+		(pin "4"
+			(uuid "55561036-f865-58ff-a663-6d9c923e3b49")
+		)
+		(pin "5"
+			(uuid "a1fa19ea-ff15-5598-a4df-d348aedee369")
+		)
+		(pin "6"
+			(uuid "5f494215-fe98-5b54-9e38-a9d727e433b4")
+		)
+		(pin "7"
+			(uuid "fba23a64-8df4-5558-a7d4-d6a215375715")
+		)
+		(instances
+			(project "thyra"
+				(path "/dd5a5f04-7d49-5b57-9eeb-13be117ccc36"
+					(reference "U8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "thyra:R")
+		(at 109.22 177.8 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "514ed4b5-63a4-5469-8e0b-b8c533330ec3")
+		(property "Reference" "R18"
+			(at 109.22 174.498 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100k"
+			(at 109.22 181.102 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 109.22 177.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 109.22 177.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Équilibrage de la cellule entre V_RESERVE et RESERVE_5"
+			(at 109.22 177.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "c640e681-0935-5342-8280-afa8fa2bdae3")
+		)
+		(pin "2"
+			(uuid "962792d5-3bf8-5044-836f-17f951713c6f")
+		)
+		(instances
+			(project "thyra"
+				(path "/dd5a5f04-7d49-5b57-9eeb-13be117ccc36"
+					(reference "R18")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "thyra:R")
+		(at 154.94 187.96 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5faaedb5-19cb-57b4-b7ad-dda80cffe260")
+		(property "Reference" "R19"
+			(at 154.94 184.658 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100k"
+			(at 154.94 191.262 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 154.94 187.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 154.94 187.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Équilibrage de la cellule entre RESERVE_5 et RESERVE_4"
+			(at 154.94 187.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "66b0d45c-c2bf-59b1-9c53-d6f82f9a7058")
+		)
+		(pin "2"
+			(uuid "7cddbc6e-c2a2-5a5d-9073-c04808551bcf")
+		)
+		(instances
+			(project "thyra"
+				(path "/dd5a5f04-7d49-5b57-9eeb-13be117ccc36"
+					(reference "R19")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "thyra:R")
+		(at 109.22 190.5 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5725e167-7ee9-5a14-a60d-c38703b3b669")
+		(property "Reference" "R20"
+			(at 109.22 187.198 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100k"
+			(at 109.22 193.802 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 109.22 190.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 109.22 190.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Équilibrage de la cellule entre RESERVE_4 et RESERVE_3"
+			(at 109.22 190.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "c952590d-202a-58f8-9808-473398ba09de")
+		)
+		(pin "2"
+			(uuid "fca53371-fd5e-55d3-b09d-08cc10cf138d")
+		)
+		(instances
+			(project "thyra"
+				(path "/dd5a5f04-7d49-5b57-9eeb-13be117ccc36"
+					(reference "R20")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "thyra:R")
+		(at 154.94 200.66 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3b4e4cbc-9ffc-59ec-85d9-1f795238f876")
+		(property "Reference" "R21"
+			(at 154.94 197.358 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100k"
+			(at 154.94 203.962 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 154.94 200.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 154.94 200.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Équilibrage de la cellule entre RESERVE_3 et RESERVE_2"
+			(at 154.94 200.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "bbb25404-c4f1-5e2e-8d03-66a6165a560b")
+		)
+		(pin "2"
+			(uuid "bb6904a2-306e-52a9-b668-aa4d96637415")
+		)
+		(instances
+			(project "thyra"
+				(path "/dd5a5f04-7d49-5b57-9eeb-13be117ccc36"
+					(reference "R21")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "thyra:R")
+		(at 109.22 203.2 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a5eedc88-f041-5dfc-b350-1c63943cf216")
+		(property "Reference" "R22"
+			(at 109.22 199.898 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100k"
+			(at 109.22 206.502 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 109.22 203.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 109.22 203.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Équilibrage de la cellule entre RESERVE_2 et RESERVE_1"
+			(at 109.22 203.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "9680de6b-24d5-500d-ae31-fdd15f4f88b1")
+		)
+		(pin "2"
+			(uuid "1b35df75-d37b-5e76-976b-e855231a7136")
+		)
+		(instances
+			(project "thyra"
+				(path "/dd5a5f04-7d49-5b57-9eeb-13be117ccc36"
+					(reference "R22")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "thyra:R")
+		(at 154.94 213.36 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1e19ff97-f107-5e55-9791-9912d9d10164")
+		(property "Reference" "R23"
+			(at 154.94 210.058 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100k"
+			(at 154.94 216.662 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 154.94 213.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 154.94 213.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Équilibrage de la cellule entre RESERVE_1 et GND"
+			(at 154.94 213.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "5c03dc52-015a-522b-b706-694f107d1ff4")
+		)
+		(pin "2"
+			(uuid "3e34772b-ca50-5036-bcb7-9ffe415a8f2d")
+		)
+		(instances
+			(project "thyra"
+				(path "/dd5a5f04-7d49-5b57-9eeb-13be117ccc36"
+					(reference "R23")
 					(unit 1)
 				)
 			)
@@ -8218,7 +10783,7 @@
 	)
 	(symbol
 		(lib_id "thyra:DRV8871")
-		(at 218.44 66.04 0)
+		(at 218.44 63.5 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -8226,7 +10791,7 @@
 		(dnp no)
 		(uuid "7496578c-25c0-5a35-8ab2-020a42615e93")
 		(property "Reference" "U2"
-			(at 218.44 56.896 0)
+			(at 218.44 54.356 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8234,7 +10799,7 @@
 			)
 		)
 		(property "Value" "DRV8871"
-			(at 218.44 75.692 0)
+			(at 218.44 73.152 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8242,7 +10807,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 218.44 66.04 0)
+			(at 218.44 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8251,7 +10816,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 218.44 66.04 0)
+			(at 218.44 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8260,7 +10825,7 @@
 			)
 		)
 		(property "Description" "Pilote du moteur, courant limité par R3"
-			(at 218.44 66.04 0)
+			(at 218.44 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8300,7 +10865,7 @@
 	)
 	(symbol
 		(lib_id "thyra:R")
-		(at 218.44 86.36 0)
+		(at 218.44 81.28 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -8308,7 +10873,7 @@
 		(dnp no)
 		(uuid "0d4518a9-a7d9-5e0b-95b6-cf463f5e3d5b")
 		(property "Reference" "R3"
-			(at 218.44 83.058 0)
+			(at 218.44 77.978 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8316,7 +10881,7 @@
 			)
 		)
 		(property "Value" "220k"
-			(at 218.44 89.662 0)
+			(at 218.44 84.582 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8324,7 +10889,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 218.44 86.36 0)
+			(at 218.44 81.28 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8333,7 +10898,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 218.44 86.36 0)
+			(at 218.44 81.28 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8342,7 +10907,7 @@
 			)
 		)
 		(property "Description" "Limite de courant du DRV8871 : plafond de force ≈ 50 N au calage (à calibrer à l’essai)"
-			(at 218.44 86.36 0)
+			(at 218.44 81.28 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8367,7 +10932,7 @@
 	)
 	(symbol
 		(lib_id "thyra:CP")
-		(at 218.44 101.6 0)
+		(at 218.44 93.98 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -8375,7 +10940,7 @@
 		(dnp no)
 		(uuid "771c9230-5775-5c60-b592-9f7d25b871d2")
 		(property "Reference" "C2"
-			(at 218.44 98.298 0)
+			(at 218.44 90.678 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8383,7 +10948,7 @@
 			)
 		)
 		(property "Value" "100µ 25V"
-			(at 218.44 104.902 0)
+			(at 218.44 97.282 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8391,7 +10956,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 218.44 101.6 0)
+			(at 218.44 93.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8400,7 +10965,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 218.44 101.6 0)
+			(at 218.44 93.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8409,7 +10974,7 @@
 			)
 		)
 		(property "Description" "Réserve locale du pilote du moteur"
-			(at 218.44 101.6 0)
+			(at 218.44 93.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8434,7 +10999,7 @@
 	)
 	(symbol
 		(lib_id "thyra:JGY-370_12_V_10_tr_min")
-		(at 218.44 121.92 0)
+		(at 218.44 111.76 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -8442,7 +11007,7 @@
 		(dnp no)
 		(uuid "09356e39-fe58-517e-81e0-027b87c3e474")
 		(property "Reference" "M1"
-			(at 218.44 112.776 0)
+			(at 218.44 102.616 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8450,7 +11015,7 @@
 			)
 		)
 		(property "Value" "JGY-370 12 V 10 tr/min"
-			(at 218.44 131.572 0)
+			(at 218.44 121.412 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8458,7 +11023,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 218.44 121.92 0)
+			(at 218.44 111.76 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8467,7 +11032,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 218.44 121.92 0)
+			(at 218.44 111.76 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8476,7 +11041,7 @@
 			)
 		)
 		(property "Description" "Motoréducteur à vis sans fin et son codeur à effet Hall"
-			(at 218.44 121.92 0)
+			(at 218.44 111.76 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8512,24 +11077,24 @@
 		)
 	)
 	(symbol
-		(lib_id "thyra:R")
-		(at 218.44 142.24 0)
+		(lib_id "thyra:Bornier_du_codeur")
+		(at 218.44 134.62 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "0129d36c-45e6-59d4-be34-1d371451e344")
-		(property "Reference" "R4"
-			(at 218.44 138.938 0)
+		(uuid "305c522a-dfe9-5ff5-b823-b028020c7960")
+		(property "Reference" "J4"
+			(at 218.44 125.476 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "10k"
-			(at 218.44 145.542 0)
+		(property "Value" "Bornier du codeur"
+			(at 218.44 144.272 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8537,7 +11102,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 218.44 142.24 0)
+			(at 218.44 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8546,7 +11111,80 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 218.44 142.24 0)
+			(at 218.44 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Bornier : codeur du moteur (les deux fils du moteur vont au bornier de U2)"
+			(at 218.44 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "c8e4d8b5-4ffb-5f61-a352-a994ffb5982d")
+		)
+		(pin "2"
+			(uuid "5105c1c6-fc86-50a7-813e-1af060bb60d8")
+		)
+		(pin "3"
+			(uuid "050c859e-21fa-531d-92ed-c7776c92adee")
+		)
+		(pin "4"
+			(uuid "24f995d7-e76f-5b60-bfb0-c52b1b8286fe")
+		)
+		(instances
+			(project "thyra"
+				(path "/dd5a5f04-7d49-5b57-9eeb-13be117ccc36"
+					(reference "J4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "thyra:R")
+		(at 218.44 152.4 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0129d36c-45e6-59d4-be34-1d371451e344")
+		(property "Reference" "R4"
+			(at 218.44 149.098 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 218.44 155.702 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 218.44 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 218.44 152.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8555,7 +11193,7 @@
 			)
 		)
 		(property "Description" "Codeur, voie A : rappel"
-			(at 218.44 142.24 0)
+			(at 218.44 152.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8580,7 +11218,7 @@
 	)
 	(symbol
 		(lib_id "thyra:R")
-		(at 218.44 157.48 0)
+		(at 218.44 165.1 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -8588,7 +11226,7 @@
 		(dnp no)
 		(uuid "f1239aa9-8e7b-59ba-b1ae-19b620a5cfed")
 		(property "Reference" "R5"
-			(at 218.44 154.178 0)
+			(at 218.44 161.798 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8596,7 +11234,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 218.44 160.782 0)
+			(at 218.44 168.402 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8604,7 +11242,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 218.44 157.48 0)
+			(at 218.44 165.1 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8613,7 +11251,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 218.44 157.48 0)
+			(at 218.44 165.1 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8622,7 +11260,7 @@
 			)
 		)
 		(property "Description" "Codeur, voie B : rappel"
-			(at 218.44 157.48 0)
+			(at 218.44 165.1 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8646,8 +11284,8 @@
 		)
 	)
 	(symbol
-		(lib_id "thyra:AO3401")
-		(at 218.44 175.26 0)
+		(lib_id "thyra:IRLML6402")
+		(at 218.44 180.34 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -8655,15 +11293,15 @@
 		(dnp no)
 		(uuid "e4f1feed-9f22-560f-b62d-c491ccc996da")
 		(property "Reference" "Q1"
-			(at 218.44 168.656 0)
+			(at 218.44 173.736 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "AO3401"
-			(at 218.44 182.372 0)
+		(property "Value" "IRLML6402"
+			(at 218.44 187.452 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8671,7 +11309,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 218.44 175.26 0)
+			(at 218.44 180.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8680,7 +11318,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 218.44 175.26 0)
+			(at 218.44 180.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8689,7 +11327,7 @@
 			)
 		)
 		(property "Description" "Coupe le 3,3 V des périphériques (codeur, RS-485) en veille"
-			(at 218.44 175.26 0)
+			(at 218.44 180.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8717,7 +11355,7 @@
 	)
 	(symbol
 		(lib_id "thyra:R")
-		(at 218.44 193.04 0)
+		(at 218.44 195.58 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -8725,7 +11363,7 @@
 		(dnp no)
 		(uuid "0ff7e834-43ef-5aea-808f-9d549233c5be")
 		(property "Reference" "R6"
-			(at 218.44 189.738 0)
+			(at 218.44 192.278 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8733,7 +11371,7 @@
 			)
 		)
 		(property "Value" "100k"
-			(at 218.44 196.342 0)
+			(at 218.44 198.882 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8741,7 +11379,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 218.44 193.04 0)
+			(at 218.44 195.58 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8750,7 +11388,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 218.44 193.04 0)
+			(at 218.44 195.58 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8759,7 +11397,7 @@
 			)
 		)
 		(property "Description" "Garde Q1 bloqué tant que GPIO1 flotte"
-			(at 218.44 193.04 0)
+			(at 218.44 195.58 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8783,24 +11421,24 @@
 		)
 	)
 	(symbol
-		(lib_id "thyra:REED")
-		(at 294.64 35.56 0)
+		(lib_id "thyra:Bornier_des_capteurs")
+		(at 294.64 40.64 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "2110d421-3f5e-517d-8c9a-59c525ea934c")
-		(property "Reference" "S1"
-			(at 294.64 32.258 0)
+		(uuid "a0958681-e77a-54ae-acab-87b26d92f5cd")
+		(property "Reference" "J5"
+			(at 294.64 31.496 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "Capteur reed « fermée »"
-			(at 294.64 38.862 0)
+		(property "Value" "Bornier des capteurs"
+			(at 294.64 50.292 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8808,7 +11446,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 294.64 35.56 0)
+			(at 294.64 40.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8817,7 +11455,226 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 294.64 35.56 0)
+			(at 294.64 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Bornier : les quatre fils de la rallonge des capteurs"
+			(at 294.64 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "e6df2811-ec02-55f6-beab-c5d052a5d3ed")
+		)
+		(pin "2"
+			(uuid "6501535b-e2af-569f-b21a-c9a17b5a38cf")
+		)
+		(pin "3"
+			(uuid "486815c8-395a-5802-9e2c-ad91417a057c")
+		)
+		(pin "4"
+			(uuid "323d4e66-67e9-559c-b612-545ce30a2c7d")
+		)
+		(instances
+			(project "thyra"
+				(path "/dd5a5f04-7d49-5b57-9eeb-13be117ccc36"
+					(reference "J5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "thyra:Bornier_des_commandes")
+		(at 370.84 40.64 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8bf76223-15fd-5249-850d-2236b749fcd6")
+		(property "Reference" "J6"
+			(at 370.84 31.496 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Bornier des commandes"
+			(at 370.84 50.292 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 370.84 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 370.84 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Bornier : contact « débrayée » et bouton local"
+			(at 370.84 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "6c091914-b39d-529a-94ab-278e04eb3595")
+		)
+		(pin "2"
+			(uuid "3dc0721c-9f2a-5605-b2a7-20c0f2596215")
+		)
+		(pin "3"
+			(uuid "e2d277b3-4dd7-598a-bcfd-06975dd35ff4")
+		)
+		(pin "4"
+			(uuid "dd55d30a-098f-505e-8b2a-e445b4000fc9")
+		)
+		(instances
+			(project "thyra"
+				(path "/dd5a5f04-7d49-5b57-9eeb-13be117ccc36"
+					(reference "J6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "thyra:Bornier_de_la_LED")
+		(at 294.64 63.5 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "90ba0e6e-bbce-5380-8505-65cdb4b1f9ff")
+		(property "Reference" "J7"
+			(at 294.64 54.356 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Bornier de la LED"
+			(at 294.64 73.152 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 294.64 63.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 294.64 63.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Bornier : les quatre fils de la LED tricolore"
+			(at 294.64 63.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "b37af5d8-9f09-51f3-8029-ff33cc194864")
+		)
+		(pin "2"
+			(uuid "fe0717d5-93dc-557f-ab14-e20dfe199468")
+		)
+		(pin "3"
+			(uuid "00587421-f15b-500e-9539-d6f483fe8b7f")
+		)
+		(pin "4"
+			(uuid "7498a708-a77e-5052-aa5e-3be04005f389")
+		)
+		(instances
+			(project "thyra"
+				(path "/dd5a5f04-7d49-5b57-9eeb-13be117ccc36"
+					(reference "J7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "thyra:REED")
+		(at 370.84 58.42 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2110d421-3f5e-517d-8c9a-59c525ea934c")
+		(property "Reference" "S1"
+			(at 370.84 55.118 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Capteur reed « fermée »"
+			(at 370.84 61.722 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 370.84 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 370.84 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8826,7 +11683,7 @@
 			)
 		)
 		(property "Description" "Capteur reed « fermée » : sous le U, face à l’aimant du vantail fermé"
-			(at 294.64 35.56 0)
+			(at 370.84 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8851,7 +11708,7 @@
 	)
 	(symbol
 		(lib_id "thyra:R")
-		(at 370.84 35.56 0)
+		(at 370.84 71.12 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -8859,7 +11716,7 @@
 		(dnp no)
 		(uuid "2a828c8c-b996-5016-bc81-7ec744a007e7")
 		(property "Reference" "R7"
-			(at 370.84 32.258 0)
+			(at 370.84 67.818 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8867,7 +11724,7 @@
 			)
 		)
 		(property "Value" "100k"
-			(at 370.84 38.862 0)
+			(at 370.84 74.422 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8875,7 +11732,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 370.84 35.56 0)
+			(at 370.84 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8884,7 +11741,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 370.84 35.56 0)
+			(at 370.84 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8893,7 +11750,7 @@
 			)
 		)
 		(property "Description" "Capteur « fermée » : rappel"
-			(at 370.84 35.56 0)
+			(at 370.84 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8918,7 +11775,7 @@
 	)
 	(symbol
 		(lib_id "thyra:R")
-		(at 294.64 50.8 0)
+		(at 294.64 81.28 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -8926,274 +11783,6 @@
 		(dnp no)
 		(uuid "a0f3e6b2-0872-52bf-a7ee-1c79c63526a4")
 		(property "Reference" "R8"
-			(at 294.64 47.498 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "10k"
-			(at 294.64 54.102 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 294.64 50.8 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 294.64 50.8 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Capteur « fermée » : filtre"
-			(at 294.64 50.8 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "9f8b9176-11e3-5ae0-9ed8-7ff31bc1b578")
-		)
-		(pin "2"
-			(uuid "66fb6736-5500-5838-b15a-9d55da1d9f54")
-		)
-		(instances
-			(project "thyra"
-				(path "/dd5a5f04-7d49-5b57-9eeb-13be117ccc36"
-					(reference "R8")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "thyra:C")
-		(at 370.84 50.8 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "8ea2aa7a-8992-5ad9-aabd-adcf5f98bf3f")
-		(property "Reference" "C3"
-			(at 370.84 47.498 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "100n"
-			(at 370.84 54.102 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 370.84 50.8 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 370.84 50.8 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Capteur « fermée » : filtre"
-			(at 370.84 50.8 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "f238a4c3-b93e-53a4-94d1-364fc28345f6")
-		)
-		(pin "2"
-			(uuid "bc985223-fe60-5aa6-9b4d-e86a4cb47c51")
-		)
-		(instances
-			(project "thyra"
-				(path "/dd5a5f04-7d49-5b57-9eeb-13be117ccc36"
-					(reference "C3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "thyra:REED")
-		(at 294.64 66.04 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "d2b35282-5885-5b00-ae65-442b730f74db")
-		(property "Reference" "S2"
-			(at 294.64 62.738 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Capteur reed « ouverte »"
-			(at 294.64 69.342 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 294.64 66.04 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 294.64 66.04 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Capteur reed « ouverte » : sous le U, face à l’aimant du vantail rangé"
-			(at 294.64 66.04 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "bcfdbdb9-e7c8-5df2-812b-1281b7003fb4")
-		)
-		(pin "2"
-			(uuid "1c77e633-d156-5336-a2ea-e40aec09da80")
-		)
-		(instances
-			(project "thyra"
-				(path "/dd5a5f04-7d49-5b57-9eeb-13be117ccc36"
-					(reference "S2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "thyra:R")
-		(at 370.84 66.04 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "1e5a9b93-33a1-523b-955f-2d2439702509")
-		(property "Reference" "R9"
-			(at 370.84 62.738 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "100k"
-			(at 370.84 69.342 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 370.84 66.04 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 370.84 66.04 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Capteur « ouverte » : rappel"
-			(at 370.84 66.04 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "d45fef9d-7a7e-5e1f-9975-a9000d503932")
-		)
-		(pin "2"
-			(uuid "d7fdcfaf-f3b2-57ba-843f-d656026615ad")
-		)
-		(instances
-			(project "thyra"
-				(path "/dd5a5f04-7d49-5b57-9eeb-13be117ccc36"
-					(reference "R9")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "thyra:R")
-		(at 294.64 81.28 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "6d22bd70-b0e2-5eb2-9fbe-ee8d4bbc2101")
-		(property "Reference" "R10"
 			(at 294.64 77.978 0)
 			(effects
 				(font
@@ -9227,7 +11816,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Capteur « ouverte » : filtre"
+		(property "Description" "Capteur « fermée » : filtre"
 			(at 294.64 81.28 0)
 			(effects
 				(font
@@ -9237,15 +11826,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "fb4b2888-cdd0-57da-830e-fa85911fa378")
+			(uuid "9f8b9176-11e3-5ae0-9ed8-7ff31bc1b578")
 		)
 		(pin "2"
-			(uuid "1b51b5bc-99f2-5505-b474-725b6f40d1ae")
+			(uuid "66fb6736-5500-5838-b15a-9d55da1d9f54")
 		)
 		(instances
 			(project "thyra"
 				(path "/dd5a5f04-7d49-5b57-9eeb-13be117ccc36"
-					(reference "R10")
+					(reference "R8")
 					(unit 1)
 				)
 			)
@@ -9253,15 +11842,15 @@
 	)
 	(symbol
 		(lib_id "thyra:C")
-		(at 370.84 81.28 0)
+		(at 370.84 83.82 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "4de4e8ca-b95f-51cd-9b03-c335a7a770f5")
-		(property "Reference" "C4"
-			(at 370.84 77.978 0)
+		(uuid "8ea2aa7a-8992-5ad9-aabd-adcf5f98bf3f")
+		(property "Reference" "C3"
+			(at 370.84 80.518 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9269,7 +11858,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 370.84 84.582 0)
+			(at 370.84 87.122 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9277,7 +11866,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 370.84 81.28 0)
+			(at 370.84 83.82 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9286,7 +11875,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 370.84 81.28 0)
+			(at 370.84 83.82 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9294,8 +11883,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Capteur « ouverte » : filtre"
-			(at 370.84 81.28 0)
+		(property "Description" "Capteur « fermée » : filtre"
+			(at 370.84 83.82 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9304,39 +11893,39 @@
 			)
 		)
 		(pin "1"
-			(uuid "9e26e658-b898-5ef4-ae6f-7f4cb078a686")
+			(uuid "f238a4c3-b93e-53a4-94d1-364fc28345f6")
 		)
 		(pin "2"
-			(uuid "df6b5bb5-f74b-525d-b701-5c06b6ec8cce")
+			(uuid "bc985223-fe60-5aa6-9b4d-e86a4cb47c51")
 		)
 		(instances
 			(project "thyra"
 				(path "/dd5a5f04-7d49-5b57-9eeb-13be117ccc36"
-					(reference "C4")
+					(reference "C3")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "thyra:SW")
-		(at 294.64 96.52 0)
+		(lib_id "thyra:REED")
+		(at 294.64 93.98 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "fa131e3f-be65-5f67-8e0b-9d9f11a90b7b")
-		(property "Reference" "S3"
-			(at 294.64 93.218 0)
+		(uuid "d2b35282-5885-5b00-ae65-442b730f74db")
+		(property "Reference" "S2"
+			(at 294.64 90.678 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "Contact « débrayée »"
-			(at 294.64 99.822 0)
+		(property "Value" "Capteur reed « ouverte »"
+			(at 294.64 97.282 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9344,7 +11933,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 294.64 96.52 0)
+			(at 294.64 93.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9353,7 +11942,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 294.64 96.52 0)
+			(at 294.64 93.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9361,8 +11950,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Contact « débrayée » : fermé quand le levier sort le pignon"
-			(at 294.64 96.52 0)
+		(property "Description" "Capteur reed « ouverte » : sous le U, face à l’aimant du vantail rangé"
+			(at 294.64 93.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9371,15 +11960,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "07b5bafc-bb4d-599f-8d0a-6ea208624f99")
+			(uuid "bcfdbdb9-e7c8-5df2-812b-1281b7003fb4")
 		)
 		(pin "2"
-			(uuid "88b53bd6-27a6-5df1-906f-70cc93d64013")
+			(uuid "1c77e633-d156-5336-a2ea-e40aec09da80")
 		)
 		(instances
 			(project "thyra"
 				(path "/dd5a5f04-7d49-5b57-9eeb-13be117ccc36"
-					(reference "S3")
+					(reference "S2")
 					(unit 1)
 				)
 			)
@@ -9393,8 +11982,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "c44e541a-34ab-55ed-b871-9c808c972e7c")
-		(property "Reference" "R11"
+		(uuid "1e5a9b93-33a1-523b-955f-2d2439702509")
+		(property "Reference" "R9"
 			(at 370.84 93.218 0)
 			(effects
 				(font
@@ -9428,8 +12017,276 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Contact « débrayée » : rappel"
+		(property "Description" "Capteur « ouverte » : rappel"
 			(at 370.84 96.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d45fef9d-7a7e-5e1f-9975-a9000d503932")
+		)
+		(pin "2"
+			(uuid "d7fdcfaf-f3b2-57ba-843f-d656026615ad")
+		)
+		(instances
+			(project "thyra"
+				(path "/dd5a5f04-7d49-5b57-9eeb-13be117ccc36"
+					(reference "R9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "thyra:R")
+		(at 294.64 106.68 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "6d22bd70-b0e2-5eb2-9fbe-ee8d4bbc2101")
+		(property "Reference" "R10"
+			(at 294.64 103.378 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 294.64 109.982 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 294.64 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 294.64 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Capteur « ouverte » : filtre"
+			(at 294.64 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "fb4b2888-cdd0-57da-830e-fa85911fa378")
+		)
+		(pin "2"
+			(uuid "1b51b5bc-99f2-5505-b474-725b6f40d1ae")
+		)
+		(instances
+			(project "thyra"
+				(path "/dd5a5f04-7d49-5b57-9eeb-13be117ccc36"
+					(reference "R10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "thyra:C")
+		(at 370.84 109.22 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "4de4e8ca-b95f-51cd-9b03-c335a7a770f5")
+		(property "Reference" "C4"
+			(at 370.84 105.918 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100n"
+			(at 370.84 112.522 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 370.84 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 370.84 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Capteur « ouverte » : filtre"
+			(at 370.84 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "9e26e658-b898-5ef4-ae6f-7f4cb078a686")
+		)
+		(pin "2"
+			(uuid "df6b5bb5-f74b-525d-b701-5c06b6ec8cce")
+		)
+		(instances
+			(project "thyra"
+				(path "/dd5a5f04-7d49-5b57-9eeb-13be117ccc36"
+					(reference "C4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "thyra:SW")
+		(at 294.64 119.38 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "fa131e3f-be65-5f67-8e0b-9d9f11a90b7b")
+		(property "Reference" "S3"
+			(at 294.64 116.078 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Contact « débrayée »"
+			(at 294.64 122.682 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 294.64 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 294.64 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Contact « débrayée » : fermé quand le levier sort le pignon"
+			(at 294.64 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "07b5bafc-bb4d-599f-8d0a-6ea208624f99")
+		)
+		(pin "2"
+			(uuid "88b53bd6-27a6-5df1-906f-70cc93d64013")
+		)
+		(instances
+			(project "thyra"
+				(path "/dd5a5f04-7d49-5b57-9eeb-13be117ccc36"
+					(reference "S3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "thyra:R")
+		(at 370.84 121.92 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c44e541a-34ab-55ed-b871-9c808c972e7c")
+		(property "Reference" "R11"
+			(at 370.84 118.618 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100k"
+			(at 370.84 125.222 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 370.84 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 370.84 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Contact « débrayée » : rappel"
+			(at 370.84 121.92 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9454,7 +12311,7 @@
 	)
 	(symbol
 		(lib_id "thyra:R")
-		(at 294.64 111.76 0)
+		(at 294.64 132.08 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -9462,7 +12319,7 @@
 		(dnp no)
 		(uuid "c9491f35-5a2c-56e6-b04d-e3a9104af5d8")
 		(property "Reference" "R12"
-			(at 294.64 108.458 0)
+			(at 294.64 128.778 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9470,7 +12327,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 294.64 115.062 0)
+			(at 294.64 135.382 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9478,7 +12335,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 294.64 111.76 0)
+			(at 294.64 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9487,7 +12344,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 294.64 111.76 0)
+			(at 294.64 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9496,7 +12353,7 @@
 			)
 		)
 		(property "Description" "Contact « débrayée » : filtre"
-			(at 294.64 111.76 0)
+			(at 294.64 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9521,7 +12378,7 @@
 	)
 	(symbol
 		(lib_id "thyra:C")
-		(at 370.84 111.76 0)
+		(at 370.84 134.62 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -9529,7 +12386,7 @@
 		(dnp no)
 		(uuid "d07490a1-0d79-50c1-b814-456b3d088006")
 		(property "Reference" "C5"
-			(at 370.84 108.458 0)
+			(at 370.84 131.318 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9537,7 +12394,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 370.84 115.062 0)
+			(at 370.84 137.922 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9545,7 +12402,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 370.84 111.76 0)
+			(at 370.84 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9554,7 +12411,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 370.84 111.76 0)
+			(at 370.84 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9563,7 +12420,7 @@
 			)
 		)
 		(property "Description" "Contact « débrayée » : filtre"
-			(at 370.84 111.76 0)
+			(at 370.84 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9588,7 +12445,7 @@
 	)
 	(symbol
 		(lib_id "thyra:SW")
-		(at 294.64 127 0)
+		(at 294.64 144.78 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -9596,7 +12453,7 @@
 		(dnp no)
 		(uuid "52792b78-e78d-5977-b7ba-9fb98078d784")
 		(property "Reference" "S4"
-			(at 294.64 123.698 0)
+			(at 294.64 141.478 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9604,7 +12461,7 @@
 			)
 		)
 		(property "Value" "Bouton local"
-			(at 294.64 130.302 0)
+			(at 294.64 148.082 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9612,7 +12469,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 294.64 127 0)
+			(at 294.64 144.78 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9621,7 +12478,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 294.64 127 0)
+			(at 294.64 144.78 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9630,7 +12487,7 @@
 			)
 		)
 		(property "Description" "Bouton local étanche : court, ouvre, ferme ou arrête ; long, acquitte"
-			(at 294.64 127 0)
+			(at 294.64 144.78 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9655,7 +12512,7 @@
 	)
 	(symbol
 		(lib_id "thyra:R")
-		(at 370.84 127 0)
+		(at 370.84 147.32 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -9663,7 +12520,7 @@
 		(dnp no)
 		(uuid "f0f43136-4683-593d-b473-42dd4060ebab")
 		(property "Reference" "R13"
-			(at 370.84 123.698 0)
+			(at 370.84 144.018 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9671,7 +12528,7 @@
 			)
 		)
 		(property "Value" "100k"
-			(at 370.84 130.302 0)
+			(at 370.84 150.622 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9679,7 +12536,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 370.84 127 0)
+			(at 370.84 147.32 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9688,7 +12545,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 370.84 127 0)
+			(at 370.84 147.32 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9697,7 +12554,7 @@
 			)
 		)
 		(property "Description" "Bouton : rappel"
-			(at 370.84 127 0)
+			(at 370.84 147.32 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9722,7 +12579,7 @@
 	)
 	(symbol
 		(lib_id "thyra:R")
-		(at 294.64 142.24 0)
+		(at 294.64 157.48 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -9730,7 +12587,7 @@
 		(dnp no)
 		(uuid "dc06fbed-c407-5b56-a81b-03e510fcd67c")
 		(property "Reference" "R14"
-			(at 294.64 138.938 0)
+			(at 294.64 154.178 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9738,7 +12595,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 294.64 145.542 0)
+			(at 294.64 160.782 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9746,7 +12603,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 294.64 142.24 0)
+			(at 294.64 157.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9755,7 +12612,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 294.64 142.24 0)
+			(at 294.64 157.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9764,7 +12621,7 @@
 			)
 		)
 		(property "Description" "Bouton : filtre"
-			(at 294.64 142.24 0)
+			(at 294.64 157.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9789,7 +12646,7 @@
 	)
 	(symbol
 		(lib_id "thyra:C")
-		(at 370.84 142.24 0)
+		(at 370.84 160.02 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -9797,7 +12654,7 @@
 		(dnp no)
 		(uuid "143acdf2-ef4b-5788-9e5b-03b4056d00d2")
 		(property "Reference" "C6"
-			(at 370.84 138.938 0)
+			(at 370.84 156.718 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9805,7 +12662,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 370.84 145.542 0)
+			(at 370.84 163.322 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9813,7 +12670,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 370.84 142.24 0)
+			(at 370.84 160.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9822,7 +12679,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 370.84 142.24 0)
+			(at 370.84 160.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9831,7 +12688,7 @@
 			)
 		)
 		(property "Description" "Bouton : filtre"
-			(at 370.84 142.24 0)
+			(at 370.84 160.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9856,7 +12713,7 @@
 	)
 	(symbol
 		(lib_id "thyra:LED_tricolore")
-		(at 294.64 160.02 0)
+		(at 294.64 172.72 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -9864,7 +12721,7 @@
 		(dnp no)
 		(uuid "2a6578a2-17d0-5fe8-b8dd-e77666c6149e")
 		(property "Reference" "D2"
-			(at 294.64 153.416 0)
+			(at 294.64 166.116 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9872,7 +12729,7 @@
 			)
 		)
 		(property "Value" "LED tricolore"
-			(at 294.64 167.132 0)
+			(at 294.64 179.832 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9880,7 +12737,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 294.64 160.02 0)
+			(at 294.64 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9889,7 +12746,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 294.64 160.02 0)
+			(at 294.64 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9898,7 +12755,7 @@
 			)
 		)
 		(property "Description" "LED tricolore à cathode commune : vert au repos, rouge en alarme, orange sur réserve"
-			(at 294.64 160.02 0)
+			(at 294.64 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9929,7 +12786,7 @@
 	)
 	(symbol
 		(lib_id "thyra:R")
-		(at 370.84 157.48 0)
+		(at 370.84 172.72 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -9937,73 +12794,6 @@
 		(dnp no)
 		(uuid "5860cb74-8e12-5e8f-9093-017cb4740fe4")
 		(property "Reference" "R15"
-			(at 370.84 154.178 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "330"
-			(at 370.84 160.782 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 370.84 157.48 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 370.84 157.48 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "LED rouge : courant"
-			(at 370.84 157.48 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "d832d642-ef12-5df9-b707-67996ced1d62")
-		)
-		(pin "2"
-			(uuid "0ec8c9f3-833e-5ce7-b4b8-f067862dcb40")
-		)
-		(instances
-			(project "thyra"
-				(path "/dd5a5f04-7d49-5b57-9eeb-13be117ccc36"
-					(reference "R15")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "thyra:R")
-		(at 370.84 172.72 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "af691ec5-7107-5a43-8901-732951ab128a")
-		(property "Reference" "R16"
 			(at 370.84 169.418 0)
 			(effects
 				(font
@@ -10037,8 +12827,75 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "LED verte : courant"
+		(property "Description" "LED rouge : courant"
 			(at 370.84 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d832d642-ef12-5df9-b707-67996ced1d62")
+		)
+		(pin "2"
+			(uuid "0ec8c9f3-833e-5ce7-b4b8-f067862dcb40")
+		)
+		(instances
+			(project "thyra"
+				(path "/dd5a5f04-7d49-5b57-9eeb-13be117ccc36"
+					(reference "R15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "thyra:R")
+		(at 370.84 185.42 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "af691ec5-7107-5a43-8901-732951ab128a")
+		(property "Reference" "R16"
+			(at 370.84 182.118 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "330"
+			(at 370.84 188.722 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 370.84 185.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 370.84 185.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "LED verte : courant"
+			(at 370.84 185.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10063,7 +12920,7 @@
 	)
 	(symbol
 		(lib_id "thyra:R")
-		(at 294.64 177.8 0)
+		(at 294.64 187.96 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -10071,7 +12928,7 @@
 		(dnp no)
 		(uuid "1241b242-9b37-5fac-95d7-9aba80be194a")
 		(property "Reference" "R17"
-			(at 294.64 174.498 0)
+			(at 294.64 184.658 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10079,7 +12936,7 @@
 			)
 		)
 		(property "Value" "330"
-			(at 294.64 181.102 0)
+			(at 294.64 191.262 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10087,7 +12944,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 294.64 177.8 0)
+			(at 294.64 187.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10096,7 +12953,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 294.64 177.8 0)
+			(at 294.64 187.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10105,7 +12962,7 @@
 			)
 		)
 		(property "Description" "LED bleue : courant"
-			(at 294.64 177.8 0)
+			(at 294.64 187.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10130,7 +12987,7 @@
 	)
 	(symbol
 		(lib_id "thyra:Micro-interrupteurs_dadresse_4")
-		(at 370.84 193.04 0)
+		(at 370.84 203.2 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -10138,7 +12995,7 @@
 		(dnp no)
 		(uuid "510d12f8-8745-52a8-b1f9-1702a3ff120e")
 		(property "Reference" "S5"
-			(at 370.84 183.896 0)
+			(at 370.84 194.056 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10146,7 +13003,7 @@
 			)
 		)
 		(property "Value" "Micro-interrupteurs d’adresse ×4"
-			(at 370.84 202.692 0)
+			(at 370.84 212.852 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10154,7 +13011,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 370.84 193.04 0)
+			(at 370.84 203.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10163,7 +13020,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 370.84 193.04 0)
+			(at 370.84 203.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10172,7 +13029,7 @@
 			)
 		)
 		(property "Description" "Micro-interrupteurs d’adresse Modbus : adresse = valeur binaire + 1 (1 à 16)"
-			(at 370.84 193.04 0)
+			(at 370.84 203.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)

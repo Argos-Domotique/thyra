@@ -4,33 +4,33 @@
   "modules": [
     {
       "reference": "U7",
-      "module": "Chargeur des supercondensateurs",
-      "role": "Chargeur des supercondensateurs : élévateur à courant et tension constants, 15 V, recharge limitée à 0,5 A",
+      "module": "Chargeur ZK-4KX",
+      "role": "Chargeur des supercondensateurs : abaisseur-élévateur à courant et tension constants, 15 V, recharge limitée à 0,5 A",
       "consommation_annoncee": {
         "rail": "12 V",
-        "repos_mA": 5,
-        "mouvement_mA": 5,
+        "repos_mA": 20,
+        "mouvement_mA": 20,
         "veille_mA": 0,
-        "note": "à vide ; rendement ≈ 90 % ; sans 12 V il ne tire rien"
+        "note": "à vide, estimation (le vendeur ne la donne pas) ; rendement ≈ 88 % ; sans 12 V il ne tire rien"
       },
-      "note": ""
+      "note": "ne jamais relier IN− à OUT− ailleurs que dans lui : sa limite de courant ne marcherait plus"
     },
     {
       "reference": "U8",
       "module": "Banc de supercondensateurs 6 × 100 F",
-      "role": "Réserve : 6 × 100 F (2,7 V) en série avec carte d’équilibrage, chargés à 15 V",
+      "role": "Réserve : 6 × 100 F (2,8 V) en série, chargés à 15 V, équilibrés à 2,5 V un par un puis tenus par R18 à R23",
       "consommation_annoncee": {
         "rail": "réserve",
         "repos_mA": 0.1,
         "mouvement_mA": 0.1,
         "veille_mA": 0.1,
-        "note": "fuite des cellules et de l’équilibrage"
+        "note": "fuite des cellules et des résistances d’équilibrage"
       },
-      "note": ""
+      "note": "aucune cellule au-dessus de 2,7 V à pleine charge : la mesurer, rééquilibrer sinon"
     },
     {
       "reference": "U6",
-      "module": "Abaisseur 12 → 5 V",
+      "module": "Abaisseur D36V6F5",
       "role": "Abaisseur 12 → 5 V à faible courant de repos : alimente la DevKitC-1 (sa broche 5V)",
       "consommation_annoncee": {
         "rail": "réserve",
@@ -78,7 +78,7 @@
         "veille_mA": 0.01,
         "note": "sommeil quand IN1 = IN2 = 0"
       },
-      "note": "retirer la résistance ILIM soudée sur le module"
+      "note": "retirer la résistance de limite soudée sur le module et souder R3 à sa place"
     },
     {
       "reference": "M1",
@@ -96,7 +96,7 @@
     {
       "reference": "U4",
       "module": "RS-485 3,3 V",
-      "role": "Émetteur-récepteur RS-485 en 3,3 V (MAX3485) : Modbus RTU",
+      "role": "Émetteur-récepteur RS-485 en 3,3 V, sens automatique : Modbus RTU",
       "consommation_annoncee": {
         "rail": "3,3 V",
         "repos_mA": 0.5,
@@ -104,12 +104,12 @@
         "veille_mA": 0,
         "note": "récepteur à l’écoute ; rail coupé en veille"
       },
-      "note": "garder la terminaison 120 Ω du module sur la dernière porte du bus seulement"
+      "note": "TXD va au TX de la carte et RXD à son RX, sans croiser ; 120 Ω entre A et B sur la dernière porte du bus seulement"
     },
     {
       "reference": "U5",
       "module": "DS3231",
-      "role": "Horloge DS3231 sur pile CR2032 : heure et alarme du crépuscule",
+      "role": "Horloge DS3231 sur pile CR1220 : heure et alarme du crépuscule",
       "consommation_annoncee": {
         "rail": "3,3 V",
         "repos_mA": 0.12,
@@ -117,7 +117,7 @@
         "veille_mA": 0.11,
         "note": ""
       },
-      "note": "avec une pile CR2032, retirer la diode de charge du module (prévue pour une LIR2032)"
+      "note": "poser la pile CR1220 avant de fermer le boîtier"
     }
   ],
   "composants": [
@@ -128,7 +128,7 @@
     },
     {
       "reference": "F1",
-      "valeur": "Fusible réarmable 1,5 A",
+      "valeur": "Fusible réarmable 1,85 A",
       "role": "Protège le câble et la carte"
     },
     {
@@ -137,18 +137,68 @@
       "role": "Protège d’une inversion du 12 V"
     },
     {
+      "reference": "J2",
+      "valeur": "Bornier du chargeur",
+      "role": "Bornier : les quatre fils du chargeur U7"
+    },
+    {
       "reference": "U7",
-      "valeur": "Chargeur des supercondensateurs",
-      "role": "Chargeur des supercondensateurs : élévateur à courant et tension constants, 15 V, recharge limitée à 0,5 A"
+      "valeur": "Chargeur ZK-4KX",
+      "role": "Chargeur des supercondensateurs : abaisseur-élévateur à courant et tension constants, 15 V, recharge limitée à 0,5 A"
+    },
+    {
+      "reference": "D3",
+      "valeur": "1N4007",
+      "role": "Empêche la réserve de se vider dans le chargeur"
+    },
+    {
+      "reference": "J3",
+      "valeur": "Bornier de la réserve",
+      "role": "Bornier : fils de la carte de la réserve"
+    },
+    {
+      "reference": "J8",
+      "valeur": "Bornier du banc",
+      "role": "Bornier sur la carte de la réserve : vers J3"
     },
     {
       "reference": "U8",
       "valeur": "Banc de supercondensateurs 6 × 100 F",
-      "role": "Réserve : 6 × 100 F (2,7 V) en série avec carte d’équilibrage, chargés à 15 V"
+      "role": "Réserve : 6 × 100 F (2,8 V) en série, chargés à 15 V, équilibrés à 2,5 V un par un puis tenus par R18 à R23"
+    },
+    {
+      "reference": "R18",
+      "valeur": "100k",
+      "role": "Équilibrage de la cellule entre V_RESERVE et RESERVE_5"
+    },
+    {
+      "reference": "R19",
+      "valeur": "100k",
+      "role": "Équilibrage de la cellule entre RESERVE_5 et RESERVE_4"
+    },
+    {
+      "reference": "R20",
+      "valeur": "100k",
+      "role": "Équilibrage de la cellule entre RESERVE_4 et RESERVE_3"
+    },
+    {
+      "reference": "R21",
+      "valeur": "100k",
+      "role": "Équilibrage de la cellule entre RESERVE_3 et RESERVE_2"
+    },
+    {
+      "reference": "R22",
+      "valeur": "100k",
+      "role": "Équilibrage de la cellule entre RESERVE_2 et RESERVE_1"
+    },
+    {
+      "reference": "R23",
+      "valeur": "100k",
+      "role": "Équilibrage de la cellule entre RESERVE_1 et GND"
     },
     {
       "reference": "U6",
-      "valeur": "Abaisseur 12 → 5 V",
+      "valeur": "Abaisseur D36V6F5",
       "role": "Abaisseur 12 → 5 V à faible courant de repos : alimente la DevKitC-1 (sa broche 5V)"
     },
     {
@@ -197,6 +247,11 @@
       "role": "Motoréducteur à vis sans fin et son codeur à effet Hall"
     },
     {
+      "reference": "J4",
+      "valeur": "Bornier du codeur",
+      "role": "Bornier : codeur du moteur (les deux fils du moteur vont au bornier de U2)"
+    },
+    {
       "reference": "R4",
       "valeur": "10k",
       "role": "Codeur, voie A : rappel"
@@ -208,7 +263,7 @@
     },
     {
       "reference": "Q1",
-      "valeur": "AO3401",
+      "valeur": "IRLML6402",
       "role": "Coupe le 3,3 V des périphériques (codeur, RS-485) en veille"
     },
     {
@@ -219,12 +274,27 @@
     {
       "reference": "U4",
       "valeur": "RS-485 3,3 V",
-      "role": "Émetteur-récepteur RS-485 en 3,3 V (MAX3485) : Modbus RTU"
+      "role": "Émetteur-récepteur RS-485 en 3,3 V, sens automatique : Modbus RTU"
     },
     {
       "reference": "U5",
       "valeur": "DS3231",
-      "role": "Horloge DS3231 sur pile CR2032 : heure et alarme du crépuscule"
+      "role": "Horloge DS3231 sur pile CR1220 : heure et alarme du crépuscule"
+    },
+    {
+      "reference": "J5",
+      "valeur": "Bornier des capteurs",
+      "role": "Bornier : les quatre fils de la rallonge des capteurs"
+    },
+    {
+      "reference": "J6",
+      "valeur": "Bornier des commandes",
+      "role": "Bornier : contact « débrayée » et bouton local"
+    },
+    {
+      "reference": "J7",
+      "valeur": "Bornier de la LED",
+      "role": "Bornier : les quatre fils de la LED tricolore"
     },
     {
       "reference": "S1",
@@ -332,6 +402,1048 @@
       "role": "Micro-interrupteurs d’adresse Modbus : adresse = valeur binaire + 1 (1 à 16)"
     }
   ],
+  "reseaux": {
+    "+12V": [
+      {
+        "reference": "D1",
+        "numero": "2",
+        "broche": "2"
+      },
+      {
+        "reference": "J2",
+        "numero": "1",
+        "broche": "IN+"
+      },
+      {
+        "reference": "U7",
+        "numero": "1",
+        "broche": "IN+"
+      },
+      {
+        "reference": "R1",
+        "numero": "1",
+        "broche": "1"
+      }
+    ],
+    "+12V_BORNIER": [
+      {
+        "reference": "J1",
+        "numero": "1",
+        "broche": "12V"
+      },
+      {
+        "reference": "F1",
+        "numero": "1",
+        "broche": "1"
+      }
+    ],
+    "+12V_FUSIBLE": [
+      {
+        "reference": "F1",
+        "numero": "2",
+        "broche": "2"
+      },
+      {
+        "reference": "D1",
+        "numero": "1",
+        "broche": "1"
+      }
+    ],
+    "+3V3": [
+      {
+        "reference": "U1",
+        "numero": "J1-1",
+        "broche": "3V3"
+      },
+      {
+        "reference": "U1",
+        "numero": "J1-2",
+        "broche": "3V3"
+      },
+      {
+        "reference": "U3",
+        "numero": "1",
+        "broche": "VCC"
+      },
+      {
+        "reference": "Q1",
+        "numero": "2",
+        "broche": "S"
+      },
+      {
+        "reference": "R6",
+        "numero": "1",
+        "broche": "1"
+      },
+      {
+        "reference": "U5",
+        "numero": "1",
+        "broche": "VIN"
+      },
+      {
+        "reference": "R7",
+        "numero": "1",
+        "broche": "1"
+      },
+      {
+        "reference": "R9",
+        "numero": "1",
+        "broche": "1"
+      },
+      {
+        "reference": "R11",
+        "numero": "1",
+        "broche": "1"
+      },
+      {
+        "reference": "R13",
+        "numero": "1",
+        "broche": "1"
+      }
+    ],
+    "+3V3_PERIPH": [
+      {
+        "reference": "M1",
+        "numero": "3",
+        "broche": "VCC"
+      },
+      {
+        "reference": "J4",
+        "numero": "1",
+        "broche": "VCC"
+      },
+      {
+        "reference": "R4",
+        "numero": "1",
+        "broche": "1"
+      },
+      {
+        "reference": "R5",
+        "numero": "1",
+        "broche": "1"
+      },
+      {
+        "reference": "Q1",
+        "numero": "3",
+        "broche": "D"
+      },
+      {
+        "reference": "U4",
+        "numero": "1",
+        "broche": "VCC"
+      }
+    ],
+    "+5V": [
+      {
+        "reference": "U6",
+        "numero": "4",
+        "broche": "VOUT"
+      },
+      {
+        "reference": "U1",
+        "numero": "J1-21",
+        "broche": "5V"
+      }
+    ],
+    "0V_BORNIER": [
+      {
+        "reference": "J1",
+        "numero": "2",
+        "broche": "0V"
+      },
+      {
+        "reference": "J2",
+        "numero": "2",
+        "broche": "IN−"
+      },
+      {
+        "reference": "U7",
+        "numero": "2",
+        "broche": "IN−"
+      }
+    ],
+    "ADRESSE_0": [
+      {
+        "reference": "U1",
+        "numero": "J3-9",
+        "broche": "GPIO39"
+      },
+      {
+        "reference": "S5",
+        "numero": "1",
+        "broche": "1"
+      }
+    ],
+    "ADRESSE_1": [
+      {
+        "reference": "U1",
+        "numero": "J3-8",
+        "broche": "GPIO40"
+      },
+      {
+        "reference": "S5",
+        "numero": "2",
+        "broche": "2"
+      }
+    ],
+    "ADRESSE_2": [
+      {
+        "reference": "U1",
+        "numero": "J3-7",
+        "broche": "GPIO41"
+      },
+      {
+        "reference": "S5",
+        "numero": "3",
+        "broche": "3"
+      }
+    ],
+    "ADRESSE_3": [
+      {
+        "reference": "U1",
+        "numero": "J3-6",
+        "broche": "GPIO42"
+      },
+      {
+        "reference": "S5",
+        "numero": "4",
+        "broche": "4"
+      }
+    ],
+    "ALIM_PERIPH": [
+      {
+        "reference": "U1",
+        "numero": "J3-4",
+        "broche": "GPIO1"
+      },
+      {
+        "reference": "Q1",
+        "numero": "1",
+        "broche": "G"
+      },
+      {
+        "reference": "R6",
+        "numero": "2",
+        "broche": "2"
+      }
+    ],
+    "BOUTON": [
+      {
+        "reference": "U1",
+        "numero": "J1-7",
+        "broche": "GPIO7"
+      },
+      {
+        "reference": "R14",
+        "numero": "2",
+        "broche": "2"
+      },
+      {
+        "reference": "C6",
+        "numero": "1",
+        "broche": "1"
+      }
+    ],
+    "BOUTON_CONTACT": [
+      {
+        "reference": "J6",
+        "numero": "3",
+        "broche": "BOUTON"
+      },
+      {
+        "reference": "S4",
+        "numero": "1",
+        "broche": "1"
+      },
+      {
+        "reference": "R13",
+        "numero": "2",
+        "broche": "2"
+      },
+      {
+        "reference": "R14",
+        "numero": "1",
+        "broche": "1"
+      }
+    ],
+    "CAPTEUR_FERMEE": [
+      {
+        "reference": "U1",
+        "numero": "J1-4",
+        "broche": "GPIO4"
+      },
+      {
+        "reference": "R8",
+        "numero": "2",
+        "broche": "2"
+      },
+      {
+        "reference": "C3",
+        "numero": "1",
+        "broche": "1"
+      }
+    ],
+    "CAPTEUR_OUVERTE": [
+      {
+        "reference": "U1",
+        "numero": "J1-5",
+        "broche": "GPIO5"
+      },
+      {
+        "reference": "R10",
+        "numero": "2",
+        "broche": "2"
+      },
+      {
+        "reference": "C4",
+        "numero": "1",
+        "broche": "1"
+      }
+    ],
+    "CODEUR_A": [
+      {
+        "reference": "U1",
+        "numero": "J1-17",
+        "broche": "GPIO11"
+      },
+      {
+        "reference": "M1",
+        "numero": "5",
+        "broche": "A"
+      },
+      {
+        "reference": "J4",
+        "numero": "3",
+        "broche": "A"
+      },
+      {
+        "reference": "R4",
+        "numero": "2",
+        "broche": "2"
+      }
+    ],
+    "CODEUR_B": [
+      {
+        "reference": "U1",
+        "numero": "J1-18",
+        "broche": "GPIO12"
+      },
+      {
+        "reference": "M1",
+        "numero": "6",
+        "broche": "B"
+      },
+      {
+        "reference": "J4",
+        "numero": "4",
+        "broche": "B"
+      },
+      {
+        "reference": "R5",
+        "numero": "2",
+        "broche": "2"
+      }
+    ],
+    "CONTACT_DEBRAYAGE": [
+      {
+        "reference": "J6",
+        "numero": "1",
+        "broche": "DÉBRAYÉE"
+      },
+      {
+        "reference": "S3",
+        "numero": "1",
+        "broche": "1"
+      },
+      {
+        "reference": "R11",
+        "numero": "2",
+        "broche": "2"
+      },
+      {
+        "reference": "R12",
+        "numero": "1",
+        "broche": "1"
+      }
+    ],
+    "DEBRAYEE": [
+      {
+        "reference": "U1",
+        "numero": "J1-6",
+        "broche": "GPIO6"
+      },
+      {
+        "reference": "R12",
+        "numero": "2",
+        "broche": "2"
+      },
+      {
+        "reference": "C5",
+        "numero": "1",
+        "broche": "1"
+      }
+    ],
+    "DRV_ILIM": [
+      {
+        "reference": "U2",
+        "numero": "3",
+        "broche": "ILIM"
+      },
+      {
+        "reference": "R3",
+        "numero": "1",
+        "broche": "1"
+      }
+    ],
+    "GND": [
+      {
+        "reference": "J2",
+        "numero": "4",
+        "broche": "OUT−"
+      },
+      {
+        "reference": "U7",
+        "numero": "4",
+        "broche": "OUT−"
+      },
+      {
+        "reference": "J3",
+        "numero": "2",
+        "broche": "−"
+      },
+      {
+        "reference": "J8",
+        "numero": "2",
+        "broche": "−"
+      },
+      {
+        "reference": "U8",
+        "numero": "7",
+        "broche": "−"
+      },
+      {
+        "reference": "R23",
+        "numero": "2",
+        "broche": "2"
+      },
+      {
+        "reference": "U6",
+        "numero": "3",
+        "broche": "GND"
+      },
+      {
+        "reference": "R2",
+        "numero": "2",
+        "broche": "2"
+      },
+      {
+        "reference": "C1",
+        "numero": "2",
+        "broche": "2"
+      },
+      {
+        "reference": "U1",
+        "numero": "J1-22",
+        "broche": "GND"
+      },
+      {
+        "reference": "U1",
+        "numero": "J3-1",
+        "broche": "GND"
+      },
+      {
+        "reference": "U1",
+        "numero": "J3-21",
+        "broche": "GND"
+      },
+      {
+        "reference": "U1",
+        "numero": "J3-22",
+        "broche": "GND"
+      },
+      {
+        "reference": "U3",
+        "numero": "2",
+        "broche": "GND"
+      },
+      {
+        "reference": "U2",
+        "numero": "4",
+        "broche": "GND"
+      },
+      {
+        "reference": "R3",
+        "numero": "2",
+        "broche": "2"
+      },
+      {
+        "reference": "C2",
+        "numero": "2",
+        "broche": "2"
+      },
+      {
+        "reference": "M1",
+        "numero": "4",
+        "broche": "GND"
+      },
+      {
+        "reference": "J4",
+        "numero": "2",
+        "broche": "GND"
+      },
+      {
+        "reference": "U4",
+        "numero": "4",
+        "broche": "GND"
+      },
+      {
+        "reference": "U5",
+        "numero": "2",
+        "broche": "GND"
+      },
+      {
+        "reference": "J5",
+        "numero": "2",
+        "broche": "0V"
+      },
+      {
+        "reference": "J5",
+        "numero": "4",
+        "broche": "0V"
+      },
+      {
+        "reference": "J6",
+        "numero": "2",
+        "broche": "0V"
+      },
+      {
+        "reference": "J6",
+        "numero": "4",
+        "broche": "0V"
+      },
+      {
+        "reference": "J7",
+        "numero": "4",
+        "broche": "K"
+      },
+      {
+        "reference": "S1",
+        "numero": "2",
+        "broche": "2"
+      },
+      {
+        "reference": "C3",
+        "numero": "2",
+        "broche": "2"
+      },
+      {
+        "reference": "S2",
+        "numero": "2",
+        "broche": "2"
+      },
+      {
+        "reference": "C4",
+        "numero": "2",
+        "broche": "2"
+      },
+      {
+        "reference": "S3",
+        "numero": "2",
+        "broche": "2"
+      },
+      {
+        "reference": "C5",
+        "numero": "2",
+        "broche": "2"
+      },
+      {
+        "reference": "S4",
+        "numero": "2",
+        "broche": "2"
+      },
+      {
+        "reference": "C6",
+        "numero": "2",
+        "broche": "2"
+      },
+      {
+        "reference": "D2",
+        "numero": "4",
+        "broche": "K"
+      },
+      {
+        "reference": "S5",
+        "numero": "5",
+        "broche": "C1"
+      },
+      {
+        "reference": "S5",
+        "numero": "6",
+        "broche": "C2"
+      },
+      {
+        "reference": "S5",
+        "numero": "7",
+        "broche": "C3"
+      },
+      {
+        "reference": "S5",
+        "numero": "8",
+        "broche": "C4"
+      }
+    ],
+    "I2C_SCL": [
+      {
+        "reference": "U1",
+        "numero": "J1-15",
+        "broche": "GPIO9"
+      },
+      {
+        "reference": "U3",
+        "numero": "3",
+        "broche": "SCL"
+      },
+      {
+        "reference": "U5",
+        "numero": "3",
+        "broche": "SCL"
+      }
+    ],
+    "I2C_SDA": [
+      {
+        "reference": "U1",
+        "numero": "J1-12",
+        "broche": "GPIO8"
+      },
+      {
+        "reference": "U3",
+        "numero": "4",
+        "broche": "SDA"
+      },
+      {
+        "reference": "U5",
+        "numero": "4",
+        "broche": "SDA"
+      }
+    ],
+    "LED_BLEUE": [
+      {
+        "reference": "U1",
+        "numero": "J3-18",
+        "broche": "GPIO21"
+      },
+      {
+        "reference": "R17",
+        "numero": "1",
+        "broche": "1"
+      }
+    ],
+    "LED_BLEUE_A": [
+      {
+        "reference": "J7",
+        "numero": "3",
+        "broche": "B"
+      },
+      {
+        "reference": "D2",
+        "numero": "3",
+        "broche": "B"
+      },
+      {
+        "reference": "R17",
+        "numero": "2",
+        "broche": "2"
+      }
+    ],
+    "LED_ROUGE": [
+      {
+        "reference": "U1",
+        "numero": "J1-8",
+        "broche": "GPIO15"
+      },
+      {
+        "reference": "R15",
+        "numero": "1",
+        "broche": "1"
+      }
+    ],
+    "LED_ROUGE_A": [
+      {
+        "reference": "J7",
+        "numero": "1",
+        "broche": "R"
+      },
+      {
+        "reference": "D2",
+        "numero": "1",
+        "broche": "R"
+      },
+      {
+        "reference": "R15",
+        "numero": "2",
+        "broche": "2"
+      }
+    ],
+    "LED_VERTE": [
+      {
+        "reference": "U1",
+        "numero": "J1-9",
+        "broche": "GPIO16"
+      },
+      {
+        "reference": "R16",
+        "numero": "1",
+        "broche": "1"
+      }
+    ],
+    "LED_VERTE_A": [
+      {
+        "reference": "J7",
+        "numero": "2",
+        "broche": "G"
+      },
+      {
+        "reference": "D2",
+        "numero": "2",
+        "broche": "G"
+      },
+      {
+        "reference": "R16",
+        "numero": "2",
+        "broche": "2"
+      }
+    ],
+    "MOTEUR_IN1": [
+      {
+        "reference": "U1",
+        "numero": "J1-19",
+        "broche": "GPIO13"
+      },
+      {
+        "reference": "U2",
+        "numero": "1",
+        "broche": "IN1"
+      }
+    ],
+    "MOTEUR_IN2": [
+      {
+        "reference": "U1",
+        "numero": "J1-20",
+        "broche": "GPIO14"
+      },
+      {
+        "reference": "U2",
+        "numero": "2",
+        "broche": "IN2"
+      }
+    ],
+    "MOTEUR_OUT1": [
+      {
+        "reference": "U2",
+        "numero": "6",
+        "broche": "OUT1"
+      },
+      {
+        "reference": "M1",
+        "numero": "1",
+        "broche": "M+"
+      }
+    ],
+    "MOTEUR_OUT2": [
+      {
+        "reference": "U2",
+        "numero": "7",
+        "broche": "OUT2"
+      },
+      {
+        "reference": "M1",
+        "numero": "2",
+        "broche": "M−"
+      }
+    ],
+    "PRESENCE_12V": [
+      {
+        "reference": "R1",
+        "numero": "2",
+        "broche": "2"
+      },
+      {
+        "reference": "R2",
+        "numero": "1",
+        "broche": "1"
+      },
+      {
+        "reference": "C1",
+        "numero": "1",
+        "broche": "1"
+      },
+      {
+        "reference": "U1",
+        "numero": "J3-5",
+        "broche": "GPIO2"
+      }
+    ],
+    "REED_FERMEE": [
+      {
+        "reference": "J5",
+        "numero": "1",
+        "broche": "FERMÉE"
+      },
+      {
+        "reference": "S1",
+        "numero": "1",
+        "broche": "1"
+      },
+      {
+        "reference": "R7",
+        "numero": "2",
+        "broche": "2"
+      },
+      {
+        "reference": "R8",
+        "numero": "1",
+        "broche": "1"
+      }
+    ],
+    "REED_OUVERTE": [
+      {
+        "reference": "J5",
+        "numero": "3",
+        "broche": "OUVERTE"
+      },
+      {
+        "reference": "S2",
+        "numero": "1",
+        "broche": "1"
+      },
+      {
+        "reference": "R9",
+        "numero": "2",
+        "broche": "2"
+      },
+      {
+        "reference": "R10",
+        "numero": "1",
+        "broche": "1"
+      }
+    ],
+    "RESERVE_1": [
+      {
+        "reference": "U8",
+        "numero": "6",
+        "broche": "N1"
+      },
+      {
+        "reference": "R22",
+        "numero": "2",
+        "broche": "2"
+      },
+      {
+        "reference": "R23",
+        "numero": "1",
+        "broche": "1"
+      }
+    ],
+    "RESERVE_2": [
+      {
+        "reference": "U8",
+        "numero": "5",
+        "broche": "N2"
+      },
+      {
+        "reference": "R21",
+        "numero": "2",
+        "broche": "2"
+      },
+      {
+        "reference": "R22",
+        "numero": "1",
+        "broche": "1"
+      }
+    ],
+    "RESERVE_3": [
+      {
+        "reference": "U8",
+        "numero": "4",
+        "broche": "N3"
+      },
+      {
+        "reference": "R20",
+        "numero": "2",
+        "broche": "2"
+      },
+      {
+        "reference": "R21",
+        "numero": "1",
+        "broche": "1"
+      }
+    ],
+    "RESERVE_4": [
+      {
+        "reference": "U8",
+        "numero": "3",
+        "broche": "N4"
+      },
+      {
+        "reference": "R19",
+        "numero": "2",
+        "broche": "2"
+      },
+      {
+        "reference": "R20",
+        "numero": "1",
+        "broche": "1"
+      }
+    ],
+    "RESERVE_5": [
+      {
+        "reference": "U8",
+        "numero": "2",
+        "broche": "N5"
+      },
+      {
+        "reference": "R18",
+        "numero": "2",
+        "broche": "2"
+      },
+      {
+        "reference": "R19",
+        "numero": "1",
+        "broche": "1"
+      }
+    ],
+    "RS485_A": [
+      {
+        "reference": "J1",
+        "numero": "3",
+        "broche": "A"
+      },
+      {
+        "reference": "U4",
+        "numero": "5",
+        "broche": "A"
+      }
+    ],
+    "RS485_B": [
+      {
+        "reference": "J1",
+        "numero": "4",
+        "broche": "B"
+      },
+      {
+        "reference": "U4",
+        "numero": "6",
+        "broche": "B"
+      }
+    ],
+    "RS485_RX": [
+      {
+        "reference": "U1",
+        "numero": "J1-11",
+        "broche": "GPIO18"
+      },
+      {
+        "reference": "U4",
+        "numero": "3",
+        "broche": "RXD"
+      }
+    ],
+    "RS485_TX": [
+      {
+        "reference": "U1",
+        "numero": "J1-10",
+        "broche": "GPIO17"
+      },
+      {
+        "reference": "U4",
+        "numero": "2",
+        "broche": "TXD"
+      }
+    ],
+    "RTC_ALARME": [
+      {
+        "reference": "U1",
+        "numero": "J1-16",
+        "broche": "GPIO10"
+      },
+      {
+        "reference": "U5",
+        "numero": "7",
+        "broche": "SQW"
+      }
+    ],
+    "V_CHARGE": [
+      {
+        "reference": "J2",
+        "numero": "3",
+        "broche": "OUT+"
+      },
+      {
+        "reference": "U7",
+        "numero": "3",
+        "broche": "OUT+"
+      },
+      {
+        "reference": "D3",
+        "numero": "1",
+        "broche": "1"
+      }
+    ],
+    "V_MOTEUR": [
+      {
+        "reference": "U3",
+        "numero": "5",
+        "broche": "VIN−"
+      },
+      {
+        "reference": "U2",
+        "numero": "5",
+        "broche": "VM"
+      },
+      {
+        "reference": "C2",
+        "numero": "1",
+        "broche": "1"
+      }
+    ],
+    "V_RESERVE": [
+      {
+        "reference": "D3",
+        "numero": "2",
+        "broche": "2"
+      },
+      {
+        "reference": "J3",
+        "numero": "1",
+        "broche": "+"
+      },
+      {
+        "reference": "J8",
+        "numero": "1",
+        "broche": "+"
+      },
+      {
+        "reference": "U8",
+        "numero": "1",
+        "broche": "+"
+      },
+      {
+        "reference": "R18",
+        "numero": "1",
+        "broche": "1"
+      },
+      {
+        "reference": "U6",
+        "numero": "2",
+        "broche": "VIN"
+      },
+      {
+        "reference": "U3",
+        "numero": "6",
+        "broche": "VIN+"
+      }
+    ]
+  },
   "bornier": [
     {
       "borne": 1,
@@ -341,7 +1453,7 @@
     {
       "borne": 2,
       "signal": "0 V",
-      "role": "Retour d’alimentation et référence du bus"
+      "role": "Retour d’alimentation et référence du bus, relié au 0 V de la carte par le chargeur seulement"
     },
     {
       "borne": 3,
@@ -394,14 +1506,14 @@
     {
       "broche": "GPIO17",
       "connecteur": "J1-10",
-      "signal": "RS485_DI",
-      "usage": "UART1 TX vers le RS-485 (DI)"
+      "signal": "RS485_TX",
+      "usage": "UART1 TX vers le TXD du RS-485"
     },
     {
       "broche": "GPIO18",
       "connecteur": "J1-11",
-      "signal": "RS485_RO",
-      "usage": "UART1 RX depuis le RS-485 (RO)"
+      "signal": "RS485_RX",
+      "usage": "UART1 RX depuis le RXD du RS-485"
     },
     {
       "broche": "GPIO8",
@@ -431,7 +1543,7 @@
       "broche": "GPIO10",
       "connecteur": "J1-16",
       "signal": "RTC_ALARME",
-      "usage": "Alarme du DS3231 (SQW, réveil au crépuscule)"
+      "usage": "Alarme du DS3231 (SQW, rappel interne, réveil au crépuscule)"
     },
     {
       "broche": "GPIO11",
@@ -550,8 +1662,8 @@
     {
       "broche": "GPIO47",
       "connecteur": "J3-17",
-      "signal": "RS485_DE_RE",
-      "usage": "Sens du RS-485 (DE et /RE)"
+      "signal": null,
+      "usage": "libre"
     },
     {
       "broche": "GPIO21",
@@ -574,20 +1686,20 @@
   ],
   "consommation_12V": {
     "repos": {
-      "puissance_W": 0.924,
-      "courant_A": 0.077
+      "puissance_W": 1.171,
+      "courant_A": 0.098
     },
     "mouvement": {
-      "puissance_W": 3.007,
-      "courant_A": 0.251
+      "puissance_W": 3.415,
+      "courant_A": 0.285
     },
     "recharge": {
-      "puissance_W": 8.393,
-      "courant_A": 0.699
+      "puissance_W": 9.217,
+      "courant_A": 0.768
     },
     "pic": {
-      "puissance_W": 8.393,
-      "courant_A": 0.699
+      "puissance_W": 9.217,
+      "courant_A": 0.768
     }
   },
   "reserve": {

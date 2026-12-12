@@ -10,7 +10,7 @@
 <text x="1109.44" y="711.5" font-size="5.67" fill="#000">Planche</text>
 <text x="1110.91" y="727.09" font-size="11.91" fill="#000" font-weight="bold">5/5</text>
 <text x="660.47" y="746.93" font-size="5.95" fill="#000">Porte 350 × 450 : passage 350 × 450 mm, rangée à droite (vue du côté protégé)</text>
-<text x="660.47" y="757.13" font-size="5.95" fill="#000">Vantail aluminium 4 mm ; boîte Gewiss GW 44 207</text>
+<text x="660.47" y="757.13" font-size="5.95" fill="#000">Vantail aluminium 4 mm ; boîte Gewiss GW 44 208</text>
 <text x="660.47" y="767.34" font-size="5.95" fill="#000">Cotes en mm ; échelle sous chaque vue</text>
 <text x="660.47" y="777.54" font-size="5.95" fill="#000">Généré par modele/generer.py depuis modele/parametres.py</text>
 <text x="660.47" y="787.75" font-size="5.95" fill="#000">Choix de dessin à revoir à l’essai (version essai-porte)</text>
@@ -177,9 +177,9 @@
 <text x="453.54" y="249.36" font-size="4.96" fill="#000">2 × RIVET-ALU-4,8x10 : dans l’équerre du bas de la cloison et la cloison, à 9 et 21 mm du bord avant de l’équerre ; à 13,5 mm du haut de</text>
 <text x="453.54" y="256.8" font-size="4.96" fill="#000">l’équerre</text>
 <text x="419.53" y="266.1" font-size="4.96" fill="#000" font-weight="bold">9.1-1</text>
-<text x="453.54" y="266.1" font-size="4.96" fill="#000">Support du boîtier : bord gauche 315 mm à droite du bord gauche du U ; bord côté mur contre le bord avant du couvre-joint</text>
+<text x="453.54" y="266.1" font-size="4.96" fill="#000">Support du boîtier : bord gauche 301,5 mm à droite du bord gauche du U ; bord côté mur contre le bord avant du couvre-joint</text>
 <text x="419.53" y="275.4" font-size="4.96" fill="#000" font-weight="bold">9.2-1</text>
-<text x="453.54" y="275.4" font-size="4.96" fill="#000">4 × RIVET-ALU-4,8x10 : dans le support du boîtier et le U, à 15 et 45 mm du bord gauche du support du boîtier ; à 8 et 22 mm du bord côté mur</text>
+<text x="453.54" y="275.4" font-size="4.96" fill="#000">4 × RIVET-ALU-4,8x10 : dans le support du boîtier et le U, à 15 et 65 mm du bord gauche du support du boîtier ; à 8 et 22 mm du bord côté mur</text>
 <text x="453.54" y="282.84" font-size="4.96" fill="#000">du support du boîtier</text>
 <text x="419.53" y="292.15" font-size="4.96" fill="#000" font-weight="bold">10.1-1</text>
 <text x="453.54" y="292.15" font-size="4.96" fill="#000">Montant côté fermeture : face intérieure à 32 mm du bord gauche de l’ouverture</text>
@@ -206,97 +206,125 @@
 <text x="453.54" y="403.76" font-size="4.96" fill="#000">3 × RONDELLE-INOX-M6 : dans le montant côté rangement, au milieu, à 20 mm du bord gauche du montant ; à 40, 260 et 480 mm du bas du</text>
 <text x="453.54" y="411.2" font-size="4.96" fill="#000">montant</text>
 <text x="419.53" y="420.5" font-size="4.96" fill="#000" font-weight="bold">11.1-1</text>
-<text x="453.54" y="420.5" font-size="4.96" fill="#000">Boîte : 190 mm de gauche à droite, 67 mm d’avant en arrière, 140 mm de haut</text>
+<text x="453.54" y="420.5" font-size="4.96" fill="#000">Boîte : 240 mm de gauche à droite, 87 mm d’avant en arrière, 190 mm de haut</text>
 <text x="419.53" y="429.8" font-size="4.96" fill="#000" font-weight="bold">11.1-2</text>
-<text x="453.54" y="429.8" font-size="4.96" fill="#000">Perçage « Passage de l’arbre », Ø 9 : dans le fond, à 114 mm du bord gauche de la boîte ; à 24 mm du bas de la boîte</text>
+<text x="453.54" y="429.8" font-size="4.96" fill="#000">Perçage « Passage de l’arbre », Ø 9 : dans le fond, à 127,5 mm du bord gauche de la boîte ; à 24 mm du bas de la boîte</text>
 <text x="419.53" y="439.1" font-size="4.96" fill="#000" font-weight="bold">11.1-3</text>
-<text x="453.54" y="439.1" font-size="4.96" fill="#000">Perçage « Bouton local », Ø 16 : dans le couvercle, à 75 mm du bord gauche de la boîte ; à 112 mm du bas de la boîte</text>
+<text x="453.54" y="439.1" font-size="4.96" fill="#000">Perçage « Bouton local », Ø 16 : dans le couvercle, à 100 mm du bord gauche de la boîte ; à 162 mm du bas de la boîte</text>
 <text x="419.53" y="448.41" font-size="4.96" fill="#000" font-weight="bold">11.1-4</text>
-<text x="453.54" y="448.41" font-size="4.96" fill="#000">Perçage « LED tricolore », Ø 8 : dans le couvercle, à 115 mm du bord gauche de la boîte ; à 112 mm du bas de la boîte</text>
+<text x="453.54" y="448.41" font-size="4.96" fill="#000">Perçage « LED tricolore », Ø 8 : dans le couvercle, à 140 mm du bord gauche de la boîte ; à 162 mm du bas de la boîte</text>
 <text x="419.53" y="457.71" font-size="4.96" fill="#000" font-weight="bold">11.1-5</text>
-<text x="453.54" y="457.71" font-size="4.96" fill="#000">Perçage « Axe du levier », Ø 6 : dans le couvercle, à 141 mm du bord gauche de la boîte ; à 47 mm du bas de la boîte</text>
+<text x="453.54" y="457.71" font-size="4.96" fill="#000">Perçage « Axe du levier », Ø 6 : dans le couvercle, à 154,5 mm du bord gauche de la boîte ; à 47 mm du bas de la boîte</text>
 <text x="419.53" y="467.01" font-size="4.96" fill="#000" font-weight="bold">11.1-6</text>
-<text x="453.54" y="467.01" font-size="4.96" fill="#000">Perçage « Presse-étoupe câble », Ø 16,5 : dans le dessous, à 169 mm du bord gauche de la boîte ; à 21 mm de la face avant du couvercle</text>
+<text x="453.54" y="467.01" font-size="4.96" fill="#000">Perçage « Presse-étoupe câble », Ø 16,5 : dans le dessous, à 196 mm du bord gauche de la boîte ; à 31 mm de la face avant du couvercle</text>
 <text x="419.53" y="476.31" font-size="4.96" fill="#000" font-weight="bold">11.1-7</text>
-<text x="453.54" y="476.31" font-size="4.96" fill="#000">Perçage « Presse-étoupe capteurs », Ø 16,5 : dans le dessous, à 169 mm du bord gauche de la boîte ; à 49 mm de la face avant du couvercle</text>
+<text x="453.54" y="476.31" font-size="4.96" fill="#000">Perçage « Presse-étoupe capteurs », Ø 16,5 : dans le dessous, à 196 mm du bord gauche de la boîte ; à 59 mm de la face avant du couvercle</text>
 <text x="419.53" y="485.61" font-size="4.96" fill="#000" font-weight="bold">11.2-1</text>
-<text x="453.54" y="485.61" font-size="4.96" fill="#000">Presse-étoupe du câble : milieu 21 mm à gauche du bord droit de la boîte ; milieu 18 mm derrière le bord avant de la boîte</text>
+<text x="453.54" y="485.61" font-size="4.96" fill="#000">Presse-étoupe du câble : milieu 44 mm à gauche du bord droit de la boîte ; milieu 28 mm derrière le bord avant de la boîte</text>
 <text x="419.53" y="494.91" font-size="4.96" fill="#000" font-weight="bold">11.2-2</text>
-<text x="453.54" y="494.91" font-size="4.96" fill="#000">Presse-étoupe des capteurs : milieu 21 mm à gauche du bord droit de la boîte ; milieu 21 mm devant le bord côté mur de la boîte</text>
+<text x="453.54" y="494.91" font-size="4.96" fill="#000">Presse-étoupe des capteurs : milieu 44 mm à gauche du bord droit de la boîte ; milieu 31 mm devant le bord côté mur de la boîte</text>
 <text x="419.53" y="504.21" font-size="4.96" fill="#000" font-weight="bold">11.3-1</text>
-<text x="453.54" y="504.21" font-size="4.96" fill="#000">Joint à lèvre : milieu 76 mm à gauche du bord droit de la boîte ; milieu 24 mm au-dessus du bas de la boîte</text>
+<text x="453.54" y="504.21" font-size="4.96" fill="#000">Joint à lèvre : milieu 112,5 mm à gauche du bord droit de la boîte ; milieu 24 mm au-dessus du bas de la boîte</text>
 <text x="419.53" y="513.51" font-size="4.96" fill="#000" font-weight="bold">12.1-1</text>
 <text x="453.54" y="513.51" font-size="4.96" fill="#000">Boîte : bord gauche 10 mm à gauche du bord gauche du support du boîtier ; bas 25 mm sous le bas du support du boîtier</text>
 <text x="419.53" y="522.81" font-size="4.96" fill="#000" font-weight="bold">12.2-1</text>
-<text x="453.54" y="522.81" font-size="4.96" fill="#000">4 × VIS-INOX-M4x16 : dans la boîte et le support du boîtier, à 25 et 55 mm du bord gauche de la boîte ; à 41 et 75 mm du bas de la boîte</text>
+<text x="453.54" y="522.81" font-size="4.96" fill="#000">4 × VIS-INOX-M4x16 : dans la boîte et le support du boîtier, à 25 et 75 mm du bord gauche de la boîte ; à 41 et 75 mm du bas de la boîte</text>
 <text x="419.53" y="532.12" font-size="4.96" fill="#000" font-weight="bold">12.2-2</text>
-<text x="453.54" y="532.12" font-size="4.96" fill="#000">4 × ECROU-FREIN-M4 : dans le support du boîtier, à 15 et 45 mm du bord gauche du support du boîtier ; à 10 et 44 mm du haut du support du</text>
+<text x="453.54" y="532.12" font-size="4.96" fill="#000">4 × ECROU-FREIN-M4 : dans le support du boîtier, à 15 et 65 mm du bord gauche du support du boîtier ; à 10 et 44 mm du haut du support du</text>
 <text x="453.54" y="539.56" font-size="4.96" fill="#000">boîtier</text>
 <text x="419.53" y="548.86" font-size="4.96" fill="#000" font-weight="bold">12.2-3</text>
-<text x="453.54" y="548.86" font-size="4.96" fill="#000">4 × RONDELLE-INOX-M4 : dans la boîte et le support du boîtier, à 25 et 55 mm du bord gauche de la boîte ; à 41 et 75 mm du bas de la boîte</text>
+<text x="453.54" y="548.86" font-size="4.96" fill="#000">4 × RONDELLE-INOX-M4 : dans la boîte et le support du boîtier, à 25 et 75 mm du bord gauche de la boîte ; à 41 et 75 mm du bas de la boîte</text>
 <text x="419.53" y="558.16" font-size="4.96" fill="#000" font-weight="bold">12.2-4</text>
-<text x="453.54" y="558.16" font-size="4.96" fill="#000">4 × RONDELLE-INOX-M4 : dans le support du boîtier, à 15 et 45 mm du bord gauche du support du boîtier ; à 10 et 44 mm du haut du support du</text>
+<text x="453.54" y="558.16" font-size="4.96" fill="#000">4 × RONDELLE-INOX-M4 : dans le support du boîtier, à 15 et 65 mm du bord gauche du support du boîtier ; à 10 et 44 mm du haut du support du</text>
 <text x="453.54" y="565.6" font-size="4.96" fill="#000">boîtier</text>
 <text x="419.53" y="574.9" font-size="4.96" fill="#000" font-weight="bold">12.2-5</text>
 <text x="453.54" y="574.9" font-size="4.96" fill="#000">Cordon de mastic-colle : 50 mm autour de chaque vis, côté intérieur de la boîte, aux positions des vis cotées ci-dessus</text>
 <text x="419.53" y="584.2" font-size="4.96" fill="#000" font-weight="bold">13.1-1</text>
-<text x="453.54" y="584.2" font-size="4.96" fill="#000">Platine : 180 mm de gauche à droite, 3 mm d’avant en arrière, 130 mm de haut</text>
+<text x="453.54" y="584.2" font-size="4.96" fill="#000">Platine : 230 mm de gauche à droite, 3 mm d’avant en arrière, 180 mm de haut</text>
 <text x="419.53" y="593.5" font-size="4.96" fill="#000" font-weight="bold">13.2-1</text>
-<text x="453.54" y="593.5" font-size="4.96" fill="#000">Motoréducteur : bord gauche 34 mm à droite du bord gauche de la platine ; bas 3 mm au-dessus du bas de la platine</text>
+<text x="453.54" y="593.5" font-size="4.96" fill="#000">Motoréducteur : bord gauche 47,5 mm à droite du bord gauche de la platine ; bas 3 mm au-dessus du bas de la platine</text>
 <text x="419.53" y="602.81" font-size="4.96" fill="#000" font-weight="bold">13.2-2</text>
-<text x="453.54" y="602.81" font-size="4.96" fill="#000">4 × VIS-INOX-M3x10 : dans la platine et le motoréducteur, à 65 et 93 mm du bord droit de la platine ; à 8 et 30 mm du bas de la platine</text>
+<text x="453.54" y="602.81" font-size="4.96" fill="#000">4 × VIS-INOX-M3x10 : dans la platine et le motoréducteur, à 100,5 et 128,5 mm du bord gauche de la platine ; à 8 et 30 mm du bas de la platine</text>
 <text x="419.53" y="612.11" font-size="4.96" fill="#000" font-weight="bold">13.3-1</text>
 <text x="453.54" y="612.11" font-size="4.96" fill="#000">Arbre : milieu 12 mm à gauche du bord droit du motoréducteur ; milieu 16 mm au-dessus du bas du motoréducteur</text>
 <text x="419.53" y="621.41" font-size="4.96" fill="#000" font-weight="bold">13.3-2</text>
 <text x="453.54" y="621.41" font-size="4.96" fill="#000">1 × ACCOUPLEMENT-6x8 : dans le motoréducteur et l’arbre, à 12 mm du bord droit du motoréducteur ; au milieu, à 16 mm du bas du</text>
 <text x="453.54" y="628.85" font-size="4.96" fill="#000">motoréducteur</text>
 <text x="419.53" y="638.15" font-size="4.96" fill="#000" font-weight="bold">14.1-1</text>
-<text x="453.54" y="638.15" font-size="4.96" fill="#000">4 × ENTRETOISE-M3-10 : dans la platine, à 38 et 120 mm du bord gauche de la platine ; à 44 et 86 mm du bas de la platine</text>
-<text x="419.53" y="647.45" font-size="4.96" fill="#000" font-weight="bold">14.1-2</text>
-<text x="453.54" y="647.45" font-size="4.96" fill="#000">4 × VIS-INOX-M3x10 : dans la platine, à 38 et 120 mm du bord gauche de la platine ; à 44 et 86 mm du bas de la platine</text>
-<text x="419.53" y="656.75" font-size="4.96" fill="#000" font-weight="bold">14.2-1</text>
-<text x="453.54" y="656.75" font-size="4.96" fill="#000">Carte : bord gauche 34 mm à droite du bord gauche de la platine ; bas 40 mm au-dessus du bas de la platine</text>
-<text x="419.53" y="666.05" font-size="4.96" fill="#000" font-weight="bold">14.2-2</text>
-<text x="453.54" y="666.05" font-size="4.96" fill="#000">4 × VIS-INOX-M3x10 : dans la carte, à 4 et 86 mm du bord gauche de la carte ; à 4 et 46 mm du bas de la carte</text>
-<text x="419.53" y="675.35" font-size="4.96" fill="#000" font-weight="bold">14.3-1</text>
-<text x="453.54" y="675.35" font-size="4.96" fill="#000">Contact « débrayée » : milieu 44 mm à gauche du bord droit de la platine ; milieu 8 mm au-dessus du bas de la platine</text>
-<text x="785.2" y="65.2" font-size="4.96" fill="#000" font-weight="bold">14.3-2</text>
-<text x="819.21" y="65.2" font-size="4.96" fill="#000">2 × VIS-INOX-M2x10 : dans la platine et le contact « débrayée », à 38 et 50 mm du bord droit de la platine ; à 8 mm du bas de la platine</text>
-<text x="785.2" y="74.5" font-size="4.96" fill="#000" font-weight="bold">14.3-3</text>
-<text x="819.21" y="74.5" font-size="4.96" fill="#000">2 × ECROU-INOX-M2 : dans la platine, à 38 et 50 mm du bord droit de la platine ; à 8 mm du bas de la platine</text>
-<text x="785.2" y="83.8" font-size="4.96" fill="#000" font-weight="bold">15.1-1</text>
-<text x="819.21" y="83.8" font-size="4.96" fill="#000">Platine : bord gauche 5 mm à droite du bord gauche de la boîte ; bord côté mur 3 mm devant le bord côté mur de la boîte ; bas 5 mm au-dessus</text>
-<text x="819.21" y="91.24" font-size="4.96" fill="#000">du bas de la boîte</text>
-<text x="785.2" y="100.54" font-size="4.96" fill="#000" font-weight="bold">15.2-1</text>
-<text x="819.21" y="100.54" font-size="4.96" fill="#000">4 × VIS-TOLE-3,5x13 : dans la platine et la boîte, à 8 et 172 mm du bord gauche de la platine ; à 8 et 122 mm du bas de la platine</text>
-<text x="785.2" y="109.84" font-size="4.96" fill="#000" font-weight="bold">16.1-1</text>
-<text x="819.21" y="109.84" font-size="4.96" fill="#000">Pignon : milieu 15 mm à gauche du bord droit de la crémaillère ; milieu 5 mm derrière le bord avant de la crémaillère ; milieu 9 mm au-dessus du</text>
-<text x="819.21" y="117.28" font-size="4.96" fill="#000">haut de la crémaillère</text>
-<text x="785.2" y="126.58" font-size="4.96" fill="#000" font-weight="bold">17.1-1</text>
-<text x="819.21" y="126.58" font-size="4.96" fill="#000">Capot : bord droit 12 mm à droite du bord gauche du montant côté rangement ; bord côté mur au ras du bord côté mur du montant côté</text>
-<text x="819.21" y="134.03" font-size="4.96" fill="#000">rangement ; bas au ras du bas du montant côté rangement</text>
-<text x="785.2" y="143.33" font-size="4.96" fill="#000" font-weight="bold">17.2-1</text>
-<text x="819.21" y="143.33" font-size="4.96" fill="#000">5 × VIS-AUTOPERCEUSE-4,2x13 : dans le capot et le couvre-joint, la première à 15 mm du bord gauche du capot, puis tous les 104,8 mm, la</text>
-<text x="819.21" y="150.77" font-size="4.96" fill="#000">dernière à 27 mm du bord droit du capot ; à 15 mm du bord côté mur du capot</text>
-<text x="785.2" y="160.07" font-size="4.96" fill="#000" font-weight="bold">17.2-2</text>
-<text x="819.21" y="160.07" font-size="4.96" fill="#000">2 × VIS-AUTOPERCEUSE-4,2x13 : dans le capot et le montant côté rangement, à 6 mm du bord droit du capot ; à 15 et 505 mm du bas du capot</text>
-<text x="785.2" y="169.37" font-size="4.96" fill="#000" font-weight="bold">18.1-1</text>
-<text x="819.21" y="169.37" font-size="4.96" fill="#000">Couvercle : 190 mm de gauche à droite, 3 mm d’avant en arrière, 140 mm de haut</text>
-<text x="785.2" y="178.67" font-size="4.96" fill="#000" font-weight="bold">18.1-2</text>
-<text x="819.21" y="178.67" font-size="4.96" fill="#000">Bouton : milieu 75 mm à droite du bord gauche du couvercle ; milieu 28 mm sous le haut du couvercle</text>
-<text x="785.2" y="187.97" font-size="4.96" fill="#000" font-weight="bold">18.2-1</text>
-<text x="819.21" y="187.97" font-size="4.96" fill="#000">LED : milieu 75 mm à gauche du bord droit du couvercle ; milieu 28 mm sous le haut du couvercle</text>
-<text x="785.2" y="197.27" font-size="4.96" fill="#000" font-weight="bold">18.3-1</text>
-<text x="819.21" y="197.27" font-size="4.96" fill="#000">Levier : bord droit 43 mm à gauche du bord droit du couvercle ; bas 8 mm au-dessus du bas du couvercle</text>
-<text x="785.2" y="206.57" font-size="4.96" fill="#000" font-weight="bold">19.2-1</text>
-<text x="819.21" y="206.57" font-size="4.96" fill="#000">Boucle d’égouttage : creux à 60 mm sous le presse-étoupe du câble</text>
-<text x="785.2" y="215.88" font-size="4.96" fill="#000" font-weight="bold">19.2-2</text>
-<text x="819.21" y="215.88" font-size="4.96" fill="#000">Câble le long du capot : à 445 mm au-dessus du bas du capot ; 4 attaches, tous les 110,7 mm</text>
-<text x="785.2" y="225.18" font-size="4.96" fill="#000" font-weight="bold">19.2-3</text>
-<text x="819.21" y="225.18" font-size="4.96" fill="#000">Câble le long du mur : au-delà du montant côté rangement ; 2 attaches, la première à 20 mm au-dessus de la course le long du capot, puis tous</text>
-<text x="819.21" y="232.62" font-size="4.96" fill="#000">les 110 mm</text>
-<text x="785.2" y="241.92" font-size="4.96" fill="#000" font-weight="bold">20.2-1</text>
-<text x="819.21" y="241.92" font-size="4.96" fill="#000">Couvercle : bord gauche au ras du bord gauche de la boîte ; bas au ras du bas de la boîte</text>
+<text x="453.54" y="638.15" font-size="4.96" fill="#000">Carte principale : 120 mm de gauche à droite, 1,6 mm d’avant en arrière, 80 mm de haut</text>
+<text x="419.53" y="647.45" font-size="4.96" fill="#000" font-weight="bold">14.9-1</text>
+<text x="453.54" y="647.45" font-size="4.96" fill="#000">Carte de la réserve : 90 mm de gauche à droite, 1,6 mm d’avant en arrière, 50 mm de haut</text>
+<text x="419.53" y="656.75" font-size="4.96" fill="#000" font-weight="bold">14.10-1</text>
+<text x="453.54" y="656.75" font-size="4.96" fill="#000">Chargeur : 79 mm de gauche à droite, 26 mm d’avant en arrière, 43 mm de haut</text>
+<text x="419.53" y="666.05" font-size="4.96" fill="#000" font-weight="bold">14.11-1</text>
+<text x="453.54" y="666.05" font-size="4.96" fill="#000">4 × ENTRETOISE-M3-10 : dans la platine et la carte principale, à 10,5 et 124,5 mm du bord gauche de la platine ; à 43 et 117 mm du bas de la</text>
+<text x="453.54" y="673.49" font-size="4.96" fill="#000">platine</text>
+<text x="785.2" y="65.2" font-size="4.96" fill="#000" font-weight="bold">14.11-2</text>
+<text x="819.21" y="65.2" font-size="4.96" fill="#000">4 × ENTRETOISE-M3-10 : dans la platine et la carte de la réserve, à 11,5 et 93,5 mm du bord droit de la platine ; à 46 et 88 mm du haut de la</text>
+<text x="819.21" y="72.64" font-size="4.96" fill="#000">platine</text>
+<text x="785.2" y="81.94" font-size="4.96" fill="#000" font-weight="bold">14.11-3</text>
+<text x="819.21" y="81.94" font-size="4.96" fill="#000">4 × ENTRETOISE-M3-10 : dans la platine et le chargeur, à 17 et 88 mm du bord droit de la platine ; à 44 et 79 mm du bas de la platine</text>
+<text x="785.2" y="91.24" font-size="4.96" fill="#000" font-weight="bold">14.11-4</text>
+<text x="819.21" y="91.24" font-size="4.96" fill="#000">4 × VIS-INOX-M3x6 : dans la platine et la carte principale, à 10,5 et 124,5 mm du bord gauche de la platine ; à 43 et 117 mm du bas de la platine</text>
+<text x="785.2" y="100.54" font-size="4.96" fill="#000" font-weight="bold">14.11-5</text>
+<text x="819.21" y="100.54" font-size="4.96" fill="#000">4 × VIS-INOX-M3x6 : dans la platine et la carte de la réserve, à 11,5 et 93,5 mm du bord droit de la platine ; à 46 et 88 mm du haut de la platine</text>
+<text x="785.2" y="109.84" font-size="4.96" fill="#000" font-weight="bold">14.11-6</text>
+<text x="819.21" y="109.84" font-size="4.96" fill="#000">4 × VIS-INOX-M3x6 : dans la platine et le chargeur, à 17 et 88 mm du bord droit de la platine ; à 44 et 79 mm du bas de la platine</text>
+<text x="785.2" y="119.14" font-size="4.96" fill="#000" font-weight="bold">14.12-1</text>
+<text x="819.21" y="119.14" font-size="4.96" fill="#000">Carte principale : bord gauche 7,5 mm à droite du bord gauche de la platine ; bord côté mur 10 mm devant le bord avant de la platine ; bas 40</text>
+<text x="819.21" y="126.58" font-size="4.96" fill="#000">mm au-dessus du bas de la platine</text>
+<text x="785.2" y="135.89" font-size="4.96" fill="#000" font-weight="bold">14.12-2</text>
+<text x="819.21" y="135.89" font-size="4.96" fill="#000">Carte de la réserve : bord droit 7,5 mm à gauche du bord droit de la platine ; bord côté mur 10 mm devant le bord avant de la platine ; haut 42</text>
+<text x="819.21" y="143.33" font-size="4.96" fill="#000">mm sous le haut de la platine</text>
+<text x="785.2" y="152.63" font-size="4.96" fill="#000" font-weight="bold">14.12-3</text>
+<text x="819.21" y="152.63" font-size="4.96" fill="#000">Chargeur : bord droit 13 mm à gauche du bord droit de la platine ; bord côté mur 10 mm devant le bord avant de la platine ; bas 40 mm au-dessus</text>
+<text x="819.21" y="160.07" font-size="4.96" fill="#000">du bas de la platine</text>
+<text x="785.2" y="169.37" font-size="4.96" fill="#000" font-weight="bold">14.12-4</text>
+<text x="819.21" y="169.37" font-size="4.96" fill="#000">4 × VIS-INOX-M3x6 : dans la carte principale, à 3 et 117 mm du bord gauche de la carte principale ; à 3 et 77 mm du bas de la carte principale</text>
+<text x="785.2" y="178.67" font-size="4.96" fill="#000" font-weight="bold">14.12-5</text>
+<text x="819.21" y="178.67" font-size="4.96" fill="#000">4 × VIS-INOX-M3x6 : dans la carte de la réserve, à 4 et 86 mm du bord gauche de la carte de la réserve ; à 4 et 46 mm du bas de la carte de la</text>
+<text x="819.21" y="186.11" font-size="4.96" fill="#000">réserve</text>
+<text x="785.2" y="195.41" font-size="4.96" fill="#000" font-weight="bold">14.12-6</text>
+<text x="819.21" y="195.41" font-size="4.96" fill="#000">4 × VIS-INOX-M3x6 : dans le chargeur, à 4 et 75 mm du bord gauche du chargeur ; à 4 et 39 mm du bas du chargeur</text>
+<text x="785.2" y="204.71" font-size="4.96" fill="#000" font-weight="bold">14.13-1</text>
+<text x="819.21" y="204.71" font-size="4.96" fill="#000">Contact « débrayée » : milieu 80,5 mm à gauche du bord droit de la platine ; milieu 8 mm au-dessus du bas de la platine</text>
+<text x="785.2" y="214.02" font-size="4.96" fill="#000" font-weight="bold">14.13-2</text>
+<text x="819.21" y="214.02" font-size="4.96" fill="#000">2 × VIS-INOX-M2x10 : dans la platine et le contact « débrayée », à 74,5 et 86,5 mm du bord droit de la platine ; à 8 mm du bas de la platine</text>
+<text x="785.2" y="223.32" font-size="4.96" fill="#000" font-weight="bold">14.13-3</text>
+<text x="819.21" y="223.32" font-size="4.96" fill="#000">2 × ECROU-INOX-M2 : dans la platine, à 74,5 et 86,5 mm du bord droit de la platine ; à 8 mm du bas de la platine</text>
+<text x="785.2" y="232.62" font-size="4.96" fill="#000" font-weight="bold">15.1-1</text>
+<text x="819.21" y="232.62" font-size="4.96" fill="#000">Platine : bord gauche 5 mm à droite du bord gauche de la boîte ; bord côté mur 3 mm devant le bord côté mur de la boîte ; bas 5 mm au-dessus</text>
+<text x="819.21" y="240.06" font-size="4.96" fill="#000">du bas de la boîte</text>
+<text x="785.2" y="249.36" font-size="4.96" fill="#000" font-weight="bold">15.2-1</text>
+<text x="819.21" y="249.36" font-size="4.96" fill="#000">4 × VIS-TOLE-3,5x13 : dans la platine et la boîte, à 8 et 222 mm du bord gauche de la platine ; à 8 et 172 mm du bas de la platine</text>
+<text x="785.2" y="258.66" font-size="4.96" fill="#000" font-weight="bold">16.1-1</text>
+<text x="819.21" y="258.66" font-size="4.96" fill="#000">Pignon : milieu 15 mm à gauche du bord droit de la crémaillère ; milieu 5 mm derrière le bord avant de la crémaillère ; milieu 9 mm au-dessus du</text>
+<text x="819.21" y="266.1" font-size="4.96" fill="#000">haut de la crémaillère</text>
+<text x="785.2" y="275.4" font-size="4.96" fill="#000" font-weight="bold">17.1-1</text>
+<text x="819.21" y="275.4" font-size="4.96" fill="#000">Capot : bord droit 12 mm à droite du bord gauche du montant côté rangement ; bord côté mur au ras du bord côté mur du montant côté</text>
+<text x="819.21" y="282.84" font-size="4.96" fill="#000">rangement ; bas au ras du bas du montant côté rangement</text>
+<text x="785.2" y="292.15" font-size="4.96" fill="#000" font-weight="bold">17.2-1</text>
+<text x="819.21" y="292.15" font-size="4.96" fill="#000">5 × VIS-AUTOPERCEUSE-4,2x13 : dans le capot et le couvre-joint, la première à 15 mm du bord gauche du capot, puis tous les 104,8 mm, la</text>
+<text x="819.21" y="299.59" font-size="4.96" fill="#000">dernière à 27 mm du bord droit du capot ; à 15 mm du bord côté mur du capot</text>
+<text x="785.2" y="308.89" font-size="4.96" fill="#000" font-weight="bold">17.2-2</text>
+<text x="819.21" y="308.89" font-size="4.96" fill="#000">2 × VIS-AUTOPERCEUSE-4,2x13 : dans le capot et le montant côté rangement, à 6 mm du bord droit du capot ; à 15 et 505 mm du bas du capot</text>
+<text x="785.2" y="318.19" font-size="4.96" fill="#000" font-weight="bold">18.1-1</text>
+<text x="819.21" y="318.19" font-size="4.96" fill="#000">Couvercle : 240 mm de gauche à droite, 3 mm d’avant en arrière, 190 mm de haut</text>
+<text x="785.2" y="327.49" font-size="4.96" fill="#000" font-weight="bold">18.1-2</text>
+<text x="819.21" y="327.49" font-size="4.96" fill="#000">Bouton : milieu 100 mm à droite du bord gauche du couvercle ; milieu 28 mm sous le haut du couvercle</text>
+<text x="785.2" y="336.79" font-size="4.96" fill="#000" font-weight="bold">18.2-1</text>
+<text x="819.21" y="336.79" font-size="4.96" fill="#000">LED : milieu 100 mm à gauche du bord droit du couvercle ; milieu 28 mm sous le haut du couvercle</text>
+<text x="785.2" y="346.09" font-size="4.96" fill="#000" font-weight="bold">18.3-1</text>
+<text x="819.21" y="346.09" font-size="4.96" fill="#000">Levier : bord droit 79,5 mm à gauche du bord droit du couvercle ; bas 8 mm au-dessus du bas du couvercle</text>
+<text x="785.2" y="355.39" font-size="4.96" fill="#000" font-weight="bold">19.3-1</text>
+<text x="819.21" y="355.39" font-size="4.96" fill="#000">Boucle d’égouttage : creux à 60 mm sous le presse-étoupe du câble</text>
+<text x="785.2" y="364.69" font-size="4.96" fill="#000" font-weight="bold">19.3-2</text>
+<text x="819.21" y="364.69" font-size="4.96" fill="#000">Câble le long du capot : à 445 mm au-dessus du bas du capot ; 4 attaches, tous les 106,2 mm</text>
+<text x="785.2" y="374" font-size="4.96" fill="#000" font-weight="bold">19.3-3</text>
+<text x="819.21" y="374" font-size="4.96" fill="#000">Câble le long du mur : au-delà du montant côté rangement ; 2 attaches, la première à 20 mm au-dessus de la course le long du capot, puis tous</text>
+<text x="819.21" y="381.44" font-size="4.96" fill="#000">les 110 mm</text>
+<text x="785.2" y="390.74" font-size="4.96" fill="#000" font-weight="bold">20.2-1</text>
+<text x="819.21" y="390.74" font-size="4.96" fill="#000">Couvercle : bord gauche au ras du bord gauche de la boîte ; bas au ras du bas de la boîte</text>
 <text x="53.86" y="702.99" font-size="7.37" fill="#000" font-weight="bold">Notes</text>
 <text x="53.86" y="715.75" font-size="5.95" fill="#000">Chaque ligne est une cote de la notice : « 4.2-3 » est la cote 3 de l’image de la sous-étape 4.2. Cotes en mm, mesurées depuis un bord ou un repère visible de la pièce déjà posée (bord, bout, haut, bas, milieu) ; gauche et</text>
 <text x="53.86" y="724.97" font-size="5.95" fill="#000">droite vus du côté protégé, avant = côté protégé.</text>
