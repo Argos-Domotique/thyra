@@ -38,12 +38,12 @@ from porte.piece import Emplacement, Piece, Point
 PETIT = 28  # mm : selon un axe où elle est au plus aussi longue, une pièce de MILIEU se cote par son milieu
 RAS = 0.05  # mm : deux bords plus proches que ça sont au ras l’un de l’autre
 # Les petites pièces qu’on place par leur milieu (en face de l’aimant, dans un trou).
-MILIEU = {"Aimant", "Capteur reed", "Presse-étoupe", "Bouton local", "LED tricolore",
+MILIEU = {"Aimant", "Capteur reed", "Patte du capteur", "Presse-étoupe", "Bouton local", "LED tricolore",
           "Joint à lèvre", "Pignon", "Arbre", "Contact débrayée"}
 # Les axes selon lesquels une pièce s’appuie contre son appui sans que leurs
-# boîtes se touchent (le patin contre l’aile du U, la patte du capteur contre
-# l’aile avant du U, le couvercle sur la boîte) : pas de cote selon ceux-là.
-CONTRE = {"Patin PEHD": (1,), "Capteur reed": (1,)}
+# boîtes se touchent (le patin contre l’aile du U, le couvercle sur la boîte) :
+# pas de cote selon ceux-là.
+CONTRE = {"Patin PEHD": (1,)}
 # Les pièces bien plus longues que leur contact avec leur appui : leurs lignes
 # de cote se dessinent en haut de ce contact, pas au milieu de la pièce (celui
 # d’un montant tombe sur un trou de fixation au mur), et hors de la loupe,
@@ -85,6 +85,7 @@ NOMS = {
     "Cornière de la fente basse": "la cornière",
     "Couvre-joint": "le couvre-joint",
     "Capteur reed": "le capteur",
+    "Patte du capteur": "la patte",
     "Cloison arrière": "la cloison",
     "Support du boîtier": "le support du boîtier",
     "Boîte étanche": "la boîte",
@@ -119,6 +120,8 @@ PRECISIONS = {
     "Équerre de la cloison 2": "l’équerre du bas de la cloison",
     "Capteur reed fermée 1": "le capteur « fermée »",
     "Capteur reed ouverte 1": "le capteur « ouverte »",
+    "Patte du capteur fermée 1": "la patte « fermée »",
+    "Patte du capteur ouverte 1": "la patte « ouverte »",
     "Presse-étoupe câble 1": "le presse-étoupe du câble",
     "Presse-étoupe capteurs 1": "le presse-étoupe des capteurs",
     "Patin PEHD 1": "le patin avant",
@@ -316,7 +319,7 @@ def _serie(points: list[Point], axe: int, g: Gabarit) -> tuple[str, list, list[f
             [round(d, 1) for d in distances])
 
 
-MASCULINS = ("RIVET", "ECROU", "TIRE-FOND", "ACCOUPLEMENT")
+MASCULINS = ("RIVET", "ECROU", "TIRE-FOND", "ACCOUPLEMENT", "RACCORD")
 
 
 def fixations(groupe: list[Emplacement], reference: str, g: Gabarit, dans: str) -> Cote:

@@ -27,7 +27,7 @@ from porte.boitier import (
     EPOXY,
     INOX,
     NBR,
-    NEODYME,
+    PBT,
     POLYAMIDE,
     POLYCARBONATE,
     PRESSE_ETOUPE,
@@ -57,7 +57,8 @@ DENSITES_G_CM3 = {
     ACIER: 7.85,
     INOX: 7.90,
     EPOXY: 1.85,
-    NEODYME: 7.50,
+    # Boîtier plein de PBT chargé à 20 % de verre ; l’aimant du 57140 compté de même.
+    PBT: 1.45,
 }
 
 REPERE = {

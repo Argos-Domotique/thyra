@@ -245,6 +245,10 @@ def test_la_quincaillerie_suit_les_pieces_du_modele(modeles, nom):
     # 2 vis par capteur, 4 par moteur, 8 pour les entretoises de la carte
     assert q["VIS-INOX-M3x10"].besoin == 2 * n("Capteur reed") + 4 * n("Moteur") + 8
     assert q["ECROU-FREIN-M3"].besoin == 2 * n("Capteur reed")
+    assert q["RONDELLE-INOX-M3"].besoin == 2 * 2  # sous les écrous, contre la bride
+    # Une rallonge de 1 m à 4 conducteurs, deux fils par capteur à raccorder.
+    assert q["CABLE-4x0,22"].besoin == 1
+    assert q["RACCORD-ETANCHE-0,25"].besoin == 2 * n("Capteur reed") == 4
     assert q["ACCOUPLEMENT-6x8"].besoin == n("Arbre") == 1
     cremaillere = next(p for p in modele.pieces if p.designation == "Crémaillère")
     assert q["COLLE-EPOXY"].besoin >= cremaillere.longueur_mm / 1000
@@ -271,6 +275,19 @@ def test_chaque_ligne_d_achat_a_un_lien_et_un_prix_date(modeles, nom):
     assert [l.reference for l in chiffrage.sans_prix] == []
     assert {l.reference for l in chiffrage.sans_lien} == SANS_VENDEUR_CONNU
     assert all(l.article.date_releve for l in chiffrage.lignes)
+
+
+@pytest.mark.parametrize("nom", list(PREREGLAGES))
+def test_les_capteurs_sont_des_littelfuse_59140_010_et_leur_aimant(modeles, nom):
+    """Ticket #29 : le contact d’alarme SAS301, ni étanche ni à ces cotes, et
+    l’aimant en disque, sans distance de détection connue, sont remplacés."""
+    chiffrage = chiffrer_tout(modeles[nom].pieces, table_versionnee())
+    articles = {l.reference: l.article for l in chiffrage.lignes}
+    assert "59140-010" in articles["REED-ETANCHE"].article
+    assert "57140-000" in articles["AIMANT-REED"].article
+    for reference in ("REED-ETANCHE", "AIMANT-REED", "CABLE-4x0,22", "RACCORD-ETANCHE-0,25"):
+        assert articles[reference].lien and articles[reference].date_releve
+    assert not [a for a in articles.values() if "SAS301" in a.article or "sas301" in a.lien]
 
 
 def test_chaque_regle_designe_une_piece_du_modele_ou_compte_quelque_chose(modeles):

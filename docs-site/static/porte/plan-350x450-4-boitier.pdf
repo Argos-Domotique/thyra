@@ -16,7 +16,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 1190.55 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
 endobj
 6 0 obj
-<< /Length 18579 >>
+<< /Length 18580 >>
 stream
 0 g 0 G 1 J 1 j
 1.42 w 0 G [] 0 d 42.52 28.35 m 1162.2 28.35 l 1162.2 813.54 l 42.52 813.54 l s
@@ -243,7 +243,7 @@ BT /F1 6.24 Tf 1 0 0 1 725.74 205.51 Tm (1:10 ; vue du côté protégé ; × : une at
 BT /F2 7.37 Tf 1 0 0 1 53.86 138.9 Tm (Notes) Tj ET
 BT /F1 5.95 Tf 1 0 0 1 53.86 126.14 Tm (Boîte Gewiss GW 44 207 \(190 × 140 × 70 mm\) et son couvercle.) Tj ET
 BT /F1 5.95 Tf 1 0 0 1 53.86 116.91 Tm (x depuis le bord gauche de la boîte vu du côté protégé ; sur le fond et le couvercle, z depuis le dessous de la boîte ; sur le dessous, y depuis la face avant du couvercle.) Tj ET
-BT /F1 5.95 Tf 1 0 0 1 53.86 107.69 Tm (Presse-étoupes M16 : le câble du bus \(12 V, 0 V, A, B\) et les câbles des capteurs. Ils sont dessous pour que l’eau ne remonte pas le long des câbles jusque dans la boîte.) Tj ET
+BT /F1 5.95 Tf 1 0 0 1 53.86 107.69 Tm (Presse-étoupes M16 : le câble du bus \(12 V, 0 V, A, B\) et la rallonge des capteurs. Ils sont dessous pour que l’eau ne remonte pas le long des câbles jusque dans la boîte.) Tj ET
 BT /F1 5.95 Tf 1 0 0 1 53.86 98.46 Tm (Câble du bus \(recommandation de pose\) : une boucle d’égouttage sous son presse-étoupe, creux 60 mm plus bas \(le point le plus bas du câble, l’eau goutte là\), puis le long du capot et du montant côté rangement, et contre) Tj ET
 BT /F1 5.95 Tf 1 0 0 1 53.86 89.23 Tm (le mur au-delà du montant ; une attache tous les 150 mm au plus, sans percer le capot. Jamais devant le passage.) Tj ET
 BT /F1 5.95 Tf 1 0 0 1 53.86 80.01 Tm (L’axe du levier est à revoir avec la cinématique du débrayage. La boîte tient au U du haut par le support du boîtier \(planche 3/5\), vissée contre son fond ; ces vis, celles de la platine et toute la visserie sont cotées sur la) Tj ET
@@ -262,5 +262,5 @@ xref
 trailer
 << /Size 7 /Root 1 0 R >>
 startxref
-19094
+19095
 %%EOF

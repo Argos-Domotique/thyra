@@ -19,7 +19,11 @@ from porte.boitier import (
     BOITES_GEWISS_44,
     DEBATTEMENT_DEBRAYAGE,
     MARGE_ENGRENEMENT,
+    ECROUS_CAPTEURS,
     PORTEE_REED,
+    RIVETS_PATTES,
+    RONDELLES_CAPTEURS,
+    VIS_CAPTEURS,
     BoiteTropPetite,
     choisir_boite,
 )
@@ -34,7 +38,7 @@ PIECES_NOMMEES = [
     "Boîte étanche 1", "Couvercle 1", "Platine moteur 1", "Moteur 1", "Arbre 1",
     "Joint à lèvre 1", "Pignon 1", "Levier de débrayage 1", "Contact débrayée 1",
     "Carte à pastilles 1", "Capteur reed fermée 1", "Capteur reed ouverte 1",
-    "Aimant 1", "LED tricolore 1", "Bouton local 1",
+    "Patte du capteur fermée 1", "Patte du capteur ouverte 1", "Aimant 1", "LED tricolore 1", "Bouton local 1",
     "Presse-étoupe câble 1", "Presse-étoupe capteurs 1", "Support du boîtier 1",
 ]
 NOUVEAUX_GROUPES = ("Boîtier", "Motorisation", "Électronique", "Capteurs")
@@ -110,7 +114,11 @@ def test_l_aimant_fait_face_au_bon_capteur(nom, position, capteur, autre):
     a, c, o = _bb(modele, "Aimant 1"), _bb(modele, capteur), _bb(modele, autre)
     assert _centre_x(a) == pytest.approx(_centre_x(c), abs=0.5)
     assert a.ZMin < c.ZMax and c.ZMin < a.ZMax
-    assert 0 < a.YMin - c.YMax <= PORTEE_REED  # capteur côté protégé de l’aimant
+    # Les deux boîtiers se font face, ampoule et aimant à la même hauteur ; le
+    # capteur est du côté protégé de l’aimant, à portée d’après sa fiche.
+    assert (a.ZMin, a.ZMax) == pytest.approx((c.ZMin, c.ZMax), abs=0.01)
+    assert 0 < a.YMin - c.YMax <= PORTEE_REED
+    # L’autre capteur est bien au-delà de la distance où il se relâche (19 mm).
     assert abs(_centre_x(a) - _centre_x(o)) > 100
     # L’aimant est collé sur le vantail, les capteurs tiennent au cadre.
     assert a.YMax == pytest.approx(_bb(modele, "Vantail 1").YMin)
@@ -276,3 +284,71 @@ def test_les_percages_tombent_sur_leurs_pieces(fermee):
         assert p.face == "dessous"
         assert (p.x_mm, p.h_mm) == pytest.approx((_centre_x(pe), (pe.YMin + pe.YMax) / 2), abs=0.05)
         assert pe.ZMax == pytest.approx(_bb(fermee, "Boîte étanche 1").ZMin)
+
+
+# --- Le capteur Littelfuse 59140-010 (ticket #29) -------------------------------
+# Cotes de la fiche « 59140 Series », Littelfuse, révision du 20 septembre 2023.
+
+CAPTEURS = ("Capteur reed fermée 1", "Capteur reed ouverte 1")
+
+
+@pytest.mark.parametrize("boitier", [*CAPTEURS, "Aimant 1"])
+def test_le_capteur_et_son_aimant_ont_les_cotes_de_la_fiche(fermee, boitier):
+    """Boîtier de 23 × 14 × 6 mm, bride de 3 mm d’épais sur 6,5 de haut, deux
+    trous de 3,2 × 3,81 à 14 mm d’entraxe, à 11 mm du bord du corps."""
+    forme = fermee.piece(boitier).forme
+    b = forme.BoundBox
+    assert (b.XLength, b.YLength, b.ZLength) == pytest.approx((23, 6, 14), abs=0.01)
+    corps = 23 * 6 * 7.5
+    bride = 23 * 3 * 6.5 - 2 * 3 * 3.2 * 3.81
+    assert forme.Volume == pytest.approx(corps + bride, rel=0.01)
+    for dx in (-7, 7):
+        vis = Part.makeCylinder(1.5, 8, FreeCAD.Vector(_centre_x(b) + dx, b.YMin - 1, b.ZMax - 11),
+                                FreeCAD.Vector(0, 1, 0))
+        assert forme.common(vis).Volume < VIDE  # une vis M3 y passe
+        assert vis.BoundBox.ZMin > b.ZMin
+
+
+def test_la_portee_retenue_est_celle_que_la_fiche_garantit():
+    assert PORTEE_REED == 6.8
+
+
+@pytest.mark.parametrize("cote", ["droite", "gauche"])
+@pytest.mark.parametrize("lieu", ["fermée", "ouverte"])
+def test_le_capteur_se_visse_par_sa_bride_sur_une_patte_rivetee_au_u(nom, cote, lieu):
+    """La patte est rivetée sur l’aile avant du U, au-dessus des patins, et
+    porte le capteur derrière elle : chaque rivet passe dans un trou de la
+    patte, chaque vis dans un trou de la patte et un de la bride."""
+    modele = construire(replace(PREREGLAGES[nom], cote_rangement=cote))
+    patte, capteur = f"Patte du capteur {lieu} 1", f"Capteur reed {lieu} 1"
+    assert _bb(modele, patte).YMax == pytest.approx(_bb(modele, "U du haut 1").YMin)
+    assert _bb(modele, capteur).YMin == pytest.approx(_bb(modele, patte).YMax)
+
+    def places(cle, piece):
+        return [e for e in modele.fixations[cle] if set(e.sur) == {patte, piece}]
+
+    vis, rivets = places(VIS_CAPTEURS, capteur), places(RIVETS_PATTES, "U du haut 1")
+    assert len(vis) == len(rivets) == 2
+    for cle in (ECROUS_CAPTEURS, RONDELLES_CAPTEURS):
+        assert sorted((e.point[0], e.point[2]) for e in places(cle, capteur)) == \
+            sorted((e.point[0], e.point[2]) for e in vis), cle
+    for e, diametre, pieces in [(e, 3, (patte, capteur)) for e in vis] + [(e, 4.8, (patte,)) for e in rivets]:
+        x, y, z = e.point
+        tige = Part.makeCylinder(diametre / 2, 12, FreeCAD.Vector(x, y - 1, z), FreeCAD.Vector(0, 1, 0))
+        for piece in pieces:
+            b = _bb(modele, piece)
+            assert modele.piece(piece).forme.common(tige).Volume < VIDE, piece
+            assert b.XMin < x < b.XMax and b.ZMin < z < b.ZMax
+    for e in rivets:  # le bulbe, dans le U, au-dessus du patin
+        assert e.point[2] - 4 > _bb(modele, "Patin PEHD 1").ZMax
+
+
+@pytest.mark.parametrize("position", ["fermee", "ouverte"])
+def test_la_visserie_du_capteur_ne_touche_pas_l_aimant(nom, position):
+    """Vis M3 × 10 sous la patte de 1,5 mm : le bout de la vis et son écrou
+    restent en deçà de l’aimant qui défile devant eux."""
+    modele = construire(PREREGLAGES[nom], position=position)
+    bout = _bb(modele, "Patte du capteur fermée 1").YMin + 10
+    serre = 1.5 + 3 + 0.5 + 4  # patte, bride, rondelle, écrou frein : la vis dépasse
+    assert serre <= 10
+    assert bout + 2 <= _bb(modele, "Aimant 1").YMin

@@ -49,12 +49,14 @@ ALUMINIUM = "aluminium"
 NYLON = "nylon"
 CARTOUCHE = "cartouche"
 SERINGUE = "seringue"
+GAINE = "gaine"
 RENDUS = {
     INOX: Rendu((0.70, 0.70, 0.72), 0.9, 0.25),
     ALUMINIUM: Rendu((0.80, 0.81, 0.83), 0.9, 0.35),
     NYLON: Rendu((0.92, 0.92, 0.88), 0.0, 0.55),
     CARTOUCHE: Rendu((0.85, 0.85, 0.83), 0.0, 0.50),
     SERINGUE: Rendu((0.75, 0.80, 0.85), 0.0, 0.20),
+    GAINE: Rendu((0.05, 0.05, 0.06), 0.0, 0.60),
 }
 
 
@@ -260,6 +262,21 @@ def _accouplement() -> Part.Shape:
     return forme
 
 
+def _cable_rond() -> Part.Shape:
+    """60 mm de câble rond Ø 4,9, ses quatre fils dénudés de la gaine."""
+    fils = [Part.makeCylinder(0.65, 75, V(x, y, 0)) for x in (-1, 1) for y in (-1, 1)]
+    return Part.makeCompound([Part.makeCylinder(2.45, 60), *fils])
+
+
+def _manchon_a_souder() -> Part.Shape:
+    """Manchon thermorétractable Ø 1,7 × 26 : l’anneau d’étain au milieu, un
+    anneau de colle à chaque bout (diamètres figurés, non donnés par le vendeur)."""
+    tube = _revolution([(0.65, 0), (0.85, 0), (0.85, 26), (0.65, 26)])
+    anneaux = [_revolution([(0.85, z), (1.1, z), (1.1, z + h), (0.85, z + h)])
+               for z, h in ((3, 3), (11.5, 3), (20, 3))]
+    return tube.fuse(anneaux).removeSplitter()
+
+
 def _equerre() -> Part.Shape:
     """30 mm de cornière 30 × 30 × 3, deux trous Ø 4,9 dans chaque aile pour
     les rivets."""
@@ -362,6 +379,27 @@ CATALOGUE: dict[str, Fiche] = {
         [("Trou", "Ø 4,3 mm"), ("Extérieur", "Ø 9 mm"), ("Épaisseur", "0,8 mm")],
         A2, "ISO 7089 (DIN 125-A)", "rondelle plate M4 inox A2 ISO 7089 4,3x9",
         INOX, *_rondelle(4.3, 9, 0.8)),
+    "RONDELLE-INOX-M3": _fiche(
+        "Rondelle plate M3",
+        [("Trou", "Ø 3,2 mm"), ("Extérieur", "Ø 7 mm (6,7 mm chez le vendeur cité)"),
+         ("Épaisseur", "0,5 mm")],
+        A2, "ISO 7089 (DIN 125-A)", "rondelle plate M3 inox A2 ISO 7089 3,2x7",
+        INOX, *_rondelle(3.2, 7, 0.5)),
+    "CABLE-4x0,22": _fiche(
+        "Câble blindé rond à 4 conducteurs de 0,22 mm²",
+        [("Conducteurs", "4 × 0,22 mm², multibrins"), ("Diamètre extérieur", "4,9 mm, rond"),
+         ("Longueur", "1 m")],
+        "Cuivre, écran, gaine souple noire",
+        "Aucune citée : choisir un câble rond, que le presse-étoupe M16 serre",
+        "câble blindé rond 4x0,22 mm²", GAINE, _cable_rond, (4.9, 4.9, 75)),
+    "RACCORD-ETANCHE-0,25": _fiche(
+        "Manchon thermorétractable à souder, 0,25 à 0,34 mm²",
+        [("Fils", "0,25 à 0,34 mm² (AWG 26 à 24) : les manchons blancs"), ("Longueur", "26 mm"),
+         ("Étain", "un anneau au milieu, fondu à 115 °C"),
+         ("Étanchéité", "un anneau de colle à chaque bout ; indice non donné par le vendeur")],
+        "Gaine thermorétractable, étain, colle", "Aucune : manchon du commerce",
+        "manchon à souder thermorétractable étanche blanc AWG 26-24", NYLON,
+        _manchon_a_souder, (2.2, 2.2, 26)),
     "RIVET-ALU-4,8x10": _fiche(
         "Rivet aveugle à tête plate Ø 4,8 × 10",
         [("Diamètre du corps", "4,8 mm"), ("Longueur du corps", "10 mm"),

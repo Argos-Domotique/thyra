@@ -13,9 +13,9 @@ des modules et le contact « débrayée ». L’arbre traverse le fond de la bo�
 par un joint à lèvre, le capot et le U du haut par des lumières, et porte le
 pignon qui engrène la crémaillère du vantail. Le levier de débrayage soulève
 l’ensemble de DEBATTEMENT_DEBRAYAGE : le pignon sort de la crémaillère. Deux
-capteurs reed tiennent sous le U, l’aimant est collé sur le vantail. Deux
-presse-étoupes sous la boîte font entrer le câble du bus (12 V, 0 V, A, B) et
-les câbles des capteurs. Une équerre, le support du boîtier, porte la boîte sur
+capteurs reed tiennent sous le U, chacun vissé sur une patte, l’aimant est
+collé sur le vantail. Deux presse-étoupes sous la boîte font entrer le câble du
+bus (12 V, 0 V, A, B) et le câble des capteurs. Une équerre, le support du boîtier, porte la boîte sur
 le dessus du U.
 
 Chaque trou à percer dans la boîte ou son couvercle est un Percage : les plans
@@ -44,8 +44,8 @@ INOX = "Acier inoxydable"
 NBR = "NBR"
 EPOXY = "Époxy (carte à pastilles)"
 ABS = "ABS"
+PBT = "PBT chargé de verre, noir"
 POLYCARBONATE = "Polycarbonate translucide"
-NEODYME = "Aimant néodyme"
 ALU_TOLE = "Aluminium 5754, tôle"
 POLYAMIDE = "Polyamide (presse-étoupe)"
 
@@ -102,18 +102,40 @@ PERCAGE_PRESSE_ETOUPE = 16.5
 PRESSE_ETOUPE_DIAMETRE, PRESSE_ETOUPE_SAILLIE = 22, 20
 FACES = ("fond", "couvercle", "dessous")
 
-# Capteurs reed étanches (boîtier rectangulaire) et aimant néodyme. Le
-# capteur tient sous le U, devant l’aimant ; sa patte de fixation (PATTE_CAPTEUR :
-# épaisseur, hauteur au-dessus du bas du U) monte contre la face avant de l’aile
-# avant du U. Deux vis M3 la traversent avec l’aile, à VIS_CAPTEUR_BORD des
-# bouts du capteur et VIS_CAPTEUR_HAUT au-dessus du bas du U : au-dessus des
-# patins collés derrière l’aile, l’écrou frein a sa place.
-CAPTEUR = (28, 10, 14)  # x, y, z
-PATTE_CAPTEUR = (2, 26)
-VIS_CAPTEUR_BORD, VIS_CAPTEUR_HAUT = 5, 20
+# Capteurs de position : Littelfuse 59140-010 (reed à contact travail, étanche
+# IP67, câble de 300 mm) et son aimant, le Littelfuse 57140-000, dans le même
+# boîtier à bride. Cotes de la fiche du fabricant, « 59140 Series, Miniature
+# Flange Mount Sensor », révision du 20 septembre 2023 (± 0,25 mm) :
+# https://static.mercateo.com/45/46120173547f4560a0f07fe7c8fbf31a/pdf/59140010en.pdf
+CAPTEUR = (23, 6, 14)  # x, y (épaisseur), z
+CORPS_CAPTEUR = 7.5  # hauteur du corps ; en dessous, la bride
+BRIDE_EP = 3
+TROU_BRIDE = (3.81, 3.2)  # trou oblong : le long de x, de haut en bas (vis M3)
+ENTRAXE_BRIDE, AXE_BRIDE = 14, 11  # entre les deux trous ; du haut du corps à leur axe
+# Distance de détection avec le 57140 : la fiche garantit 6,8 mm (moyenne
+# 10,4 mm dans la révision de 2019) et un relâchement à 19 mm au plus, pour la
+# sensibilité S à contact travail. Le 59140-010 est un ancien numéro : les
+# distributeurs lui donnent 10,4 mm, celle de la sensibilité S.
+PORTEE_REED = 6.8
+# Les fils du capteur (fiche : 300 ± 10 mm).
+FILS_CAPTEUR = 290
+# Les deux boîtiers, corps en haut, sont à CAPTEUR_SOUS_U sous le U (l’aimant
+# passe sous les patins). Le capteur est derrière une patte en tôle (PATTE_EP)
+# rivetée contre la face avant de l’aile avant du U : il affleure cette face et
+# s’approche de l’aimant. Deux rivets aveugles par patte, à RIVET_PATTE_X du
+# milieu et RIVET_PATTE_HAUT au-dessus du bas du U (leur bulbe tient au-dessus
+# des patins ; des écrous dans le U seraient hors d’atteinte, vantail en place)
+# et deux vis M3 par capteur, dans sa bride, rondelle et écrou frein du côté du
+# vantail.
+CAPTEUR_SOUS_U = 2
+PATTE_EP = 1.5
+PATTE_LARGEUR, PATTE_DEPASSE = 28, (1, 26)  # sous le capteur ; au-dessus du bas du U
+PERCAGE_M3 = 3.5
+PERCAGE_RIVET = 4.9
+RIVET_PATTE_X, RIVET_PATTE_HAUT = 9, 20
+RIVETS_PATTES = "rivets des pattes des capteurs"
 VIS_CAPTEURS, ECROUS_CAPTEURS = "vis des capteurs", "écrous des capteurs"
-AIMANT = (20, 5, 10)
-PORTEE_REED = 15  # distance de déclenchement retenue, sous celle des vendeurs
+RONDELLES_CAPTEURS = "rondelles des capteurs"
 AIMANT_DEPUIS_BORD = 15  # du bord arrière du vantail au milieu de l’aimant
 
 
@@ -165,7 +187,8 @@ class Boitier:
     """Ce que le boîtier rend au modèle : la boîte choisie et ses perçages."""
     boite: Boite
     percages: tuple[Percage, ...]
-    fixations: dict[str, list[Emplacement]]  # vis et écrous des capteurs
+    fixations: dict[str, list[Emplacement]]  # visserie des capteurs et de leurs pattes
+    appuis: dict[str, str]  # chaque capteur, sur sa patte
 
 
 def choisir_boite(besoin: tuple[float, float, float]) -> Boite:
@@ -195,6 +218,26 @@ BESOIN = (BLOC_LARGEUR + 2 * MARGE_BOITIER, BLOC_HAUTEUR + 2 * MARGE_BOITIER,
 def _cylindre_y(x, z, y0, y1, diametre) -> Part.Shape:
     return Part.makeCylinder(diametre / 2, y1 - y0, FreeCAD.Vector(x, y0, z),
                              FreeCAD.Vector(0, 1, 0))
+
+
+def _boitier_a_bride(x, y_dos, z_haut, sens) -> Part.Shape:
+    """Le boîtier du 59140 (et du 57140), corps en haut, bride en bas : milieu
+    en x, dos plat contre le plan y_dos, l’épaisseur vers sens × y."""
+    longueur, epaisseur, hauteur = CAPTEUR
+
+    def pave(ep, z0, z1):
+        return boite(x - longueur / 2, x + longueur / 2, *sorted((y_dos, y_dos + sens * ep)), z0, z1)
+
+    forme = pave(epaisseur, z_haut - CORPS_CAPTEUR, z_haut).fuse(
+        pave(BRIDE_EP, z_haut - hauteur, z_haut - CORPS_CAPTEUR)).removeSplitter()
+    large, haut = TROU_BRIDE
+    droit = (large - haut) / 2
+    z, y0, y1 = z_haut - AXE_BRIDE, y_dos - epaisseur - 1, y_dos + epaisseur + 1
+    for xt in (x - ENTRAXE_BRIDE / 2, x + ENTRAXE_BRIDE / 2):
+        trou = boite(xt - droit, xt + droit, y0, y1, z - haut / 2, z + haut / 2).fuse(
+            [_cylindre_y(xt - droit, z, y0, y1, haut), _cylindre_y(xt + droit, z, y0, y1, haut)])
+        forme = forme.cut(trou.removeSplitter())
+    return forme
 
 
 def _pignon(x, z, y0, angle_creux) -> Part.Shape:
@@ -227,14 +270,13 @@ class Implantation:
     z_axe: float
     y_pignon: float  # plan médian du pignon (celui du vantail)
     ecart_dent: float  # de l’axe du pignon au milieu de la dent de crémaillère la plus proche
-    y_capteurs: float  # face des capteurs côté vantail (sous le U)
     y_vantail_avant: float  # face côté protégé du vantail
     x_aimant: float  # milieu de l’aimant, à la position dessinée
     x_aimant_ferme: float
     course: float
     z_appui: float  # dessus du U : l’aile basse du support s’y pose
     y_appui: float  # où s’arrête l’aile basse, du côté du mur (couvre-joint)
-    y_u_avant: float  # face avant de l’aile avant du U : la patte des capteurs s’y appuie
+    y_u_avant: float  # face avant de l’aile avant du U : les pattes des capteurs s’y appuient
 
 
 def ajouter(pieces: Collecte, imp: Implantation) -> Boitier:
@@ -369,25 +411,42 @@ def ajouter(pieces: Collecte, imp: Implantation) -> Boitier:
                    boite(u(u_contact), u(u_contact + CONTACT[0]), y_platine - CONTACT[2], y_platine,
                          w(M), w(M + CONTACT[1])))
 
-    # Capteurs : sous le U, devant l’aimant à chaque bout de course ; la patte
-    # contre l’aile avant du U, vissée à travers elle (écrous dans le U).
-    fixations: dict[str, list[Emplacement]] = {VIS_CAPTEURS: [], ECROUS_CAPTEURS: []}
-    y_patte = imp.y_u_avant - PATTE_CAPTEUR[0]
-    z_vis = imp.hauteur + VIS_CAPTEUR_HAUT
+    # Capteurs : derrière leur patte, sous le U, face à l’aimant à chaque bout
+    # de course ; l’aimant collé sur le vantail, sa bride en bas comme eux.
+    fixations: dict[str, list[Emplacement]] = {
+        cle: [] for cle in (RIVETS_PATTES, VIS_CAPTEURS, RONDELLES_CAPTEURS, ECROUS_CAPTEURS)}
+    appuis: dict[str, str] = {}
+    z_haut = imp.hauteur - CAPTEUR_SOUS_U
+    z_trous, z_rivets = z_haut - AXE_BRIDE, imp.hauteur + RIVET_PATTE_HAUT
+    z_bas_patte = z_haut - CAPTEUR[2] - PATTE_DEPASSE[0]
+    z_haut_patte = imp.hauteur + PATTE_DEPASSE[1]
+    y_patte = imp.y_u_avant - PATTE_EP
     for lieu, x in (("fermée", imp.x_aimant_ferme), ("ouverte", imp.x_aimant_ferme + imp.course)):
-        x0, x1 = x - CAPTEUR[0] / 2, x + CAPTEUR[0] / 2
-        corps = boite(x0, x1, imp.y_capteurs - CAPTEUR[1], imp.y_capteurs,
-                      imp.hauteur - CAPTEUR[2], imp.hauteur)
-        patte = boite(x0, x1, y_patte, imp.y_u_avant, imp.hauteur, imp.hauteur + PATTE_CAPTEUR[1])
-        nom = pieces.ajouter("Capteurs", "Capteur reed", ABS,
-                             "Capteur reed étanche à patte, contact sec", CAPTEUR[0],
-                             corps.fuse(patte).removeSplitter(), lieu=lieu).nom
-        for xv in (x0 + VIS_CAPTEUR_BORD, x1 - VIS_CAPTEUR_BORD):
-            fixations[VIS_CAPTEURS].append(emplacement((xv, y_patte, z_vis), (0, 1, 0), nom, "U du haut 1"))
-            fixations[ECROUS_CAPTEURS].append(
-                emplacement((xv, imp.y_capteurs, z_vis), (0, -1, 0), nom, "U du haut 1"))
-    pieces.ajouter("Capteurs", "Aimant", NEODYME, "Aimant néodyme sous capuchon", AIMANT[0],
-                   boite(imp.x_aimant - AIMANT[0] / 2, imp.x_aimant + AIMANT[0] / 2,
-                         imp.y_vantail_avant - AIMANT[1], imp.y_vantail_avant,
-                         imp.hauteur - 2 - AIMANT[2], imp.hauteur - 2))
-    return Boitier(b, tuple(percages), fixations)
+        x_trous = [x - ENTRAXE_BRIDE / 2, x + ENTRAXE_BRIDE / 2]
+        x_rivets = [x - RIVET_PATTE_X, x + RIVET_PATTE_X]
+        patte = boite(x - PATTE_LARGEUR / 2, x + PATTE_LARGEUR / 2, y_patte, imp.y_u_avant,
+                      z_bas_patte, z_haut_patte).cut(
+            [_cylindre_y(xt, z, y_patte - 1, imp.y_u_avant + 1, d)
+             for xs, z, d in ((x_trous, z_trous, PERCAGE_M3), (x_rivets, z_rivets, PERCAGE_RIVET))
+             for xt in xs])
+        nom_patte = pieces.ajouter(
+            "Capteurs", "Patte du capteur", ALU_TOLE,
+            f"Patte {PATTE_LARGEUR}×{z_haut_patte - z_bas_patte:g}, tôle aluminium {PATTE_EP:g} mm, "
+            f"2 trous Ø {PERCAGE_M3:g} et 2 trous Ø {PERCAGE_RIVET:g}".replace(".", ","),
+            z_haut_patte - z_bas_patte, patte, lieu=lieu).nom
+        nom = pieces.ajouter("Capteurs", "Capteur reed", PBT,
+                             "Littelfuse 59140-010, reed étanche IP67 à bride, 23×14×6", CAPTEUR[0],
+                             _boitier_a_bride(x, imp.y_u_avant, z_haut, 1), lieu=lieu).nom
+        appuis[nom] = nom_patte
+        y_ecrou = imp.y_u_avant + BRIDE_EP
+        for xv in x_rivets:
+            fixations[RIVETS_PATTES].append(
+                emplacement((xv, y_patte, z_rivets), (0, 1, 0), nom_patte, "U du haut 1"))
+        for xv in x_trous:
+            fixations[VIS_CAPTEURS].append(
+                emplacement((xv, y_patte, z_trous), (0, 1, 0), nom_patte, nom))
+            for cle in (RONDELLES_CAPTEURS, ECROUS_CAPTEURS):
+                fixations[cle].append(emplacement((xv, y_ecrou, z_trous), (0, -1, 0), nom, nom_patte))
+    pieces.ajouter("Capteurs", "Aimant", PBT, "Littelfuse 57140-000, aimant du 59140, 23×14×6",
+                   CAPTEUR[0], _boitier_a_bride(imp.x_aimant, imp.y_vantail_avant, z_haut, -1))
+    return Boitier(b, tuple(percages), fixations, appuis)

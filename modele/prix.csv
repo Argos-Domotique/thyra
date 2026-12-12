@@ -26,8 +26,8 @@ RS485-3V3;Convertisseur UART ↔ RS-485 Joy-IT, 3,3 ou 5 V;u;1;pièce;4,50;2026-
 DS3231;Module horloge DS3231 (Adafruit 3013), pile CR1220 à part;u;1;pièce;21,95;2026-12-11;Go Tronic;https://www.gotronic.fr/art-module-rtc-i2c-ds3231-ada3013-24708.htm
 ABAISSEUR-12-5;Convertisseur abaisseur 7–24 V → 5 V, 4 A (DFRobot DFR0831);u;1;pièce;5,90;2026-12-11;Go Tronic;https://www.gotronic.fr/art-convertisseur-5v-4a--47642.htm
 MICRO-RUPTEUR;Micro-rupteur à levier MS12L;u;1;pièce;2,50;2026-12-11;Go Tronic;https://www.gotronic.fr/art-microrupteur-ms12l-4327.htm
-REED-ETANCHE;Contact magnétique filaire 1T SAS301, contact sec;u;1;pièce;3,90;2026-12-11;Go Tronic;https://www.gotronic.fr/art-contact-magnetique-1t-sas301-12746.htm
-AIMANT-NEODYME;Aimant néodyme Ø 10 × 4 mm;u;1;pièce;0,95;2026-12-11;Go Tronic;https://www.gotronic.fr/art-aimant-neodyme-10x4mm-47660.htm
+REED-ETANCHE;Capteur reed Littelfuse 59140-010, à bride, IP67, fils de 300 mm;u;1;pièce;3,74;2026-12-12;Reichelt;https://www.reichelt.com/fr/fr/shop/produit/capteur_reed_serie_59140_1_contact_no_10_w-260413
+AIMANT-REED;Aimant Littelfuse 57140-000, à bride, pour le capteur 59140;u;1;pièce;2,33;2026-12-12;DigiKey;https://www.digikey.fr/fr/products/detail/littelfuse-inc/57140-000/43978
 TIRE-FOND-INOX-6x120;Tire-fond tête hexagonale inox A2 6×120 DIN 571;u;100;boîte de 100;39,02;2026-12-11;Castorama;https://www.castorama.fr/mkp/100-tirefonds-bois-t-te-hexagonale-6-x-120-mm-din-571-inox-a2-d-work/3664100254182_CAFR.prd
 RONDELLE-INOX-M6;Rondelle plate large inox A2 M6;u;10;sachet de 10;3,99;2026-12-11;Castorama;https://www.castorama.fr/rondelles-plates-larges-en-inox-6mm-10-pieces/3663602753926_CAFR.prd
 CHEVILLE-NYLON-10;Cheville nylon universelle 10×50;u;50;boîte de 50;12,50;2026-12-11;Brico Dépôt;https://www.bricodepot.fr/p/3663602926139/50-chevilles-nylon-universelles-10-x-50
@@ -38,6 +38,9 @@ VIS-INOX-M4x16;Vis tête cylindrique inox A2 M4×16;u;10;sachet de 10;0,90;2026-
 ECROU-FREIN-M4;Écrou frein inox A2 M4 (DIN 985);u;100;sachet de 100;18,76;2026-12-11;RS Components;https://fr.rs-online.com/web/p/ecrous-hexagonaux/0521923
 RONDELLE-INOX-M4;Rondelle plate inox A2 M4;u;10;sachet de 10;0,80;2026-12-11;Audiophonics;https://www.audiophonics.fr/fr/visserie-rondelles/rondelle-plate-acier-inoxydable-m4x05mm-x10-p-13713.html
 VIS-INOX-M3x10;Vis tête cylindrique inox A2 M3×10;u;10;sachet de 10;0,70;2026-12-11;Audiophonics;https://www.audiophonics.fr/en/cylindrical-head-screw/tchc-screw-cylindrical-head-inox-btr-m3x10mm-x10-p-6212.html
+RONDELLE-INOX-M3;Rondelle plate inox A2 M3;u;10;sachet de 10;0,70;2026-12-12;Audiophonics;https://www.audiophonics.fr/fr/visserie-rondelles/rondelle-plate-inox-m3x05mm-x10-p-12048.html
+CABLE-4x0,22;Câble blindé rond 4 × 0,22 mm², Ø 4,9, noir, au mètre (CBR422);m;1;m;1,95;2026-12-12;Go Tronic;https://www.gotronic.fr/art-cable-blinde-cbr422-5069.htm
+RACCORD-ETANCHE-0,25;Manchons thermorétractables à souder (anneaux d’étain et de colle), boîte de 50 dont 10 blancs de 0,25 à 0,34 mm²;u;10;boîte (10 blancs utiles);5,90;2026-12-12;Go Tronic;https://www.gotronic.fr/art-boite-50-joints-thermor--48905.htm
 ECROU-FREIN-M3;Écrou frein inox A2 M3;u;100;sachet de 100;12,68;2026-12-11;RS Components;https://fr.rs-online.com/web/p/ecrous-hexagonaux/0521917
 ENTRETOISE-M3-10;Entretoise nylon femelle-femelle M3×10;u;10;lot de 10;1,00;2026-12-11;Audiophonics;https://www.audiophonics.fr/fr/visserie-entretoises/entretoises-nylon-femelle-femelle-m3x10mm-x10-p-11664.html
 VIS-INOX-M2x10;Vis tête fraisée inox A4 M2×10;u;10;sachet de 10;1,90;2026-12-11;Audiophonics;https://www.audiophonics.fr/en/countersunk-head-screw/screw-tfhc-countersunk-head-inox-a4-btr-m2x10mm-x10-p-6661.html
@@ -64,3 +67,4 @@ MULTIMETRE;Multimètre numérique UNI-T UT131A;u;1;pièce;19,90;2026-12-11;Go Tr
 PINCE-DENUDER;Pince à dénuder automatique 160 mm;u;1;pièce;9,49;2026-12-11;Brico Dépôt;https://www.bricodepot.fr/p/3663602816836/pince-a-denuder-160-mm-pour-decoupe
 ACCOUPLEMENT-6x8;Accouplement rigide aluminium 6 → 8 mm, L 25, Ø 14;u;1;pièce;1,29;2026-12-11;Meca Eleck;https://meca-eleck.fr/produit/coupleur-rigide-6x8mm-l25xd14-cnc-moteur-axe-accouplement/
 SUPPORT-LED-8;Support de LED étanche IP67 SML1089, perçage 8 mm;u;1;pièce;4,95;2026-12-11;Go Tronic;https://www.gotronic.fr/art-support-etanche-ip67-sml1089-38232.htm
+DECAPEUR-THERMIQUE;Décapeur thermique filaire 2000 W, 3 réglages;u;1;pièce;19,90;2026-12-12;Brico Dépôt;https://www.bricodepot.fr/p/5059340248219/decapeur-thermique-filaire-2000-w-avec-3-reglages

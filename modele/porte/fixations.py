@@ -3,8 +3,8 @@ liste d’achat : un emplacement (un point du modèle et le sens où l’article
 entre dans la matière) par article compté par REGLES_QUINCAILLERIE.
 
 Le modèle ne dessine pas la visserie. Les rivets des équerres (dessinées dans
-le modèle), les vis et écrous des capteurs (à travers leur patte et l’aile du
-U) et les vis du capot sur le montant sont placés par le modèle lui-même
+le modèle), les rivets des pattes des capteurs, la visserie qui tient les
+capteurs sur elles et les vis du capot sur le montant sont placés par le modèle lui-même
 (Modele.fixations) ; les autres se déduisent des pièces qu’ils assemblent
 (leurs boîtes englobantes), selon les règles de l’art écrites ici, pas une
 note de calcul. Rangée à gauche, tout suit le miroir des pièces.
@@ -26,7 +26,8 @@ from __future__ import annotations
 
 import math
 
-from porte.boitier import ECROUS_CAPTEURS, VIS_CAPTEURS
+from porte.boitier import ECROUS_CAPTEURS, RIVETS_PATTES, RONDELLES_CAPTEURS, VIS_CAPTEURS
+from porte.cable import chemin_cable_capteurs
 from porte.chiffrage import REGLES_QUINCAILLERIE
 from porte.modele import (RIVETS_EQUERRES_CLOISON, RIVETS_EQUERRES_GUIDAGE, VIS_CAPOT_MONTANT,
                           Modele)
@@ -250,15 +251,21 @@ def _ecrous_contact(p: _Pieces) -> list[Emplacement]:
 
 # --- Capteurs ----------------------------------------------------------------
 
-def _vis_capteurs(p: _Pieces) -> list[Emplacement]:
-    """Placées par le modèle : à travers la patte du capteur et l’aile avant
-    du U, le capteur « fermée » d’abord."""
-    return list(p.modele.fixations[VIS_CAPTEURS])
+def _du_modele(cle: str):
+    """Des emplacements placés par le modèle : la patte sur l’aile avant du U,
+    le capteur sur sa patte, le capteur « fermée » d’abord."""
+    return lambda p: list(p.modele.fixations[cle])
 
 
-def _ecrous_capteurs(p: _Pieces) -> list[Emplacement]:
-    """Placés par le modèle : au bout de chaque vis, dans le U."""
-    return list(p.modele.fixations[ECROUS_CAPTEURS])
+ECART_RACCORDS = (12, 3)  # entre deux manchons : le long de la rallonge, de haut en bas
+
+
+def _raccords_capteurs(p: _Pieces) -> list[Emplacement]:
+    """Les quatre manchons, au bout de la rallonge, décalés l’un de l’autre,
+    devant la face avant du U."""
+    x, y, z = chemin_cable_capteurs(p.modele).bout
+    dx, dz = ECART_RACCORDS
+    return [_e((x + i * dx, y, z + j * dz), Y, "U du haut 1") for i in (-1, 1) for j in (-1, 1)]
 
 
 PLACEMENTS = {
@@ -280,8 +287,11 @@ PLACEMENTS = {
     "Vis des entretoises de la carte (2 par entretoise)": _vis_entretoises,
     "Contact « débrayée » vissé sur la platine (2 vis M2)": _vis_contact,
     "Écrous du contact « débrayée » (2)": _ecrous_contact,
-    "Capteurs reed vissés sous le U (2 vis M3 par capteur)": _vis_capteurs,
-    "Écrous des vis des capteurs (2 par capteur)": _ecrous_capteurs,
+    "Pattes des capteurs rivetées sur l’aile avant du U (2 rivets par patte)": _du_modele(RIVETS_PATTES),
+    "Capteurs reed vissés sur leur patte (2 vis M3 par capteur)": _du_modele(VIS_CAPTEURS),
+    "Rondelles des vis des capteurs (2 par capteur)": _du_modele(RONDELLES_CAPTEURS),
+    "Écrous des vis des capteurs (2 par capteur)": _du_modele(ECROUS_CAPTEURS),
+    "Raccords étanches des fils des capteurs sur la rallonge (2 par capteur)": _raccords_capteurs,
 }
 
 

@@ -9,11 +9,16 @@ import pytest
 from parametres import PREREGLAGES
 from porte.cable import (
     BOUCLE,
+    INTERIEUR_BOITE,
     DIAMETRE_CABLE,
     PAS_ATTACHES,
     chemin_cable_bus,
+    chemin_cable_capteurs,
+    fils_capteurs,
     forme_cable,
 )
+from porte.boitier import FILS_CAPTEUR
+from porte.chiffrage import RALLONGE_M
 from porte.modele import GARDE, MONTANT_Y, construire
 
 CAS = [(nom, cote) for nom in PREREGLAGES for cote in ("droite", "gauche")]
@@ -102,3 +107,53 @@ def test_le_cable_ne_traverse_aucune_piece(nom, cote, position):
     cable = forme_cable(chemin_cable_bus(modele), rayon=DIAMETRE_CABLE / 2 - 0.5)
     for piece in modele.pieces:
         assert cable.common(piece.forme).Volume < VIDE, piece.nom
+
+
+# --- Le câble des capteurs (ticket #29) -----------------------------------------
+
+
+@pytest.mark.parametrize("nom,cote", CAS)
+def test_les_fils_des_capteurs_vont_au_raccord_mais_pas_au_boitier(nom, cote):
+    """Les 300 mm de fil (± 10) de chaque capteur atteignent le raccord, entre
+    les deux ; la rallonge va de là au presse-étoupe, et dans la boîte."""
+    modele = _modele(nom, cote)
+    chemin = chemin_cable_capteurs(modele)
+    longueurs = fils_capteurs(modele)
+    assert set(longueurs) == {"Capteur reed fermée 1", "Capteur reed ouverte 1"}
+    for capteur, longueur in longueurs.items():
+        b = modele.piece(capteur).forme.BoundBox
+        assert abs(chemin.bout[0] - (b.XMin + b.XMax) / 2) < longueur <= FILS_CAPTEUR
+    # Sans rallonge, le plus loin des deux n’atteindrait pas le presse-étoupe.
+    ouverte = modele.piece("Capteur reed ouverte 1").forme.BoundBox
+    assert chemin.longueur + abs(chemin.bout[0] - (ouverte.XMin + ouverte.XMax) / 2) > FILS_CAPTEUR
+    assert chemin.longueur + INTERIEUR_BOITE <= RALLONGE_M * 1000
+
+
+@pytest.mark.parametrize("nom,cote", CAS)
+def test_la_rallonge_sort_par_dessous_du_presse_etoupe_des_capteurs_en_boucle(nom, cote):
+    modele = _modele(nom, cote)
+    chemin = chemin_cable_capteurs(modele)
+    presse = modele.piece("Presse-étoupe capteurs 1").forme.BoundBox
+    x, y, z = chemin.presse_etoupe
+    assert (x, y, z) == pytest.approx(
+        ((presse.XMin + presse.XMax) / 2, (presse.YMin + presse.YMax) / 2, presse.ZMin))
+    assert chemin.creux[2] < z and chemin.creux[2] == min(p[2] for p in chemin.points)
+
+
+@pytest.mark.parametrize("nom,cote", CAS)
+def test_la_rallonge_n_est_jamais_devant_le_passage(nom, cote):
+    modele = _modele(nom, cote)
+    largeur, hauteur = modele.parametres.largeur, modele.parametres.hauteur
+    for x, _, z in chemin_cable_capteurs(modele).points:
+        assert not 0 < x < largeur or z > hauteur
+
+
+@pytest.mark.parametrize("nom,cote", CAS)
+@pytest.mark.parametrize("position", ["fermee", "ouverte"])
+def test_la_rallonge_ne_traverse_aucune_piece_ni_le_cable_du_bus(nom, cote, position):
+    modele = _modele(nom, cote, position)
+    chemin = chemin_cable_capteurs(modele)
+    cable = forme_cable(chemin, rayon=chemin.diametre / 2 - 0.1)
+    for piece in modele.pieces:
+        assert cable.common(piece.forme).Volume < VIDE, piece.nom
+    assert cable.common(forme_cable(chemin_cable_bus(modele))).Volume < VIDE

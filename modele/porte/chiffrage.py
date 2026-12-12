@@ -119,8 +119,9 @@ REGLES: list[Regle] = [
     R("ABAISSEUR-12-5", "u", "Carte à pastilles", r".*abaisseur.*"),
     R("MICRO-RUPTEUR", "u", "Contact débrayée"),
     # Capteurs
-    R("REED-ETANCHE", "u", "Capteur reed"),
-    R("AIMANT-NEODYME", "u", "Aimant"),
+    R("ALU-TOLE-1,5", "m²", "Patte du capteur", r".*tôle aluminium 1,5 mm.*"),
+    R("REED-ETANCHE", "u", "Capteur reed", r"Littelfuse 59140-010,.*"),
+    R("AIMANT-REED", "u", "Aimant", r"Littelfuse 57140-000,.*"),
 ]
 
 # Pièce dessinée → pièce avec laquelle elle est vendue (pas de ligne).
@@ -305,6 +306,8 @@ Q = RegleQuincaillerie
 GUIDES = ("U du haut", "Cornière de la fente basse")
 EQUERRE_M = 0.03  # une équerre : 30 mm coupés dans la cornière 30×30×3
 CORDON_VIS_M = 0.05  # mastic d’étanchéité autour d’une vis
+RALLONGE_M = 1.0  # la rallonge des capteurs : son chemin (porte/cable.py) et le câblage dans la boîte
+POINTS_RALLONGE, POINT_MASTIC_M = 3, 0.02  # points de mastic qui la tiennent sous le capot
 
 REGLES_QUINCAILLERIE: list[RegleQuincaillerie] = [
     # Fixation au mur : un trou, une vis
@@ -358,10 +361,20 @@ REGLES_QUINCAILLERIE: list[RegleQuincaillerie] = [
       "VIS-INOX-M2x10", "u", _fois(2, _n("Contact débrayée"))),
     Q("Électronique", "Écrous du contact « débrayée » (2)",
       "ECROU-INOX-M2", "u", _fois(2, _n("Contact débrayée"))),
-    Q("Capteurs", "Capteurs reed vissés sous le U (2 vis M3 par capteur)",
+    Q("Capteurs", "Pattes des capteurs rivetées sur l’aile avant du U (2 rivets par patte)",
+      "RIVET-ALU-4,8x10", "u", _fois(2, _n("Patte du capteur"))),
+    Q("Capteurs", "Capteurs reed vissés sur leur patte (2 vis M3 par capteur)",
       "VIS-INOX-M3x10", "u", _fois(2, _n("Capteur reed"))),
+    Q("Capteurs", "Rondelles des vis des capteurs (2 par capteur)",
+      "RONDELLE-INOX-M3", "u", _fois(2, _n("Capteur reed"))),
     Q("Capteurs", "Écrous des vis des capteurs (2 par capteur)",
       "ECROU-FREIN-M3", "u", _fois(2, _n("Capteur reed"))),
+    Q("Capteurs", "Rallonge des capteurs, des raccords à la carte (1 m)",
+      "CABLE-4x0,22", "m", _fois(RALLONGE_M, _n("Boîte étanche"))),
+    Q("Capteurs", "Raccords étanches des fils des capteurs sur la rallonge (2 par capteur)",
+      "RACCORD-ETANCHE-0,25", "u", _fois(2, _n("Capteur reed"))),
+    Q("Capteurs", "Rallonge collée sur la face avant du U (points de mastic)",
+      "MASTIC-COLLE-MS", "m", _fois(POINTS_RALLONGE * POINT_MASTIC_M, _n("Boîte étanche"))),
     Q("Capteurs", "Aimant collé sur le vantail",
       "COLLE-EPOXY", "m", _metres("Aimant")),
 ]
@@ -417,6 +430,7 @@ REGLES_OUTILS: list[RegleOutil] = [
     RegleOutil("Électronique", "Soudure", "ETAIN"),
     RegleOutil("Électronique", "Dénuder les fils", "PINCE-DENUDER"),
     RegleOutil("Électronique", "Vérifier le câblage", "MULTIMETRE"),
+    RegleOutil("Capteurs", "Rétracter et souder les raccords étanches", "DECAPEUR-THERMIQUE"),
 ]
 
 

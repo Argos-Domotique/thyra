@@ -195,6 +195,18 @@
         "reference": "INOX-ROND-8"
       },
       {
+        "designation": "Patte du capteur",
+        "section": "Patte 28×43, tôle aluminium 1,5 mm, 2 trous Ø 3,5 et 2 trous Ø 4,9",
+        "materiau": "Aluminium 5754, tôle",
+        "quantite": 2,
+        "longueur_mm": 43,
+        "dimensions_mm": [
+          43,
+          28
+        ],
+        "reference": "ALU-TOLE-1,5"
+      },
+      {
         "designation": "Équerre",
         "section": "Cornière 30×30×3",
         "materiau": "Aluminium 6060, profilé",
@@ -452,15 +464,15 @@
           "numero": 4,
           "image": "notice-350x450-03-4.svg",
           "consignes": [
-            "Coller l’aimant sur la face protégée du vantail, à son bord arrière, à l’époxy (position sur la planche 2/5)."
+            "Coller l’aimant sur la face protégée du vantail, à son bord arrière, à l’époxy (position sur la planche 2/5) : dos plat contre le vantail, bride et trous en bas."
           ],
           "pieces": [
             {
               "designation": "Aimant",
-              "section": "Aimant néodyme sous capuchon",
+              "section": "Littelfuse 57140-000, aimant du 59140, 23×14×6",
               "quantite": 1,
               "references": [
-                "AIMANT-NEODYME"
+                "AIMANT-REED"
               ]
             }
           ],
@@ -469,13 +481,13 @@
               "designation": "Aimant collé sur le vantail",
               "reference": "COLLE-EPOXY",
               "article": "Colle époxy bi-composant Araldite, seringue 24 ml",
-              "quantite": 0.02,
+              "quantite": 0.023,
               "mesure": "m"
             }
           ],
           "cotes": [
-            "Aimant : milieu 15 mm à gauche du bord droit du vantail ; milieu 27 mm sous le haut du vantail",
-            "Cordon de colle époxy : 20 mm, le long de l’aimant, de son bord gauche à son bord droit"
+            "Aimant : milieu 15 mm à gauche du bord droit du vantail ; milieu 29 mm sous le haut du vantail",
+            "Cordon de colle époxy : 23 mm, le long de l’aimant, de son bord gauche à son bord droit"
           ]
         }
       ]
@@ -752,13 +764,22 @@
           "numero": 1,
           "image": "notice-350x450-07-1.svg",
           "consignes": [
-            "Vantail fermé, présenter le capteur « fermée » sous le U, en face de l’aimant, sa patte contre l’aile avant du U.",
-            "Percer à Ø 3,5 à travers la patte et l’aile ; visser, écrous frein dans le U, au-dessus des patins."
+            "Percer la patte aux cotes de l’image : en haut, deux trous Ø 4,9 pour les rivets ; en bas, deux trous Ø 3,5 pour le capteur. Ébavurer.",
+            "Sur l’établi, poser le dos plat du capteur contre la patte, bride en bas. Passer une vis M3 dans chaque trou de la patte et de la bride ; côté capteur, une rondelle puis un écrou frein. Serrer sans écraser la bride (1 N·m au plus).",
+            "Vantail fermé, présenter la patte contre la face avant du U : le capteur passe sous le U, en face de l’aimant, à 6 mm de lui. Percer l’aile avant du U à Ø 4,9 à travers les deux trous du haut, puis poser les rivets."
           ],
           "pieces": [
             {
+              "designation": "Patte du capteur",
+              "section": "Patte 28×43, tôle aluminium 1,5 mm, 2 trous Ø 3,5 et 2 trous Ø 4,9",
+              "quantite": 1,
+              "references": [
+                "ALU-TOLE-1,5"
+              ]
+            },
+            {
               "designation": "Capteur reed",
-              "section": "Capteur reed étanche à patte, contact sec",
+              "section": "Littelfuse 59140-010, reed étanche IP67 à bride, 23×14×6",
               "quantite": 1,
               "references": [
                 "REED-ETANCHE"
@@ -767,9 +788,16 @@
           ],
           "quincaillerie": [
             {
-              "designation": "Capteurs reed vissés sous le U (2 vis M3 par capteur)",
+              "designation": "Capteurs reed vissés sur leur patte (2 vis M3 par capteur)",
               "reference": "VIS-INOX-M3x10",
               "article": "Vis tête cylindrique inox A2 M3×10",
+              "quantite": 2,
+              "mesure": "u"
+            },
+            {
+              "designation": "Rondelles des vis des capteurs (2 par capteur)",
+              "reference": "RONDELLE-INOX-M3",
+              "article": "Rondelle plate inox A2 M3",
               "quantite": 2,
               "mesure": "u"
             },
@@ -779,25 +807,42 @@
               "article": "Écrou frein inox A2 M3",
               "quantite": 2,
               "mesure": "u"
+            },
+            {
+              "designation": "Pattes des capteurs rivetées sur l’aile avant du U (2 rivets par patte)",
+              "reference": "RIVET-ALU-4,8x10",
+              "article": "Rivet aveugle aluminium Ø 4,8 × 10",
+              "quantite": 2,
+              "mesure": "u"
             }
           ],
           "cotes": [
-            "Capteur « fermée » : milieu 417 mm à gauche du bord droit du U ; bas 14 mm sous le bas du U",
-            "2 × VIS-INOX-M3x10 : dans le capteur « fermée » et le U, à 5 et 23 mm du bord gauche du capteur ; à 6 mm du haut du capteur",
-            "2 × ECROU-FREIN-M3 : dans le capteur « fermée » et le U, à 5 et 23 mm du bord gauche du capteur ; à 6 mm du haut du capteur"
+            "Patte « fermée » : milieu 417 mm à gauche du bord droit du U ; haut 14 mm sous le haut du U",
+            "Capteur « fermée » : milieu 14 mm à droite du bord gauche de la patte « fermée » ; milieu 8 mm au-dessus du bas de la patte « fermée »",
+            "2 × VIS-INOX-M3x10 : dans la patte « fermée » et le capteur « fermée », à 7 et 21 mm du bord gauche de la patte ; à 4 mm du bas de la patte",
+            "2 × RONDELLE-INOX-M3 : dans le capteur « fermée » et la patte « fermée », à 4,5 et 18,5 mm du bord gauche du capteur ; à 3 mm du bas du capteur",
+            "2 × ECROU-FREIN-M3 : dans le capteur « fermée » et la patte « fermée », à 4,5 et 18,5 mm du bord gauche du capteur ; à 3 mm du bas du capteur",
+            "2 × RIVET-ALU-4,8x10 : dans la patte « fermée » et le U, à 5 et 23 mm du bord gauche de la patte ; à 6 mm du haut de la patte"
           ]
         },
         {
           "numero": 2,
           "image": "notice-350x450-07-2.svg",
           "consignes": [
-            "Faire de même avec le capteur « ouverte », en face de l’aimant du vantail ouvert.",
-            "Laisser les câbles libres jusqu’au câblage du boîtier."
+            "Faire de même avec le capteur « ouverte » : percer sa patte, l’y visser, puis ouvrir le vantail à fond et riveter la patte au U, le capteur en face de l’aimant."
           ],
           "pieces": [
             {
+              "designation": "Patte du capteur",
+              "section": "Patte 28×43, tôle aluminium 1,5 mm, 2 trous Ø 3,5 et 2 trous Ø 4,9",
+              "quantite": 1,
+              "references": [
+                "ALU-TOLE-1,5"
+              ]
+            },
+            {
               "designation": "Capteur reed",
-              "section": "Capteur reed étanche à patte, contact sec",
+              "section": "Littelfuse 59140-010, reed étanche IP67 à bride, 23×14×6",
               "quantite": 1,
               "references": [
                 "REED-ETANCHE"
@@ -806,9 +851,16 @@
           ],
           "quincaillerie": [
             {
-              "designation": "Capteurs reed vissés sous le U (2 vis M3 par capteur)",
+              "designation": "Capteurs reed vissés sur leur patte (2 vis M3 par capteur)",
               "reference": "VIS-INOX-M3x10",
               "article": "Vis tête cylindrique inox A2 M3×10",
+              "quantite": 2,
+              "mesure": "u"
+            },
+            {
+              "designation": "Rondelles des vis des capteurs (2 par capteur)",
+              "reference": "RONDELLE-INOX-M3",
+              "article": "Rondelle plate inox A2 M3",
               "quantite": 2,
               "mesure": "u"
             },
@@ -818,12 +870,60 @@
               "article": "Écrou frein inox A2 M3",
               "quantite": 2,
               "mesure": "u"
+            },
+            {
+              "designation": "Pattes des capteurs rivetées sur l’aile avant du U (2 rivets par patte)",
+              "reference": "RIVET-ALU-4,8x10",
+              "article": "Rivet aveugle aluminium Ø 4,8 × 10",
+              "quantite": 2,
+              "mesure": "u"
             }
           ],
           "cotes": [
-            "Capteur « ouverte » : milieu 25 mm à gauche du bord droit du U ; bas 14 mm sous le bas du U",
-            "2 × VIS-INOX-M3x10 : dans le capteur « ouverte » et le U, à 5 et 23 mm du bord gauche du capteur ; à 6 mm du haut du capteur",
-            "2 × ECROU-FREIN-M3 : dans le capteur « ouverte » et le U, à 5 et 23 mm du bord gauche du capteur ; à 6 mm du haut du capteur"
+            "Patte « ouverte » : milieu 25 mm à gauche du bord droit du U ; haut 14 mm sous le haut du U",
+            "Capteur « ouverte » : milieu 14 mm à droite du bord gauche de la patte « ouverte » ; milieu 8 mm au-dessus du bas de la patte « ouverte »",
+            "2 × VIS-INOX-M3x10 : dans la patte « ouverte » et le capteur « ouverte », à 7 et 21 mm du bord gauche de la patte ; à 4 mm du bas de la patte",
+            "2 × RONDELLE-INOX-M3 : dans le capteur « ouverte » et la patte « ouverte », à 4,5 et 18,5 mm du bord gauche du capteur ; à 3 mm du bas du capteur",
+            "2 × ECROU-FREIN-M3 : dans le capteur « ouverte » et la patte « ouverte », à 4,5 et 18,5 mm du bord gauche du capteur ; à 3 mm du bas du capteur",
+            "2 × RIVET-ALU-4,8x10 : dans la patte « ouverte » et le U, à 5 et 23 mm du bord gauche de la patte ; à 6 mm du haut de la patte"
+          ]
+        },
+        {
+          "numero": 3,
+          "image": "notice-350x450-07-3.svg",
+          "consignes": [
+            "Les fils des capteurs (300 mm) n’atteignent pas le boîtier : les prolonger par la rallonge, 1 m de câble à 4 conducteurs. Deux conducteurs par capteur, dans l’ordre que l’on veut ; noter la couleur de chaque paire.",
+            "Mener les fils des deux capteurs jusqu’au milieu, devant le U. Glisser un manchon sur chaque fil, croiser les brins dénudés sous l’anneau d’étain et chauffer au décapeur jusqu’à ce que l’étain fonde et que la colle déborde aux deux bouts.",
+            "Coller la rallonge contre la face avant du U, entre les rivets et les vis des pattes, par des points de mastic-colle ; y tenir aussi les fils, loin du vantail. Laisser son autre bout libre, côté passage, jusqu’au câblage du boîtier."
+          ],
+          "pieces": [],
+          "quincaillerie": [
+            {
+              "designation": "Rallonge des capteurs, des raccords à la carte (1 m)",
+              "reference": "CABLE-4x0,22",
+              "article": "Câble blindé rond 4 × 0,22 mm², Ø 4,9, noir, au mètre (CBR422)",
+              "quantite": 1,
+              "mesure": "m"
+            },
+            {
+              "designation": "Raccords étanches des fils des capteurs sur la rallonge (2 par capteur)",
+              "reference": "RACCORD-ETANCHE-0,25",
+              "article": "Manchons thermorétractables à souder (anneaux d’étain et de colle), boîte de 50 dont 10 blancs de 0,25 à 0,34 mm²",
+              "quantite": 4,
+              "mesure": "u"
+            },
+            {
+              "designation": "Rallonge collée sur la face avant du U (points de mastic)",
+              "reference": "MASTIC-COLLE-MS",
+              "article": "Mastic-colle polymère intérieur-extérieur, cartouche 290 ml",
+              "quantite": 0.06,
+              "mesure": "m"
+            }
+          ],
+          "cotes": [
+            "4 × RACCORD-ETANCHE-0,25 : devant le U, à 209 et 233 mm du bord droit du U ; à 5 et 11 mm du bas du U",
+            "Rallonge des capteurs : 1000 mm ; contre la face avant du U, son axe à 8 mm au-dessus du bas du U, sur 230,4 mm depuis les raccords ; 769,5 mm restent libres pour le boîtier",
+            "Points de mastic-colle : 3 points de 20 mm sur la rallonge, le premier à 20 mm des raccords, puis tous les 95,2 mm"
           ]
         }
       ]
@@ -1611,7 +1711,8 @@
           "numero": 1,
           "image": "notice-350x450-19-1.svg",
           "consignes": [
-            "Passer le câble du bus et les câbles des capteurs par leurs presse-étoupes ; les brancher selon le schéma électronique (bornier, capteurs).",
+            "Passer le câble du bus et la rallonge des capteurs par leurs presse-étoupes ; les brancher selon le schéma électronique (bornier, capteurs).",
+            "La rallonge sort du capot par son bout ouvert, au-dessus du passage, longe le capot sous la boîte et fait sa propre boucle d’égouttage avant de monter à son presse-étoupe.",
             "Brancher le bouton et la LED. Laisser le couvercle ouvert : l’adresse Modbus se règle à l’étape suivante."
           ],
           "pieces": [],
@@ -1694,8 +1795,8 @@
           "numero": 5,
           "image": "notice-350x450-20-5.svg",
           "consignes": [
-            "Aimants face aux capteurs (sous le U) : porte fermée, le capteur « fermée » bascule ; porte ouverte, le capteur « ouverte ». Sinon, rapprocher le capteur de l’aimant.",
-            "Écart entre l’aimant et chaque capteur : 10 mm ; portée retenue 15 mm au plus."
+            "Aimants face aux capteurs (sous le U) : porte fermée, le capteur « fermée » bascule ; porte ouverte, le capteur « ouverte ». Sinon, rapprocher le capteur de l’aimant : une rondelle M3 de plus sur chaque vis, entre la patte et le capteur.",
+            "Écart entre l’aimant et chaque capteur : 6 mm ; le fabricant donne une détection à 6,8 mm garantis."
           ],
           "pieces": [],
           "quincaillerie": [],
@@ -1712,8 +1813,8 @@
     },
     "debrayage_mm": 4,
     "capteurs": {
-      "portee_mm": 15,
-      "ecart_mm": 10
+      "portee_mm": 6.8,
+      "ecart_mm": 6
     },
     "adresse_modbus": {
       "interrupteurs": 4,

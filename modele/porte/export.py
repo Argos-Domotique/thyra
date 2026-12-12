@@ -21,7 +21,7 @@ from porte.boitier import (
     EPOXY,
     INOX,
     NBR,
-    NEODYME,
+    PBT,
     POLYAMIDE,
     POLYCARBONATE,
     TECHNOPOLYMERE,
@@ -58,7 +58,7 @@ MATERIAUX = {
     EPOXY: Rendu((0.10, 0.35, 0.15), 0.0, 0.50),
     ABS: Rendu((0.08, 0.08, 0.09), 0.0, 0.50),
     POLYCARBONATE: Rendu((0.90, 0.30, 0.20), 0.0, 0.20),
-    NEODYME: Rendu((0.60, 0.60, 0.62), 0.9, 0.30),
+    PBT: Rendu((0.10, 0.10, 0.11), 0.0, 0.60),
     POLYAMIDE: Rendu((0.12, 0.12, 0.13), 0.0, 0.60),
 }
 

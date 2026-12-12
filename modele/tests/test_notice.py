@@ -173,7 +173,7 @@ def test_les_reglages_au_premier_essai_sont_la_derniere_etape(nom):
                         f"{r['engrenement']['dents_pignon']} dents",
                         f"au moins {r['engrenement']['marge_mm']} mm"],
         "Aimants face aux capteurs": [f"{mm(r['capteurs']['ecart_mm'])} mm",
-                                      f"{r['capteurs']['portee_mm']} mm au plus"],
+                                      f"{mm(r['capteurs']['portee_mm'])} mm garantis"],
     }
     for reglage, valeurs in attendus.items():
         texte = next(c for c in consignes if c.startswith(reglage))
@@ -380,7 +380,7 @@ def test_le_cablage_dessine_le_chemin_du_cable_du_bus_et_dit_pourquoi_les_presse
     les presse-étoupes sont dessous et que le câble ne passe pas devant le
     passage. Aucune autre image ne le dessine."""
     images = _images(nom, cote)
-    avec = [(x, svg) for x, svg in images if x.cable is not None]
+    avec = [(x, svg) for x, svg in images if "vers le contrôleur" in svg]
     assert len(avec) == 1
     posee, svg = avec[0]
     assert posee.titre == "Câbler le boîtier"
@@ -508,3 +508,54 @@ def test_les_cotes_du_guidage_ne_designent_aucun_trou_de_fixation_au_mur(nom, co
     # large, il prendrait le trou de fixation du haut du montant.
     petit = float(re.search(r'<circle cx="[\d.]+" cy="[\d.]+" r="([\d.]+)" fill="none"', loupe)[1])
     assert petit <= 25
+
+
+# --- L’étape 7 : les capteurs en gros plan et leur rallonge (ticket #29) --------
+
+CAPTEURS = "Poser les capteurs"
+
+
+@pytest.mark.parametrize("nom,cote", CAS)
+def test_chaque_capteur_se_pose_en_gros_plan_avec_sa_patte_et_sa_visserie(nom, cote):
+    """Les sous-étapes 7.1 et 7.2 montrent chacune un capteur et sa patte en
+    gros plan, des deux côtés, avec leurs trous et leur visserie, et disent où
+    percer et comment fixer."""
+    etapes = _notice(nom, cote)["etapes"]
+    etape = next(e for e in etapes if e["titre"] == CAPTEURS)
+    assert etape["numero"] == 7
+    posees = [(x, svg) for x, svg in _images(nom, cote) if x.titre == CAPTEURS]
+    for (x, svg), ligne, lieu in zip(posees, etape["sous_etapes"], ("fermée", "ouverte")):
+        assert {p.nom for p in x.nouvelles} == {f"Patte du capteur {lieu} 1", f"Capteur reed {lieu} 1"}
+        porte, cote_protege, cote_vantail = svg.split('class="tableau-cotes"')[0].split('class="gros-plan"')
+        # La patte se cote depuis le U : sur la porte, pas dans un gros plan.
+        patte = next(n for n, c in enumerate(x.cotes, 1) if c.pieces == (f"Patte du capteur {lieu} 1",))
+        assert f'data-numero="{patte}"' in porte
+        assert "Vu du côté protégé" in cote_protege and "Vu du côté du vantail" in cote_vantail
+        # Les têtes du côté protégé, rondelles et écrous du côté du vantail.
+        for reference, panneau in (("RIVET-ALU-4,8x10", cote_protege), ("VIS-INOX-M3x10", cote_protege),
+                                   ("RONDELLE-INOX-M3", cote_vantail), ("ECROU-FREIN-M3", cote_vantail)):
+            assert panneau.count(f'class="fixation" data-repere="{reference}"') == 2, reference
+            assert f">2 × {reference}<" in panneau
+        texte = " ".join(ligne["cotes"])
+        assert "2 × VIS-INOX-M3x10 : dans la patte" in texte
+        assert "2 × RIVET-ALU-4,8x10 : dans la patte" in texte and "et le U" in texte
+    consignes = " ".join(etape["sous_etapes"][0]["consignes"])
+    for mot in ("Ø 3,5", "Ø 4,9", "bride", "rondelle", "écrou frein", "rivet", "en face de l’aimant"):
+        assert mot in consignes, mot
+
+
+@pytest.mark.parametrize("nom,cote", CAS)
+def test_les_fils_des_capteurs_se_raccordent_a_une_rallonge_jusqu_au_boitier(nom, cote):
+    """Les fils de 300 mm n’atteignent pas la boîte : l’étape 7 les raccorde à
+    la rallonge, le câblage du boîtier la mène à son presse-étoupe."""
+    etapes = _notice(nom, cote)["etapes"]
+    raccord = next(e for e in etapes if e["titre"] == CAPTEURS)["sous_etapes"][2]
+    assert {"CABLE-4x0,22", "RACCORD-ETANCHE-0,25"} <= {q["reference"] for q in raccord["quincaillerie"]}
+    assert "300 mm" in " ".join(raccord["consignes"])
+    cablage = next(e for e in etapes if e["titre"] == "Câbler le boîtier")["sous_etapes"][0]
+    assert "la rallonge des capteurs" in " ".join(cablage["consignes"])
+    par_image = {nom_image(nom, x.numero, x.sous): svg for x, svg in _images(nom, cote)}
+    for ligne in (raccord, cablage):
+        assert "raccords des fils des capteurs" in par_image[ligne["image"]]
+    assert "boucle d’égouttage" in par_image[cablage["image"]]
+    assert "boucle d’égouttage" not in par_image[raccord["image"]]  # la boîte n’est pas là

@@ -54,6 +54,31 @@
     "lien": "https://lemetal.fr/corniere-aluminium-30-x-30-x-3-qualite-6060.html"
   },
   {
+    "reference": "CABLE-4x0,22",
+    "designation": "Câble blindé rond à 4 conducteurs de 0,22 mm²",
+    "cotes": [
+      {
+        "cote": "Conducteurs",
+        "valeur": "4 × 0,22 mm², multibrins"
+      },
+      {
+        "cote": "Diamètre extérieur",
+        "valeur": "4,9 mm, rond"
+      },
+      {
+        "cote": "Longueur",
+        "valeur": "1 m"
+      }
+    ],
+    "matiere": "Cuivre, écran, gaine souple noire",
+    "norme": "Aucune citée : choisir un câble rond, que le presse-étoupe M16 serre",
+    "recherche": "câble blindé rond 4x0,22 mm²",
+    "article": "Câble blindé rond 4 × 0,22 mm², Ø 4,9, noir, au mètre (CBR422)",
+    "conditionnement": "m",
+    "vendeur": "Go Tronic",
+    "lien": "https://www.gotronic.fr/art-cable-blinde-cbr422-5069.htm"
+  },
+  {
     "reference": "CHEVILLE-NYLON-10",
     "designation": "Cheville universelle Ø 10 × 50",
     "cotes": [
@@ -233,6 +258,35 @@
     "lien": "https://www.bricodepot.fr/p/5059340615554/mastic-colle-polymere-interieur-exterieur-blanche-cartouche-290ml"
   },
   {
+    "reference": "RACCORD-ETANCHE-0,25",
+    "designation": "Manchon thermorétractable à souder, 0,25 à 0,34 mm²",
+    "cotes": [
+      {
+        "cote": "Fils",
+        "valeur": "0,25 à 0,34 mm² (AWG 26 à 24) : les manchons blancs"
+      },
+      {
+        "cote": "Longueur",
+        "valeur": "26 mm"
+      },
+      {
+        "cote": "Étain",
+        "valeur": "un anneau au milieu, fondu à 115 °C"
+      },
+      {
+        "cote": "Étanchéité",
+        "valeur": "un anneau de colle à chaque bout ; indice non donné par le vendeur"
+      }
+    ],
+    "matiere": "Gaine thermorétractable, étain, colle",
+    "norme": "Aucune : manchon du commerce",
+    "recherche": "manchon à souder thermorétractable étanche blanc AWG 26-24",
+    "article": "Manchons thermorétractables à souder (anneaux d’étain et de colle), boîte de 50 dont 10 blancs de 0,25 à 0,34 mm²",
+    "conditionnement": "boîte (10 blancs utiles)",
+    "vendeur": "Go Tronic",
+    "lien": "https://www.gotronic.fr/art-boite-50-joints-thermor--48905.htm"
+  },
+  {
     "reference": "RIVET-ALU-4,8x10",
     "designation": "Rivet aveugle à tête plate Ø 4,8 × 10",
     "cotes": [
@@ -268,6 +322,31 @@
     "conditionnement": "boîte de 350",
     "vendeur": "Castorama",
     "lien": "https://www.castorama.fr/rivets-haute-performance-rapid-4-8-x-10-mm/4051661035197_CAFR.prd"
+  },
+  {
+    "reference": "RONDELLE-INOX-M3",
+    "designation": "Rondelle plate M3",
+    "cotes": [
+      {
+        "cote": "Trou",
+        "valeur": "Ø 3,2 mm"
+      },
+      {
+        "cote": "Extérieur",
+        "valeur": "Ø 7 mm (6,7 mm chez le vendeur cité)"
+      },
+      {
+        "cote": "Épaisseur",
+        "valeur": "0,5 mm"
+      }
+    ],
+    "matiere": "Acier inoxydable A2 (304)",
+    "norme": "ISO 7089 (DIN 125-A)",
+    "recherche": "rondelle plate M3 inox A2 ISO 7089 3,2x7",
+    "article": "Rondelle plate inox A2 M3",
+    "conditionnement": "sachet de 10",
+    "vendeur": "Audiophonics",
+    "lien": "https://www.audiophonics.fr/fr/visserie-rondelles/rondelle-plate-inox-m3x05mm-x10-p-12048.html"
   },
   {
     "reference": "RONDELLE-INOX-M4",

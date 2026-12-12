@@ -133,7 +133,7 @@ class Modele:
     # capteurs, vis du capot sur le montant), dans l’ordre du montage.
     fixations: dict[str, tuple[Emplacement, ...]]
     # Une pièce posée contre une autre, d’où la notice cote sa position (les
-    # équerres : le guide ou la cloison qu’elles tiennent).
+    # équerres : le guide ou la cloison qu’elles tiennent ; les capteurs : leur patte).
     appuis: dict[str, str]
     # Les pièces qui suivent le vantail sur sa course (le vantail, sa
     # crémaillère, son boudin et l’aimant collé dessus) : l’animation de
@@ -410,11 +410,12 @@ def construire(parametres: Parametres, position: str = "fermee") -> Modele:
     x_aimant_ferme = x_vantail_ferme + largeur_vantail - boitier.AIMANT_DEPUIS_BORD
     choisi = boitier.ajouter(pieces, boitier.Implantation(
         largeur=L, hauteur=H, y_avant=-CAPOT_EP, x_axe=x_pignon, z_axe=z_pignon,
-        y_pignon=Y_VANTAIL, ecart_dent=dent - x_pignon, y_capteurs=y0 + U_EP,
+        y_pignon=Y_VANTAIL, ecart_dent=dent - x_pignon,
         y_vantail_avant=face_vantail[0], x_aimant=x_aimant_ferme + decalage,
         x_aimant_ferme=x_aimant_ferme, course=course, z_appui=z_haut,
         y_appui=y_couvre_joint, y_u_avant=y0))
     fixations.update(choisi.fixations)
+    appuis.update(choisi.appuis)
 
     liste = pieces.liste()
     percages = choisi.percages

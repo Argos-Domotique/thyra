@@ -368,7 +368,7 @@ def _boitier(c: Contexte) -> Planche:
         "x depuis le bord gauche de la boîte vu du côté protégé ; sur le fond et le "
         "couvercle, z depuis le dessous de la boîte ; sur le dessous, y depuis la face "
         "avant du couvercle.",
-        "Presse-étoupes M16 : le câble du bus (12 V, 0 V, A, B) et les câbles des capteurs. "
+        "Presse-étoupes M16 : le câble du bus (12 V, 0 V, A, B) et la rallonge des capteurs. "
         "Ils sont dessous pour que l’eau ne remonte pas le long des câbles jusque dans la boîte.",
         f"Câble du bus (recommandation de pose) : une boucle d’égouttage sous son "
         f"presse-étoupe, creux {mm(BOUCLE)} mm plus bas (le point le plus bas du câble, "

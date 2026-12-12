@@ -44,7 +44,7 @@ from __future__ import annotations
 
 import json
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from fractions import Fraction
 
 import FreeCAD
@@ -66,13 +66,19 @@ from porte.chiffrage import (
     Chiffrage,
     RegleQuincaillerie,
 )
-from porte.cable import BOUCLE, PAS_ATTACHES, CheminCable, chemin_cable_bus
+from porte.cable import (
+    BOUCLE,
+    PAS_ATTACHES,
+    CheminCable,
+    chemin_cable_bus,
+    chemin_cable_capteurs,
+)
 from porte import cotes as C
 from porte.cotes import Cote
 from porte.dessin import Polyligne, axes, formes, mm, projeter
 from porte.fixations import Emplacement, emplacements
 from porte.modele import CORNIERE, CORNIERE_EP, EQUERRE, MONTANT_Y, Modele
-from porte.piece import Piece, boite
+from porte.piece import Piece, boite, depuis_forme
 
 FORMAT = 2  # version du format de la notice : change si un champ change de sens (2 : sous-étapes)
 
@@ -108,7 +114,8 @@ class SousEtape:
     montre: tuple[str, ...] = ()  # pièces déjà posées, mises en valeur
     vue: tuple[float, float, float] | None = None  # celle de l’étape si None
     apercu: str | None = None  # FINIE ou MUR_SEUL : une image de la première étape
-    cable: bool = False  # l’image dessine le chemin du câble du bus (porte/cable.py)
+    cable: str = ""  # le chemin de câble que l’image dessine (CABLES)
+    gros_plan: bool = False  # les pièces posées en grand, des deux côtés (image_gros_plan)
     cotes: tuple[str, ...] = ()  # cotes qui ne viennent pas d’une pièce (COTES_EN_PLUS)
 
 
@@ -130,10 +137,18 @@ S = SousEtape
 # Les règles de quincaillerie, par leur désignation (porte/chiffrage.py).
 EQUERRES_GUIDAGE = "Équerres du U et des cornières sur les montants (30 mm de cornière à chaque bout)"
 RIVETS_GUIDAGE = "Rivets des équerres du U et des cornières (4 par équerre)"
-VIS_CAPTEURS = "Capteurs reed vissés sous le U (2 vis M3 par capteur)"
+RIVETS_PATTES = "Pattes des capteurs rivetées sur l’aile avant du U (2 rivets par patte)"
+VIS_CAPTEURS = "Capteurs reed vissés sur leur patte (2 vis M3 par capteur)"
+RONDELLES_CAPTEURS = "Rondelles des vis des capteurs (2 par capteur)"
 ECROUS_CAPTEURS = "Écrous des vis des capteurs (2 par capteur)"
 RIVETS_CLOISON = "Rivets des équerres de la cloison arrière (4 par équerre)"
+RALLONGE = "Rallonge des capteurs, des raccords à la carte (1 m)"
+RACCORDS = "Raccords étanches des fils des capteurs sur la rallonge (2 par capteur)"
+RALLONGE_COLLEE = "Rallonge collée sur la face avant du U (points de mastic)"
 VIS_ENTRETOISES = "Vis des entretoises de la carte (2 par entretoise)"
+
+VISSERIE_CAPTEUR = tuple(_q(x, MOITIE) for x in (VIS_CAPTEURS, RONDELLES_CAPTEURS,
+                                                 ECROUS_CAPTEURS, RIVETS_PATTES))
 
 REGLAGES = "Régler au premier essai"  # le titre de la dernière étape
 
@@ -176,7 +191,7 @@ ETAPES: list[Etape] = [
           pieces=("Boudin EPDM",),
           quincaillerie=(_q("Boudin EPDM collé sur le bord de fermeture"),)),
         S(("Coller l’aimant sur la face protégée du vantail, à son bord arrière, à l’époxy "
-           "(position sur la planche 2/5).",),
+           "(position sur la planche 2/5) : dos plat contre le vantail, bride et trous en bas.",),
           pieces=("Aimant",),
           quincaillerie=(_q("Aimant collé sur le vantail"),)),
     )),
@@ -218,16 +233,31 @@ ETAPES: list[Etape] = [
           quincaillerie=(_q("Rivets du couvre-joint sur le U (tous les 200 mm)"),)),
     )),
     Etape("Poser les capteurs", PORTE, (
-        S(("Vantail fermé, présenter le capteur « fermée » sous le U, en face de l’aimant, sa "
-           "patte contre l’aile avant du U.",
-           "Percer à Ø 3,5 à travers la patte et l’aile ; visser, écrous frein dans le U, "
-           "au-dessus des patins."),
-          pieces=("Capteur reed fermée 1",),
-          quincaillerie=(_q(VIS_CAPTEURS, MOITIE), _q(ECROUS_CAPTEURS, MOITIE))),
-        S(("Faire de même avec le capteur « ouverte », en face de l’aimant du vantail ouvert.",
-           "Laisser les câbles libres jusqu’au câblage du boîtier."),
-          pieces=("Capteur reed ouverte 1",),
-          quincaillerie=(_q(VIS_CAPTEURS, MOITIE), _q(ECROUS_CAPTEURS, MOITIE))),
+        S(("Percer la patte aux cotes de l’image : en haut, deux trous Ø 4,9 pour les rivets ; en "
+           "bas, deux trous Ø 3,5 pour le capteur. Ébavurer.",
+           "Sur l’établi, poser le dos plat du capteur contre la patte, bride en bas. Passer une "
+           "vis M3 dans chaque trou de la patte et de la bride ; côté capteur, une rondelle puis un "
+           "écrou frein. Serrer sans écraser la bride (1 N·m au plus).",
+           "Vantail fermé, présenter la patte contre la face avant du U : le capteur passe sous le "
+           "U, en face de l’aimant, à {ecart_capteurs} mm de lui. Percer l’aile avant du U à Ø 4,9 "
+           "à travers les deux trous du haut, puis poser les rivets."),
+          pieces=("Patte du capteur fermée 1", "Capteur reed fermée 1"),
+          quincaillerie=VISSERIE_CAPTEUR, gros_plan=True),
+        S(("Faire de même avec le capteur « ouverte » : percer sa patte, l’y visser, puis ouvrir "
+           "le vantail à fond et riveter la patte au U, le capteur en face de l’aimant.",),
+          pieces=("Patte du capteur ouverte 1", "Capteur reed ouverte 1"),
+          quincaillerie=VISSERIE_CAPTEUR, gros_plan=True),
+        S(("Les fils des capteurs (300 mm) n’atteignent pas le boîtier : les prolonger par la "
+           "rallonge, 1 m de câble à 4 conducteurs. Deux conducteurs par capteur, dans l’ordre "
+           "que l’on veut ; noter la couleur de chaque paire.",
+           "Mener les fils des deux capteurs jusqu’au milieu, devant le U. Glisser un manchon sur "
+           "chaque fil, croiser les brins dénudés sous l’anneau d’étain et chauffer au décapeur "
+           "jusqu’à ce que l’étain fonde et que la colle déborde aux deux bouts.",
+           "Coller la rallonge contre la face avant du U, entre les rivets et les vis des pattes, "
+           "par des points de mastic-colle ; y tenir aussi les fils, loin du vantail. Laisser son "
+           "autre bout libre, côté passage, jusqu’au câblage du boîtier."),
+          montre=("Capteur reed", "Patte du capteur"), cable="rallonge", vue=DEVANT,
+          quincaillerie=(_q(RALLONGE), _q(RACCORDS), _q(RALLONGE_COLLEE))),
     ), vue=DESSOUS),
     Etape("Fermer la zone de rangement", PORTE, (
         S(("Couper deux équerres dans la cornière.",
@@ -362,11 +392,13 @@ ETAPES: list[Etape] = [
           pieces=("Levier de débrayage",)),
     )),
     Etape("Câbler le boîtier", PORTE, (
-        S(("Passer le câble du bus et les câbles des capteurs par leurs presse-étoupes ; les "
+        S(("Passer le câble du bus et la rallonge des capteurs par leurs presse-étoupes ; les "
            "brancher selon le schéma électronique (bornier, capteurs).",
+           "La rallonge sort du capot par son bout ouvert, au-dessus du passage, longe le capot "
+           "sous la boîte et fait sa propre boucle d’égouttage avant de monter à son presse-étoupe.",
            "Brancher le bouton et la LED. Laisser le couvercle ouvert : l’adresse Modbus se "
            "règle à l’étape suivante."),
-          montre=("Presse-étoupe", "Carte à pastilles")),
+          montre=("Presse-étoupe", "Carte à pastilles"), cable="capteurs"),
         S(("Les presse-étoupes sont sous la boîte pour que l’eau ne remonte pas le long des câbles "
            "jusque dans la boîte : elle coule vers le bas et goutte avant de les atteindre.",
            "Dehors, laisser le câble du bus descendre sous son presse-étoupe en une boucle "
@@ -380,7 +412,7 @@ ETAPES: list[Etape] = [
            "embase adhésive sur le capot, sans le percer ; cheville et collier sur le mur), câble "
            "posé sans tension. S’il arrive d’en bas, le faire descendre le long du mur de même, "
            "au-delà du montant, en gardant la boucle sous le presse-étoupe."),
-          montre=("Presse-étoupe câble 1",), cable=True, cotes=("câble",)),
+          montre=("Presse-étoupe câble 1",), cable="bus", cotes=("câble",)),
     )),
     # Les réglages du premier essai, en dernier (ticket #25) : l’adresse,
     # couvercle ouvert, puis la porte fermée et sous tension.
@@ -403,9 +435,10 @@ ETAPES: list[Etape] = [
            "{marge_engrenement} mm."),
           montre=("Pignon", "Crémaillère")),
         S(("Aimants face aux capteurs (sous le U) : porte fermée, le capteur « fermée » bascule ; porte "
-           "ouverte, le capteur « ouverte ». Sinon, rapprocher le capteur de l’aimant.",
-           "Écart entre l’aimant et chaque capteur : {ecart_capteurs} mm ; portée retenue "
-           "{portee_capteurs} mm au plus."),
+           "ouverte, le capteur « ouverte ». Sinon, rapprocher le capteur de l’aimant : "
+           "une rondelle M3 de plus sur chaque vis, entre la patte et le capteur.",
+           "Écart entre l’aimant et chaque capteur : {ecart_capteurs} mm ; le fabricant donne une "
+           "détection à {portee_capteurs} mm garantis."),
           montre=("Aimant", "Capteur reed")),
     )),
 ]
@@ -429,7 +462,7 @@ class Posee:
     mur_vignette: Ouverture | None = None  # le mur, derrière la porte de la vignette
     fixations: tuple[tuple[str, Emplacement], ...] = ()  # (repère, emplacement) qu’elle pose
     fixations_posees: tuple[Emplacement, ...] = ()  # posée aux sous-étapes précédentes de l’étape
-    cable: CheminCable | None = None  # le chemin du câble du bus, à dessiner
+    cable: CheminCable | None = None  # le chemin de câble à dessiner
     cotes: tuple[Cote, ...] = ()  # où se pose ce qu’elle pose (porte/cotes.py)
 
     @property
@@ -448,7 +481,7 @@ def _designe(piece: Piece, cles) -> bool:
 # --- Les cotes de pose -----------------------------------------------------------
 
 # La pièce contre laquelle chaque pièce se pose, d’où la notice cote sa
-# position (par désignation ; les équerres : Modele.appuis). Une pièce dont
+# position (par désignation ; les équerres et les capteurs : Modele.appuis). Une pièce dont
 # l’appui n’est pas encore là (la première d’un ensemble) se cote par ses
 # dimensions.
 APPUIS = {
@@ -460,7 +493,7 @@ APPUIS = {
     "Cornière de la fente basse": "Montant 1",
     "Vantail": "U du haut 1",
     "Couvre-joint": "U du haut 1",
-    "Capteur reed": "U du haut 1",
+    "Patte du capteur": "U du haut 1",
     "Cloison arrière": "Montant 2",
     "Support du boîtier": "U du haut 1",
     "Presse-étoupe": "Boîte étanche 1",
@@ -531,7 +564,7 @@ def _cotes_fixations(modele: Modele, fixations) -> list[Cote]:
         else:
             g = C.gabarit(piece)
             autres = [C.nom(modele.piece(n)) for n in groupe[0].sur[1:]]
-            dans = "dans " + C.nom(piece) + "".join(f" et {a}" for a in autres)
+            dans = ("devant " if reference.startswith("RACCORD") else "dans ") + C.nom(piece) + "".join(f" et {a}" for a in autres)
         sortie.append(C.fixations(groupe, reference, g, dans))
     return sortie
 
@@ -555,6 +588,26 @@ def _cotes_quincaillerie(modele: Modele, se: SousEtape, nouvelles, fixations) ->
                                f"{mm(par_vis)} mm autour de chaque vis, côté intérieur de la boîte, "
                                "aux positions des vis cotées ci-dessus", (), vis[0].point,
                                (round(par_vis, 1),)))
+        elif designation == RALLONGE:
+            chemin = chemin_cable_capteurs(modele).depuis_le_coin()
+            u = modele.piece("U du haut 1").forme.BoundBox
+            bout, coin = chemin.bout, chemin.coin
+            haut = bout[2] - u.ZMin
+            depasse = metres * 1000 - math.dist(bout, coin)
+            sortie.append(Cote("Rallonge des capteurs",
+                               f"{mm(metres * 1000)} mm ; contre la face avant du U, son axe à "
+                               f"{mm(haut)} mm au-dessus du bas du U, sur {mm(math.dist(bout, coin))} mm "
+                               f"depuis les raccords ; {mm(depasse)} mm restent libres pour le boîtier",
+                               ((coin, bout),), coin, (round(metres * 1000, 1), round(haut, 1))))
+        elif designation == RALLONGE_COLLEE:
+            points = chemin_cable_capteurs(modele).attaches
+            pas = math.dist(points[0], points[1])
+            du_coin = math.dist(chemin_cable_capteurs(modele).bout, points[-1])
+            sortie.append(Cote("Points de mastic-colle",
+                               f"{len(points)} points de {mm(metres * 1000 / len(points))} mm sur la "
+                               f"rallonge, le premier à {mm(du_coin)} mm des raccords, puis tous les "
+                               f"{mm(pas)} mm", ((points[0], points[1]),), points[0],
+                               (round(du_coin, 1), round(pas, 1))))
         elif designation.startswith("Équerres"):
             nombre = round(metres / EQUERRE_M)
             sortie.append(Cote("Équerres à couper",
@@ -671,6 +724,14 @@ def _cotes_cable(modele: Modele) -> list[Cote]:
     ]
 
 
+# Les chemins de câble qu’une image dessine (SousEtape.cable) : celui du bus,
+# celui de la rallonge des capteurs, et sa seule partie posée avant le boîtier.
+CABLES = {
+    "bus": chemin_cable_bus,
+    "capteurs": chemin_cable_capteurs,
+    "rallonge": lambda modele: chemin_cable_capteurs(modele).depuis_le_coin(),
+}
+
 COTES_EN_PLUS = {
     "passage": _cotes_passage,
     "ouverture": _cotes_ouverture,
@@ -751,7 +812,7 @@ def poser(modele: Modele, etapes: list[Etape] | None = None) -> list[Posee]:
                 reunies=tuple(reunies), autres=tuple(autres),
                 mur_vignette=mur if porte_ailleurs and PORTE in au_mur else None,
                 fixations=tuple(fixations), fixations_posees=tuple(visserie_etape),
-                cable=chemin_cable_bus(modele) if se.cable else None,
+                cable=CABLES[se.cable](modele) if se.cable else None,
                 cotes=_cotes(modele, se, nouvelles, reunies,
                              [p.nom for p in scene + reunies + nouvelles], fixations)))
             scene += reunies + nouvelles
@@ -927,7 +988,7 @@ INTERLIGNE_REPERES = 24  # px
 # tête et la pièce, la vis plus loin.
 GENRES = (("TIRE-FOND", "vis"), ("VIS", "vis"), ("RIVET", "rivet"), ("RONDELLE", "rondelle"),
           ("ECROU", "écrou"), ("CHEVILLE", "cheville"), ("ENTRETOISE", "entretoise"),
-          ("ACCOUPLEMENT", "manchon"))
+          ("ACCOUPLEMENT", "manchon"), ("RACCORD", "manchon"))
 RECUL_PX = {"vis": 26, "rivet": 20, "rondelle": 12, "écrou": 14, "cheville": 16,
             "entretoise": 14, "manchon": 0}
 
@@ -1002,7 +1063,7 @@ def _symbole(type_: str, e, t) -> list[str]:
     return [f'<path d="M{bout(-5)} L{bout(5)}" stroke-width="6" stroke-linecap="butt"/>']  # manchon
 
 
-def _visserie(posee: Posee, place, echelle, ecran, nouvelle: bool = True
+def _visserie(posee: Posee, place, echelle, ecran, nouvelle: bool = True, reculs=RECUL_PX
               ) -> tuple[list[str], dict[str, list]]:
     """Les symboles de la visserie de la sous-étape (si `nouvelle`), en vue
     éclatée (chacun hors de la matière, son axe en tirets jusqu’à son
@@ -1029,7 +1090,7 @@ def _visserie(posee: Posee, place, echelle, ecran, nouvelle: bool = True
             nx, ny = dx / longueur, dy / longueur
         else:  # l’axe file vers l’observateur : l’article est dessiné sur place
             nx, ny = 0.0, 0.0
-        recul = RECUL_PX[type_] if (nx or ny) else 0
+        recul = reculs[type_] if (nx or ny) else 0
         e = (p[0] + nx * recul, p[1] + ny * recul)
         t = (-nx, -ny) if (nx or ny) else (0.0, 1.0)
         lignes.append(f'<g class="fixation" data-repere="{reference}">')
@@ -1195,13 +1256,13 @@ def _loupe(posee: Posee, place, ecran):
     return centre, facteur, position
 
 
-CABLE = "#2b8a3e"  # le chemin du câble du bus
+CABLE = "#2b8a3e"  # le chemin d’un câble
 
 
 def _cable(posee: Posee, place, ecran) -> list[str]:
-    """Le chemin du câble du bus par-dessus le dessin : la boucle sous le
-    presse-étoupe, les attaches le long du capot et du mur, une flèche vers le
-    contrôleur ; et le passage nommé, que le câble n’approche pas."""
+    """Le chemin d’un câble par-dessus le dessin : la boucle sous son
+    presse-étoupe, ses attaches, une flèche et un mot à son bout ; et, sur le
+    mur, le passage nommé, que le câble n’approche pas."""
     chemin = posee.cable
     if chemin is None:
         return []
@@ -1218,10 +1279,11 @@ def _cable(posee: Posee, place, ecran) -> list[str]:
         x, y = place(*ecran(p))
         lignes.append(f'<circle class="attache" cx="{_n(x)}" cy="{_n(y)}" r="4" fill="#ffffff" '
                       f'stroke="{CABLE}" stroke-width="1.5"/>')
-    x, y = place(*ecran(chemin.creux))
-    lignes.append(f'<text x="{_n(x)}" y="{_n(y + 20)}" text-anchor="middle">boucle d’égouttage</text>')
+    if chemin.creux is not None:
+        x, y = place(*ecran(chemin.creux))
+        lignes.append(f'<text x="{_n(x)}" y="{_n(y + 20)}" text-anchor="middle">boucle d’égouttage</text>')
     x, y = place(*ecran(chemin.bout))
-    lignes.append(f'<text x="{_n(x + 12)}" y="{_n(y + 4)}">câble du bus, vers le contrôleur</text>')
+    lignes.append(f'<text x="{_n(x + 12)}" y="{_n(y + 4)}">{chemin.vers}</text>')
     if posee.mur is not None:
         o = posee.mur
         x, y = place(*ecran((o.largeur / 2, MONTANT_Y, o.hauteur / 2)))
@@ -1372,6 +1434,8 @@ def image(posee: Posee) -> str:
     et son nombre (dans une loupe si elle est serrée), le mur percé (une fois
     l’ensemble posé) en trait fin, lignes cachées retirées ; et, en vignette,
     ce qui est déjà monté ailleurs."""
+    if posee.sous_etape.gros_plan:
+        return _image_gros_plan(posee)
     murs = [forme_mur(posee.mur)] if posee.mur is not None else []
     bord = projeter([], posee.vue, bord_ouverture(posee.mur)).coupes if murs else ()
     valeur, reste, mur, scene = _classer(list(posee.en_valeur), list(posee.deja_posees), murs,
@@ -1449,6 +1513,120 @@ def image(posee: Posee) -> str:
                    "</g>"]
     lignes += _reperes(positions, bool(posee.autres))
     lignes += _vignette(posee)
+    lignes += _tableau_cotes(posee.cotes, HAUTEUR_SOUS)
+    lignes += ["</svg>", ""]
+    return "\n".join(lignes)
+
+
+# --- Le gros plan : de petites pièces, des deux côtés ------------------------------
+
+# Une sous-étape en gros plan dessine la porte en haut, petite, où un cercle dit
+# où se posent les pièces ; dessous, deux panneaux ne montrent que ces pièces
+# et le bout du U qui les porte, en grand, d’un côté puis de l’autre.
+BAS_PORTE = 190  # px : sous la porte en petit
+VUES_GROS_PLAN = (("Vu du côté protégé", (0.8, -2, 0.6)),
+                  ("Vu du côté du vantail, le U retiré", (0.8, 2, -0.6)))
+BORD_U = 10  # mm de U dessinés de chaque côté des pièces
+RECUL_GROS_PLAN = {**RECUL_PX, "vis": 62, "rivet": 62, "rondelle": 36, "écrou": 70}
+
+
+def _bout_du_u(u: Piece, pieces) -> Piece:
+    """L’aile avant du U, coupée autour des pièces qu’elle porte."""
+    b = FreeCAD.BoundBox()
+    for p in pieces:
+        b.add(p.forme.BoundBox)
+    bu = u.forme.BoundBox
+    aile = u.forme.common(boite(b.XMin - BORD_U, b.XMax + BORD_U, bu.YMin, b.YMax + 1,
+                                bu.ZMin, bu.ZMax))
+    # L’aile seule : l’âme, en haut, cacherait les pièces vues de dessus.
+    solides = sorted(aile.Solids, key=lambda s: -s.Volume)
+    return depuis_forme(u.nom, u.groupe, u.designation, u.materiau, u.section,
+                        b.XLength + 2 * BORD_U, solides[0])
+
+
+def _reperes_panneau(positions: dict[str, list], x: float, y: float) -> list[str]:
+    """Le repère et le nombre de chaque article d’un panneau, empilés en haut à
+    gauche, avec un renvoi vers chacun de ses symboles."""
+    lignes = [f'<g class="reperes" font-family="sans-serif" font-size="{REPERE_TEXTE}" '
+              f'font-weight="600" fill="{VISSERIE}" dominant-baseline="middle">']
+    for i, (reference, points) in enumerate(positions.items()):
+        yi = y + i * INTERLIGNE_REPERES
+        largeur = 7.2 * (len(reference) + 4)
+        renvois = "".join(f"M{_n(x + largeur)} {_n(yi)} L{_n(px)} {_n(py)}" for px, py in points)
+        lignes.append(f'<path class="renvoi" d="{renvois}" stroke="{VISSERIE}" '
+                      'stroke-width="0.5" stroke-opacity="0.6" fill="none"/>')
+        lignes.append(f'<text class="repere" data-repere="{reference}" x="{_n(x)}" '
+                      f'y="{_n(yi)}" text-anchor="start">{len(points)} × {reference}</text>')
+    lignes.append("</g>")
+    return lignes
+
+
+def _image_gros_plan(posee: Posee) -> str:
+    """L’image d’une sous-étape en gros plan (voir VUES_GROS_PLAN). Chaque
+    fixation est dans le panneau du côté par lequel elle entre ; chaque cote là
+    où elle se lit."""
+    sens = {f.point: f.sens[1] for _, f in posee.fixations}
+    b = FreeCAD.BoundBox()
+    for p in posee.nouvelles:
+        b.add(p.forme.BoundBox)
+    b.enlarge(1)
+
+    def ou(cote: Cote) -> int:
+        """Où se dessine une cote : la porte (0), si elle part d’ailleurs que
+        des pièces du gros plan, sinon un panneau (1 ou 2)."""
+        if not all(b.isInside(FreeCAD.Vector(*q)) for trait in cote.traits for q in trait):
+            return 0
+        if cote.fixations:
+            return 1 if sens[cote.fixations[0]] > 0 else 2
+        return 2
+
+    def cotes(lieu: int) -> list[Cote | None]:
+        return [c if ou(c) == lieu else None for c in posee.cotes]
+
+    lignes = _entete(f"Étape {posee.numero}.{posee.sous} : {posee.titre}", LARGEUR_SOUS,
+                     HAUTEUR_SOUS + hauteur_tableau(posee.cotes))
+    lignes.append(FLECHE_COTE)
+    # La porte, en petit, et où se posent les pièces.
+    cadre = (MARGE_IMAGE, MARGE_IMAGE, LARGEUR_SOUS - MARGE_IMAGE, BAS_PORTE)
+    valeur, reste, _, scene = _classer(list(posee.en_valeur), list(posee.deja_posees), [], posee.vue)
+    place, _ = _cadrage(scene.boite(), cadre)
+    ecran = _projete(posee.vue)
+    lignes.append('<g fill="none" stroke-linecap="round" stroke-linejoin="round">')
+    lignes += _traits(((), [], reste, valeur, None, []), place)
+    lignes.append("</g>")
+    x, y = place(*ecran((b.Center.x, b.Center.y, b.Center.z)))
+    lignes.append(f'<circle cx="{_n(x)}" cy="{_n(y)}" r="20" fill="none" stroke="{VISSERIE}" '
+                  'stroke-width="1.5"/>')
+    lignes.append('<g class="cotes">')
+    lignes += _cotes_dessin_numerotees(cotes(0), place, ecran, _Places(cadre))
+    lignes.append("</g>")
+    # Les deux panneaux.
+    u = _bout_du_u(next(p for p in posee.deja_posees if p.designation == "U du haut"), posee.nouvelles)
+    milieu, bas = LARGEUR_SOUS / 2, HAUTEUR_SOUS - MARGE_IMAGE / 2
+    for i, (titre, (vx, vy, vz)) in enumerate(VUES_GROS_PLAN, 1):
+        vue = (math.copysign(vx, posee.vue[0]), vy, vz)
+        x0, x1 = (10, milieu - 5) if i == 1 else (milieu + 5, LARGEUR_SOUS - 10)
+        y0 = BAS_PORTE + 12
+        valeur, reste, _, scene = _classer(list(posee.nouvelles), [u] if i == 1 else [], [], vue)
+        place, echelle = _cadrage(scene.boite(), (x0 + 130, y0 + 50, x1 - 70, bas - 45))
+        ecran = _projete(vue)
+        lignes += ['<g class="gros-plan">',
+                   f'<rect x="{_n(x0)}" y="{_n(y0)}" width="{_n(x1 - x0)}" height="{_n(bas - y0)}" '
+                   f'rx="4" fill="#ffffff" stroke="{VISSERIE}" stroke-width="1"/>',
+                   f'<text x="{_n(x0 + 10)}" y="{_n(y0 + 18)}" font-family="sans-serif" '
+                   f'font-size="13" font-weight="700" fill="#495057">{titre}</text>',
+                   '<g fill="none" stroke-linecap="round" stroke-linejoin="round">']
+        lignes += _traits(((), [], reste, valeur, None, []), place)
+        lignes.append("</g>")
+        d_ici = replace(posee, fixations_posees=(),
+                        fixations=tuple((q, f) for q, f in posee.fixations if (f.sens[1] > 0) == (i == 1)))
+        visserie, positions = _visserie(d_ici, place, echelle, ecran, reculs=RECUL_GROS_PLAN)
+        lignes += visserie
+        lignes.append('<g class="cotes">')
+        lignes += _cotes_dessin_numerotees(cotes(i), place, ecran, _Places((x0 + 4, y0 + 26, x1 - 4, bas - 4)))
+        lignes.append("</g>")
+        lignes += _reperes_panneau(positions, x0 + 10, y0 + 42)
+        lignes.append("</g>")
     lignes += _tableau_cotes(posee.cotes, HAUTEUR_SOUS)
     lignes += ["</svg>", ""]
     return "\n".join(lignes)
