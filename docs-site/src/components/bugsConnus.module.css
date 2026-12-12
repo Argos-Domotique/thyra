@@ -18,7 +18,7 @@
   padding: 0.9rem 0.35rem 0.9rem 0;
   text-decoration: none !important;
   color: inherit;
-  border-bottom: 1px solid var(--bbass-bordure);
+  border-bottom: 1px solid var(--thyra-bordure);
   transition: background-color 0.15s ease, transform 0.15s ease;
 }
 
@@ -34,13 +34,13 @@
   background: linear-gradient(
     90deg,
     transparent 0,
-    var(--bbass-muted) 1.25rem,
-    var(--bbass-muted) 100%
+    var(--thyra-muted) 1.25rem,
+    var(--thyra-muted) 100%
   );
 }
 
 .carte:hover .titre {
-  color: var(--bbass-rouge);
+  color: var(--thyra-rouge);
 }
 
 .carte:hover .fleche {
@@ -64,22 +64,22 @@
   left: 50%;
   width: 1px;
   transform: translateX(-50%);
-  background: var(--bbass-bordure);
+  background: var(--thyra-bordure);
 }
 
 .point {
   width: 0.55rem;
   height: 0.55rem;
   border-radius: 50%;
-  background: var(--bbass-bordure);
-  border: 2px solid var(--bbass-fond);
-  box-shadow: 0 0 0 1px var(--bbass-bordure);
+  background: var(--thyra-bordure);
+  border: 2px solid var(--thyra-fond);
+  box-shadow: 0 0 0 1px var(--thyra-bordure);
   z-index: 1;
 }
 
 .pointIncomplet {
-  background: color-mix(in srgb, var(--bbass-rouge) 55%, white);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--bbass-rouge) 40%, var(--bbass-bordure));
+  background: color-mix(in srgb, var(--thyra-rouge) 55%, white);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--thyra-rouge) 40%, var(--thyra-bordure));
 }
 
 .corps {
@@ -100,20 +100,20 @@
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.02em;
-  color: var(--bbass-anthracite);
+  color: var(--thyra-anthracite);
   font-variant-numeric: tabular-nums;
 }
 
 .priorite {
   font-size: 0.8rem;
-  color: var(--bbass-muted-texte);
+  color: var(--thyra-muted-texte);
 }
 
 .titre {
   font-size: 1.02rem;
   font-weight: 600;
   line-height: 1.35;
-  color: var(--bbass-texte);
+  color: var(--thyra-texte);
   transition: color 0.15s ease;
 }
 
@@ -121,26 +121,26 @@
   margin: 0;
   font-size: 0.88rem;
   line-height: 1.45;
-  color: var(--bbass-muted-texte);
+  color: var(--thyra-muted-texte);
 }
 
 .manques {
   margin: 0;
   font-size: 0.78rem;
   line-height: 1.4;
-  color: var(--bbass-muted-texte);
+  color: var(--thyra-muted-texte);
 }
 
 .fleche {
   align-self: center;
   font-size: 1.1rem;
-  color: var(--bbass-rouge);
+  color: var(--thyra-rouge);
   opacity: 0;
   transition: opacity 0.15s ease, transform 0.15s ease;
 }
 
 .vide {
-  color: var(--bbass-muted-texte);
+  color: var(--thyra-muted-texte);
   font-size: 0.9rem;
 }
 

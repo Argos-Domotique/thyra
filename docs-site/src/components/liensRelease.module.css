@@ -20,13 +20,13 @@
   padding: 0.85rem 0.9rem;
   text-decoration: none !important;
   color: inherit;
-  border: 1px solid var(--bbass-bordure);
+  border: 1px solid var(--thyra-bordure);
   border-radius: 0.55rem;
   background:
     linear-gradient(
       145deg,
-      var(--bbass-fond) 0%,
-      var(--bbass-muted) 120%
+      var(--thyra-fond) 0%,
+      var(--thyra-muted) 120%
     );
   transition:
     border-color 0.15s ease,
@@ -35,14 +35,14 @@
 }
 
 .carte:hover {
-  border-color: color-mix(in srgb, var(--bbass-rouge) 45%, var(--bbass-bordure));
+  border-color: color-mix(in srgb, var(--thyra-rouge) 45%, var(--thyra-bordure));
   transform: translateY(-1px);
   box-shadow: 0 6px 18px rgb(60 56 68 / 6%);
   text-decoration: none !important;
 }
 
 .carte:hover .titre {
-  color: var(--bbass-rouge);
+  color: var(--thyra-rouge);
 }
 
 .carte:hover .fleche {
@@ -57,7 +57,7 @@
   width: 2.1rem;
   height: 2.1rem;
   border-radius: 0.45rem;
-  background: var(--bbass-anthracite);
+  background: var(--thyra-anthracite);
   color: #fff;
 }
 
@@ -83,12 +83,12 @@
   font-weight: 650;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--bbass-muted-texte);
+  color: var(--thyra-muted-texte);
 }
 
 .fleche {
   opacity: 0;
-  color: var(--bbass-rouge);
+  color: var(--thyra-rouge);
   transition: opacity 0.15s ease, transform 0.15s ease;
 }
 
@@ -96,7 +96,7 @@
   font-size: 0.95rem;
   font-weight: 650;
   line-height: 1.3;
-  color: var(--bbass-anthracite);
+  color: var(--thyra-anthracite);
   transition: color 0.15s ease;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -105,7 +105,7 @@
 
 .sousTitre {
   font-size: 0.78rem;
-  color: var(--bbass-muted-texte);
+  color: var(--thyra-muted-texte);
   line-height: 1.35;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -118,9 +118,9 @@
   gap: 0.75rem;
   margin: 0;
   padding: 0.75rem 0.85rem 1rem;
-  border: 1px solid var(--bbass-bordure);
+  border: 1px solid var(--thyra-bordure);
   border-radius: 0.55rem;
-  background: var(--bbass-fond);
+  background: var(--thyra-fond);
 }
 
 .ticketsEntete {
@@ -134,13 +134,13 @@
   font-weight: 650;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--bbass-muted-texte);
+  color: var(--thyra-muted-texte);
 }
 
 .ticketsCompte {
   font-size: 0.78rem;
   font-weight: 600;
-  color: var(--bbass-anthracite);
+  color: var(--thyra-anthracite);
   font-variant-numeric: tabular-nums;
 }
 
@@ -158,7 +158,7 @@
   min-width: 3.4rem;
   padding: 0.45rem 0.95rem;
   border-radius: 0.45rem;
-  background: var(--bbass-anthracite);
+  background: var(--thyra-anthracite);
   color: #fff !important;
   font-size: 1.02rem;
   font-weight: 700;
@@ -170,7 +170,7 @@
 }
 
 .noeudRacine:hover {
-  background: color-mix(in srgb, var(--bbass-anthracite) 85%, var(--bbass-rouge));
+  background: color-mix(in srgb, var(--thyra-anthracite) 85%, var(--thyra-rouge));
   transform: translateY(-1px);
   color: #fff !important;
   text-decoration: none !important;
@@ -179,7 +179,7 @@
 .tronc {
   width: 1px;
   height: 0.85rem;
-  background: var(--bbass-bordure);
+  background: var(--thyra-bordure);
   flex-shrink: 0;
 }
 
@@ -214,7 +214,7 @@
   right: 0;
   left: 0;
   height: 1px;
-  background: var(--bbass-bordure);
+  background: var(--thyra-bordure);
 }
 
 .branche:first-child::before {
@@ -237,7 +237,7 @@
   left: 50%;
   width: 1px;
   height: 0.85rem;
-  background: var(--bbass-bordure);
+  background: var(--thyra-bordure);
   transform: translateX(-50%);
 }
 
@@ -248,9 +248,9 @@
   min-width: 2.75rem;
   padding: 0.28rem 0.55rem;
   border-radius: 0.4rem;
-  border: 1px solid var(--bbass-bordure);
-  background: var(--bbass-muted);
-  color: var(--bbass-anthracite);
+  border: 1px solid var(--thyra-bordure);
+  background: var(--thyra-muted);
+  color: var(--thyra-anthracite);
   font-size: 0.84rem;
   font-weight: 650;
   font-variant-numeric: tabular-nums;
@@ -263,9 +263,9 @@
 }
 
 .noeudFeuille:hover {
-  border-color: color-mix(in srgb, var(--bbass-rouge) 50%, var(--bbass-bordure));
-  background: color-mix(in srgb, var(--bbass-rouge) 8%, white);
-  color: var(--bbass-rouge);
+  border-color: color-mix(in srgb, var(--thyra-rouge) 50%, var(--thyra-bordure));
+  background: color-mix(in srgb, var(--thyra-rouge) 8%, white);
+  color: var(--thyra-rouge);
   text-decoration: none !important;
 }
 

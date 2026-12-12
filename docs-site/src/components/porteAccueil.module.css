@@ -57,7 +57,7 @@
   border: none;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.82);
-  color: var(--bbass-anthracite);
+  color: var(--thyra-anthracite);
   font: inherit;
   font-size: 0.8rem;
   cursor: pointer;
@@ -93,7 +93,7 @@
   padding: 0.25rem 0.6rem;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.75);
-  color: var(--bbass-muted-texte);
+  color: var(--thyra-muted-texte);
   font-size: 0.78rem;
   pointer-events: none;
 }

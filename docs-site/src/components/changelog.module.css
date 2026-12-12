@@ -18,7 +18,7 @@
   gap: 0.5rem 0.75rem;
   margin: 0 0 0.35rem;
   padding-bottom: 0.45rem;
-  border-bottom: 2px solid var(--bbass-anthracite);
+  border-bottom: 2px solid var(--thyra-anthracite);
   font-size: 1rem;
   font-weight: 700;
 }
@@ -26,13 +26,13 @@
 .groupeBadge {
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.02em;
-  color: var(--bbass-anthracite);
+  color: var(--thyra-anthracite);
 }
 
 .groupeMeta {
   font-size: 0.78rem;
   font-weight: 550;
-  color: var(--bbass-muted-texte);
+  color: var(--thyra-muted-texte);
 }
 
 .fil {
@@ -59,7 +59,7 @@
   padding: 0.9rem 0.35rem 0.9rem 0;
   text-decoration: none !important;
   color: inherit;
-  border-bottom: 1px solid var(--bbass-bordure);
+  border-bottom: 1px solid var(--thyra-bordure);
   transition: background-color 0.15s ease, transform 0.15s ease;
 }
 
@@ -75,13 +75,13 @@
   background: linear-gradient(
     90deg,
     transparent 0,
-    var(--bbass-muted) 1.25rem,
-    var(--bbass-muted) 100%
+    var(--thyra-muted) 1.25rem,
+    var(--thyra-muted) 100%
   );
 }
 
 .carte:hover .titre {
-  color: var(--bbass-rouge);
+  color: var(--thyra-rouge);
 }
 
 .carte:hover .fleche {
@@ -105,22 +105,22 @@
   left: 50%;
   width: 1px;
   transform: translateX(-50%);
-  background: var(--bbass-bordure);
+  background: var(--thyra-bordure);
 }
 
 .point {
   width: 0.55rem;
   height: 0.55rem;
   border-radius: 50%;
-  background: var(--bbass-bordure);
-  border: 2px solid var(--bbass-fond);
-  box-shadow: 0 0 0 1px var(--bbass-bordure);
+  background: var(--thyra-bordure);
+  border: 2px solid var(--thyra-fond);
+  box-shadow: 0 0 0 1px var(--thyra-bordure);
   z-index: 1;
 }
 
 .pointActuel {
-  background: var(--bbass-rouge);
-  box-shadow: 0 0 0 1px var(--bbass-rouge);
+  background: var(--thyra-rouge);
+  box-shadow: 0 0 0 1px var(--thyra-rouge);
 }
 
 .corps {
@@ -141,13 +141,13 @@
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.02em;
-  color: var(--bbass-anthracite);
+  color: var(--thyra-anthracite);
   font-variant-numeric: tabular-nums;
 }
 
 .date {
   font-size: 0.8rem;
-  color: var(--bbass-muted-texte);
+  color: var(--thyra-muted-texte);
   font-variant-numeric: tabular-nums;
 }
 
@@ -155,20 +155,20 @@
   font-size: 1.02rem;
   font-weight: 600;
   line-height: 1.35;
-  color: var(--bbass-texte);
+  color: var(--thyra-texte);
   transition: color 0.15s ease;
 }
 
 .fleche {
   align-self: center;
   font-size: 1.1rem;
-  color: var(--bbass-rouge);
+  color: var(--thyra-rouge);
   opacity: 0;
   transition: opacity 0.15s ease, transform 0.15s ease;
 }
 
 .vide {
-  color: var(--bbass-muted-texte);
+  color: var(--thyra-muted-texte);
 }
 
 @media (max-width: 480px) {

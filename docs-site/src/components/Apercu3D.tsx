@@ -13,16 +13,17 @@ type Props = {
   /** Chemin du .glb sous static/, ex. « /porte/porte-350x450.glb ». */
   src: string;
   titre: string;
-  /** Les nœuds à montrer, choisis sur leurs extras. */
+  /** Le nœud à montrer, choisi sur ses extras : le premier qui convient. */
   garder: (donnees: Donnees) => boolean;
   onFermer: () => void;
   /** La fiche, à côté de la vue. */
   children?: ReactNode;
 };
 
-/** La vue tournante des nœuds gardés, seuls, à leur place relative. Elle
- *  tourne seule jusqu’au premier geste ; ensuite on la tourne (glisser), la
- *  zoome (molette) et la déplace (clic droit) comme la vue 3D. */
+/** La vue tournante d’un seul exemplaire : les autres, à leur écart réel sur la
+ *  porte, le feraient voir minuscule. Elle tourne seule jusqu’au premier geste ;
+ *  ensuite on la tourne (glisser), la zoome (molette) et la déplace (clic droit)
+ *  comme la vue 3D. */
 function Vue({url, garder}: {url: string; garder: Props['garder']}): ReactNode {
   const canevas = useRef<HTMLCanvasElement>(null);
   const [etat, setEtat] = useState<string | null>('Chargement de la vue 3D…');
@@ -51,24 +52,21 @@ function Vue({url, garder}: {url: string; garder: Props['garder']}): ReactNode {
         const gltf = await charger(url);
         if (abandon) return;
         gltf.scene.updateMatrixWorld(true);
-        const gardes: Object3D[] = [];
+        const trouves: Object3D[] = [];
         gltf.scene.traverse((n) => {
-          if ((n as {isMesh?: boolean}).isMesh && garder(n.userData ?? {})) gardes.push(n);
+          if ((n as {isMesh?: boolean}).isMesh && garder(n.userData ?? {})) trouves.push(n);
         });
-        if (!gardes.length) {
+        const noeud = trouves[0];
+        if (!noeud) {
           setEtat('Rien à montrer dans la vue 3D.');
           return;
         }
-        // Des copies (géométrie et matériaux partagés) à leur place dans le
-        // modèle : le fichier chargé reste intact pour l’aperçu suivant.
-        const groupe = new THREE.Group();
-        for (const n of gardes) {
-          const copie = n.clone();
-          n.matrixWorld.decompose(copie.position, copie.quaternion, copie.scale);
-          groupe.add(copie);
-        }
-        scene.add(groupe);
-        cadrer(vue, groupe, [0.55, 0.4, 0.75], 1.4);
+        // Une copie (géométrie et matériaux partagés), orientée comme posée : le
+        // fichier chargé reste intact pour l’aperçu suivant.
+        const copie = noeud.clone();
+        noeud.matrixWorld.decompose(copie.position, copie.quaternion, copie.scale);
+        scene.add(copie);
+        cadrer(vue, copie, [0.55, 0.4, 0.75], 1.4);
         controles.autoRotate = true;
         controles.autoRotateSpeed = 3;
         renderer.setAnimationLoop(() => controles.update());
@@ -127,10 +125,10 @@ function Fenetre({url, titre, garder, onFermer, children}: Omit<Props, 'src'> & 
 }
 
 /**
- * Une fenêtre qui montre en 3D une partie d’un .glb : les nœuds que `garder`
- * choisit sur leurs extras (une pièce de la porte, un article du catalogue),
- * seuls, avec leur fiche à côté. Échap, la croix ou un clic hors de la
- * fenêtre la ferment.
+ * Une fenêtre qui montre en 3D une partie d’un .glb : le premier nœud que
+ * `garder` choisit sur ses extras (une pièce de la porte, un article du
+ * catalogue), seul et en grand, avec sa fiche à côté. Échap, la croix ou un
+ * clic hors de la fenêtre la ferment.
  */
 export default function Apercu3D({src, ...reste}: Props): ReactNode {
   const url = useBaseUrl(src);
