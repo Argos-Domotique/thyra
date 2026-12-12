@@ -451,3 +451,60 @@ def test_l_aimant_se_cote_comme_sur_la_planche_du_vantail(nom):
     a = modele.piece("Aimant 1").forme.BoundBox
     assert f"milieu {mm(v.XMax - (a.XMin + a.XMax) / 2)} mm à gauche du bord droit du vantail" in ligne
     assert f"milieu {mm(v.ZMax - (a.ZMin + a.ZMax) / 2)} mm sous le haut du vantail" in ligne
+
+
+# --- L’étape 4 : le montant posé et riveté d’un seul geste (ticket #28) ---------
+
+GUIDAGE = "Assembler le guidage sur le montant côté fermeture"
+
+
+@pytest.mark.parametrize("nom,cote", CAS)
+def test_le_montant_cote_fermeture_se_pose_et_se_rivette_sur_la_meme_image(nom, cote):
+    """La première sous-étape du guidage pose le montant contre le U et le
+    rivette avec l’équerre du U ; elle dit de couper les équerres (nombre,
+    longueur, aile de 20 mm) et compte leur cornière."""
+    posees = [(x, svg) for x, svg in _images(nom, cote) if x.titre == GUIDAGE]
+    premiere, _ = posees[0]
+    assert {p.nom for p in premiere.nouvelles} == {"Montant 1", "Équerre du U 1"}
+    assert [r for r, _ in premiere.fixations] == ["RIVET-ALU-4,8x10"] * 4
+    assert all(x.fixations for x, _ in posees)  # aucune ne fait que présenter
+    etape = next(e for e in _notice(nom, cote)["etapes"] if e["titre"] == GUIDAGE)
+    ligne = etape["sous_etapes"][0]
+    consignes = " ".join(ligne["consignes"])
+    assert "Couper trois équerres de 30 mm" in consignes and "aile de 20 mm" in consignes
+    assert "contre le bout du U" in consignes and "rivets" in consignes
+    corniere, = [q for q in ligne["quincaillerie"] if q["mesure"] == "m"]
+    assert (corniere["reference"], corniere["quantite"]) == ("ALU-CORNIERE-30x30x3", 0.09)
+
+
+@pytest.mark.parametrize("nom,cote", CAS)
+def test_les_cotes_du_guidage_ne_designent_aucun_trou_de_fixation_au_mur(nom, cote):
+    """Le montant se cote en haut, où il touche le U, pas à mi-hauteur sur un
+    trou de fixation au mur, et sur le dessin ; la loupe reste serrée sur
+    l’équerre et ses quatre rivets."""
+    modele = _modele(nom, cote)
+    posees = [(x, svg) for x, svg in _images(nom, cote) if x.titre == GUIDAGE]
+    for x, _ in posees:
+        for c in x.cotes:
+            points = [q for t in c.traits for q in t] + ([c.ancre] if c.ancre else [])
+            for px, _, pz in points:
+                for trou in modele.trous_fixation:
+                    assert max(abs(px - trou.x_mm), abs(pz - trou.z_mm)) > 10, (c.ligne, trou)
+    premiere, svg = posees[0]
+    montant = next(c for c in premiere.cotes if c.pieces == ("Montant 1",))
+    assert montant.texte == "bord avant 20 mm devant le bord avant du U ; haut au ras du haut du U"
+    u = modele.piece("U du haut 1").forme.BoundBox
+    assert montant.traits
+    for trait in montant.traits:
+        for _, _, z in trait:
+            assert u.ZMin - 0.01 <= z <= u.ZMax + 0.01
+    dessin, loupe = svg.split('class="tableau-cotes"')[0].split('<g class="loupe">')
+    assert loupe.count('class="fixation" data-repere="RIVET-ALU-4,8x10"') == 4
+    for n, c in enumerate(premiere.cotes, 1):
+        if c.pieces or c.fixations:
+            ou = dessin if c is montant else loupe
+            assert f'class="cote" data-numero="{n}"' in ou, c.ligne
+    # Le coin grossi : 21 px de rayon au grossissement le plus fort ; plus
+    # large, il prendrait le trou de fixation du haut du montant.
+    petit = float(re.search(r'<circle cx="[\d.]+" cy="[\d.]+" r="([\d.]+)" fill="none"', loupe)[1])
+    assert petit <= 25

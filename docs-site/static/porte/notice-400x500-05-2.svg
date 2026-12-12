@@ -8,9 +8,10 @@
 </g>
 <g class="cotes">
 <g class="cote" data-numero="1">
-<path d="M231.2 357.2 L225.8 352.1" stroke="#7048e8" stroke-width="1" fill="none" marker-start="url(#fleche-cote)" marker-end="url(#fleche-cote)"/>
-<circle cx="228.5" cy="354.6" r="8.5" fill="#ffffff" stroke="#7048e8" stroke-width="1.3"/>
-<text x="228.5" y="355.1" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="700" fill="#7048e8">1</text>
+<path d="M242 203.1 L236.6 198" stroke="#7048e8" stroke-width="1" fill="none" marker-start="url(#fleche-cote)" marker-end="url(#fleche-cote)"/>
+<path d="M239.3 200.5 L239.3 164.5" stroke="#7048e8" stroke-width="0.6" fill="none"/>
+<circle cx="239.3" cy="164.5" r="8.5" fill="#ffffff" stroke="#7048e8" stroke-width="1.3"/>
+<text x="239.3" y="165" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="700" fill="#7048e8">1</text>
 </g>
 <g class="cote" data-numero="5">
 </g>

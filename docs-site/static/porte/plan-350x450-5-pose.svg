@@ -46,34 +46,34 @@
 <text x="53.86" y="195.41" font-size="4.96" fill="#000" font-weight="bold">4.1-1</text>
 <text x="87.87" y="195.41" font-size="4.96" fill="#000">Montant côté fermeture : bord avant 20 mm devant le bord avant du U ; haut au ras du haut du U</text>
 <text x="53.86" y="204.71" font-size="4.96" fill="#000" font-weight="bold">4.1-2</text>
-<text x="87.87" y="204.71" font-size="4.96" fill="#000">Équerres à couper : 3 × 30 mm de cornière 30 × 30 × 3 ; celles posées derrière le U gardent une aile de 20 mm</text>
-<text x="53.86" y="214.02" font-size="4.96" fill="#000" font-weight="bold">4.2-1</text>
-<text x="87.87" y="214.02" font-size="4.96" fill="#000">Équerre du U côté fermeture : bord gauche au ras du bord gauche du U ; haut au ras du haut du U</text>
-<text x="53.86" y="223.32" font-size="4.96" fill="#000" font-weight="bold">4.2-2</text>
-<text x="87.87" y="223.32" font-size="4.96" fill="#000">2 × RIVET-ALU-4,8x10 : dans l’équerre du U côté fermeture et le U, à 13,5 mm du bord droit de l’équerre ; à 9 et 21 mm du bas de l’équerre</text>
-<text x="53.86" y="232.62" font-size="4.96" fill="#000" font-weight="bold">4.2-3</text>
-<text x="87.87" y="232.62" font-size="4.96" fill="#000">2 × RIVET-ALU-4,8x10 : dans l’équerre du U côté fermeture et le montant côté fermeture, à 8,5 mm du bord côté mur de l’équerre ; à 9 et 21 mm</text>
-<text x="87.87" y="240.06" font-size="4.96" fill="#000">du bas de l’équerre</text>
-<text x="53.86" y="249.36" font-size="4.96" fill="#000" font-weight="bold">4.3-1</text>
+<text x="87.87" y="204.71" font-size="4.96" fill="#000">Équerre du U côté fermeture : bord gauche au ras du bord gauche du U ; haut au ras du haut du U</text>
+<text x="53.86" y="214.02" font-size="4.96" fill="#000" font-weight="bold">4.1-3</text>
+<text x="87.87" y="214.02" font-size="4.96" fill="#000">2 × RIVET-ALU-4,8x10 : dans l’équerre du U côté fermeture et le U, à 13,5 mm du bord droit de l’équerre ; à 9 et 21 mm du bas de l’équerre</text>
+<text x="53.86" y="223.32" font-size="4.96" fill="#000" font-weight="bold">4.1-4</text>
+<text x="87.87" y="223.32" font-size="4.96" fill="#000">2 × RIVET-ALU-4,8x10 : dans l’équerre du U côté fermeture et le montant côté fermeture, à 8,5 mm du bord côté mur de l’équerre ; à 9 et 21 mm</text>
+<text x="87.87" y="230.76" font-size="4.96" fill="#000">du bas de l’équerre</text>
+<text x="53.86" y="240.06" font-size="4.96" fill="#000" font-weight="bold">4.1-5</text>
+<text x="87.87" y="240.06" font-size="4.96" fill="#000">Équerres à couper : 3 × 30 mm de cornière 30 × 30 × 3 ; celles posées derrière le U gardent une aile de 20 mm</text>
+<text x="53.86" y="249.36" font-size="4.96" fill="#000" font-weight="bold">4.2-1</text>
 <text x="87.87" y="249.36" font-size="4.96" fill="#000">Cornière avant : bord avant 6 mm derrière le bord avant du montant côté fermeture ; bas au ras du bas du montant côté fermeture</text>
-<text x="53.86" y="258.66" font-size="4.96" fill="#000" font-weight="bold">4.3-2</text>
+<text x="53.86" y="258.66" font-size="4.96" fill="#000" font-weight="bold">4.2-2</text>
 <text x="87.87" y="258.66" font-size="4.96" fill="#000">Cornière arrière : bord côté mur 6 mm devant le bord côté mur du montant côté fermeture ; bas au ras du bas du montant côté fermeture</text>
-<text x="53.86" y="267.96" font-size="4.96" fill="#000" font-weight="bold">4.3-3</text>
+<text x="53.86" y="267.96" font-size="4.96" fill="#000" font-weight="bold">4.2-3</text>
 <text x="87.87" y="267.96" font-size="4.96" fill="#000">Équerre de la cornière avant côté fermeture : bord gauche au ras du bord gauche de la cornière avant ; bord avant 3 mm devant le bord avant de</text>
 <text x="87.87" y="275.4" font-size="4.96" fill="#000">la cornière avant ; bas 3 mm au-dessus du bas de la cornière avant</text>
-<text x="53.86" y="284.7" font-size="4.96" fill="#000" font-weight="bold">4.3-4</text>
+<text x="53.86" y="284.7" font-size="4.96" fill="#000" font-weight="bold">4.2-4</text>
 <text x="87.87" y="284.7" font-size="4.96" fill="#000">Équerre de la cornière arrière côté fermeture : bord gauche au ras du bord gauche de la cornière arrière ; bord avant 3 mm derrière le bord avant</text>
 <text x="87.87" y="292.15" font-size="4.96" fill="#000">de la cornière arrière ; bas 3 mm au-dessus du bas de la cornière arrière</text>
-<text x="53.86" y="301.45" font-size="4.96" fill="#000" font-weight="bold">4.3-5</text>
+<text x="53.86" y="301.45" font-size="4.96" fill="#000" font-weight="bold">4.2-5</text>
 <text x="87.87" y="301.45" font-size="4.96" fill="#000">2 × RIVET-ALU-4,8x10 : dans l’équerre de la cornière avant côté fermeture et la cornière avant, à 13,5 mm du bord droit de l’équerre ; à 9 et 21</text>
 <text x="87.87" y="308.89" font-size="4.96" fill="#000">mm du bord avant de l’équerre</text>
-<text x="53.86" y="318.19" font-size="4.96" fill="#000" font-weight="bold">4.3-6</text>
+<text x="53.86" y="318.19" font-size="4.96" fill="#000" font-weight="bold">4.2-6</text>
 <text x="87.87" y="318.19" font-size="4.96" fill="#000">2 × RIVET-ALU-4,8x10 : dans l’équerre de la cornière avant côté fermeture et le montant côté fermeture, à 9 et 21 mm du bord avant de l’équerre</text>
 <text x="87.87" y="325.63" font-size="4.96" fill="#000">; à 13,5 mm du haut de l’équerre</text>
-<text x="53.86" y="334.93" font-size="4.96" fill="#000" font-weight="bold">4.3-7</text>
+<text x="53.86" y="334.93" font-size="4.96" fill="#000" font-weight="bold">4.2-7</text>
 <text x="87.87" y="334.93" font-size="4.96" fill="#000">2 × RIVET-ALU-4,8x10 : dans l’équerre de la cornière arrière côté fermeture et la cornière arrière, à 13,5 mm du bord droit de l’équerre ; à 9 et 21</text>
 <text x="87.87" y="342.37" font-size="4.96" fill="#000">mm du bord avant de l’équerre</text>
-<text x="53.86" y="351.67" font-size="4.96" fill="#000" font-weight="bold">4.3-8</text>
+<text x="53.86" y="351.67" font-size="4.96" fill="#000" font-weight="bold">4.2-8</text>
 <text x="87.87" y="351.67" font-size="4.96" fill="#000">2 × RIVET-ALU-4,8x10 : dans l’équerre de la cornière arrière côté fermeture et le montant côté fermeture, à 9 et 21 mm du bord avant de</text>
 <text x="87.87" y="359.11" font-size="4.96" fill="#000">l’équerre ; à 13,5 mm du haut de l’équerre</text>
 <text x="53.86" y="368.42" font-size="4.96" fill="#000" font-weight="bold">5.1-1</text>

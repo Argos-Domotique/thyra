@@ -489,8 +489,9 @@
           "numero": 1,
           "image": "notice-400x500-04-1.svg",
           "consignes": [
-            "Couper les équerres, 30 mm chacune, dans la cornière 30 × 30 × 3 ; celle du U garde une aile de 20 mm.",
-            "Poser le montant côté fermeture debout, contre le bout du U."
+            "Couper trois équerres de 30 mm dans la cornière 30 × 30 × 3 : une pour le U, à une aile de 20 mm, et deux pour les cornières de la fente basse (sous-étape suivante).",
+            "Présenter le montant côté fermeture debout, contre le bout du U, au ras du haut.",
+            "Poser l’équerre du U derrière le bout du U, aile de 20 mm contre le montant, au ras du haut. Percer à Ø 4,9 en place, à travers l’équerre, puis poser les rivets."
           ],
           "pieces": [
             {
@@ -500,29 +501,7 @@
               "references": [
                 "ALU-TR-40x80x2"
               ]
-            }
-          ],
-          "quincaillerie": [
-            {
-              "designation": "Équerres du U et des cornières sur les montants (30 mm de cornière à chaque bout)",
-              "reference": "ALU-CORNIERE-30x30x3",
-              "article": "Cornière aluminium 6060 30×30×3, coupe au cm",
-              "quantite": 0.09,
-              "mesure": "m"
-            }
-          ],
-          "cotes": [
-            "Montant côté fermeture : bord avant 20 mm devant le bord avant du U ; haut au ras du haut du U",
-            "Équerres à couper : 3 × 30 mm de cornière 30 × 30 × 3 ; celles posées derrière le U gardent une aile de 20 mm"
-          ]
-        },
-        {
-          "numero": 2,
-          "image": "notice-400x500-04-2.svg",
-          "consignes": [
-            "Poser l’équerre du U derrière le bout du U, aile de 20 mm contre le montant, au ras du haut. Percer à Ø 4,9 en place, à travers l’équerre, puis poser les rivets."
-          ],
-          "pieces": [
+            },
             {
               "designation": "Équerre",
               "section": "Cornière 30×30×3, coupée à 30, une aile à 20",
@@ -534,6 +513,13 @@
           ],
           "quincaillerie": [
             {
+              "designation": "Équerres du U et des cornières sur les montants (30 mm de cornière à chaque bout)",
+              "reference": "ALU-CORNIERE-30x30x3",
+              "article": "Cornière aluminium 6060 30×30×3, coupe au cm",
+              "quantite": 0.09,
+              "mesure": "m"
+            },
+            {
               "designation": "Rivets des équerres du U et des cornières (4 par équerre)",
               "reference": "RIVET-ALU-4,8x10",
               "article": "Rivet aveugle aluminium Ø 4,8 × 10",
@@ -542,14 +528,16 @@
             }
           ],
           "cotes": [
+            "Montant côté fermeture : bord avant 20 mm devant le bord avant du U ; haut au ras du haut du U",
             "Équerre du U côté fermeture : bord gauche au ras du bord gauche du U ; haut au ras du haut du U",
             "2 × RIVET-ALU-4,8x10 : dans l’équerre du U côté fermeture et le U, à 13,5 mm du bord droit de l’équerre ; à 9 et 21 mm du bas de l’équerre",
-            "2 × RIVET-ALU-4,8x10 : dans l’équerre du U côté fermeture et le montant côté fermeture, à 8,5 mm du bord côté mur de l’équerre ; à 9 et 21 mm du bas de l’équerre"
+            "2 × RIVET-ALU-4,8x10 : dans l’équerre du U côté fermeture et le montant côté fermeture, à 8,5 mm du bord côté mur de l’équerre ; à 9 et 21 mm du bas de l’équerre",
+            "Équerres à couper : 3 × 30 mm de cornière 30 × 30 × 3 ; celles posées derrière le U gardent une aile de 20 mm"
           ]
         },
         {
-          "numero": 3,
-          "image": "notice-400x500-04-3.svg",
+          "numero": 2,
+          "image": "notice-400x500-04-2.svg",
           "consignes": [
             "Poser les deux cornières de la fente basse, ailes debout face à face, à 2 mm du vantail de chaque côté.",
             "Riveter de même une équerre sur l’aile couchée de chaque cornière et sur le montant."

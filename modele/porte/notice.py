@@ -181,15 +181,13 @@ ETAPES: list[Etape] = [
           quincaillerie=(_q("Aimant collé sur le vantail"),)),
     )),
     Etape("Assembler le guidage sur le montant côté fermeture", PORTE, (
-        S(("Couper les équerres, 30 mm chacune, dans la cornière 30 × 30 × 3 ; celle du U garde "
-           "une aile de 20 mm.",
-           "Poser le montant côté fermeture debout, contre le bout du U."),
-          pieces=("Montant 1",),
-          quincaillerie=(_q(EQUERRES_GUIDAGE, MOITIE),)),
-        S(("Poser l’équerre du U derrière le bout du U, aile de 20 mm contre le montant, au ras "
-           "du haut. Percer à Ø 4,9 en place, à travers l’équerre, puis poser les rivets.",),
-          pieces=("Équerre du U 1",), montre=("U du haut",), vue=DERRIERE,
-          quincaillerie=(_q(RIVETS_GUIDAGE, SIXIEME),)),
+        S(("Couper trois équerres de 30 mm dans la cornière 30 × 30 × 3 : une pour le U, à une "
+           "aile de 20 mm, et deux pour les cornières de la fente basse (sous-étape suivante).",
+           "Présenter le montant côté fermeture debout, contre le bout du U, au ras du haut.",
+           "Poser l’équerre du U derrière le bout du U, aile de 20 mm contre le montant, au ras "
+           "du haut. Percer à Ø 4,9 en place, à travers l’équerre, puis poser les rivets."),
+          pieces=("Montant 1", "Équerre du U 1"), vue=DERRIERE,
+          quincaillerie=(_q(EQUERRES_GUIDAGE, MOITIE), _q(RIVETS_GUIDAGE, SIXIEME))),
         S(("Poser les deux cornières de la fente basse, ailes debout face à face, à 2 mm du "
            "vantail de chaque côté.",
            "Riveter de même une équerre sur l’aile couchée de chaque cornière et sur le montant."),
@@ -1166,7 +1164,7 @@ def _loupe(posee: Posee, place, ecran):
     petit coin du dessin : le centre de ce coin, le grossissement et le centre
     de la loupe (le coin du dessin le plus loin de lui) ; sinon None."""
     courtes = [_points_cote(c, place, ecran) for c in posee.cotes
-               if c.traits and all(math.dist(place(*ecran(a)), place(*ecran(b))) < COTE_COURTE
+               if c.traits and not c.hors_loupe and all(math.dist(place(*ecran(a)), place(*ecran(b))) < COTE_COURTE
                                    for a, b in c.traits)]
     points = [place(*ecran(f.point)) for _, f in posee.fixations]
     if not points:
@@ -1237,6 +1235,7 @@ def _cable(posee: Posee, place, ecran) -> list[str]:
 
 COTE_TRAIT = "#7048e8"  # les lignes de cote et leurs numéros
 NUMERO_RAYON = 8.5  # px
+NUMERO_AU_DESSUS = 36  # px : d’une cote hors loupe à son numéro
 LIGNE_TABLEAU = 19  # px, par ligne de texte du tableau des cotes
 CARACTERES_LIGNE = 145  # au plus, par ligne de texte du tableau
 TRAIT_MIN = 7  # px : une ligne de cote plus courte n’est pas dessinée
@@ -1322,7 +1321,8 @@ def _cotes_dessin_numerotees(cotes, place, ecran, places: _Places) -> list[str]:
         else:
             lignes.append("</g>")
             continue
-        x, y = places.libre(*base)
+        # Un numéro au milieu d’une ligne aussi courte que lui la cacherait.
+        x, y = places.libre(base[0], base[1] - NUMERO_AU_DESSUS if cote.hors_loupe else base[1])
         if math.dist((x, y), base) > NUMERO_RAYON:
             lignes.append(f'<path d="M{_n(base[0])} {_n(base[1])} L{_n(x)} {_n(y)}" '
                           f'stroke="{COTE_TRAIT}" stroke-width="0.6" fill="none"/>')
@@ -1401,8 +1401,9 @@ def image(posee: Posee) -> str:
     if loupe is not None:
         (cx, cy), facteur, _ = loupe
         petit = LOUPE_RAYON / facteur
-        dans_loupe = [c for c in posee.cotes if _points_cote(c, place, ecran) and all(
-            math.dist(q, (cx, cy)) <= petit for q in _points_cote(c, place, ecran))]
+        dans_loupe = [c for c in posee.cotes
+                      if not c.hors_loupe and _points_cote(c, place, ecran) and all(
+                          math.dist(q, (cx, cy)) <= petit for q in _points_cote(c, place, ecran))]
     hors_loupe = [None if any(c is d for d in dans_loupe) else c for c in posee.cotes]
     lignes.append('<g class="cotes">')
     lignes += _cotes_dessin_numerotees(hors_loupe, place, ecran, places)

@@ -44,6 +44,11 @@ MILIEU = {"Aimant", "Capteur reed", "Presse-étoupe", "Bouton local", "LED trico
 # boîtes se touchent (le patin contre l’aile du U, la patte du capteur contre
 # l’aile avant du U, le couvercle sur la boîte) : pas de cote selon ceux-là.
 CONTRE = {"Patin PEHD": (1,), "Capteur reed": (1,)}
+# Les pièces bien plus longues que leur contact avec leur appui : leurs lignes
+# de cote se dessinent en haut de ce contact, pas au milieu de la pièce (celui
+# d’un montant tombe sur un trou de fixation au mur), et hors de la loupe,
+# qui reste serrée sur la visserie.
+AU_CONTACT = {"Montant"}
 
 
 @dataclass(frozen=True)
@@ -59,6 +64,7 @@ class Cote:
     valeurs: tuple[float, ...] = ()
     pieces: tuple[str, ...] = ()  # les pièces qu’elle place (noms)
     fixations: tuple[Point, ...] = ()  # les fixations qu’elle place (points)
+    hors_loupe: bool = False  # toujours sur le dessin, son numéro au-dessus de sa ligne
 
     @property
     def ligne(self) -> str:
@@ -198,13 +204,21 @@ def _centre(b) -> Point:
     return (b.Center.x, b.Center.y, b.Center.z)
 
 
+def _haut_du_contact(bp, br) -> Point:
+    """Le milieu de ce que deux boîtes ont en commun, à son bord haut."""
+    milieux = [(max(p0, r0) + min(p1, r1)) / 2
+               for (p0, p1), (r0, r1) in ((_bornes(bp, a), _bornes(br, a)) for a in range(2))]
+    return (*milieux, min(bp.ZMax, br.ZMax))
+
+
 # --- Les pièces ----------------------------------------------------------------
 
 def position(piece: Piece, appui: Piece) -> Cote:
     """Où se pose `piece` contre `appui`, axe par axe."""
     bp, br = piece.forme.BoundBox, appui.forme.BoundBox
     de_appui = de(nom(appui))
-    centre = _centre(bp)
+    au_contact = piece.designation in AU_CONTACT
+    centre = _haut_du_contact(bp, br) if au_contact else _centre(bp)
     parts, traits, valeurs = [], [], []
     for axe in range(3):
         p0, p1 = _bornes(bp, axe)
@@ -226,7 +240,8 @@ def position(piece: Piece, appui: Piece) -> Cote:
         if abs(d) >= RAS:
             traits.append((_avec(centre, axe, bord_r), _avec(centre, axe, val)))
     texte = " ; ".join(parts) if parts else f"contre {nom(appui)}"
-    return Cote(capitale(nom(piece)), texte, tuple(traits), centre, tuple(valeurs), (piece.nom,))
+    return Cote(capitale(nom(piece)), texte, tuple(traits), centre, tuple(valeurs), (piece.nom,),
+                hors_loupe=au_contact)
 
 
 def dimensions(piece: Piece) -> Cote:
