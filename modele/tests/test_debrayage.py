@@ -10,11 +10,11 @@ import pytest
 
 from parametres import MARGE_BOITIER, PREREGLAGES
 from porte import debrayage
-from porte.boitier import DEBATTEMENT_DEBRAYAGE, JOINT_EP, MODULE
+from porte.boitier import COIN, COUVERCLE_EP, _tourne, DEBATTEMENT_DEBRAYAGE, JOINT_EP, MODULE, PIEDS
 from porte.modele import construire
 
 CAS = [(nom, cote) for nom in PREREGLAGES for cote in ("droite", "gauche")]
-MONTENT = ["Berceau du moteur 1", "Moteur 1", "Arbre 1", "Pignon 1", "Joint à lèvre 1"]
+MONTENT = ["Berceau du moteur 1", "Moteur 1", "Accouplement 1", "Arbre 1", "Pignon 1", "Joint à lèvre 1"]
 TOURNENT = ["Levier de débrayage 1", "Axe du levier 1", "Moyeu du levier 1",
             "Moyeu de la manivelle 1", "Manivelle 1"]
 PIECES = [*MONTENT, *TOURNENT, "Ressort du levier 1", "Patte du ressort 1", "Bague d’arrêt 1",
@@ -84,7 +84,7 @@ def test_la_visserie_du_debrayage_ne_heurte_rien(pose):
     modele = _modele(pose=pose)
     m = modele.mecanisme
     b = _bb(modele, "Boîte étanche 1")
-    r = debrayage.Repere(b.XMin + 3, b.ZMin + 3, _bb(modele, "Platine moteur 1").YMin)
+    r = debrayage.Repere(b.XMin + COIN[0], b.ZMin + COIN[1], _bb(modele, "Platine moteur 1").YMin)
     p = m.pose(pose)
     teton = [m.teton(p.levier)]
     moyeu = debrayage.points_moyeu(m, p.levier)
@@ -93,6 +93,8 @@ def test_la_visserie_du_debrayage_ne_heurte_rien(pose):
         "pivot et guidage": [r.cylindre(c, *d) for c in (m.pivot, m.guide)
                              for d in ((-3, 13, 4), (3, 3.8, 9), (3.8, 8.8, 8.1))],
         "téton": [r.cylindre(c, *d) for c in teton for d in ((0.5, 16.5, 4), (16.5, 20.5, 7), (8.5, 13.5, 8.1))],
+        "moteur": [r.cylindre(_tourne(m.pivot, c, p.berceau), *d) for c in m.vis_moteur
+                   for d in ((-3, 0, 5.5),)],
         "moyeu de la manivelle": [r.cylindre(c, 10.5, 13.5, 5.5) for c in moyeu],
         "moyeu du levier": [r.cylindre(c, d_levier, d_levier + 3, 5.5) for c in moyeu],
         "contact": [r.cylindre(c, *d) for c in m.trous_contact for d in ((10.8, 13.8, 5.5), (-3, 10.8, 3))],
@@ -160,14 +162,14 @@ def test_les_deux_passages_de_la_boite_restent_etanches(nom, cote, pose):
     percages = {p.nom: p for p in modele.percages_boitier}
     p, couvercle = percages["Axe du levier"], _bb(modele, "Couvercle 1")
     b = presse.forme.BoundBox
-    assert b.YMin < couvercle.YMin and b.YMax > couvercle.YMax  # des deux côtés
+    assert b.YMin < couvercle.YMin and b.YMax > couvercle.YMin + COUVERCLE_EP  # des deux côtés
     assert min(b.XLength, b.ZLength) > p.diametre_mm + 4
     assert (b.Center.x, b.Center.z) == pytest.approx((p.x_mm, p.h_mm), abs=0.01)
 
     fond, joint = percages["Passage de l’arbre"], modele.piece("Joint à lèvre 1").forme
     assert fond.course_mm == DEBATTEMENT_DEBRAYAGE
     j = joint.BoundBox
-    assert j.YMin == pytest.approx(_bb(modele, "Boîte étanche 1").YMax)  # contre le fond
+    assert j.YMin == pytest.approx(_bb(modele, "Boîte étanche 1").YMax - PIEDS)  # contre le fond
     rayon = fond.diametre_mm / 2
     for z in (fond.h_mm - rayon, fond.h_mm + fond.course_mm + rayon):
         assert math.hypot(0, z - j.Center.z) + 2 <= j.ZLength / 2

@@ -16,18 +16,18 @@
     "fermee": {
       "x_min_mm": -72,
       "x_max_mm": 944,
-      "y_min_mm": -123.2,
+      "y_min_mm": -129.2,
       "y_max_mm": 80,
       "z_min_mm": -30,
-      "z_max_mm": 705
+      "z_max_mm": 710.2
     },
     "ouverte": {
       "x_min_mm": -72,
       "x_max_mm": 944,
-      "y_min_mm": -123.2,
+      "y_min_mm": -129.2,
       "y_max_mm": 80,
       "z_min_mm": -30,
-      "z_max_mm": 705
+      "z_max_mm": 710.2
     }
   },
   "cadre": {
@@ -67,9 +67,9 @@
     }
   ],
   "entree_cable": {
-    "x_mm": 520.5,
-    "y_mm": -69.5,
-    "z_mm": 515,
+    "x_mm": 514.8,
+    "y_mm": -59.7,
+    "z_mm": 512.2,
     "sens": "vers le bas",
     "presse_etoupe": "M16",
     "conducteurs": [
@@ -88,10 +88,10 @@
     "interieur_necessaire_mm": {
       "largeur": 225,
       "hauteur": 163,
-      "profondeur": 65.1
+      "profondeur": 85.9
     }
   },
-  "masse_kg": 9.53,
+  "masse_kg": 9.76,
   "masse_note": "majorée : chaque pièce est comptée pleine dans son enveloppe du modèle (le moteur surtout)",
   "consommation": {
     "tension_V": 12,
@@ -115,10 +115,10 @@
     "note": "Consommations et données du moteur annoncées par les vendeurs (ordres de grandeur), à mesurer à la version essai-porte. Veille : porte immobile, réserve pleine, Wi-Fi allumé (pire cas). Pic : le plus fort des trois, borné par le courant du chargeur."
   },
   "prix": {
-    "total_eur": 804.44,
+    "total_eur": 790.54,
     "date_releve": "2026-12-11",
     "lignes_sans_prix": 0,
-    "lignes_sans_lien": 1,
+    "lignes_sans_lien": 0,
     "outillage_eur": 265.65,
     "perimetre": "pièces du modèle et leur quincaillerie (vis, rivets, chevilles, colle) ; l’électronique, la réserve et son chargeur compris ; ni l’outillage (chiffré à part), ni le câble du bus"
   }

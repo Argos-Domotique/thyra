@@ -60,7 +60,5 @@ PREREGLAGES = {
 }
 
 # Place libre (mm) gardée dans le boîtier autour du moteur et des modules, et
-# entre eux. La boîte retenue est la taille de la série Gewiss 44 au-dessus de
-# la plus petite qui les loge avec cette marge : la place en plus accueille un
-# autre moteur ou d’autres modules.
+# entre eux ; une boîte qui ne la laisse pas est refusée (porte/boitier.py).
 MARGE_BOITIER = 5

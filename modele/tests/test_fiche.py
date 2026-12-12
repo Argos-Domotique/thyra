@@ -94,7 +94,7 @@ def test_rangee_a_gauche_l_entree_du_cable_est_en_miroir(modules):
     f_d = fiche("d", droite, droite, chiffrer(droite.pieces, prix), modules)
     f_g = fiche("g", gauche, gauche, chiffrer(gauche.pieces, prix), modules)
     assert f_g["cote_rangement"] == "gauche"
-    assert f_g["entree_cable"]["x_mm"] == 350 - f_d["entree_cable"]["x_mm"]
+    assert f_g["entree_cable"]["x_mm"] == pytest.approx(350 - f_d["entree_cable"]["x_mm"])
 
 
 def test_la_consommation_vient_de_la_liste_des_modules(modeles, modules):

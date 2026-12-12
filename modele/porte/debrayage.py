@@ -13,8 +13,8 @@ traction tendu entre la queue du levier et une patte serrée sous l’écrou du
 presse-étoupe ramène tout ; les deux bouts de la lumière du berceau sont les
 butées.
 
-Cotes dans la boîte (mm) : u vers la droite depuis la paroi de gauche, v vers
-le haut depuis la paroi du bas, d devant la platine, de sa face avant vers le
+Cotes dans la boîte (mm) : u vers la droite depuis la paroi gauche du
+couvercle (plus étroit que le corps), v vers le haut depuis sa paroi du bas, d devant la platine, de sa face avant vers le
 couvercle. Porte rangée à droite ; à gauche, modele.py en fait le miroir. Les
 angles sont en radians, comptés de la droite vers le haut.
 """
@@ -36,7 +36,7 @@ BERCEAU_EP = 3
 PIVOT_AVANT_MOTEUR = 10  # du pivot au codeur du moteur
 BERCEAU_BORD = 7.5  # de son bord gauche au pivot
 TROU_M4, TROU_M3 = 4.5, 3.5
-TROU_ARBRE_BERCEAU = 12  # la sortie du réducteur
+TROU_ARBRE_BERCEAU = 16  # l’accouplement (Ø 14), sur la sortie du réducteur
 BERCEAU_APRES_REDUCTEUR = 10.5  # à droite du réducteur, la place de la vis de guidage
 GUIDE = (5.5, -5)  # vis de guidage : à droite du réducteur ; sous la hauteur du pivot
 LUMIERE_GUIDE = 5  # largeur

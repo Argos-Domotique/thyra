@@ -351,14 +351,20 @@ ETAPES: list[Etape] = [
         S(("Sur l’établi, percer la boîte et son couvercle selon la planche 4/6 (foret étagé), "
            "ébavurer.",
            "Le passage de l’arbre est une lumière, car l’arbre monte quand on débraye : percer deux trous "
-           "Ø 9, l’un {debrayage} mm au-dessus de l’autre, et limer ce qui reste entre eux."),
+           "Ø 9, l’un {debrayage} mm au-dessus de l’autre, et limer ce qui reste entre eux.",
+           "La boîte est vendue {indice} : elle ne laisse pas entrer l’eau. Pour qu’elle le reste, "
+           "chaque trou percé sera refermé par sa pièce. {etancheites}.",
+           "Ne percer aucun autre trou, pas même les trous de fixation amorcés dans le fond : ils "
+           "restent bouchés."),
           pieces=("Boîte étanche",), cotes=("perçages",)),
-        S(("Visser les deux presse-étoupes dessous.",),
+        S(("Visser les deux presse-étoupes dessous, leur joint plat dehors contre la boîte, l’écrou dedans.",),
           pieces=("Presse-étoupe",), vue=DESSOUS),
     )),
     Etape("Fixer la boîte sur son support", PORTE, (
         S(("Adosser le fond de la boîte à l’aile haute du support, le passage de l’arbre en face "
-           "de la lumière du U.",),
+           "de la lumière du U.",
+           "Tracer sur l’aile les quatre trous du fond. Retirer la boîte, percer l’aile à Ø 4,5, "
+           "ébavurer, remettre la boîte."),
           reunit=(BOITIER,)),
         S(("Visser la boîte sur le support par les trous du fond : vis par l’intérieur, une "
            "rondelle de chaque côté, écrou frein derrière l’aile.",
@@ -371,7 +377,8 @@ ETAPES: list[Etape] = [
     )),
     Etape("Monter le moteur sur la platine", PLATINE, (
         S(("Sur l’établi, découper la platine et sa fenêtre et percer ses trous selon la planche 6/6 "
-           "(pivot, guidage, bout de l’axe du levier, contact).",
+           "(pivot, guidage, bout de l’axe du levier, contact, vis de la platine). Ses coins sont coupés : "
+           "les colonnes des vis du couvercle et les presse-étoupes y passent.",
            "Percer les trous des entretoises en y présentant les cartes."),
           pieces=("Platine moteur",)),
         S(("Découper le berceau selon la planche 6/6. C’est la tôle qui porte le moteur : elle pivote de "
@@ -389,10 +396,10 @@ ETAPES: list[Etape] = [
            "Les têtes de ces vis et l’arbre montent dans la fenêtre avec le berceau : rien ne doit y toucher."),
           pieces=("Moteur",),
           quincaillerie=(_q("Moteur vissé sur le berceau (4 vis M3)"),)),
-        S(("Emmancher l’arbre dans l’accouplement et l’accouplement sur la sortie du réducteur ; "
-           "serrer les vis de pression.",),
-          pieces=("Arbre",), vue=DERRIERE,
-          quincaillerie=(_q("Accouplement de l’arbre sur la sortie du réducteur"),)),
+        S(("L’accouplement prolonge la sortie du moteur par l’arbre : l’emmancher sur la sortie du "
+           "réducteur, côté 6 mm, presque contre lui, et y enfoncer l’arbre jusqu’à son milieu.",
+           "Serrer ses vis de pression. Il doit tourner et monter avec le berceau sans rien toucher."),
+          pieces=("Accouplement", "Arbre"), vue=DERRIERE),
     )),
     Etape("Monter l’électronique et le contact « débrayée »", PLATINE, (
         S(("Dessiner les repères de l’image au feutre fin sur la carte : lettres le long des deux grands "
@@ -487,14 +494,19 @@ ETAPES: list[Etape] = [
     Etape("Poser la platine dans la boîte", PORTE, (
         S(("Graisser le joint à lèvre (graisse silicone) et le tenir dehors contre le fond de la boîte, "
            "devant la lumière de l’arbre, le côté du petit ressort vers le U.",
+           "Passer une vis dans chacun des quatre trous de la platine et visser une entretoise derrière : "
+           "elle tient la platine au-dessus des vis du support.",
            "Glisser l’arbre dans la lumière du fond, dans le joint, puis dans la lumière du U ; poser la "
-           "platine équipée au fond de la boîte.",
+           "platine équipée, ses quatre entretoises sur les plots du fond.",
            "Le joint n’est pas fixé à la boîte : il monte et descend avec l’arbre, et couvre toujours "
            "toute la lumière."),
-          pieces=("Joint à lèvre",), reunit=(PLATINE,)),
-        S(("La visser dans les plots de la boîte (4 vis).",),
+          pieces=("Joint à lèvre",), reunit=(PLATINE,),
+          quincaillerie=(_q("Cales de la platine, une par plot (4 entretoises)"),)),
+        S(("Visser les quatre vis dans les plots, à la main : elles taillent leur filet dans le "
+           "plastique. Arrêter dès que la platine ne bouge plus.",
+           "Les quatre têtes se voient de devant : deux au-dessus des cartes, une de chaque côté."),
           montre=("Platine moteur",),
-          quincaillerie=(_q("Platine vissée dans les plots de la boîte (4 vis)"),)),
+          quincaillerie=(_q("Platine vissée dans les plots de la boîte (4 vis M3)"),)),
     )),
     Etape("Monter le pignon", PORTE, (
         S(("Enfiler le pignon sur l’arbre dans la lumière du U, centré sur la crémaillère.",),
@@ -677,7 +689,8 @@ APPUIS = {
     "Berceau du moteur": "Platine moteur 1",
     "Moteur": "Berceau du moteur 1",
     "Mousse du joint": "Capot 1",
-    "Arbre": "Moteur 1",
+    "Accouplement": "Moteur 1",
+    "Arbre": "Accouplement 1",
     "Carte principale": "Platine moteur 1",
     "Carte de la réserve": "Platine moteur 1",
     "Chargeur": "Platine moteur 1",
@@ -901,28 +914,34 @@ FACES_PERCAGE = {"fond": "le fond", "couvercle": "le couvercle", "dessous": "le 
 
 def cotes_percages(modele: Modele) -> list[Cote]:
     """Les perçages de la boîte et du couvercle, comme la planche 4 : x depuis
-    le bord gauche de la boîte, z depuis son bas (fond, couvercle), y depuis
-    la face avant du couvercle (dessous)."""
-    b = FreeCAD.BoundBox()
-    for n in ("Boîte étanche 1", "Couvercle 1"):
-        b.add(modele.piece(n).forme.BoundBox)
+    le bord gauche de la pièce percée, z depuis son bas (fond, couvercle), y
+    depuis le bord ouvert de la boîte (dessous)."""
+    corps, couvercle = (modele.piece(n).forme.BoundBox for n in ("Boîte étanche 1", "Couvercle 1"))
     sortie = []
     for x in modele.percages_boitier:
+        x0, h0, du_cote, du_bas = C.origine_percage(modele, x)
         if x.face == "dessous":
-            point = (x.x_mm, x.h_mm, b.ZMin)
-            h, quoi = x.h_mm - b.YMin, "de la face avant du couvercle"
-            traits = (((b.XMin, x.h_mm, b.ZMin), point), ((x.x_mm, b.YMin, b.ZMin), point))
+            point = (x.x_mm, x.h_mm, corps.ZMin)
+            traits = (((x0, x.h_mm, corps.ZMin), point), ((x.x_mm, h0, corps.ZMin), point))
         else:
-            y = b.YMin if x.face == "couvercle" else b.YMax
+            y = couvercle.YMin if x.face == "couvercle" else corps.YMax
             point = (x.x_mm, y, x.h_mm)
-            h, quoi = x.h_mm - b.ZMin, "du bas de la boîte"
-            traits = (((b.XMin, y, x.h_mm), point), ((x.x_mm, y, b.ZMin), point))
+            traits = (((x0, y, x.h_mm), point), ((x.x_mm, y, h0), point))
         allonge = f", allongé de {mm(x.course_mm)} mm vers le haut" if x.course_mm else ""
         sortie.append(Cote(f"Perçage « {x.nom} », Ø {mm(x.diametre_mm)}{allonge}",
-                           f"dans {FACES_PERCAGE[x.face]}, à {mm(x.x_mm - b.XMin)} mm du bord gauche "
-                           f"de la boîte ; à {mm(h)} mm {quoi}", traits, point,
-                           (round(x.x_mm - b.XMin, 1), round(h, 1))))
+                           f"dans {FACES_PERCAGE[x.face]}, à {mm(x.x_mm - x0)} mm {du_cote} ; "
+                           f"à {mm(x.h_mm - h0)} mm {du_bas}", traits, point,
+                           (round(x.x_mm - x0, 1), round(x.h_mm - h0, 1))))
     return sortie
+
+
+def etancheites(modele: Modele) -> str:
+    """Ce qui referme chaque trou de la boîte, en une phrase : les trous que
+    ferme la même pièce ensemble."""
+    par_piece: dict[str, list[str]] = {}
+    for x in modele.percages_boitier:
+        par_piece.setdefault(x.etancheite, []).append(f"« {x.nom} »")
+    return " ; ".join(f"{', '.join(noms)} : {piece}" for piece, noms in par_piece.items())
 
 
 def _cotes_cable(modele: Modele) -> list[Cote]:
@@ -2521,6 +2540,7 @@ def notice(prereglage: str, modele: Modele, chiffrage: Chiffrage, modules: dict 
     r = _reglages(modele, modules)
     cotes.update(module=r["engrenement"]["module"], dents_pignon=r["engrenement"]["dents_pignon"],
                  marge_engrenement=r["engrenement"]["marge_mm"], debrayage=mm(r["debrayage_mm"]),
+                 indice=modele.boite.indice, etancheites=etancheites(modele),
                  ecart_capteurs=mm(r["capteurs"]["ecart_mm"]),
                  portee_capteurs=mm(r["capteurs"]["portee_mm"]),
                  interrupteurs=r["adresse_modbus"]["interrupteurs"],
@@ -2544,7 +2564,7 @@ def notice(prereglage: str, modele: Modele, chiffrage: Chiffrage, modules: dict 
             "debit": _debit(modele, chiffrage),
             "trous_fixation": {"nombre": len(trous), "diametre_mm": _nombre(trous[0].diametre_mm)},
             "percages_boitier": [{"nom": x.nom, "face": x.face, "diametre_mm": _nombre(x.diametre_mm),
-                                  "course_mm": _nombre(x.course_mm)}
+                                  "course_mm": _nombre(x.course_mm), "etancheite": x.etancheite}
                                  for x in modele.percages_boitier],
             "pliages": _pliages(modele),
         },

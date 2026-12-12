@@ -17,9 +17,10 @@ from parametres import MARGE_BOITIER, PREREGLAGES
 from porte.carte import ENTRETOISE, PLAQUES
 from porte.boitier import (
     BESOIN,
-    VOLUME_ELECTRONIQUE,
+    BOITE,
     BOITE_EP,
-    BOITES_GEWISS_44,
+    CALE_PLATINE,
+    COUVERCLE_EP,
     DEBATTEMENT_DEBRAYAGE,
     MARGE_ENGRENEMENT,
     ECROUS_CAPTEURS,
@@ -27,8 +28,14 @@ from porte.boitier import (
     RIVETS_PATTES,
     RONDELLES_CAPTEURS,
     VIS_CAPTEURS,
+    VIS_PLATINE,
+    VOLUME_ELECTRONIQUE,
     BoiteTropPetite,
-    choisir_boite,
+    FOND_EP,
+    PIEDS,
+    PLATINE_EP,
+    PLOT_HAUTEUR,
+    PLOTS,
 )
 from porte.debrayage import BERCEAU_EP
 from porte.livrables import nom_fichier
@@ -40,7 +47,7 @@ RONDELLE_M3_EP = 0.5  # mm (ISO 7089)
 COMMITES = Path(__file__).resolve().parents[2] / "docs-site" / "static" / "porte"
 
 PIECES_NOMMEES = [
-    "Boîte étanche 1", "Couvercle 1", "Platine moteur 1", "Berceau du moteur 1", "Moteur 1", "Arbre 1",
+    "Boîte étanche 1", "Couvercle 1", "Platine moteur 1", "Berceau du moteur 1", "Moteur 1", "Accouplement 1", "Arbre 1",
     "Joint à lèvre 1", "Pignon 1", "Levier de débrayage 1", "Contact débrayée 1",
     "Carte principale 1", "Carte de la réserve 1", "Chargeur 1", "Module ESP32-S3 U1 1",
     "Module DRV8871 U2 1", "Supercondensateur cellule 1 1", "Bornier J3 1", "Capteur reed fermée 1", "Capteur reed ouverte 1",
@@ -165,7 +172,7 @@ def test_le_boitier_est_fixe_au_cadre_par_son_support(nom, cote):
     assert support.forme.distToShape(modele.piece("U du haut 1").forme)[0] == \
         pytest.approx(0, abs=1e-6)
     # Il porte la boîte par son fond : appui sur une vraie surface, pas une arête.
-    fond = _bb(modele, "Boîte étanche 1").YMax
+    fond = _bb(modele, "Boîte étanche 1").YMax - PIEDS
     contact = support.forme.common(_boite_y(support.forme.BoundBox, fond, fond + 0.1))
     assert contact.Volume > 0.1 * 1000  # plus de 10 cm² sur 0,1 mm
 
@@ -181,15 +188,69 @@ def _ecart(a, b):
                for bas, haut in axes) ** 0.5
 
 
-def test_le_boitier_garde_la_marge_autour_du_moteur_et_des_modules(fermee):
-    """Place libre sur les côtés, en haut, en bas et vers le couvercle ; au fond,
-    le moteur est vissé sur le berceau, le contact sur la platine, une rondelle
-    entre eux, les cartes et le chargeur sur leurs entretoises."""
-    au_fond = {"Moteur 1": BERCEAU_EP, "Contact débrayée 1": RONDELLE_M3_EP}
+# --- La boîte Gewiss GW 44 208 (ticket #34) ---------------------------------------
+# Cotes de la fiche et du modèle STEP du fabricant (sources dans porte/boitier.py).
+
+PORTES_PAR_LE_COUVERCLE = {"Presse-étoupe du levier 1", "Axe du levier 1", "Bague d’arrêt 1",
+                           "Moyeu de la manivelle 1", "Manivelle 1"}
+
+
+def test_la_boite_et_son_couvercle_ont_les_cotes_de_la_fiche(fermee):
+    """Dehors 254 × 200 × 98, dont 2 mm de pieds et un couvercle de 28 ; dedans
+    la fiche annonce 240 × 190 × 90."""
+    corps, couvercle = _bb(fermee, "Boîte étanche 1"), _bb(fermee, "Couvercle 1")
+    tout = corps.united(couvercle)
+    assert (tout.XLength, tout.ZLength, tout.YLength) == pytest.approx((254, 200, 98), abs=0.1)
+    assert couvercle.YLength == pytest.approx(28, abs=0.1)
+    assert PIEDS == 2
+    largeur, hauteur, profondeur = fermee.boite.interieur()
+    assert (largeur, hauteur, profondeur) == pytest.approx((240, 190, 90), abs=6)
+    assert largeur <= 240 and hauteur <= 190  # au plus étroit, dans le couvercle
+    assert fermee.boite.reference == "GW 44 208"
+    assert "gewiss.com" in fermee.boite.source
+
+
+def test_la_boite_a_ses_quatre_colonnes_de_vis_et_ses_plots(fermee):
+    """Le contenu ne peut aller ni dans les coins, où sont les vis du
+    couvercle, ni dans les plots du fond."""
+    boite, b = fermee.piece("Boîte étanche 1").forme, _bb(fermee, "Boîte étanche 1")
+    couvercle, c = fermee.piece("Couvercle 1").forme, _bb(fermee, "Couvercle 1")
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            x, z = b.Center.x + sx * 112, b.Center.z + sz * 85
+            assert boite.isInside(FreeCAD.Vector(x, b.Center.y, z), 1e-6, True)
+            assert couvercle.isInside(FreeCAD.Vector(x, c.YMin + 10, z), 1e-6, True)
+    y_plot = b.YMax - PIEDS - FOND_EP - PLOT_HAUTEUR
+    for x, z in PLOTS:
+        def dans(y):
+            return boite.isInside(FreeCAD.Vector(b.Center.x + x + 2.5, y, b.Center.z + z), 1e-6, True)
+        assert dans(y_plot + 0.1) and not dans(y_plot - 0.1)
+
+
+@pytest.mark.parametrize("cote", ["droite", "gauche"])
+@pytest.mark.parametrize("pose", [0.0, 1.0])
+def test_tout_tient_dans_la_boite_avec_la_marge(nom, cote, pose):
+    """Le moteur, l’électronique, la réserve et le débrayage, levier baissé ou
+    levé : MARGE_BOITIER au moins jusqu’aux parois, aux colonnes des vis et à la
+    face du couvercle (sauf ce que le couvercle porte)."""
+    modele = construire(replace(PREREGLAGES[nom], cote_rangement=cote), debrayage=pose)
+    boite, couvercle = modele.piece("Boîte étanche 1"), modele.piece("Couvercle 1")
+    dedans = [p for p in modele.groupe("Électronique")] + [
+        modele.piece(n) for n in ("Moteur 1", "Berceau du moteur 1", "Moyeu de la manivelle 1", "Manivelle 1")]
+    assert {"Supercondensateur", "Chargeur", "Carte principale"} <= {p.designation for p in dedans}
     assert MARGE_BOITIER > 0
-    ep = BOITE_EP
-    boite = _bb(fermee, "Boîte étanche 1")
-    couvercle = _bb(fermee, "Couvercle 1")
+    for piece in dedans:
+        assert piece.forme.distToShape(boite.forme)[0] >= MARGE_BOITIER - 1e-6, piece.nom
+        assert piece.forme.distToShape(couvercle.forme)[0] >= MARGE_BOITIER - 1e-6, piece.nom
+    for n in PORTES_PAR_LE_COUVERCLE | {"Platine moteur 1", "Accouplement 1"}:
+        assert modele.piece(n).forme.common(boite.forme).Volume < VIDE, n
+
+
+def test_le_boitier_garde_la_marge_entre_le_moteur_et_les_modules(fermee):
+    """Entre deux blocs ; au fond, le moteur est vissé sur le berceau, le contact
+    sur la platine, une rondelle entre eux, les cartes et le chargeur sur leurs
+    entretoises."""
+    au_fond = {"Moteur 1": BERCEAU_EP, "Contact débrayée 1": RONDELLE_M3_EP}
     # Chaque bloc : la carte avec tous ses composants, d’un seul tenant.
     blocs = {"Moteur 1": ["Moteur 1"], "Contact débrayée 1": ["Contact débrayée 1"],
              "Chargeur 1": ["Chargeur 1"],
@@ -197,13 +258,6 @@ def test_le_boitier_garde_la_marge_autour_du_moteur_et_des_modules(fermee):
     assert {n for noms in blocs.values() for n in noms} == {"Moteur 1"} | {
         p.nom for p in fermee.groupe("Électronique")}
     for nom_piece, noms in blocs.items():
-        b = _bb(fermee, nom_piece)
-        for n in noms:
-            b = b.united(_bb(fermee, n))
-        marges = (b.XMin - (boite.XMin + ep), boite.XMax - ep - b.XMax,
-                  b.ZMin - (boite.ZMin + ep), boite.ZMax - ep - b.ZMax,
-                  b.YMin - couvercle.YMax)
-        assert min(marges) >= MARGE_BOITIER - 1e-6, (nom_piece, marges)
         assert fermee.piece(nom_piece).forme.distToShape(
             fermee.piece("Platine moteur 1").forme)[0] == pytest.approx(
                 au_fond.get(nom_piece, ENTRETOISE), abs=1e-6)
@@ -216,29 +270,83 @@ def test_le_boitier_garde_la_marge_autour_du_moteur_et_des_modules(fermee):
                     assert ecart >= MARGE_BOITIER - 1e-6, (n, m, ecart)
 
 
-def test_la_boite_est_la_plus_petite_qui_loge_le_moteur_et_l_electronique(fermee):
-    """Ticket #32 : le modèle calcule le volume nécessaire ; la boîte au-dessous
-    ne le loge pas."""
+def test_la_boite_loge_le_besoin_que_calcule_le_modele():
+    """Ticket #32 : le volume nécessaire ; une boîte trop petite est refusée."""
     largeur, hauteur, profondeur = VOLUME_ELECTRONIQUE
     assert BESOIN[0] >= largeur + 2 * MARGE_BOITIER
     assert BESOIN[1] >= hauteur + 3 * MARGE_BOITIER
     assert BESOIN[2] >= profondeur + MARGE_BOITIER
-    i = BOITES_GEWISS_44.index(fermee.boite)
-    assert all(d >= b for d, b in zip(fermee.boite.interieur(), BESOIN))
-    assert any(d < b for d, b in zip(BOITES_GEWISS_44[i - 1].interieur(), BESOIN))
-    assert fermee.boite.reference == "GW 44 208"
-    assert (fermee.boite.largeur, fermee.boite.hauteur, fermee.boite.profondeur) == (240, 190, 90)
-    b = _bb(fermee, "Boîte étanche 1").united(_bb(fermee, "Couvercle 1"))
-    assert (round(b.XLength), round(b.ZLength), round(b.YLength)) == (240, 190, 90)
+    BOITE.verifier(BESOIN)
+    with pytest.raises(BoiteTropPetite, match="GW 44 208"):
+        BOITE.verifier((10_000, 1, 1))
 
 
-def test_choisir_boite_prend_la_plus_petite_qui_convient():
-    petite, suivante = BOITES_GEWISS_44[0], BOITES_GEWISS_44[1]
-    assert choisir_boite((1, 1, 1)) == petite
-    assert choisir_boite(petite.interieur()) == petite
-    assert choisir_boite((petite.interieur()[0] + 1, 1, 1)) == suivante
-    with pytest.raises(BoiteTropPetite):
-        choisir_boite((10_000, 1, 1))
+@pytest.mark.parametrize("cote", ["droite", "gauche"])
+def test_la_platine_se_visse_dans_quatre_plots_par_devant_cartes_posees(nom, cote):
+    """Une vis M3 × 20 et une cale de 10 mm par plot : la tête est accessible au
+    tournevis par la boîte ouverte, et il reste de quoi tenir dans le plot."""
+    modele = construire(replace(PREREGLAGES[nom], cote_rangement=cote))
+    platine, b = _bb(modele, "Platine moteur 1"), _bb(modele, "Boîte étanche 1")
+    vis = modele.fixations[VIS_PLATINE]
+    assert len(vis) == 4
+    plots = {(round(b.Center.x + x, 1), round(b.Center.z + z, 1)) for x, z in PLOTS}
+    for e in vis:
+        x, y, z = e.point
+        assert (round(x, 1), round(z, 1)) in plots
+        assert y == pytest.approx(platine.YMin)
+        tournevis = Part.makeCylinder(3, 200, FreeCAD.Vector(x, y, z), FreeCAD.Vector(0, -1, 0))
+        tete = Part.makeCylinder(2.9, 3, FreeCAD.Vector(x, y, z), FreeCAD.Vector(0, -1, 0))
+        for piece in modele.pieces:
+            # Le couvercle et ce qu’il porte viennent après.
+            if piece.groupe in ("Motorisation", "Électronique") or piece.nom == "Boîte étanche 1":
+                assert piece.forme.common(tournevis).Volume < VIDE, piece.nom
+                assert piece.forme.common(tete).Volume < VIDE, piece.nom
+        tige = Part.makeCylinder(1.5, PLATINE_EP, FreeCAD.Vector(x, y, z), FreeCAD.Vector(0, 1, 0))
+        assert modele.piece("Platine moteur 1").forme.common(tige).Volume < VIDE
+    assert platine.YMax + CALE_PLATINE + PLOT_HAUTEUR + FOND_EP + PIEDS == pytest.approx(b.YMax)
+    assert 6 <= 20 - PLATINE_EP - CALE_PLATINE < PLOT_HAUTEUR
+
+
+@pytest.mark.parametrize("pose", [0.0, 1.0])
+def test_l_accouplement_tient_entre_le_reducteur_et_le_fond(nom, pose):
+    """Ø 14 × 25, dans l’axe de l’arbre : il traversait le fond avant."""
+    modele = construire(PREREGLAGES[nom], debrayage=pose)
+    a, arbre, moteur = (_bb(modele, n) for n in ("Accouplement 1", "Arbre 1", "Moteur 1"))
+    assert (a.XLength, a.YLength, a.ZLength) == pytest.approx((14, 25, 14), abs=0.01)
+    assert (a.Center.x, a.Center.z) == pytest.approx((arbre.Center.x, arbre.Center.z), abs=0.01)
+    assert a.YMin > moteur.YMax
+    assert a.YMax < _bb(modele, "Boîte étanche 1").YMax - PIEDS - FOND_EP - 1
+    assert a.YMax - arbre.YMin >= 12  # l’arbre y entre d’une moitié
+
+
+@pytest.mark.parametrize("cote", ["droite", "gauche"])
+def test_les_vis_du_support_ne_touchent_que_le_fond(nom, cote):
+    """Têtes et rondelles Ø 9 à plat dedans, entre les nervures, sous la platine."""
+    modele = construire(replace(PREREGLAGES[nom], cote_rangement=cote))
+    b, trous = _bb(modele, "Boîte étanche 1"), [p for p in modele.percages_boitier
+                                                if p.nom.startswith("Vis du support")]
+    assert len(trous) == 4
+    y = b.YMax - PIEDS - FOND_EP
+    support = modele.piece("Support du boîtier 1").forme
+    for p in trous:
+        tete = Part.makeCylinder(4.5, 5, FreeCAD.Vector(p.x_mm, y, p.h_mm), FreeCAD.Vector(0, -1, 0))
+        for piece in modele.groupe("Boîtier") + modele.groupe("Motorisation"):
+            assert piece.forme.common(tete).Volume < VIDE, piece.nom
+        tige = Part.makeCylinder(2, 5.4, FreeCAD.Vector(p.x_mm, y, p.h_mm), FreeCAD.Vector(0, 1, 0))
+        assert support.common(tige).Volume < VIDE
+        assert support.isInside(FreeCAD.Vector(p.x_mm + 4, y + FOND_EP + 1, p.h_mm), 1e-6, True)
+
+
+def test_chaque_percage_de_la_boite_dit_ce_qui_le_rend_etanche(fermee):
+    """La boîte est annoncée IP56 entière : chaque trou reçoit une pièce ou un
+    joint."""
+    attendu = {"Passage de l’arbre": "joint à lèvre", "Bouton local": "joint du bouton",
+               "LED tricolore": "support", "Axe du levier": "presse-étoupe",
+               "Presse-étoupe câble": "presse-étoupe", "Presse-étoupe capteurs": "presse-étoupe",
+               **{f"Vis du support {i}": "mastic" for i in range(1, 5)}}
+    assert {p.nom for p in fermee.percages_boitier} == set(attendu)
+    for p in fermee.percages_boitier:
+        assert attendu[p.nom] in p.etancheite, p.nom
 
 
 @pytest.mark.parametrize("position", ["fermee", "ouverte"])
@@ -257,7 +365,8 @@ def test_boitier_motorisation_et_capteurs_ne_heurtent_rien(nom, position):
 
 
 NOMS_PERCAGES = {"Passage de l’arbre", "Bouton local", "LED tricolore",
-                 "Axe du levier", "Presse-étoupe câble", "Presse-étoupe capteurs"}
+                 "Axe du levier", "Presse-étoupe câble", "Presse-étoupe capteurs",
+                 *(f"Vis du support {i}" for i in range(1, 5))}
 
 
 def _paroi(percage) -> str:
@@ -271,8 +380,9 @@ def _traverse(percage, modele) -> Part.Shape:
     if percage.face == "dessous":
         return Part.makeCylinder(rayon, BOITE_EP + 2, FreeCAD.Vector(percage.x_mm, percage.h_mm, b.ZMin - 1),
                                  FreeCAD.Vector(0, 0, 1))
-    y = b.YMax - BOITE_EP if percage.face == "fond" else b.YMin
-    return Part.makeCylinder(rayon, BOITE_EP + 2, FreeCAD.Vector(percage.x_mm, y - 1, percage.h_mm),
+    y = b.YMax - PIEDS - FOND_EP if percage.face == "fond" else b.YMin
+    ep = FOND_EP if percage.face == "fond" else COUVERCLE_EP
+    return Part.makeCylinder(rayon, ep + 2, FreeCAD.Vector(percage.x_mm, y - 1, percage.h_mm),
                              FreeCAD.Vector(0, 1, 0))
 
 

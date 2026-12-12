@@ -469,12 +469,12 @@ CHARGEUR_SECTION = "ZK-4KX, 79×43×26"
 def blocs(marge: float) -> dict[str, tuple[float, float, float, float]]:
     """Où se pose chaque bloc sur la platine (u, v, largeur, hauteur), depuis
     le coin bas gauche de l’électronique, `marge` entre deux voisins : la carte
-    principale à gauche ; à droite, le chargeur, et la réserve au-dessus."""
+    principale à gauche ; à droite, le chargeur, et la réserve au-dessus. Le
+    chargeur laisse à sa droite la place d’une vis de la platine."""
     u = CARTE_PRINCIPALE.largeur + marge
-    larg = max(CHARGEUR[0], CARTE_RESERVE.largeur)
     return {
         CARTE_PRINCIPALE.designation: (0, 0, CARTE_PRINCIPALE.largeur, CARTE_PRINCIPALE.hauteur),
-        "Chargeur": (u + (larg - CHARGEUR[0]) / 2, 0, CHARGEUR[0], CHARGEUR[1]),
+        "Chargeur": (u, 0, CHARGEUR[0], CHARGEUR[1]),
         CARTE_RESERVE.designation: (u, CHARGEUR[1] + marge, CARTE_RESERVE.largeur, CARTE_RESERVE.hauteur),
     }
 

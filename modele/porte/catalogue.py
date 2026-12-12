@@ -241,16 +241,6 @@ def _entretoise() -> Part.Shape:
     return _revolution([(1.25, 0), (2.7, 0), (2.7, 10), (1.25, 10)])
 
 
-def _accouplement() -> Part.Shape:
-    """Accouplement rigide Ø 14 × 25 : alésages 6 et 8, quatre vis de
-    pression M4 (deux par alésage, à 90°)."""
-    forme = Part.makeCylinder(7, 25).cut(_trou(6, -1, 13.5)).cut(_trou(8, 12.5, 13.5))
-    for z in (6, 19):
-        for axe in (V(1, 0, 0), V(0, 1, 0)):
-            forme = forme.cut(Part.makeCylinder(1.65, 8, V(0, 0, z), axe))
-    return forme
-
-
 def _cable_rond() -> Part.Shape:
     """60 mm de câble rond Ø 4,9, ses quatre fils dénudés de la gaine."""
     fils = [Part.makeCylinder(0.65, 75, V(x, y, 0)) for x in (-1, 1) for y in (-1, 1)]
@@ -411,12 +401,6 @@ CATALOGUE: dict[str, Fiche] = {
         [("Filetage", "M3 aux deux bouts"), ("Longueur", "10 mm"), ("Corps", "rond, Ø 5,4 mm")],
         "Polyamide (nylon)", "Aucune : entretoise du commerce", "entretoise nylon femelle femelle M3x10",
         NYLON, _entretoise, (5.4, 5.4, 10)),
-    "ACCOUPLEMENT-6x8": _fiche(
-        "Accouplement rigide 6 → 8 mm",
-        [("Alésages", "6 et 8 mm"), ("Diamètre extérieur", "14 mm"), ("Longueur", "25 mm"),
-         ("Serrage", "4 vis de pression M4 fournies")],
-        "Alliage d’aluminium", "Aucune : accouplement du commerce",
-        "accouplement rigide 6x8 mm D14 L25", ALUMINIUM, _accouplement, (14, 14, 25)),
     "ALU-CORNIERE-30x30x3": _fiche(
         "Équerre coupée dans la cornière 30 × 30 × 3",
         [("Cornière", "30 × 30 × 3 mm, à angles vifs"), ("Équerre", "30 mm de long"),

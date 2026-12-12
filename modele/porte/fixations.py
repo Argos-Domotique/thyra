@@ -4,7 +4,7 @@ entre dans la matière) par article compté par REGLES_QUINCAILLERIE.
 
 Le modèle ne dessine pas la visserie. Les rivets des équerres (dessinées dans
 le modèle), les vis des patins, les rivets des pattes des capteurs, la visserie qui tient les
-capteurs sur elles, la visserie du débrayage (berceau, moteur, moyeux, téton, contact) et les
+capteurs sur elles, les vis et les cales de la platine, la visserie du débrayage (berceau, moteur, moyeux, téton, contact) et les
 vis du capot sur le montant sont placés par le modèle lui-même
 (Modele.fixations) ; les autres se déduisent des pièces qu’ils assemblent
 (leurs boîtes englobantes), selon les règles de l’art écrites ici, pas une
@@ -27,9 +27,10 @@ from __future__ import annotations
 
 import math
 
-from porte.boitier import (ECROU_TETON, ECROUS_BERCEAU, ECROUS_CAPTEURS, ECROUS_CONTACT,
-                           RIVETS_PATTES, RONDELLES_BERCEAU, RONDELLES_CAPTEURS, RONDELLES_CONTACT,
-                           VIS_BERCEAU, VIS_CAPTEURS, VIS_CONTACT, VIS_MOTEUR, VIS_MOYEUX,
+from porte.boitier import (CALES_PLATINE, ECROU_TETON, ECROUS_BERCEAU, ECROUS_CAPTEURS,
+                           ECROUS_CONTACT, FOND_EP, PIEDS, RIVETS_PATTES, RONDELLES_BERCEAU,
+                           RONDELLES_CAPTEURS, RONDELLES_CONTACT, SUPPORT_EP, VIS_BERCEAU,
+                           VIS_CAPTEURS, VIS_CONTACT, VIS_MOTEUR, VIS_MOYEUX, VIS_PLATINE,
                            VIS_TETON)
 from porte.cable import raccords_capteurs
 from porte.carte import CHARGEUR_VIS, ENTRETOISE, PLAQUES
@@ -161,17 +162,15 @@ def _rivets_support(p: _Pieces) -> list[Emplacement]:
 
 
 def _points_support(p: _Pieces) -> list[tuple[float, float]]:
-    """(x, z) des quatre trous de l’aile haute, contre le fond de la boîte."""
-    s = _support(p)
-    return [(x, z) for x in _reparties(s.XMin, s.XMax, 2)
-            for z in _reparties(s.ZMin + 6, s.ZMax, 2, retrait=10)]
+    """(x, z) des quatre trous de l’aile haute, contre le fond de la boîte :
+    ceux que le modèle perce dans l’un et l’autre."""
+    return [(t.x_mm, t.h_mm) for t in p.modele.percages_boitier if t.nom.startswith("Vis du support")]
 
 
 def _fond_boite(p: _Pieces) -> tuple[float, float]:
     """y de la face intérieure et de la face extérieure du fond de la boîte."""
-    b = p.boite(p.noms("Boîte étanche")[0])
-    platine = p.boite(p.noms("Platine moteur")[0])
-    return platine.YMax, b.YMax
+    exterieur = p.boite(p.noms("Boîte étanche")[0]).YMax - PIEDS
+    return exterieur - FOND_EP, exterieur
 
 
 def _vis_support(p: _Pieces) -> list[Emplacement]:
@@ -183,8 +182,7 @@ def _vis_support(p: _Pieces) -> list[Emplacement]:
 
 def _ecrous_support(p: _Pieces) -> list[Emplacement]:
     """Derrière l’aile haute du support."""
-    _, exterieur = _fond_boite(p)
-    dos = exterieur + 3  # l’aile haute, 3 mm, contre le fond
+    dos = _fond_boite(p)[1] + SUPPORT_EP
     return [_e((x, dos, z), _moins(Y), "Support du boîtier 1") for x, z in _points_support(p)]
 
 
@@ -196,17 +194,6 @@ def _rondelles_support(p: _Pieces) -> list[Emplacement]:
 def _coins(b, retrait: float) -> list[tuple[float, float]]:
     return [(x, z) for x in (b.XMin + retrait, b.XMax - retrait)
             for z in (b.ZMin + retrait, b.ZMax - retrait)]
-
-
-def _vis_platine(p: _Pieces) -> list[Emplacement]:
-    """Aux quatre coins de la platine, dans les plots de la boîte."""
-    b = p.boite("Platine moteur 1")
-    return [_e((x, b.YMin, z), Y, "Platine moteur 1", "Boîte étanche 1") for x, z in _coins(b, 8)]
-
-
-def _accouplement(p: _Pieces) -> list[Emplacement]:
-    a = p.boite("Arbre 1")
-    return [_e((a.Center.x, a.YMin, a.Center.z), Y, "Moteur 1", "Arbre 1")]
 
 
 # Ce qui se visse sur la platine par quatre entretoises, et à combien de mm de
@@ -260,7 +247,8 @@ PLACEMENTS = {
     "Boîte vissée sur le support par les trous du fond (4 vis M4)": _vis_support,
     "Écrous des vis du support (4)": _ecrous_support,
     "Rondelles des vis du support (2 par vis)": _rondelles_support,
-    "Platine vissée dans les plots de la boîte (4 vis)": _vis_platine,
+    "Cales de la platine, une par plot (4 entretoises)": _du_modele(CALES_PLATINE),
+    "Platine vissée dans les plots de la boîte (4 vis M3)": _du_modele(VIS_PLATINE),
     "Moyeux vissés sur la manivelle et sur le levier (3 vis M3 chacun)": _du_modele(VIS_MOYEUX),
     "Téton de la manivelle (une vis M4)": _du_modele(VIS_TETON),
     "Écrou du téton": _du_modele(ECROU_TETON),
@@ -268,7 +256,6 @@ PLACEMENTS = {
     "Rondelles du pivot et du guidage (2)": _du_modele(RONDELLES_BERCEAU),
     "Écrous du pivot et du guidage (2)": _du_modele(ECROUS_BERCEAU),
     "Moteur vissé sur le berceau (4 vis M3)": _du_modele(VIS_MOTEUR),
-    "Accouplement de l’arbre sur la sortie du réducteur": _accouplement,
     "Entretoises des deux cartes et du chargeur sur la platine (4 chacun)": _entretoises,
     "Vis des entretoises (2 par entretoise)": _vis_entretoises,
     "Contact « débrayée » vissé sur la platine (2 vis M3)": _du_modele(VIS_CONTACT),

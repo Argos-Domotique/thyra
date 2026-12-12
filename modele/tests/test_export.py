@@ -43,12 +43,12 @@ def test_un_materiau_sans_rendu_est_refuse(modele):
 
 
 def test_en_metres_y_vers_le_haut(modele, document):
-    """Le haut du boîtier est le point le plus haut, au-dessus du passage."""
+    """Le haut du couvercle du boîtier est le point le plus haut, au-dessus du passage."""
     y_max = max(document["accessors"][document["meshes"][n["mesh"]]["primitives"][0]
                                       ["attributes"]["POSITION"]]["max"][1] + n["translation"][1]
                 for n in document["nodes"] if "mesh" in n)
     assert y_max == pytest.approx(modele.boite_englobante().ZMax / 1000, abs=0.002)
-    assert y_max == pytest.approx(modele.piece("Boîte étanche 1").forme.BoundBox.ZMax / 1000, abs=0.002)
+    assert y_max == pytest.approx(modele.piece("Couvercle 1").forme.BoundBox.ZMax / 1000, abs=0.002)
     assert 0.45 < y_max < 0.70
 
 

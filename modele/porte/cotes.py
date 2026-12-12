@@ -39,7 +39,7 @@ PETIT = 28  # mm : selon un axe où elle est au plus aussi longue, une pièce de
 RAS = 0.05  # mm : deux bords plus proches que ça sont au ras l’un de l’autre
 # Les petites pièces qu’on place par leur milieu (en face de l’aimant, dans un trou).
 MILIEU = {"Aimant", "Capteur reed", "Patte du capteur", "Presse-étoupe", "Bouton local", "LED tricolore",
-          "Joint à lèvre", "Pignon", "Arbre", "Contact débrayée", "Axe du levier",
+          "Joint à lèvre", "Pignon", "Arbre", "Accouplement", "Contact débrayée", "Axe du levier",
           "Presse-étoupe du levier"}
 # Les axes selon lesquels une pièce s’appuie contre son appui sans que leurs
 # boîtes se touchent (le patin contre l’aile du U, le couvercle sur la boîte) :
@@ -105,6 +105,7 @@ NOMS = {
     "Platine moteur": "la platine",
     "Berceau du moteur": "le berceau",
     "Moteur": "le motoréducteur",
+    "Accouplement": "l’accouplement",
     "Arbre": "l’arbre",
     "Carte principale": "la carte principale",
     "Carte de la réserve": "la carte de la réserve",
@@ -295,6 +296,21 @@ def dimensions(piece: Piece) -> Cote:
              f"{mm(b.ZLength)} mm de haut")
     return Cote(capitale(nom(piece)), texte, traits, _centre(b),
                 tuple(round(x, 1) for x in (b.XLength, b.YLength, b.ZLength)), (piece.nom,))
+
+
+# --- Les perçages de la boîte ---------------------------------------------------
+
+def origine_percage(modele, percage) -> tuple[float, float, str, str]:
+    """D’où se cote un perçage, sur la pièce que l’on perce : son x et sa
+    hauteur (ou sa profondeur, dessous) d’origine, et leurs noms. Le couvercle
+    déborde du corps : chacun a ses bords."""
+    if percage.face == "couvercle":
+        b = modele.piece("Couvercle 1").forme.BoundBox
+        return b.XMin, b.ZMin, "du bord gauche du couvercle", "du bas du couvercle"
+    b = modele.piece("Boîte étanche 1").forme.BoundBox
+    if percage.face == "fond":
+        return b.XMin, b.ZMin, "du bord gauche de la boîte", "du bas de la boîte"
+    return b.XMin, b.YMin, "du bord gauche de la boîte", "de son bord ouvert, côté couvercle"
 
 
 # --- Les fixations -------------------------------------------------------------

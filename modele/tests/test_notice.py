@@ -864,3 +864,16 @@ def test_la_notice_dit_comment_les_deux_axes_restent_etanches(nom):
     assert "presse-étoupe, serré sur l’axe" in couvercle and "boîte étanche" in couvercle
     toutes = " ".join(c for s in _sous_etapes(_notice(nom)) for c in s["consignes"])
     assert "l’eau n’entre pas par le passage de l’arbre" in toutes
+
+
+@pytest.mark.parametrize("nom", PREREGLAGES)
+def test_l_etape_de_la_boite_dit_ce_qui_referme_chaque_trou(nom):
+    """Ticket #34 : la boîte reste étanche si chaque perçage reçoit sa pièce."""
+    contenu = _notice(nom)
+    etape, = [e for e in contenu["etapes"] if e["titre"] == "Préparer la boîte"]
+    assert etape["numero"] == 11
+    consignes = " ".join(c for s in etape["sous_etapes"] for c in s["consignes"])
+    assert "IP56" in consignes
+    percages = contenu["avant_le_montage"]["percages_boitier"]
+    for p in percages:
+        assert f"« {p['nom']} »" in consignes and p["etancheite"] in consignes, p["nom"]

@@ -1,34 +1,5 @@
 [
   {
-    "reference": "ACCOUPLEMENT-6x8",
-    "designation": "Accouplement rigide 6 → 8 mm",
-    "cotes": [
-      {
-        "cote": "Alésages",
-        "valeur": "6 et 8 mm"
-      },
-      {
-        "cote": "Diamètre extérieur",
-        "valeur": "14 mm"
-      },
-      {
-        "cote": "Longueur",
-        "valeur": "25 mm"
-      },
-      {
-        "cote": "Serrage",
-        "valeur": "4 vis de pression M4 fournies"
-      }
-    ],
-    "matiere": "Alliage d’aluminium",
-    "norme": "Aucune : accouplement du commerce",
-    "recherche": "accouplement rigide 6x8 mm D14 L25",
-    "article": "Accouplement rigide aluminium 6 → 8 mm, L 25, Ø 14",
-    "conditionnement": "pièce",
-    "vendeur": "Meca Eleck",
-    "lien": "https://meca-eleck.fr/produit/coupleur-rigide-6x8mm-l25xd14-cnc-moteur-axe-accouplement/"
-  },
-  {
     "reference": "ALU-CORNIERE-30x30x3",
     "designation": "Équerre coupée dans la cornière 30 × 30 × 3",
     "cotes": [

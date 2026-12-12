@@ -59,6 +59,7 @@ Proposition de la recherche : DRV8871 avec limite abaissée (plafond matériel) 
 
 ## Boîtier sans impression 3D
 
+- **Boîte retenue (ticket #34)** : Gewiss GW 44 208, IP56, 240 × 190 × 90 mm dedans, 16,10 € le 12 décembre 2026 chez [Blanc Habitat](https://www.blanc-habitat.com/boites-etanches/317999-boite-ip56-paroi-lisse-240x190x90-gewiss-gw44208) ; cotes : [fiche](https://www.gewiss.com/ww/en/products/product.1000002.1000088.GW44208) et [modèle STEP](https://www.gewiss.com/content/dam/gwdam/FILE/ZXF/gw44_lc_240-190-90.stp) du fabricant.
 - Gewiss GW44206, IP56, 150 × 110 × 70 mm, ≈ 15 € ([fiche](https://www.elettronew.com/en/external-junction-boxes/gewiss-junction-box-smooth-wall-ip56-150x110x70-mm-gw44206-31771.html)) : le JGY-370 y tient, arbre vers le bas par un joint à lèvre.
 - Legrand Plexo 105 × 105 × 55, IP55, 13,85 € ([Legrand](https://www.legrand.fr/pro/catalogue/boite-de-derivation-carree-plexo-dimensions-105x105x55mm-gris-ral7035)) ; suffisant sous toit.
 - Presse-étoupes M16/M20 IP68 ≈ 1–3 € (non vérifié). Supports et bobines imprimés en PETG ou ASA possibles, non nécessaires.

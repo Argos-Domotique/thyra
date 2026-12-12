@@ -199,9 +199,9 @@
         "section": "Rond Ø 8",
         "materiau": "Acier inoxydable",
         "quantite": 1,
-        "longueur_mm": 106,
+        "longueur_mm": 92,
         "dimensions_mm": [
-          106
+          92
         ],
         "reference": "INOX-ROND-8"
       },
@@ -234,10 +234,10 @@
         "section": "Platine adaptatrice, tôle 3 mm",
         "materiau": "Aluminium 5754, tôle",
         "quantite": 1,
-        "longueur_mm": 230,
+        "longueur_mm": 226,
         "dimensions_mm": [
-          230,
-          180
+          226,
+          172
         ],
         "reference": "ALU-TOLE-3"
       },
@@ -258,9 +258,9 @@
         "section": "Rond Ø 8, coupé dans la même barre que l’axe du levier",
         "materiau": "Acier inoxydable",
         "quantite": 1,
-        "longueur_mm": 64,
+        "longueur_mm": 71,
         "dimensions_mm": [
-          64
+          71
         ],
         "reference": "INOX-ROND-8"
       },
@@ -297,37 +297,71 @@
         "nom": "Passage de l’arbre",
         "face": "fond",
         "diametre_mm": 9,
-        "course_mm": 4
+        "course_mm": 4,
+        "etancheite": "joint à lèvre et mousse"
+      },
+      {
+        "nom": "Vis du support 1",
+        "face": "fond",
+        "diametre_mm": 4.5,
+        "course_mm": 0,
+        "etancheite": "cordon de mastic"
+      },
+      {
+        "nom": "Vis du support 2",
+        "face": "fond",
+        "diametre_mm": 4.5,
+        "course_mm": 0,
+        "etancheite": "cordon de mastic"
+      },
+      {
+        "nom": "Vis du support 3",
+        "face": "fond",
+        "diametre_mm": 4.5,
+        "course_mm": 0,
+        "etancheite": "cordon de mastic"
+      },
+      {
+        "nom": "Vis du support 4",
+        "face": "fond",
+        "diametre_mm": 4.5,
+        "course_mm": 0,
+        "etancheite": "cordon de mastic"
       },
       {
         "nom": "Bouton local",
         "face": "couvercle",
         "diametre_mm": 16,
-        "course_mm": 0
+        "course_mm": 0,
+        "etancheite": "joint du bouton, IP67"
       },
       {
         "nom": "LED tricolore",
         "face": "couvercle",
         "diametre_mm": 8,
-        "course_mm": 0
+        "course_mm": 0,
+        "etancheite": "support étanche, IP67"
       },
       {
         "nom": "Axe du levier",
         "face": "couvercle",
         "diametre_mm": 16.5,
-        "course_mm": 0
+        "course_mm": 0,
+        "etancheite": "presse-étoupe, IP68"
       },
       {
         "nom": "Presse-étoupe câble",
         "face": "dessous",
         "diametre_mm": 16.5,
-        "course_mm": 0
+        "course_mm": 0,
+        "etancheite": "presse-étoupe, IP68"
       },
       {
         "nom": "Presse-étoupe capteurs",
         "face": "dessous",
         "diametre_mm": 16.5,
-        "course_mm": 0
+        "course_mm": 0,
+        "etancheite": "presse-étoupe, IP68"
       }
     ],
     "pliages": [
@@ -1192,7 +1226,7 @@
           ],
           "quincaillerie": [],
           "cotes": [
-            "Support du boîtier : bord gauche 301,5 mm à droite du bord gauche du U ; bord côté mur contre le bord avant du couvre-joint"
+            "Support du boîtier : bord gauche 297 mm à droite du bord gauche du U ; bord côté mur contre le bord avant du couvre-joint"
           ],
           "poses": [],
           "liaisons": []
@@ -1310,12 +1344,14 @@
           "image": "notice-350x450-11-1.svg",
           "consignes": [
             "Sur l’établi, percer la boîte et son couvercle selon la planche 4/6 (foret étagé), ébavurer.",
-            "Le passage de l’arbre est une lumière, car l’arbre monte quand on débraye : percer deux trous Ø 9, l’un 4 mm au-dessus de l’autre, et limer ce qui reste entre eux."
+            "Le passage de l’arbre est une lumière, car l’arbre monte quand on débraye : percer deux trous Ø 9, l’un 4 mm au-dessus de l’autre, et limer ce qui reste entre eux.",
+            "La boîte est vendue IP56 : elle ne laisse pas entrer l’eau. Pour qu’elle le reste, chaque trou percé sera refermé par sa pièce. « Passage de l’arbre » : joint à lèvre et mousse ; « Vis du support 1 », « Vis du support 2 », « Vis du support 3 », « Vis du support 4 » : cordon de mastic ; « Bouton local » : joint du bouton, IP67 ; « LED tricolore » : support étanche, IP67 ; « Axe du levier », « Presse-étoupe câble », « Presse-étoupe capteurs » : presse-étoupe, IP68.",
+            "Ne percer aucun autre trou, pas même les trous de fixation amorcés dans le fond : ils restent bouchés."
           ],
           "pieces": [
             {
               "designation": "Boîte étanche",
-              "section": "Gewiss GW 44 208, 240×190×90",
+              "section": "Gewiss GW 44 208, 254×200×98, IP56",
               "quantite": 1,
               "references": [
                 "GEWISS-GW44208"
@@ -1324,13 +1360,17 @@
           ],
           "quincaillerie": [],
           "cotes": [
-            "Boîte : 240 mm de gauche à droite, 87 mm d’avant en arrière, 190 mm de haut",
-            "Perçage « Passage de l’arbre », Ø 9, allongé de 4 mm vers le haut : dans le fond, à 127,5 mm du bord gauche de la boîte ; à 24 mm du bas de la boîte",
-            "Perçage « Bouton local », Ø 16 : dans le couvercle, à 100 mm du bord gauche de la boîte ; à 173 mm du bas de la boîte",
-            "Perçage « LED tricolore », Ø 8 : dans le couvercle, à 140 mm du bord gauche de la boîte ; à 173 mm du bas de la boîte",
-            "Perçage « Axe du levier », Ø 16,5 : dans le couvercle, à 155,5 mm du bord gauche de la boîte ; à 31,5 mm du bas de la boîte",
-            "Perçage « Presse-étoupe câble », Ø 16,5 : dans le dessous, à 211 mm du bord gauche de la boîte ; à 31 mm de la face avant du couvercle",
-            "Perçage « Presse-étoupe capteurs », Ø 16,5 : dans le dessous, à 211 mm du bord gauche de la boîte ; à 59 mm de la face avant du couvercle"
+            "Boîte : 250 mm de gauche à droite, 72 mm d’avant en arrière, 196 mm de haut",
+            "Perçage « Passage de l’arbre », Ø 9, allongé de 4 mm vers le haut : dans le fond, à 136 mm du bord gauche de la boîte ; à 26,8 mm du bas de la boîte",
+            "Perçage « Vis du support 1 », Ø 4,5 : dans le fond, à 29 mm du bord gauche de la boîte ; à 43,8 mm du bas de la boîte",
+            "Perçage « Vis du support 2 », Ø 4,5 : dans le fond, à 29 mm du bord gauche de la boîte ; à 79,8 mm du bas de la boîte",
+            "Perçage « Vis du support 3 », Ø 4,5 : dans le fond, à 79 mm du bord gauche de la boîte ; à 43,8 mm du bas de la boîte",
+            "Perçage « Vis du support 4 », Ø 4,5 : dans le fond, à 79 mm du bord gauche de la boîte ; à 79,8 mm du bas de la boîte",
+            "Perçage « Bouton local », Ø 16 : dans le couvercle, à 107 mm du bord gauche du couvercle ; à 178,2 mm du bas du couvercle",
+            "Perçage « LED tricolore », Ø 8 : dans le couvercle, à 147 mm du bord gauche du couvercle ; à 178,2 mm du bas du couvercle",
+            "Perçage « Axe du levier », Ø 16,5 : dans le couvercle, à 166 mm du bord gauche du couvercle ; à 36,3 mm du bas du couvercle",
+            "Perçage « Presse-étoupe câble », Ø 16,5 : dans le dessous, à 213,8 mm du bord gauche de la boîte ; à 20,8 mm de son bord ouvert, côté couvercle",
+            "Perçage « Presse-étoupe capteurs », Ø 16,5 : dans le dessous, à 213,8 mm du bord gauche de la boîte ; à 48,8 mm de son bord ouvert, côté couvercle"
           ],
           "poses": [],
           "liaisons": []
@@ -1339,7 +1379,7 @@
           "numero": 2,
           "image": "notice-350x450-11-2.svg",
           "consignes": [
-            "Visser les deux presse-étoupes dessous."
+            "Visser les deux presse-étoupes dessous, leur joint plat dehors contre la boîte, l’écrou dedans."
           ],
           "pieces": [
             {
@@ -1353,8 +1393,8 @@
           ],
           "quincaillerie": [],
           "cotes": [
-            "Presse-étoupe du câble : milieu 29 mm à gauche du bord droit de la boîte ; milieu 28 mm derrière le bord avant de la boîte",
-            "Presse-étoupe des capteurs : milieu 29 mm à gauche du bord droit de la boîte ; milieu 31 mm devant le bord côté mur de la boîte"
+            "Presse-étoupe du câble : milieu 36,2 mm à gauche du bord droit de la boîte ; milieu 20,8 mm derrière le bord avant de la boîte",
+            "Presse-étoupe des capteurs : milieu 36,2 mm à gauche du bord droit de la boîte ; milieu 23,2 mm devant le bord côté mur de la boîte"
           ],
           "poses": [],
           "liaisons": []
@@ -1372,12 +1412,13 @@
           "numero": 1,
           "image": "notice-350x450-12-1.svg",
           "consignes": [
-            "Adosser le fond de la boîte à l’aile haute du support, le passage de l’arbre en face de la lumière du U."
+            "Adosser le fond de la boîte à l’aile haute du support, le passage de l’arbre en face de la lumière du U.",
+            "Tracer sur l’aile les quatre trous du fond. Retirer la boîte, percer l’aile à Ø 4,5, ébavurer, remettre la boîte."
           ],
           "pieces": [],
           "quincaillerie": [],
           "cotes": [
-            "Boîte : bord gauche 10 mm à gauche du bord gauche du support du boîtier ; bas 25 mm sous le bas du support du boîtier"
+            "Boîte : bord gauche 14 mm à gauche du bord gauche du support du boîtier ; bord côté mur 2 mm derrière le bord avant du support du boîtier ; bas 27,8 mm sous le bas du support du boîtier"
           ],
           "poses": [],
           "liaisons": []
@@ -1421,10 +1462,10 @@
             }
           ],
           "cotes": [
-            "4 × VIS-INOX-M4x16 : dans la boîte et le support du boîtier, à 25 et 75 mm du bord gauche de la boîte ; à 41 et 75 mm du bas de la boîte",
-            "4 × ECROU-FREIN-M4 : dans le support du boîtier, à 15 et 65 mm du bord gauche du support du boîtier ; à 10 et 44 mm du haut du support du boîtier",
-            "4 × RONDELLE-INOX-M4 : dans la boîte et le support du boîtier, à 25 et 75 mm du bord gauche de la boîte ; à 41 et 75 mm du bas de la boîte",
-            "4 × RONDELLE-INOX-M4 : dans le support du boîtier, à 15 et 65 mm du bord gauche du support du boîtier ; à 10 et 44 mm du haut du support du boîtier",
+            "4 × VIS-INOX-M4x16 : dans la boîte et le support du boîtier, à 29 et 79 mm du bord gauche de la boîte ; à 43,8 et 79,8 mm du bas de la boîte",
+            "4 × ECROU-FREIN-M4 : dans le support du boîtier, à 15 et 65 mm du bord gauche du support du boîtier ; à 8 et 44 mm du haut du support du boîtier",
+            "4 × RONDELLE-INOX-M4 : dans la boîte et le support du boîtier, à 29 et 79 mm du bord gauche de la boîte ; à 43,8 et 79,8 mm du bas de la boîte",
+            "4 × RONDELLE-INOX-M4 : dans le support du boîtier, à 15 et 65 mm du bord gauche du support du boîtier ; à 8 et 44 mm du haut du support du boîtier",
             "Cordon de mastic-colle : 50 mm autour de chaque vis, côté intérieur de la boîte, aux positions des vis cotées ci-dessus"
           ],
           "poses": [],
@@ -1441,7 +1482,7 @@
           "numero": 1,
           "image": "notice-350x450-13-1.svg",
           "consignes": [
-            "Sur l’établi, découper la platine et sa fenêtre et percer ses trous selon la planche 6/6 (pivot, guidage, bout de l’axe du levier, contact).",
+            "Sur l’établi, découper la platine et sa fenêtre et percer ses trous selon la planche 6/6 (pivot, guidage, bout de l’axe du levier, contact, vis de la platine). Ses coins sont coupés : les colonnes des vis du couvercle et les presse-étoupes y passent.",
             "Percer les trous des entretoises en y présentant les cartes."
           ],
           "pieces": [
@@ -1456,7 +1497,7 @@
           ],
           "quincaillerie": [],
           "cotes": [
-            "Platine : 230 mm de gauche à droite, 3 mm d’avant en arrière, 180 mm de haut"
+            "Platine : 226 mm de gauche à droite, 3 mm d’avant en arrière, 172 mm de haut"
           ],
           "poses": [],
           "liaisons": []
@@ -1503,8 +1544,8 @@
             }
           ],
           "cotes": [
-            "Berceau : bord gauche 30 mm à droite du bord gauche de la platine ; bas 3 mm au-dessus du bas de la platine",
-            "2 × VIS-INOX-M4x16 : dans la platine et le berceau, à 37,5 et 140 mm du bord gauche de la platine ; à 14 et 19 mm du bas de la platine",
+            "Berceau : bord gauche 31,5 mm à droite du bord gauche de la platine ; bas 0,8 mm au-dessus du bas de la platine",
+            "2 × VIS-INOX-M4x16 : dans la platine et le berceau, à 39 et 141,5 mm du bord gauche de la platine ; à 11,8 et 16,8 mm du bas de la platine",
             "2 × RONDELLE-INOX-M4 : dans le berceau et la platine, à 7,5 et 110 mm du bord gauche du berceau ; à 11 et 16 mm du bas du berceau",
             "2 × ECROU-FREIN-M4 : dans le berceau et la platine, à 7,5 et 110 mm du bord gauche du berceau ; à 11 et 16 mm du bas du berceau"
           ],
@@ -1539,7 +1580,7 @@
           ],
           "cotes": [
             "Motoréducteur : bord gauche 17,5 mm à droite du bord gauche du berceau ; bas au ras du bas du berceau",
-            "4 × VIS-INOX-M3x10 : dans le berceau et le motoréducteur, à 42,5 et 70,5 mm du bord droit du berceau ; à 5 et 27 mm du bas du berceau"
+            "4 × VIS-INOX-M3x10 : dans le berceau et le motoréducteur, à 42,7 et 70,7 mm du bord droit du berceau ; à 5 et 27 mm du bas du berceau"
           ],
           "poses": [],
           "liaisons": []
@@ -1548,9 +1589,18 @@
           "numero": 4,
           "image": "notice-350x450-13-4.svg",
           "consignes": [
-            "Emmancher l’arbre dans l’accouplement et l’accouplement sur la sortie du réducteur ; serrer les vis de pression."
+            "L’accouplement prolonge la sortie du moteur par l’arbre : l’emmancher sur la sortie du réducteur, côté 6 mm, presque contre lui, et y enfoncer l’arbre jusqu’à son milieu.",
+            "Serrer ses vis de pression. Il doit tourner et monter avec le berceau sans rien toucher."
           ],
           "pieces": [
+            {
+              "designation": "Accouplement",
+              "section": "Accouplement rigide 6 → 8 mm, Ø 14×25",
+              "quantite": 1,
+              "references": [
+                "ACCOUPLEMENT-6x8"
+              ]
+            },
             {
               "designation": "Arbre",
               "section": "Rond Ø 8, coupé dans la même barre que l’axe du levier",
@@ -1560,18 +1610,10 @@
               ]
             }
           ],
-          "quincaillerie": [
-            {
-              "designation": "Accouplement de l’arbre sur la sortie du réducteur",
-              "reference": "ACCOUPLEMENT-6x8",
-              "article": "Accouplement rigide aluminium 6 → 8 mm, L 25, Ø 14",
-              "quantite": 1,
-              "mesure": "u"
-            }
-          ],
+          "quincaillerie": [],
           "cotes": [
-            "Arbre : milieu 12 mm à gauche du bord droit du motoréducteur ; milieu 16 mm au-dessus du bas du motoréducteur",
-            "1 × ACCOUPLEMENT-6x8 : dans le motoréducteur et l’arbre, à 12 mm du bord droit du motoréducteur ; au milieu, à 16 mm du bas du motoréducteur"
+            "Accouplement : milieu 12 mm à gauche du bord droit du motoréducteur ; milieu 13 mm derrière le bord côté mur du motoréducteur ; milieu 16 mm au-dessus du bas du motoréducteur",
+            "Arbre : milieu 7 mm à droite du bord gauche de l’accouplement ; bord avant 12,5 mm derrière le bord avant de l’accouplement ; milieu 7 mm au-dessus du bas de l’accouplement"
           ],
           "poses": [],
           "liaisons": []
@@ -2062,12 +2104,12 @@
             }
           ],
           "cotes": [
-            "4 × ENTRETOISE-M3-10 : dans la platine et la carte principale, à 10,5 et 124,5 mm du bord gauche de la platine ; à 45 et 119 mm du haut de la platine",
-            "4 × ENTRETOISE-M3-10 : dans la platine et la carte de la réserve, à 11,5 et 93,5 mm du bord droit de la platine ; à 28 et 70 mm du haut de la platine",
-            "4 × ENTRETOISE-M3-10 : dans la platine et le chargeur, à 17 et 88 mm du bord droit de la platine ; à 62 et 97 mm du bas de la platine",
-            "4 × VIS-INOX-M3x6 : dans la platine et la carte principale, à 10,5 et 124,5 mm du bord gauche de la platine ; à 45 et 119 mm du haut de la platine",
-            "4 × VIS-INOX-M3x6 : dans la platine et la carte de la réserve, à 11,5 et 93,5 mm du bord droit de la platine ; à 28 et 70 mm du haut de la platine",
-            "4 × VIS-INOX-M3x6 : dans la platine et le chargeur, à 17 et 88 mm du bord droit de la platine ; à 62 et 97 mm du bas de la platine"
+            "4 × ENTRETOISE-M3-10 : dans la platine et la carte principale, à 12 et 126 mm du bord gauche de la platine ; à 39,2 et 113,2 mm du haut de la platine",
+            "4 × ENTRETOISE-M3-10 : dans la platine et la carte de la réserve, à 6 et 88 mm du bord droit de la platine ; à 22,2 et 64,2 mm du haut de la platine",
+            "4 × ENTRETOISE-M3-10 : dans la platine et le chargeur, à 17 et 88 mm du bord droit de la platine ; à 59,8 et 94,8 mm du bas de la platine",
+            "4 × VIS-INOX-M3x6 : dans la platine et la carte principale, à 12 et 126 mm du bord gauche de la platine ; à 39,2 et 113,2 mm du haut de la platine",
+            "4 × VIS-INOX-M3x6 : dans la platine et la carte de la réserve, à 6 et 88 mm du bord droit de la platine ; à 22,2 et 64,2 mm du haut de la platine",
+            "4 × VIS-INOX-M3x6 : dans la platine et le chargeur, à 17 et 88 mm du bord droit de la platine ; à 59,8 et 94,8 mm du bas de la platine"
           ],
           "poses": [],
           "liaisons": []
@@ -2091,9 +2133,9 @@
             }
           ],
           "cotes": [
-            "Carte principale : bord gauche 7,5 mm à droite du bord gauche de la platine ; bord côté mur 10 mm devant le bord avant de la platine ; haut 42 mm sous le haut de la platine",
-            "Carte de la réserve : bord droit 7,5 mm à gauche du bord droit de la platine ; bord côté mur 10 mm devant le bord avant de la platine ; haut 24 mm sous le haut de la platine",
-            "Chargeur : bord droit 13 mm à gauche du bord droit de la platine ; bord côté mur 10 mm devant le bord avant de la platine ; bas 58 mm au-dessus du bas de la platine",
+            "Carte principale : bord gauche 9 mm à droite du bord gauche de la platine ; bord côté mur 10 mm devant le bord avant de la platine ; haut 36,2 mm sous le haut de la platine",
+            "Carte de la réserve : bord droit 2 mm à gauche du bord droit de la platine ; bord côté mur 10 mm devant le bord avant de la platine ; haut 18,2 mm sous le haut de la platine",
+            "Chargeur : bord droit 13 mm à gauche du bord droit de la platine ; bord côté mur 10 mm devant le bord avant de la platine ; bas 55,8 mm au-dessus du bas de la platine",
             "4 × VIS-INOX-M3x6 : dans la carte principale, à 3 et 117 mm du bord gauche de la carte principale ; à 3 et 77 mm du bas de la carte principale",
             "4 × VIS-INOX-M3x6 : dans la carte de la réserve, à 4 et 86 mm du bord gauche de la carte de la réserve ; à 4 et 46 mm du bas de la carte de la réserve",
             "4 × VIS-INOX-M3x6 : dans le chargeur, à 4 et 75 mm du bord gauche du chargeur ; à 4 et 39 mm du bas du chargeur"
@@ -2154,10 +2196,10 @@
             }
           ],
           "cotes": [
-            "Contact « débrayée » : bord droit 40,1 mm à gauche du bord droit de la platine ; milieu 5,6 mm devant le bord avant de la platine ; bas 9,2 mm au-dessus du bas de la platine",
+            "Contact « débrayée » : bord droit 34,4 mm à gauche du bord droit de la platine ; milieu 5,6 mm devant le bord avant de la platine ; bas 7 mm au-dessus du bas de la platine",
             "2 × VIS-INOX-M3x20 : dans le contact « débrayée » et la platine, à 9,4 et 19,7 mm du bord gauche du contact « débrayée » ; à 2,8 et 25 mm du haut du contact « débrayée »",
-            "2 × RONDELLE-INOX-M3 : dans la platine et le contact « débrayée », à 50,9 et 61,2 mm du bord droit de la platine ; à 26,8 et 49 mm du bas de la platine",
-            "2 × ECROU-FREIN-M3 : dans la platine, à 50,9 et 61,2 mm du bord droit de la platine ; à 26,8 et 49 mm du bas de la platine"
+            "2 × RONDELLE-INOX-M3 : dans la platine et le contact « débrayée », à 45,2 et 55,5 mm du bord droit de la platine ; à 24,6 et 46,8 mm du bas de la platine",
+            "2 × ECROU-FREIN-M3 : dans la platine, à 45,2 et 55,5 mm du bord droit de la platine ; à 24,6 et 46,8 mm du bas de la platine"
           ],
           "poses": [],
           "liaisons": [
@@ -2180,7 +2222,8 @@
           "image": "notice-350x450-15-1.svg",
           "consignes": [
             "Graisser le joint à lèvre (graisse silicone) et le tenir dehors contre le fond de la boîte, devant la lumière de l’arbre, le côté du petit ressort vers le U.",
-            "Glisser l’arbre dans la lumière du fond, dans le joint, puis dans la lumière du U ; poser la platine équipée au fond de la boîte.",
+            "Passer une vis dans chacun des quatre trous de la platine et visser une entretoise derrière : elle tient la platine au-dessus des vis du support.",
+            "Glisser l’arbre dans la lumière du fond, dans le joint, puis dans la lumière du U ; poser la platine équipée, ses quatre entretoises sur les plots du fond.",
             "Le joint n’est pas fixé à la boîte : il monte et descend avec l’arbre, et couvre toujours toute la lumière."
           ],
           "pieces": [
@@ -2193,10 +2236,19 @@
               ]
             }
           ],
-          "quincaillerie": [],
+          "quincaillerie": [
+            {
+              "designation": "Cales de la platine, une par plot (4 entretoises)",
+              "reference": "ENTRETOISE-M3-10",
+              "article": "Entretoise nylon femelle-femelle M3×10",
+              "quantite": 4,
+              "mesure": "u"
+            }
+          ],
           "cotes": [
-            "Joint à lèvre : milieu 112,5 mm à gauche du bord droit de la boîte ; milieu 24 mm au-dessus du bas de la boîte",
-            "Platine : bord gauche 5 mm à droite du bord gauche de la boîte ; bord côté mur 3 mm devant le bord côté mur de la boîte ; bas 5 mm au-dessus du bas de la boîte"
+            "Joint à lèvre : milieu 114 mm à gauche du bord droit de la boîte ; milieu 1,5 mm derrière le bord côté mur de la boîte ; milieu 26,8 mm au-dessus du bas de la boîte",
+            "Platine : bord gauche 12 mm à droite du bord gauche de la boîte ; bord côté mur 25,2 mm devant le bord côté mur de la boîte ; bas 10 mm au-dessus du bas de la boîte",
+            "4 × ENTRETOISE-M3-10 : dans la platine et la boîte, à 4,5, 63, 163 et 221,5 mm du bord gauche de la platine ; à 5,5 et 111,5 mm du haut de la platine"
           ],
           "poses": [],
           "liaisons": []
@@ -2205,20 +2257,21 @@
           "numero": 2,
           "image": "notice-350x450-15-2.svg",
           "consignes": [
-            "La visser dans les plots de la boîte (4 vis)."
+            "Visser les quatre vis dans les plots, à la main : elles taillent leur filet dans le plastique. Arrêter dès que la platine ne bouge plus.",
+            "Les quatre têtes se voient de devant : deux au-dessus des cartes, une de chaque côté."
           ],
           "pieces": [],
           "quincaillerie": [
             {
-              "designation": "Platine vissée dans les plots de la boîte (4 vis)",
-              "reference": "VIS-TOLE-3,5x13",
-              "article": "Vis autotaraudeuse inox A4 3,5×13",
+              "designation": "Platine vissée dans les plots de la boîte (4 vis M3)",
+              "reference": "VIS-INOX-M3x20",
+              "article": "Vis tête cylindrique inox A2 M3×20 DIN 912",
               "quantite": 4,
               "mesure": "u"
             }
           ],
           "cotes": [
-            "4 × VIS-TOLE-3,5x13 : dans la platine et la boîte, à 8 et 222 mm du bord gauche de la platine ; à 8 et 172 mm du bas de la platine"
+            "4 × VIS-INOX-M3x20 : dans la platine et la boîte, à 4,5, 63, 163 et 221,5 mm du bord gauche de la platine ; à 5,5 et 111,5 mm du haut de la platine"
           ],
           "poses": [],
           "liaisons": []
@@ -2360,8 +2413,8 @@
           ],
           "quincaillerie": [],
           "cotes": [
-            "Couvercle : 240 mm de gauche à droite, 3 mm d’avant en arrière, 190 mm de haut",
-            "Bouton : milieu 100 mm à droite du bord gauche du couvercle ; milieu 17 mm sous le haut du couvercle"
+            "Couvercle : 254 mm de gauche à droite, 28 mm d’avant en arrière, 200 mm de haut",
+            "Bouton : milieu 107 mm à droite du bord gauche du couvercle ; milieu 21,8 mm sous le haut du couvercle"
           ],
           "poses": [],
           "liaisons": []
@@ -2385,7 +2438,7 @@
           ],
           "quincaillerie": [],
           "cotes": [
-            "LED : milieu 100 mm à gauche du bord droit du couvercle ; milieu 17 mm sous le haut du couvercle"
+            "LED : milieu 107 mm à gauche du bord droit du couvercle ; milieu 21,8 mm sous le haut du couvercle"
           ],
           "poses": [],
           "liaisons": []
@@ -2418,8 +2471,8 @@
           ],
           "quincaillerie": [],
           "cotes": [
-            "Presse-étoupe du levier : milieu 84,5 mm à gauche du bord droit du couvercle ; bord avant 6,5 mm devant le bord avant du couvercle ; milieu 31,5 mm au-dessus du bas du couvercle",
-            "Patte du ressort : bord droit 70,5 mm à gauche du bord droit du couvercle ; bas 17,5 mm au-dessus du bas du couvercle"
+            "Presse-étoupe du levier : milieu 88 mm à gauche du bord droit du couvercle ; bord côté mur 0,5 mm devant le bord côté mur du couvercle ; milieu 36,3 mm au-dessus du bas du couvercle",
+            "Patte du ressort : bord droit 74 mm à gauche du bord droit du couvercle ; bas 22,3 mm au-dessus du bas du couvercle"
           ],
           "poses": [],
           "liaisons": []
@@ -2491,10 +2544,10 @@
             }
           ],
           "cotes": [
-            "Axe du levier : milieu 84,5 mm à gauche du bord droit du couvercle ; bord avant 19,7 mm devant le bord avant du couvercle ; milieu 31,5 mm au-dessus du bas du couvercle",
+            "Axe du levier : milieu 88 mm à gauche du bord droit du couvercle ; bord avant 19,7 mm devant le bord avant du couvercle ; milieu 36,3 mm au-dessus du bas du couvercle",
             "Moyeu de la manivelle : bord côté mur 18,8 mm devant le bord côté mur de l’axe du levier",
             "Manivelle : bord côté mur 15,8 mm devant le bord côté mur de l’axe du levier",
-            "Bague d’arrêt : bord avant 48,2 mm derrière le bord avant de l’axe du levier",
+            "Bague d’arrêt : bord côté mur 36,1 mm devant le bord côté mur de l’axe du levier",
             "3 × VIS-INOX-M3x6 : dans la manivelle et le moyeu de la manivelle, à 5,8, 14 et 22,2 mm du bord gauche de la manivelle ; à 4,5 et 18,8 mm du haut de la manivelle",
             "1 × VIS-INOX-M4x16 : dans la manivelle, au milieu, à 14 mm du bord gauche de la manivelle ; à 6 mm du bas de la manivelle",
             "1 × ECROU-FREIN-M4 : dans la manivelle, au milieu, à 14 mm du bord gauche de la manivelle ; à 6 mm du bas de la manivelle"
@@ -2538,7 +2591,7 @@
           ],
           "cotes": [
             "Moyeu du levier : bord avant 3 mm derrière le bord avant de l’axe du levier",
-            "Levier : bord droit 14,5 mm à gauche du bord droit du couvercle ; bord côté mur 16,7 mm devant le bord avant du couvercle ; bas 18,5 mm au-dessus du bas du couvercle",
+            "Levier : bord droit 18 mm à gauche du bord droit du couvercle ; bord côté mur 16,7 mm devant le bord avant du couvercle ; bas 23,3 mm au-dessus du bas du couvercle",
             "3 × VIS-INOX-M3x6 : dans le levier et le moyeu du levier, à 22,8, 31 et 39,2 mm du bord gauche du levier ; à 3,5 et 17,8 mm du haut du levier"
           ],
           "poses": [],
@@ -2630,7 +2683,7 @@
           "quincaillerie": [],
           "cotes": [
             "Boucle d’égouttage : creux à 60 mm sous le presse-étoupe du câble",
-            "Câble le long du capot : à 445 mm au-dessus du bas du capot ; 4 attaches, tous les 101,2 mm",
+            "Câble le long du capot : à 442,2 mm au-dessus du bas du capot ; 4 attaches, tous les 103,1 mm",
             "Câble le long du mur : au-delà du montant côté rangement ; 2 attaches, la première à 20 mm au-dessus de la course le long du capot, puis tous les 110 mm"
           ],
           "poses": [],
@@ -2668,7 +2721,7 @@
           "pieces": [],
           "quincaillerie": [],
           "cotes": [
-            "Couvercle : bord gauche au ras du bord gauche de la boîte ; bas au ras du bas de la boîte"
+            "Couvercle : bord gauche 2 mm à gauche du bord gauche de la boîte ; bord côté mur 2 mm derrière le bord avant de la boîte ; bas 2 mm sous le bas de la boîte"
           ],
           "poses": [],
           "liaisons": []

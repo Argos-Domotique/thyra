@@ -246,14 +246,13 @@ def test_la_quincaillerie_suit_les_pieces_du_modele(modeles, nom):
     # entretoises : 2 par entretoise, 4 entretoises par carte et pour le chargeur
     assert q["VIS-INOX-M3x10"].besoin == 2 * n("Capteur reed") + 4 * n("Moteur")
     # … et 3 par moyeu, sur la manivelle et sur le levier.
-    assert q["VIS-INOX-M3x6"].besoin == 24 + 3 * n("Moyeu") == 30 and q["ENTRETOISE-M3-10"].besoin == 12
-    assert q["VIS-INOX-M3x20"].besoin == 2 * n("Contact débrayée") == 2
+    assert q["VIS-INOX-M3x6"].besoin == 24 + 3 * n("Moyeu") == 30 and q["ENTRETOISE-M3-10"].besoin == 12 + 4
+    assert q["VIS-INOX-M3x20"].besoin == 2 * n("Contact débrayée") + 4 * n("Platine moteur") == 6
     assert q["ECROU-FREIN-M3"].besoin == 2 * n("Capteur reed") + 2 * n("Contact débrayée")
     assert q["RONDELLE-INOX-M3"].besoin == 2 * 2 + 2  # sous les écrous des capteurs, sous le contact
     # Une rallonge de 1 m à 4 conducteurs, deux fils par capteur à raccorder.
     assert q["CABLE-4x0,22"].besoin == 1
     assert q["RACCORD-ETANCHE-0,25"].besoin == 2 * n("Capteur reed") == 4
-    assert q["ACCOUPLEMENT-6x8"].besoin == n("Arbre") == 1
     cremaillere = next(p for p in modele.pieces if p.designation == "Crémaillère")
     assert q["COLLE-EPOXY"].besoin >= cremaillere.longueur_mm / 1000
 
@@ -267,18 +266,22 @@ def test_l_outillage_du_modele_est_liste_une_fois_hors_du_total(modeles, nom):
     assert chiffrage.total == pytest.approx(achats)
 
 
-# Articles qu’aucun vendeur français en ligne n’affiche au relevé du 11 décembre
-# 2026 : comptés à leur estimation et signalés « sans lien ». Un nouvel article
-# sans lien fait échouer le test.
-SANS_VENDEUR_CONNU = {"GEWISS-GW44208"}
-
-
 @pytest.mark.parametrize("nom", list(PREREGLAGES))
 def test_chaque_ligne_d_achat_a_un_lien_et_un_prix_date(modeles, nom):
     chiffrage = chiffrer_tout(modeles[nom].pieces, table_versionnee())
     assert [l.reference for l in chiffrage.sans_prix] == []
-    assert {l.reference for l in chiffrage.sans_lien} == SANS_VENDEUR_CONNU
+    assert [l.reference for l in chiffrage.sans_lien] == []
     assert all(l.article.date_releve for l in chiffrage.lignes)
+
+
+@pytest.mark.parametrize("nom", list(PREREGLAGES))
+def test_la_boite_s_achete_par_un_lien_avec_son_indice_d_etancheite(modeles, nom):
+    """Ticket #34."""
+    ligne, = [l for l in chiffrer_tout(modeles[nom].pieces, table_versionnee()).lignes
+              if l.designation == "Boîte étanche"]
+    assert ligne.reference == "GEWISS-GW44208" and "IP56" in ligne.article.article
+    assert ligne.article.lien.startswith("https://") and "gw44208" in ligne.article.lien
+    assert ligne.article.date_releve and "estimation" not in ligne.article.type_fournisseur
 
 
 @pytest.mark.parametrize("nom", list(PREREGLAGES))

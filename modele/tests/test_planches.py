@@ -105,13 +105,15 @@ def test_le_cadre_cote_la_cloison_arriere_et_le_support_du_boitier(modele, pdf):
 
 def test_les_percages_du_boitier_sont_cotes(modele, pdf):
     t = textes(pdf["4-boitier"])
-    boite = _boite(modele, [modele.piece("Boîte étanche 1"), modele.piece("Couvercle 1")])
+    corps, couvercle = (modele.piece(n).forme.BoundBox for n in ("Boîte étanche 1", "Couvercle 1"))
     for p in modele.percages_boitier:
+        boite = couvercle if p.face == "couvercle" else corps  # la pièce que l’on perce
         assert p.nom in t
         assert f"Ø {mm(p.diametre_mm)}" in t
         assert mm(p.x_mm - boite.XMin) in t
         origine = boite.YMin if p.face == "dessous" else boite.ZMin
         assert mm(p.h_mm - origine) in t
+        assert p.etancheite in t
     assert modele.boite.reference in " ".join(t)
 
 
@@ -180,7 +182,7 @@ def test_la_planche_du_debrayage_cote_chaque_tole_et_les_deux_positions(modele, 
 def test_les_trous_du_debrayage_tombent_sur_ceux_des_pieces(modele):
     """Chaque trou coté est bien vide dans la tôle dessinée, et bordé de
     matière."""
-    from porte.boitier import BOITE_EP
+    from porte.boitier import COIN
     from porte.planches import Contexte, _trous_debrayage
 
     boite = modele.piece("Boîte étanche 1").forme.BoundBox
@@ -188,7 +190,7 @@ def test_les_trous_du_debrayage_tombent_sur_ceux_des_pieces(modele):
         forme = modele.piece(nom_piece).forme
         b = forme.BoundBox
         for quoi, (u, v), diametre in trous:
-            centre = FreeCAD.Vector(boite.XMin + BOITE_EP + u, b.Center.y, boite.ZMin + BOITE_EP + v)
+            centre = FreeCAD.Vector(boite.XMin + COIN[0] + u, b.Center.y, boite.ZMin + COIN[1] + v)
             assert not forme.isInside(centre, 1e-6, True), (nom_piece, quoi)
             largeur = float(diametre.removeprefix("Ø ").split(" × ")[0].replace(",", "."))
             for sens in (1, -1):

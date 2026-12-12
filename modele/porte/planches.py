@@ -29,8 +29,11 @@ from collections import Counter
 import FreeCAD
 
 from porte import debrayage as D
-from porte.boitier import ARBRE, BOITE_EP, DEBATTEMENT_DEBRAYAGE, PLATINE_EP
+from porte.boitier import (ARBRE, COIN, COLONNES_CORPS, COUVERCLE_DEDANS, DEBATTEMENT_DEBRAYAGE,
+                           ENCOCHE_PRESSES, JEU_COLONNE, PERCAGE_M3, PLATINE_BAS, PLATINE_DEMI,
+                           PLATINE_EP, PLATINE_HAUT, PLOTS_PLATINE)
 from porte.cable import BOUCLE, PAS_ATTACHES, CheminCable, chemin_cable_bus
+from porte.cotes import origine_percage
 from porte.dessin import (Case, Planche, Repere, couper, couper_lignes, echelle_pour, formes, mm,
                           projeter)
 from porte.modele import ENGAGEMENT, RAYON_ANGLES, Modele, construire
@@ -326,7 +329,6 @@ def _boitier(c: Contexte) -> Planche:
     cases = tuple(Case(zone.x0, milieu, zone.x1, zone.y1).grille(1, 3)[0])
     tableau_case, cable_case = Case(zone.x0, zone.y0, zone.x1, milieu).grille(
         1, 2, poids=[1, 2])[0]
-    b = c.boite("Boîte étanche 1", "Couvercle 1")
     corps, couvercle = m.piece("Boîte étanche 1"), m.piece("Couvercle 1")
     marges = (24, 26, 8, 6)
     vues = [
@@ -339,15 +341,16 @@ def _boitier(c: Contexte) -> Planche:
     for (face, vue, titre), case in zip(vues, cases):
         r = planche.placer(vue, case, marges=marges, echelle=n)
         percages = [x for x in m.percages_boitier if x.face == face]
+        x0, h0, _, _ = origine_percage(m, percages[0])
         if face == "dessous":
             # u = x, v = -y : la face du couvercle (y le plus petit) est en haut.
             positions = [(x.x_mm, -x.h_mm) for x in percages]
-            r.chaine([b.XMin] + [u for u, _ in positions], r.v0, -8)
-            r.chaine([-b.YMin] + [v for _, v in positions], r.u0, -8, verticale=True)
+            r.chaine([x0] + [u for u, _ in positions], r.v0, -8)
+            r.chaine([-h0] + [v for _, v in positions], r.u0, -8, verticale=True)
         else:
             positions = [(x.x_mm, x.h_mm) for x in percages]
-            r.chaine([b.XMin] + [u for u, _ in positions], r.v0, -8)
-            r.chaine([b.ZMin] + [v for _, v in positions], r.u0, -8, verticale=True)
+            r.chaine([x0] + [u for u, _ in positions], r.v0, -8)
+            r.chaine([h0] + [v for _, v in positions], r.u0, -8, verticale=True)
         for percage, (u, v) in zip(percages, positions):
             x, y = r.p(u, v)
             decalage = percage.diametre_mm / 2 / r.echelle + 0.8
@@ -358,21 +361,21 @@ def _boitier(c: Contexte) -> Planche:
 
     lignes = []
     for x in m.percages_boitier:
-        origine = b.YMin if x.face == "dessous" else b.ZMin
-        lignes.append((x.nom, FACES[x.face], mm(x.x_mm - b.XMin), mm(x.h_mm - origine),
+        x0, h0, _, _ = origine_percage(m, x)
+        lignes.append((x.nom, FACES[x.face], mm(x.x_mm - x0), mm(x.h_mm - h0),
                        f"Ø {mm(x.diametre_mm)}" + (f" × {mm(x.diametre_mm + x.course_mm)}"
-                                                   if x.course_mm else "")))
+                                                   if x.course_mm else ""), x.etancheite))
     xt, yt = tableau_case.x0 + 4, tableau_case.y1 - 6
     planche.page.texte(xt, yt, "Perçages", taille=3.0, gras=True)
-    planche.tableau(xt, yt - 3, ("Perçage", "Face", "x", "z ou y", "Ø"), lignes,
-                    (44, 22, 16, 16, 16), taille=2.1)
+    planche.tableau(xt, yt - 3, ("Perçage", "Face", "x", "z ou y", "Ø", "Refermé par"), lignes,
+                    (36, 17, 12, 13, 14, 34), taille=2.1)
     _cable(c, planche, cable_case)
     planche.notes(planche.bandeau(), [
         f"Boîte Gewiss {m.boite.reference} ({m.boite.largeur} × {m.boite.hauteur} × "
-        f"{m.boite.profondeur} mm) et son couvercle.",
-        "x depuis le bord gauche de la boîte vu du côté protégé ; sur le fond et le "
-        "couvercle, z depuis le dessous de la boîte ; sur le dessous, y depuis la face "
-        "avant du couvercle.",
+        f"{m.boite.profondeur} mm dehors), {m.boite.indice} : chaque trou est refermé par la pièce du "
+        "tableau, aucun autre n’est percé.",
+        "x depuis le bord gauche de la pièce percée (la boîte, ou son couvercle, plus large), vue du côté "
+        "protégé ; z depuis son bas ; sur le dessous, y depuis le bord ouvert de la boîte.",
         "Presse-étoupes M16 : le câble du bus (12 V, 0 V, A, B) et la rallonge des capteurs. "
         "Ils sont dessous pour que l’eau ne remonte pas le long des câbles jusque dans la boîte.",
         f"Câble du bus (recommandation de pose) : une boucle d’égouttage sous son "
@@ -383,8 +386,8 @@ def _boitier(c: Contexte) -> Planche:
         f"Le passage de l’arbre est une lumière : deux trous Ø {mm(ARBRE + 1)}, l’un "
         f"{mm(DEBATTEMENT_DEBRAYAGE)} mm au-dessus de l’autre (z donne celui du bas), et la matière limée "
         "entre eux. Le joint à lèvre, dehors, la couvre toujours. La boîte tient au "
-        "U du haut par le support du boîtier (planche 3/6), vissée contre son fond ; ces vis, "
-        "celles de la platine et toute la visserie sont cotées sur la planche 5/6.",
+        "U du haut par le support du boîtier (planche 3/6), vissée contre son fond ; la "
+        "platine tient sur les plots du fond (planche 6/6). Toute la visserie est cotée sur la planche 5/6.",
     ], titre="Notes", taille=2.1)
     return planche
 
@@ -432,7 +435,7 @@ def _cable(c: Contexte, planche: Planche, case: Case) -> None:
 
 # --- 5 Positions de pose ------------------------------------------------------
 
-TAILLE_POSE = 1.75  # mm : le texte du tableau des positions de pose
+TAILLE_POSE = 1.7  # mm : le texte du tableau des positions de pose
 COLONNES_POSE = 3
 
 
@@ -508,7 +511,9 @@ def _trous_debrayage(c: Contexte) -> dict[str, list[tuple[str, tuple[float, floa
         "Platine moteur 1": [
             ("Pivot", m.pivot, f"Ø {mm(D.TROU_M4)}"), ("Guidage", m.guide, f"Ø {mm(D.TROU_M4)}"),
             ("Bout de l’axe du levier", m.axe, f"Ø {mm(D.TROU_AXE_PLATINE)}"),
-            *((f"Contact {i}", p, f"Ø {mm(D.TROU_M3)}") for i, p in enumerate(m.trous_contact, 1))],
+            *((f"Contact {i}", p, f"Ø {mm(D.TROU_M3)}") for i, p in enumerate(m.trous_contact, 1)),
+            *((f"Vis dans la boîte {i}", (x + COUVERCLE_DEDANS[0] / 2, z + COUVERCLE_DEDANS[1] / 2),
+               f"Ø {mm(PERCAGE_M3)}") for i, (x, z) in enumerate(PLOTS_PLATINE, 1))],
     }
 
 
@@ -521,8 +526,8 @@ def _debrayage(c: Contexte) -> Planche:
     gauche = c.p.cote_rangement == "gauche"
 
     def place(u, v):  # des cotes dans la boîte au modèle
-        x = coffret.XMax - BOITE_EP - u if gauche else coffret.XMin + BOITE_EP + u
-        return x, coffret.ZMin + BOITE_EP + v
+        x = coffret.XMax - COIN[0] - u if gauche else coffret.XMin + COIN[0] + u
+        return x, coffret.ZMin + COIN[1] + v
 
     (haut,), (bas,) = planche.zone().grille(2, 1)
     mecanisme, levier, manivelle, patte, pli = haut.grille(1, 5, poids=[95, 125, 55, 73, 36])[0]
@@ -589,10 +594,17 @@ def _debrayage(c: Contexte) -> Planche:
     xs = sorted(place(u, 0)[0] - bp.XMin for u in (u0, u1))
     zs = [place(0, v)[1] - bp.ZMin for v in (v0, v1)]
     cb = meca.contour_berceau
+    cx, cz = (c - JEU_COLONNE for c in COLONNES_CORPS)
+    haut_, bas_ = (f"{mm(round(PLATINE_DEMI - cx, 1))} × {mm(round(z, 1))}"
+                   for z in (PLATINE_HAUT - cz, -cz - PLATINE_BAS))
+    presses = f"{mm(PLATINE_DEMI - ENCOCHE_PRESSES[0])} × {mm(ENCOCHE_PRESSES[1] - PLATINE_BAS)}"
+    coins = (f"les deux du haut {haut_} ; en bas {bas_}, et {presses} côté presse-étoupes "
+             f"({'à gauche' if gauche else 'à droite'})")
     planche.notes(planche.bandeau(), [
         "x et z depuis le coin bas gauche de chaque tôle, vue du côté protégé. Bords ébavurés.",
         f"Platine : fenêtre de x = {mm(xs[0])} à {mm(xs[1])} et de z = {mm(zs[0])} à {mm(zs[1])} ; les "
-        "trous des entretoises se percent en présentant les cartes (planche 5/6).",
+        "trous des entretoises se percent en présentant les cartes (planche 5/6). Coins coupés (largeur × "
+        f"hauteur) : {coins}.",
         f"Berceau : {mm(cb['haut'] - cb['bas'])} mm de haut sur {mm(cb['coude'] - cb['gauche'])} mm du côté "
         f"du pivot, puis {mm(cb['oreille'] - cb['bas'])} mm. Levier : barre de {mm(D.LEVIER_LARGEUR)} mm à "
         f"bouts ronds, disque Ø {mm(2 * D.LEVIER_DISQUE)} autour de l’axe. Manivelle : disque "
