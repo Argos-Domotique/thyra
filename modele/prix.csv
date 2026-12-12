@@ -1,9 +1,9 @@
 reference;article;mesure;conditionnement;unite_achat;prix_unitaire_eur;date_releve;type_fournisseur;lien
 ALU-TR-40x80x2;Tube rectangulaire aluminium 6060 80×40×2, coupe au cm;m;1;m;22,27;2026-12-11;Le Métal;https://lemetal.fr/tube-aluminium-rectangle-80-x-40-x-2-qualite-6060.html
-ALU-U-40x40x3;Profilé U aluminium 6060 40×40×3;m;1;m;9,00;2026-12-11;estimation, aucun vendeur en ligne trouvé;
+ALU-U-40x40x3;Profilé U aluminium 6060 (PA38) 40×40×40×3, barre de 1 m, GAL-Industrial;m;1;barre de 1 m;14,31;2026-12-12;Castorama (vendu par GAL-Industrial);https://www.castorama.fr/mkp/profil-en-u-en-aluminium-gal-industrial-40x40x40x3-mm-100-cm-aluminium-pa38-d-coupe-sur-mesure/5906361740478_CAFR.prd
 ALU-CORNIERE-30x30x3;Cornière aluminium 6060 30×30×3, coupe au cm;m;1;m;12,61;2026-12-11;Le Métal;https://lemetal.fr/corniere-aluminium-30-x-30-x-3-qualite-6060.html
 ALU-PLAT-30x3;Plat aluminium 30×3, au mètre;m;1;m;8,20;2026-12-11;Fer à Faire;https://fer-a-faire.fr/boutique/plat-aluminium-30x3/
-PEHD-PLAT-15;Plat PEHD 15×15;m;1;m;4,00;2026-12-11;estimation, aucun vendeur en ligne trouvé;
+PEHD-PLAQUE-15;Plaque PEHD noir 15 mm, 495 × 995 mm, à faire débiter en bandes (découpe sur mesure en plus);m;19,9;plaque de 495 × 995 mm;53,16;2026-12-12;Lacrylic;https://www.decoupe-plexi-sur-mesure.com/p/192/plaque-plastique-pehd-noir-ep-15-mm
 ALU-TOLE-4;Tôle aluminium 5754 4 mm, largeur 1 m, découpe au cm;m²;1;m²;191,83;2026-12-11;Le Métal;https://lemetal.fr/tole-alu-ep-4-qualite-5754.html
 ALU-TOLE-3;Tôle aluminium 5754 3 mm, largeur 1 m, découpe au cm;m²;1;m²;144,88;2026-12-11;Le Métal;https://lemetal.fr/tole-alu-ep-3-qualite-5754.html
 ALU-TOLE-1,5;Tôle aluminium 5754 1,5 mm, largeur 1 m, découpe au cm (pliage à faire);m²;1;m²;74,44;2026-12-11;Le Métal;https://lemetal.fr/tole-alu-ep-1-5-qualite-5754.html

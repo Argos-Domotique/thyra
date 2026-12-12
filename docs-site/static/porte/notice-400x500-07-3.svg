@@ -8,11 +8,11 @@
 </g>
 <g class="cable" font-family="sans-serif" font-size="12" fill="#2b8a3e">
 <defs><marker id="fleche-cable" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2b8a3e"/></marker></defs>
-<path class="chemin" d="M475.4 167.4 L613.2 200" fill="none" stroke="#2b8a3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#fleche-cable)"/>
-<circle class="attache" cx="486.1" cy="170" r="4" fill="#ffffff" stroke="#2b8a3e" stroke-width="1.5"/>
-<circle class="attache" cx="544.3" cy="183.7" r="4" fill="#ffffff" stroke="#2b8a3e" stroke-width="1.5"/>
-<circle class="attache" cx="602.4" cy="197.5" r="4" fill="#ffffff" stroke="#2b8a3e" stroke-width="1.5"/>
-<text x="625.2" y="204">raccords des fils des capteurs</text>
+<path class="chemin" d="M475.4 165.3 L613.2 197.9" fill="none" stroke="#2b8a3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#fleche-cable)"/>
+<circle class="attache" cx="486.1" cy="167.9" r="4" fill="#ffffff" stroke="#2b8a3e" stroke-width="1.5"/>
+<circle class="attache" cx="544.3" cy="181.6" r="4" fill="#ffffff" stroke="#2b8a3e" stroke-width="1.5"/>
+<circle class="attache" cx="602.4" cy="195.4" r="4" fill="#ffffff" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="625.2" y="201.9">raccords des fils des capteurs</text>
 </g>
 <g class="visserie-posee" fill="#8a9099">
 <circle cx="491" cy="181.4" r="1.5"/>
@@ -34,47 +34,47 @@
 </g>
 <g class="cotes">
 <g class="cote" data-numero="1">
-<path d="M746 233 L619.7 203.2" stroke="#7048e8" stroke-width="1" fill="none" marker-start="url(#fleche-cote)" marker-end="url(#fleche-cote)"/>
-<circle cx="682.9" cy="218.1" r="8.5" fill="#ffffff" stroke="#7048e8" stroke-width="1.3"/>
-<text x="682.9" y="218.6" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="700" fill="#7048e8">1</text>
+<path d="M746 230.9 L619.7 201" stroke="#7048e8" stroke-width="1" fill="none" marker-start="url(#fleche-cote)" marker-end="url(#fleche-cote)"/>
+<circle cx="682.9" cy="216" r="8.5" fill="#ffffff" stroke="#7048e8" stroke-width="1.3"/>
+<text x="682.9" y="216.5" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="700" fill="#7048e8">1</text>
 </g>
 <g class="cote" data-numero="2">
-<path d="M475.4 167.4 L613.2 200" stroke="#7048e8" stroke-width="1" fill="none" marker-start="url(#fleche-cote)" marker-end="url(#fleche-cote)"/>
-<circle cx="544.3" cy="183.7" r="8.5" fill="#ffffff" stroke="#7048e8" stroke-width="1.3"/>
-<text x="544.3" y="184.2" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="700" fill="#7048e8">2</text>
+<path d="M475.4 165.3 L613.2 197.9" stroke="#7048e8" stroke-width="1" fill="none" marker-start="url(#fleche-cote)" marker-end="url(#fleche-cote)"/>
+<circle cx="544.3" cy="181.6" r="8.5" fill="#ffffff" stroke="#7048e8" stroke-width="1.3"/>
+<text x="544.3" y="182.1" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="700" fill="#7048e8">2</text>
 </g>
 <g class="cote" data-numero="3">
-<path d="M486.1 170 L544.3 183.7" stroke="#7048e8" stroke-width="1" fill="none" marker-start="url(#fleche-cote)" marker-end="url(#fleche-cote)"/>
-<circle cx="515.2" cy="176.9" r="8.5" fill="#ffffff" stroke="#7048e8" stroke-width="1.3"/>
-<text x="515.2" y="177.4" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="700" fill="#7048e8">3</text>
+<path d="M486.1 167.9 L544.3 181.6" stroke="#7048e8" stroke-width="1" fill="none" marker-start="url(#fleche-cote)" marker-end="url(#fleche-cote)"/>
+<circle cx="515.2" cy="174.7" r="8.5" fill="#ffffff" stroke="#7048e8" stroke-width="1.3"/>
+<text x="515.2" y="175.2" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="700" fill="#7048e8">3</text>
 </g>
 </g>
 <g class="loupe">
 <clipPath id="loupe"><circle cx="328" cy="467" r="105"/></clipPath>
-<circle cx="613.2" cy="200" r="21" fill="none" stroke="#1864ab" stroke-width="1"/>
-<path d="M597.9 214.4 L404.7 395.2" stroke="#1864ab" stroke-width="1"/>
+<circle cx="613.2" cy="197.9" r="21" fill="none" stroke="#1864ab" stroke-width="1"/>
+<path d="M598 212.3 L404.4 394.9" stroke="#1864ab" stroke-width="1"/>
 <circle cx="328" cy="467" r="105" fill="#ffffff"/>
 <g clip-path="url(#loupe)">
 <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-<path class="posee" stroke="#8a9099" stroke-width="0.8" d="M-1487.9 -102.3 L1038.4 494.9M-1487.9 -110.4 L1038.4 487M-1447.1 -148.7 L1078.8 448.7M-224.8 350.4 L890.8 614.1M-224.8 244.1 L997.9 533.2"/>
+<path class="posee" stroke="#8a9099" stroke-width="0.8" d="M-1487.9 -91.6 L1038.4 505.5M-1487.9 -99.8 L1038.4 497.7M-1447.1 -138.1 L1078.8 459.4M-224.8 361 L890.8 624.7M-224.8 254.8 L997.9 543.9"/>
 </g>
 <g class="visserie-posee" fill="#8a9099">
-<circle cx="-283.4" cy="373.6" r="1.5"/>
-<circle cx="-245.6" cy="382.5" r="1.5"/>
-<circle cx="-277.3" cy="367.8" r="1.5"/>
-<circle cx="-239.5" cy="376.8" r="1.5"/>
-<circle cx="-277.3" cy="367.8" r="1.5"/>
-<circle cx="-239.5" cy="376.8" r="1.5"/>
-<circle cx="-288.8" cy="284.6" r="1.5"/>
-<circle cx="-240.2" cy="296.1" r="1.5"/>
-<circle cx="909.5" cy="655.6" r="1.5"/>
-<circle cx="947.3" cy="664.6" r="1.5"/>
-<circle cx="915.6" cy="649.9" r="1.5"/>
-<circle cx="953.4" cy="658.8" r="1.5"/>
-<circle cx="915.6" cy="649.9" r="1.5"/>
-<circle cx="953.4" cy="658.8" r="1.5"/>
-<circle cx="904.1" cy="566.6" r="1.5"/>
-<circle cx="952.7" cy="578.1" r="1.5"/>
+<circle cx="-283.4" cy="384.2" r="1.5"/>
+<circle cx="-245.6" cy="393.1" r="1.5"/>
+<circle cx="-277.3" cy="378.5" r="1.5"/>
+<circle cx="-239.5" cy="387.4" r="1.5"/>
+<circle cx="-277.3" cy="378.5" r="1.5"/>
+<circle cx="-239.5" cy="387.4" r="1.5"/>
+<circle cx="-288.8" cy="295.2" r="1.5"/>
+<circle cx="-240.2" cy="306.7" r="1.5"/>
+<circle cx="909.5" cy="666.3" r="1.5"/>
+<circle cx="947.3" cy="675.2" r="1.5"/>
+<circle cx="915.6" cy="660.5" r="1.5"/>
+<circle cx="953.4" cy="669.5" r="1.5"/>
+<circle cx="915.6" cy="660.5" r="1.5"/>
+<circle cx="953.4" cy="669.5" r="1.5"/>
+<circle cx="904.1" cy="577.2" r="1.5"/>
+<circle cx="952.7" cy="588.7" r="1.5"/>
 </g>
 <g class="visserie" stroke="#1864ab" fill="none" stroke-linecap="round">
 <g class="fixation" data-repere="RACCORD-ETANCHE-0,25">
@@ -103,12 +103,12 @@
 <g class="ligne-cote" data-numero="1">
 <circle cx="28.5" cy="642.5" r="8.5" fill="#ffffff" stroke="#7048e8" stroke-width="1.3"/>
 <text x="28.5" y="643" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="700" fill="#7048e8">1</text>
-<text x="45.0" y="646.5"><tspan font-weight="700">4 × RACCORD-ETANCHE-0,25 :</tspan> devant le U, à 234 et 258 mm du bord droit du U ; à 5 et 11 mm du bas du U</text>
+<text x="45.0" y="646.5"><tspan font-weight="700">4 × RACCORD-ETANCHE-0,25 :</tspan> devant le U, à 234 et 258 mm du bord droit du U ; à 9 et 15 mm du bas du U</text>
 </g>
 <g class="ligne-cote" data-numero="2">
 <circle cx="28.5" cy="661.5" r="8.5" fill="#ffffff" stroke="#7048e8" stroke-width="1.3"/>
 <text x="28.5" y="662" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="700" fill="#7048e8">2</text>
-<text x="45.0" y="665.5"><tspan font-weight="700">Rallonge des capteurs :</tspan> 1000 mm ; contre la face avant du U, son axe à 8 mm au-dessus du bas du U, sur 255,4 mm depuis les raccords ; 744,5 mm</text>
+<text x="45.0" y="665.5"><tspan font-weight="700">Rallonge des capteurs :</tspan> 1000 mm ; contre la face avant du U, son axe à 12 mm au-dessus du bas du U, sur 255,4 mm depuis les raccords ; 744,5 mm</text>
 <text x="45.0" y="684.5">restent libres pour le boîtier</text>
 </g>
 <g class="ligne-cote" data-numero="3">

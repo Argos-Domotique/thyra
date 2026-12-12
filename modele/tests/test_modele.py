@@ -13,7 +13,8 @@ import Part
 import pytest
 
 from parametres import PREREGLAGES
-from porte.modele import CAPOT_EP, ENGAGEMENT_MIN, JEU_FENTE, construire
+from porte.cable import chemin_cable_capteurs, forme_cable
+from porte.modele import CAPOT_EP, ENGAGEMENT_MIN, JEU_FENTE, VIS_PATINS, construire
 
 NOMS = list(PREREGLAGES)
 VIDE = 1e-6  # mm³ : en dessous, deux formes ne se touchent pas
@@ -165,6 +166,51 @@ def test_le_vantail_glisse_entre_des_patins_pehd_dans_le_u(fermee):
         assert u.YMin <= b.YMin and b.YMax <= u.YMax and b.ZMin >= u.ZMin
         assert b.ZMax < v.ZMax
     assert sorted(p.forme.BoundBox.YMax < v.YMin for p in patins) == [False, True]
+
+
+@pytest.mark.parametrize("nom", PREREGLAGES)
+@pytest.mark.parametrize("cote", ["droite", "gauche"])
+def test_les_patins_sont_visses_a_travers_les_ailes_du_u_sans_rien_toucher(nom, cote):
+    """Ticket #30 : aucune colle ne tient sur le PEHD. Chaque vis 3,5 × 13
+    entre par une aile du U dans son patin, sans atteindre la face où glisse le
+    vantail ; sa tête ne touche ni une autre pièce ni la rallonge des capteurs."""
+    modele = construire(replace(PREREGLAGES[nom], cote_rangement=cote))
+    u = modele.piece("U du haut 1").forme.BoundBox
+    vis = modele.fixations[VIS_PATINS]
+    rallonge = forme_cable(chemin_cable_capteurs(modele))
+    for i in (1, 2):
+        patin = modele.piece(f"Patin PEHD {i}")
+        siennes = [e for e in vis if e.sur == ("U du haut 1", patin.nom)]
+        assert len(siennes) == math.ceil(patin.longueur_mm / 200) + 1
+        xs = sorted(e.point[0] for e in siennes)
+        assert xs[0] - u.XMin <= 60 and u.XMax - xs[-1] <= 60
+        assert all(100 < b - a <= 220 for a, b in zip(xs, xs[1:]))
+        for e in siennes:
+            x, y, z = e.point
+            s = e.sens[1]
+            assert y == pytest.approx(u.YMin if s > 0 else u.YMax)
+            pointe = Part.Vertex(x, y + s * 13, z)
+            assert patin.forme.isInside(pointe.Point, 0.01, False)
+            glisse = patin.forme.BoundBox.YMax if s > 0 else patin.forme.BoundBox.YMin
+            assert abs(glisse - pointe.Point.y) >= 3
+            tete = Part.makeCylinder(6.9 / 2, 2.6, FreeCAD.Vector(x, y, z), FreeCAD.Vector(0, -s, 0))
+            for p in modele.pieces:
+                assert p.forme.common(tete).Volume < 0.01, (p.nom, e)
+            assert rallonge.distToShape(tete)[0] > 0, e
+
+
+@pytest.mark.parametrize("nom", PREREGLAGES)
+@pytest.mark.parametrize("cote", ["droite", "gauche"])
+def test_la_lumiere_du_u_laisse_passer_le_pignon_et_l_arbre(nom, cote):
+    modele = construire(replace(PREREGLAGES[nom], cote_rangement=cote))
+    u, l = modele.piece("U du haut 1").forme, modele.lumiere_u
+    b = u.BoundBox
+    vide = Part.makeBox(l.largeur - 0.2, l.profondeur - 0.2, l.hauteur - 0.2,
+                        FreeCAD.Vector(l.x0 + 0.1, b.YMin + 0.1, b.ZMax - l.hauteur + 0.1))
+    assert u.common(vide).Volume < 0.01
+    pignon = modele.piece("Pignon 1").forme.BoundBox
+    assert l.x0 < pignon.XMin and pignon.XMax < l.x1
+    assert b.YMin + l.profondeur > pignon.YMax and b.ZMax - l.hauteur < pignon.ZMin
 
 
 def test_le_boudin_epdm_est_sur_le_bord_de_fermeture(fermee):

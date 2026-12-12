@@ -168,16 +168,25 @@ ETAPES: list[Etape] = [
            "l’étape {reglages}."),
           apercu=MUR_SEUL, cotes=("ouverture",)),
     )),
-    Etape("Coller les patins dans le U", PORTE, (
-        S(("Avant de commencer, couper les profilés à la scie, d’équerre, et les ébavurer (débit "
-           "sur la planche 3/5) ; les tôles s’achètent découpées.",
-           "Poser le U du haut à l’envers sur l’établi, ouverture vers le haut."),
-          pieces=("U du haut",)),
-        S(("Coller un patin PEHD contre chaque aile, sur toute la longueur, au mastic-colle ; "
-           "laisser sécher selon la cartouche.",
+    Etape("Découper le U et y visser les patins", PORTE, (
+        S(("Avant de commencer, couper les profilés à la scie à métaux, d’équerre, et les ébavurer "
+           "(débit sur la planche 3/5) ; les tôles s’achètent découpées.",
+           "Le U du haut est le rail de la porte : il guide et porte le haut du vantail.",
+           "Y tracer la lumière, dans l’arête haute et avant, aux cotes de l’image. Le pignon du "
+           "moteur et son arbre y passent pour atteindre la crémaillère, dans le U : sans elle, le "
+           "moteur ne peut pas entraîner le vantail.",
+           "La découper : percer à Ø 5 des trous qui se touchent le long du fond, dans l’âme et "
+           "dans l’aile ; scier les deux côtés à la scie à métaux ; casser la languette et ébavurer."),
+          pieces=("U du haut",), vue=DEVANT, cotes=("lumière",)),
+        S(("Les patins sont deux bandes de plastique (PEHD) : le vantail glisse entre elles sans "
+           "toucher l’aluminium du U. Aucune colle ne tient sur ce plastique : ils se vissent.",
+           "Poser le U à l’envers sur l’établi, ouverture vers le haut. Percer ses ailes à Ø 4 aux "
+           "cotes de l’image.",
+           "Serrer un patin contre chaque aile, au ras du bord. Par chaque trou, percer le patin à "
+           "Ø 2 sur 10 mm, pas plus, puis visser de l’extérieur, sans écraser le plastique.",
            "Le vantail doit glisser entre les deux patins sans forcer : vérifier avec une chute de tôle."),
           pieces=("Patin PEHD",),
-          quincaillerie=(_q("Patins PEHD collés dans le U (un cordon par patin)"),)),
+          quincaillerie=(_q("Patins PEHD vissés à travers les ailes du U (tous les 200 mm)"),)),
     ), vue=DESSOUS),
     Etape("Équiper le vantail", VANTAIL, (
         S(("Poser le vantail à plat sur l’établi, face protégée vers soi.",
@@ -253,7 +262,7 @@ ETAPES: list[Etape] = [
            "Mener les fils des deux capteurs jusqu’au milieu, devant le U. Glisser un manchon sur "
            "chaque fil, croiser les brins dénudés sous l’anneau d’étain et chauffer au décapeur "
            "jusqu’à ce que l’étain fonde et que la colle déborde aux deux bouts.",
-           "Coller la rallonge contre la face avant du U, entre les rivets et les vis des pattes, "
+           "Coller la rallonge contre la face avant du U, entre les rivets des pattes et les vis des patins, "
            "par des points de mastic-colle ; y tenir aussi les fils, loin du vantail. Laisser son "
            "autre bout libre, côté passage, jusqu’au câblage du boîtier."),
           montre=("Capteur reed", "Patte du capteur"), cable="rallonge", vue=DEVANT,
@@ -514,7 +523,6 @@ APPUIS = {
 
 # Les règles de colle et de mastic : la pièce collée et le nom du cordon.
 COLLAGES = {
-    "Patins PEHD collés dans le U (un cordon par patin)": ("Patin PEHD", "le cordon de mastic-colle"),
     "Crémaillère collée sur le chant haut du vantail": ("Crémaillère", "le cordon de colle époxy"),
     "Boudin EPDM collé sur le bord de fermeture": ("Boudin EPDM", "le cordon de mastic-colle"),
     "Aimant collé sur le vantail": ("Aimant", "le cordon de colle époxy"),
@@ -627,6 +635,28 @@ def _cotes_passage(modele: Modele) -> list[Cote]:
                  (p.largeur / 2, y, p.hauteur / 2), (p.largeur, p.hauteur))]
 
 
+def _cotes_lumiere(modele: Modele) -> list[Cote]:
+    """La lumière du pignon dans le U, comme sur la planche 3 : sa place depuis
+    les deux bouts du U, puis ses dimensions dans l’âme et dans l’aile avant."""
+    l, b = modele.lumiere_u, modele.piece("U du haut 1").forme.BoundBox
+    y, z = b.YMin, b.ZMax
+    gauche, droite = l.x0 - b.XMin, b.XMax - l.x1
+    return [
+        Cote("Place de la lumière", f"de {mm(gauche)} mm du bord gauche du U à {mm(droite)} mm de "
+                                    "son bord droit",
+             (((b.XMin, y, z), (l.x0, y, z)), ((b.XMax, y, z), (l.x1, y, z))),
+             (l.x0, y, z), (round(gauche, 1), round(droite, 1))),
+        Cote("Lumière dans l’âme (le dessus)", f"{mm(l.largeur)} mm de large, {mm(l.profondeur)} mm de "
+                                               "profondeur depuis la face avant",
+             (((l.x0, y + l.profondeur, z), (l.x1, y + l.profondeur, z)),
+              ((l.x1, y, z), (l.x1, y + l.profondeur, z))),
+             (l.x1, y + l.profondeur, z), (round(l.largeur, 1), round(l.profondeur, 1))),
+        Cote("Lumière dans l’aile avant", f"même largeur, {mm(l.hauteur)} mm de haut depuis le dessus",
+             (((l.x0, y, z), (l.x0, y, z - l.hauteur)),), (l.x0, y, z - l.hauteur),
+             (round(l.hauteur, 1),)),
+    ]
+
+
 def _cotes_ouverture(modele: Modele) -> list[Cote]:
     o = ouverture(modele)
     y = MONTANT_Y
@@ -734,6 +764,7 @@ CABLES = {
 
 COTES_EN_PLUS = {
     "passage": _cotes_passage,
+    "lumière": _cotes_lumiere,
     "ouverture": _cotes_ouverture,
     "pose au mur": _cotes_pose_au_mur,
     "perçages": cotes_percages,

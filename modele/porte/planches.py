@@ -27,11 +27,11 @@ from collections import Counter
 
 import FreeCAD
 
-from porte.boitier import ARBRE, JEU_PIGNON, LARGEUR_PIGNON, RAYON_TETE
+from porte.boitier import ARBRE
 from porte.cable import BOUCLE, PAS_ATTACHES, CheminCable, chemin_cable_bus
 from porte.dessin import (Case, Planche, Repere, couper, couper_lignes, echelle_pour, formes, mm,
                           projeter)
-from porte.modele import ENGAGEMENT, RAYON_ANGLES, Y_VANTAIL, Modele, construire
+from porte.modele import ENGAGEMENT, RAYON_ANGLES, Modele, construire
 from porte.piece import Piece
 
 FACE = (0, -1, 0)  # depuis le côté protégé
@@ -258,16 +258,15 @@ def _cadre(c: Contexte) -> Planche:
     u = m.piece("U du haut 1")
     bu = u.forme.BoundBox
     pignon = m.piece("Pignon 1").forme.BoundBox
-    ecart = RAYON_TETE + JEU_PIGNON
-    lumiere = (pignon.Center.x - ecart, pignon.Center.x + ecart)
+    lumiere = m.lumiere_u
     (u_dessus,), (u_face,) = u_case.grille(2, 1)
     r = planche.placer(projeter([u.forme], DESSUS), u_dessus, marges=(18, 24, 10, 4))
-    r.chaine([bu.XMin, *lumiere, bu.XMax], r.v0, -6)
-    r.cote((r.u1, bu.YMin), (r.u1, Y_VANTAIL + LARGEUR_PIGNON / 2 + JEU_PIGNON), 6)
+    r.chaine([bu.XMin, lumiere.x0, lumiere.x1, bu.XMax], r.v0, -6)
+    r.cote((r.u1, bu.YMin), (r.u1, bu.YMin + lumiere.profondeur), 6)
     r.titre("U du haut, vu de dessus", f"1:{r.echelle} ; lumière du pignon dans l’âme",
             ecart=17)
     r = planche.placer(projeter([u.forme], FACE), u_face, marges=(18, 24, 10, 4))
-    r.cote((r.u1, pignon.Center.z - ecart), (r.u1, bu.ZMax), 6)
+    r.cote((r.u1, bu.ZMax - lumiere.hauteur), (r.u1, bu.ZMax), 6)
     r.titre("U du haut, vu de face", f"1:{r.echelle} ; lumière dans l’aile avant", ecart=17)
 
     capot = m.piece("Capot 1")

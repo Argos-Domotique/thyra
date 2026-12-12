@@ -49,7 +49,7 @@ ARC = 8  # points sur la demi-boucle
 # La rallonge des capteurs : câble blindé rond 4 × 0,22 mm², Ø 4,9 (page du vendeur).
 DIAMETRE_RALLONGE = 4.9
 BOUCLE_CAPTEURS = 40  # du dessous du presse-étoupe au creux de sa boucle
-HAUT_RALLONGE = 8  # son axe, au-dessus du bas du U : entre les vis des pattes
+HAUT_RALLONGE = 12  # son axe, au-dessus du bas du U : entre les vis des patins et les rivets des pattes
 INTERIEUR_BOITE = 150  # du presse-étoupe à la carte, dans la boîte
 
 Point = tuple[float, float, float]

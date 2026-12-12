@@ -453,6 +453,35 @@ def test_l_aimant_se_cote_comme_sur_la_planche_du_vantail(nom):
     assert f"milieu {mm(v.ZMax - (a.ZMin + a.ZMax) / 2)} mm sous le haut du vantail" in ligne
 
 
+# --- L’étape 2 : le U, sa découpe et les patins (ticket #30) ---------------------
+
+
+@pytest.mark.parametrize("nom,cote", CAS)
+def test_l_etape_2_dit_ce_que_sont_le_u_et_les_patins_et_montre_la_decoupe(nom, cote):
+    """La première sous-étape dit à quoi sert le U, où, comment et pourquoi y
+    découper la lumière, et la cote sur l’image ; la seconde dit ce que sont
+    les patins et les visse, sans colle."""
+    modele = _modele(nom, cote)
+    etape = _notice(nom, cote)["etapes"][1]
+    (x, svg), (y, _) = [(x, svg) for x, svg in _images(nom, cote) if x.numero == 2]
+    u, patins = [" ".join(se["consignes"]) for se in etape["sous_etapes"]]
+    for mot in ("guide et porte le haut du vantail", "lumière", "scie à métaux", "Ø 5", "ébavurer",
+                "pignon", "crémaillère"):
+        assert mot in u, mot
+    for mot in ("bandes de plastique", "glisse", "Ø 4", "Aucune colle"):
+        assert mot in patins, mot
+    l, b = modele.lumiere_u, modele.piece("U du haut 1").forme.BoundBox
+    cotes = " ".join(c.ligne for c in x.cotes)
+    for valeur in (l.largeur, l.profondeur, l.hauteur, l.x0 - b.XMin, b.XMax - l.x1):
+        assert f"{mm(valeur)} mm" in cotes, valeur
+    loupe = svg.split('<g class="loupe">')[1].split('class="tableau-cotes"')[0]
+    assert loupe.count('class="cote"') == 2  # sa largeur et sa profondeur, sa hauteur
+    assert {r for r, _ in y.fixations} == {"VIS-TOLE-3,5x13"}
+    assert not [q for q in etape["sous_etapes"][1]["quincaillerie"] if q["mesure"] == "m"]
+    outils = {l.reference for l in chiffrer(modele.pieces, table_versionnee()).lignes}
+    assert {"SCIE-METAUX", "PERCEUSE-VISSEUSE", "FORETS-HSS", "LIME-EBAVUREUR", "TOURNEVIS"} <= outils
+
+
 # --- L’étape 4 : le montant posé et riveté d’un seul geste (ticket #28) ---------
 
 GUIDAGE = "Assembler le guidage sur le montant côté fermeture"

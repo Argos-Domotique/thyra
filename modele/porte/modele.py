@@ -70,6 +70,16 @@ TROU_PAS_MAX = 300  # entre deux trous d’un montant
 U_LARGEUR, U_HAUTEUR, U_EP = 40, 40, 3
 PATIN_HAUTEUR = 15
 JEU_PATIN = 0.5
+# Les patins sont vissés, pas collés : aucune colle ne tient sur le PEHD. Des
+# vis à tôle 3,5 × 13 (tête Ø 6,9, 2,6 mm), tous les VIS_PATIN_PAS au plus, de
+# l’extérieur à travers chaque aile du U ; leur pointe s’arrête avant la face
+# où glisse le vantail. Leur axe est assez bas pour que leur tête passe sous
+# les équerres derrière le U et sous la rallonge des capteurs devant lui ; une
+# vis qui tomberait sur une pièce posée contre le U (la patte d’un capteur, la
+# cloison) s’en écarte de VIS_PATIN_GARDE, de son axe au bord de la pièce.
+VIS_PATIN_BORD, VIS_PATIN_PAS, VIS_PATIN_HAUT = 40, 200, 6
+VIS_PATIN_GARDE = 7
+TETE_VIS_PATIN, TETE_VIS_PATIN_EP = 6.9, 2.6
 # Fente basse : deux cornières, chacune à JEU_FENTE du vantail.
 CORNIERE, CORNIERE_EP = 30, 3
 JEU_FENTE = 2
@@ -107,6 +117,7 @@ SECTION_EQUERRE = f"Cornière {CORNIERE}×{CORNIERE}×{CORNIERE_EP}, coupée à 
 RIVETS_EQUERRES_GUIDAGE = "rivets des équerres du guidage"
 RIVETS_EQUERRES_CLOISON = "rivets des équerres de la cloison"
 VIS_CAPOT_MONTANT = "vis du capot sur le montant"
+VIS_PATINS = "vis des patins"
 
 
 @dataclass(frozen=True)
@@ -116,6 +127,21 @@ class Trou:
     x_mm: float
     z_mm: float
     diametre_mm: float
+
+
+@dataclass(frozen=True)
+class Lumiere:
+    """La lumière du pignon, découpée dans l’arête haute et avant du U : de x0
+    à x1 le long du U, `profondeur` dans l’âme depuis la face avant, `hauteur`
+    dans l’aile avant depuis le dessus."""
+    x0: float
+    x1: float
+    profondeur: float
+    hauteur: float
+
+    @property
+    def largeur(self) -> float:
+        return self.x1 - self.x0
 
 
 @dataclass(frozen=True)
@@ -135,6 +161,7 @@ class Modele:
     # Une pièce posée contre une autre, d’où la notice cote sa position (les
     # équerres : le guide ou la cloison qu’elles tiennent ; les capteurs : leur patte).
     appuis: dict[str, str]
+    lumiere_u: Lumiere  # la découpe du U pour le pignon et son arbre
     # Les pièces qui suivent le vantail sur sa course (le vantail, sa
     # crémaillère, son boudin et l’aimant collé dessus) : l’animation de
     # l’accueil du site les fait glisser de `course` vers le côté de rangement.
@@ -230,6 +257,31 @@ def _trous(x_centre, z0, z1) -> list[float]:
     return [round(bas + i * (haut - bas) / intervalles, 1) for i in range(intervalles + 1)]
 
 
+def _vis_patins(pieces: list[Piece], longueur: float, x0: float, z: float, y_avant: float,
+                y_arriere: float) -> list[Emplacement]:
+    """Les vis des patins : réparties le long du U, par l’aile avant dans le
+    patin avant, puis par l’aile arrière dans l’autre ; écartées des pièces
+    posées contre l’aile à leur hauteur."""
+    n = math.ceil(longueur / VIS_PATIN_PAS) + 1
+    pas = (longueur - 2 * VIS_PATIN_BORD) / (n - 1)
+    rayon = TETE_VIS_PATIN / 2
+    autour = [p.forme for p in pieces if p.designation not in ("U du haut", "Patin PEHD")]
+    vis = []
+    for i, (y, sens) in enumerate(((y_avant, 1), (y_arriere, -1)), 1):
+        ya, yb = sorted((y, y - sens * TETE_VIS_PATIN_EP))
+        bande = boite(x0, x0 + longueur, ya, yb, z - rayon, z + rayon)  # où passent les têtes
+        genes = [s.BoundBox for f in autour if f.BoundBox.intersect(bande.BoundBox)
+                 for s in f.common(bande).Solids]
+        for k in range(n):
+            x = x0 + VIS_PATIN_BORD + k * pas
+            for b in genes:
+                bords = b.XMin - VIS_PATIN_GARDE, b.XMax + VIS_PATIN_GARDE
+                if bords[0] < x < bords[1]:
+                    x = min(bords, key=lambda bord: abs(bord - x))
+            vis.append(emplacement((x, y, z), (0, sens, 0), "U du haut 1", f"Patin PEHD {i}"))
+    return vis
+
+
 def construire(parametres: Parametres, position: str = "fermee") -> Modele:
     """La porte, vantail fermé ou rangé (ouvert)."""
     if position not in POSITIONS:
@@ -279,9 +331,11 @@ def construire(parametres: Parametres, position: str = "fermee") -> Modele:
     u = _boite(x_gauche, x_droite, y0, y1, H, H + U_HAUTEUR).cut(
         _boite(x_gauche - 1, x_droite + 1, y0 + U_EP, y1 - U_EP, H - 1, H + U_HAUTEUR - U_EP))
     ecart = RAYON_TETE + JEU_PIGNON
-    u = u.cut(_boite(x_pignon - ecart, x_pignon + ecart, y0 - 1,
-                     Y_VANTAIL + LARGEUR_PIGNON / 2 + JEU_PIGNON,
-                     z_pignon - ecart, H + U_HAUTEUR + 1))
+    lumiere = Lumiere(x_pignon - ecart, x_pignon + ecart,
+                      Y_VANTAIL + LARGEUR_PIGNON / 2 + JEU_PIGNON - y0,
+                      H + U_HAUTEUR - (z_pignon - ecart))
+    u = u.cut(_boite(lumiere.x0, lumiere.x1, y0 - 1, y0 + lumiere.profondeur,
+                     H + U_HAUTEUR - lumiere.hauteur, H + U_HAUTEUR + 1))
     pieces.ajouter("Guidage", "U du haut", ALU_PROFILE, f"U {U_LARGEUR}×{U_HAUTEUR}×{U_EP}",
                    longueur_guides, u)
     # Le couvre-joint, posé sur le dos du U jusqu’au mur : sans lui, une fente
@@ -418,16 +472,18 @@ def construire(parametres: Parametres, position: str = "fermee") -> Modele:
     appuis.update(choisi.appuis)
 
     liste = pieces.liste()
+    fixations[VIS_PATINS] = _vis_patins(liste, longueur_guides, x_gauche, H + VIS_PATIN_HAUT, y0, y1)
     percages = choisi.percages
     if parametres.cote_rangement == "gauche":
         liste = [_miroir(p, L) for p in liste]
         trous = [Trou(round(L - t.x_mm, 1) + 0.0, t.z_mm, t.diametre_mm) for t in trous]
         percages = tuple(replace(p, x_mm=L - p.x_mm) for p in percages)
+        lumiere = replace(lumiere, x0=L - lumiere.x1, x1=L - lumiere.x0)
         fixations = {cle: [e.miroir(L) for e in liste_e] for cle, liste_e in fixations.items()}
     mobiles = frozenset(p.nom for p in liste if p.groupe == "Vantail" or p.designation == "Aimant")
     return Modele(parametres, position, liste, trous, longueur_cadre, course, dents,
                   choisi.boite, percages, {cle: tuple(v) for cle, v in fixations.items()}, appuis,
-                  mobiles)
+                  lumiere, mobiles)
 
 
 def _miroir(piece: Piece, largeur: float) -> Piece:

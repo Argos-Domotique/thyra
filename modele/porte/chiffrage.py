@@ -84,7 +84,7 @@ REGLES: list[Regle] = [
     # Cadre et guidage : profilés au mètre
     R("ALU-TR-40x80x2", "m", "Montant", r"Tube 40×80×2.*"),
     R("ALU-U-40x40x3", "m", "U du haut", r"U 40×40×3"),
-    R("PEHD-PLAT-15", "m", "Patin PEHD"),
+    R("PEHD-PLAQUE-15", "m", "Patin PEHD"),
     R("ALU-CORNIERE-30x30x3", "m", "Cornière de la fente basse", r"Cornière 30×30×3"),
     R("ALU-PLAT-30x3", "m", "Couvre-joint", r"Plat 30×3"),
     # Tôles à la surface
@@ -325,8 +325,8 @@ REGLES_QUINCAILLERIE: list[RegleQuincaillerie] = [
       "RIVET-ALU-4,8x10", "u", _fois(2 * 4, _n(*GUIDES))),
     Q("Guidage", "Rivets du couvre-joint sur le U (tous les 200 mm)",
       "RIVET-ALU-4,8x10", "u", _par(200, "Couvre-joint", plus=1)),
-    Q("Guidage", "Patins PEHD collés dans le U (un cordon par patin)",
-      "MASTIC-COLLE-MS", "m", _metres("Patin PEHD")),
+    Q("Guidage", "Patins PEHD vissés à travers les ailes du U (tous les 200 mm)",
+      "VIS-TOLE-3,5x13", "u", _par(200, "Patin PEHD", plus=1)),
     Q("Vantail", "Crémaillère collée sur le chant haut du vantail",
       "COLLE-EPOXY", "m", _metres("Crémaillère")),
     Q("Vantail", "Boudin EPDM collé sur le bord de fermeture",
@@ -412,7 +412,7 @@ class RegleOutil:
 
 
 REGLES_OUTILS: list[RegleOutil] = [
-    RegleOutil("Cadre", "Couper les profilés et le rond à longueur", "SCIE-METAUX"),
+    RegleOutil("Cadre", "Couper les profilés et le rond à longueur, découper la lumière du U", "SCIE-METAUX"),
     RegleOutil("Cadre", "Percer et visser", "PERCEUSE-VISSEUSE"),
     RegleOutil("Cadre", "Percer l’aluminium (rivets, vis)", "FORETS-HSS"),
     RegleOutil("Cadre", "Percer le mur pour les chevilles", "FORET-BETON-10"),
@@ -421,11 +421,11 @@ REGLES_OUTILS: list[RegleOutil] = [
     RegleOutil("Cadre", "Pointer les trous avant de percer", "POINTEAU"),
     RegleOutil("Cadre", "Poser le cadre de niveau", "NIVEAU"),
     RegleOutil("Guidage", "Poser les rivets aveugles", "PINCE-RIVETS"),
-    RegleOutil("Guidage", "Poser le mastic-colle", "PISTOLET-MASTIC"),
+    RegleOutil("Vantail", "Poser le mastic-colle", "PISTOLET-MASTIC"),
     RegleOutil("Vantail", "Tenir la crémaillère pendant le collage", "SERRE-JOINTS"),
     RegleOutil("Boîtier", "Percer la boîte (presse-étoupes, bouton, LED, arbre)", "FORET-ETAGE"),
     RegleOutil("Boîtier", "Serrer vis et écrous", "CLES-MIXTES"),
-    RegleOutil("Boîtier", "Visser dans la boîte", "TOURNEVIS"),
+    RegleOutil("Guidage", "Visser les patins, puis dans la boîte", "TOURNEVIS"),
     RegleOutil("Électronique", "Souder les modules sur la carte", "FER-A-SOUDER"),
     RegleOutil("Électronique", "Soudure", "ETAIN"),
     RegleOutil("Électronique", "Dénuder les fils", "PINCE-DENUDER"),

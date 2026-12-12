@@ -266,7 +266,7 @@ def test_l_outillage_du_modele_est_liste_une_fois_hors_du_total(modeles, nom):
 # Articles qu’aucun vendeur français en ligne n’affiche au relevé du 11 décembre
 # 2026 : comptés à leur estimation et signalés « sans lien ». Un nouvel article
 # sans lien fait échouer le test.
-SANS_VENDEUR_CONNU = {"ALU-U-40x40x3", "PEHD-PLAT-15", "GEWISS-GW44207"}
+SANS_VENDEUR_CONNU = {"GEWISS-GW44207"}
 
 
 @pytest.mark.parametrize("nom", list(PREREGLAGES))
@@ -288,6 +288,18 @@ def test_les_capteurs_sont_des_littelfuse_59140_010_et_leur_aimant(modeles, nom)
     for reference in ("REED-ETANCHE", "AIMANT-REED", "CABLE-4x0,22", "RACCORD-ETANCHE-0,25"):
         assert articles[reference].lien and articles[reference].date_releve
     assert not [a for a in articles.values() if "SAS301" in a.article or "sas301" in a.lien]
+
+
+@pytest.mark.parametrize("nom", list(PREREGLAGES))
+def test_le_u_et_les_patins_s_achetent_par_un_lien_en_une_barre_et_une_plaque(modeles, nom):
+    """Ticket #30 : le U de la section dessinée, en barre de 1 m, et les deux
+    patins débités dans une seule plaque de PEHD."""
+    chiffrage = chiffrer_tout(modeles[nom].pieces, table_versionnee())
+    for designation, reference in (("U du haut", "ALU-U-40x40x3"), ("Patin PEHD", "PEHD-PLAQUE-15")):
+        ligne, = [l for l in chiffrage.lignes if l.designation == designation]
+        assert ligne.reference == reference
+        assert ligne.article.lien.startswith("https://") and ligne.article.date_releve
+        assert ligne.quantite_achat == 1 and ligne.montant > 0
 
 
 def test_chaque_regle_designe_une_piece_du_modele_ou_compte_quelque_chose(modeles):

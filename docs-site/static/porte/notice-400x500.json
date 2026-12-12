@@ -88,7 +88,7 @@
         "dimensions_mm": [
           936
         ],
-        "reference": "PEHD-PLAT-15"
+        "reference": "PEHD-PLAQUE-15"
       },
       {
         "designation": "Cornière de la fente basse",
@@ -314,15 +314,17 @@
     },
     {
       "numero": 2,
-      "titre": "Coller les patins dans le U",
+      "titre": "Découper le U et y visser les patins",
       "reprend": [],
       "sous_etapes": [
         {
           "numero": 1,
           "image": "notice-400x500-02-1.svg",
           "consignes": [
-            "Avant de commencer, couper les profilés à la scie, d’équerre, et les ébavurer (débit sur la planche 3/5) ; les tôles s’achètent découpées.",
-            "Poser le U du haut à l’envers sur l’établi, ouverture vers le haut."
+            "Avant de commencer, couper les profilés à la scie à métaux, d’équerre, et les ébavurer (débit sur la planche 3/5) ; les tôles s’achètent découpées.",
+            "Le U du haut est le rail de la porte : il guide et porte le haut du vantail.",
+            "Y tracer la lumière, dans l’arête haute et avant, aux cotes de l’image. Le pignon du moteur et son arbre y passent pour atteindre la crémaillère, dans le U : sans elle, le moteur ne peut pas entraîner le vantail.",
+            "La découper : percer à Ø 5 des trous qui se touchent le long du fond, dans l’âme et dans l’aile ; scier les deux côtés à la scie à métaux ; casser la languette et ébavurer."
           ],
           "pieces": [
             {
@@ -336,14 +338,19 @@
           ],
           "quincaillerie": [],
           "cotes": [
-            "U : 936 mm de gauche à droite, 40 mm d’avant en arrière, 40 mm de haut"
+            "U : 936 mm de gauche à droite, 40 mm d’avant en arrière, 40 mm de haut",
+            "Place de la lumière : de 455 mm du bord gauche du U à 453 mm de son bord droit",
+            "Lumière dans l’âme (le dessus) : 28 mm de large, 27 mm de profondeur depuis la face avant",
+            "Lumière dans l’aile avant : même largeur, 15 mm de haut depuis le dessus"
           ]
         },
         {
           "numero": 2,
           "image": "notice-400x500-02-2.svg",
           "consignes": [
-            "Coller un patin PEHD contre chaque aile, sur toute la longueur, au mastic-colle ; laisser sécher selon la cartouche.",
+            "Les patins sont deux bandes de plastique (PEHD) : le vantail glisse entre elles sans toucher l’aluminium du U. Aucune colle ne tient sur ce plastique : ils se vissent.",
+            "Poser le U à l’envers sur l’établi, ouverture vers le haut. Percer ses ailes à Ø 4 aux cotes de l’image.",
+            "Serrer un patin contre chaque aile, au ras du bord. Par chaque trou, percer le patin à Ø 2 sur 10 mm, pas plus, puis visser de l’extérieur, sans écraser le plastique.",
             "Le vantail doit glisser entre les deux patins sans forcer : vérifier avec une chute de tôle."
           ],
           "pieces": [
@@ -352,23 +359,24 @@
               "section": "Plat 15×15",
               "quantite": 2,
               "references": [
-                "PEHD-PLAT-15"
+                "PEHD-PLAQUE-15"
               ]
             }
           ],
           "quincaillerie": [
             {
-              "designation": "Patins PEHD collés dans le U (un cordon par patin)",
-              "reference": "MASTIC-COLLE-MS",
-              "article": "Mastic-colle polymère intérieur-extérieur, cartouche 290 ml",
-              "quantite": 1.872,
-              "mesure": "m"
+              "designation": "Patins PEHD vissés à travers les ailes du U (tous les 200 mm)",
+              "reference": "VIS-TOLE-3,5x13",
+              "article": "Vis autotaraudeuse inox A4 3,5×13",
+              "quantite": 12,
+              "mesure": "u"
             }
           ],
           "cotes": [
             "Patin avant : bord gauche au ras du bord gauche du U ; bas au ras du bas du U",
             "Patin arrière : bord gauche au ras du bord gauche du U ; bas au ras du bas du U",
-            "Cordon de mastic-colle : 936 mm, le long de chaque patin, de son bord gauche à son bord droit"
+            "6 × VIS-TOLE-3,5x13 : dans le U et le patin avant, à 40, 211,2, 382,4, 553,6, 724,8 et 890 mm du bord gauche du U ; à 6 mm du bas du U",
+            "6 × VIS-TOLE-3,5x13 : dans le U et le patin arrière, la première à 40 mm du bord gauche du U, puis tous les 171,2 mm, la dernière à 40 mm du bord droit du U ; à 6 mm du bas du U"
           ]
         }
       ]
@@ -894,7 +902,7 @@
           "consignes": [
             "Les fils des capteurs (300 mm) n’atteignent pas le boîtier : les prolonger par la rallonge, 1 m de câble à 4 conducteurs. Deux conducteurs par capteur, dans l’ordre que l’on veut ; noter la couleur de chaque paire.",
             "Mener les fils des deux capteurs jusqu’au milieu, devant le U. Glisser un manchon sur chaque fil, croiser les brins dénudés sous l’anneau d’étain et chauffer au décapeur jusqu’à ce que l’étain fonde et que la colle déborde aux deux bouts.",
-            "Coller la rallonge contre la face avant du U, entre les rivets et les vis des pattes, par des points de mastic-colle ; y tenir aussi les fils, loin du vantail. Laisser son autre bout libre, côté passage, jusqu’au câblage du boîtier."
+            "Coller la rallonge contre la face avant du U, entre les rivets des pattes et les vis des patins, par des points de mastic-colle ; y tenir aussi les fils, loin du vantail. Laisser son autre bout libre, côté passage, jusqu’au câblage du boîtier."
           ],
           "pieces": [],
           "quincaillerie": [
@@ -921,8 +929,8 @@
             }
           ],
           "cotes": [
-            "4 × RACCORD-ETANCHE-0,25 : devant le U, à 234 et 258 mm du bord droit du U ; à 5 et 11 mm du bas du U",
-            "Rallonge des capteurs : 1000 mm ; contre la face avant du U, son axe à 8 mm au-dessus du bas du U, sur 255,4 mm depuis les raccords ; 744,5 mm restent libres pour le boîtier",
+            "4 × RACCORD-ETANCHE-0,25 : devant le U, à 234 et 258 mm du bord droit du U ; à 9 et 15 mm du bas du U",
+            "Rallonge des capteurs : 1000 mm ; contre la face avant du U, son axe à 12 mm au-dessus du bas du U, sur 255,4 mm depuis les raccords ; 744,5 mm restent libres pour le boîtier",
             "Points de mastic-colle : 3 points de 20 mm sur la rallonge, le premier à 20 mm des raccords, puis tous les 107,7 mm"
           ]
         }

@@ -103,10 +103,10 @@
     "note": "Consommations et données du moteur annoncées par les vendeurs (ordres de grandeur), à mesurer à la version essai-porte. Veille : porte immobile, réserve pleine, Wi-Fi allumé (pire cas). Pic : le plus fort des trois, borné par le courant du chargeur."
   },
   "prix": {
-    "total_eur": 605.84,
+    "total_eur": 655.8,
     "date_releve": "2026-12-11",
     "lignes_sans_prix": 0,
-    "lignes_sans_lien": 3,
+    "lignes_sans_lien": 1,
     "outillage_eur": 263.25,
     "perimetre": "pièces du modèle et leur quincaillerie (vis, rivets, chevilles, colle) ; ni l’outillage (chiffré à part), ni les câbles, ni la réserve (supercondensateurs) et son chargeur"
   }

@@ -48,7 +48,7 @@ class Rendu:
 MATERIAUX = {
     ALU_PROFILE: Rendu((0.80, 0.81, 0.83), 0.9, 0.35),
     ALU_TOLE: Rendu((0.72, 0.74, 0.77), 0.9, 0.30),
-    PEHD: Rendu((0.92, 0.92, 0.90), 0.0, 0.50),
+    PEHD: Rendu((0.09, 0.09, 0.10), 0.0, 0.50),
     POM: Rendu((0.95, 0.95, 0.93), 0.0, 0.40),
     EPDM: Rendu((0.03, 0.03, 0.03), 0.0, 0.90),
     TECHNOPOLYMERE: Rendu((0.55, 0.57, 0.58), 0.0, 0.60),

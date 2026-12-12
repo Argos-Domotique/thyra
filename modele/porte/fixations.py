@@ -3,7 +3,7 @@ liste d’achat : un emplacement (un point du modèle et le sens où l’article
 entre dans la matière) par article compté par REGLES_QUINCAILLERIE.
 
 Le modèle ne dessine pas la visserie. Les rivets des équerres (dessinées dans
-le modèle), les rivets des pattes des capteurs, la visserie qui tient les
+le modèle), les vis des patins, les rivets des pattes des capteurs, la visserie qui tient les
 capteurs sur elles et les vis du capot sur le montant sont placés par le modèle lui-même
 (Modele.fixations) ; les autres se déduisent des pièces qu’ils assemblent
 (leurs boîtes englobantes), selon les règles de l’art écrites ici, pas une
@@ -30,7 +30,7 @@ from porte.boitier import ECROUS_CAPTEURS, RIVETS_PATTES, RONDELLES_CAPTEURS, VI
 from porte.cable import chemin_cable_capteurs
 from porte.chiffrage import REGLES_QUINCAILLERIE
 from porte.modele import (RIVETS_EQUERRES_CLOISON, RIVETS_EQUERRES_GUIDAGE, VIS_CAPOT_MONTANT,
-                          Modele)
+                          VIS_PATINS, Modele)
 from porte.piece import Emplacement, Point
 
 
@@ -273,6 +273,7 @@ PLACEMENTS = {
     "Fixation au mur : une rondelle par tire-fond": _tire_fonds,
     "Fixation au mur : une cheville par tire-fond (mur en maçonnerie)": _chevilles,
     "Rivets des équerres du U et des cornières (4 par équerre)": _rivets_equerres_guidage,
+    "Patins PEHD vissés à travers les ailes du U (tous les 200 mm)": _du_modele(VIS_PATINS),
     "Rivets du couvre-joint sur le U (tous les 200 mm)": _rivets_couvre_joint,
     "Vis du capot sur le couvre-joint (tous les 150 mm) et sur le montant (2)": _vis_capot,
     "Rivets des équerres de la cloison arrière (4 par équerre)": _rivets_cloison,

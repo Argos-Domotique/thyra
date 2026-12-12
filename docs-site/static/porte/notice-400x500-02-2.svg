@@ -1,10 +1,72 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 699" width="1000" height="699">
-<title>Étape 2.2 : Coller les patins dans le U</title>
-<rect width="1000" height="699" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 737" width="1000" height="737">
+<title>Étape 2.2 : Découper le U et y visser les patins</title>
+<rect width="1000" height="737" fill="#ffffff"/>
 <defs><marker id="fleche-cote" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#7048e8"/></marker></defs>
 <g fill="none" stroke-linecap="round" stroke-linejoin="round">
 <path class="posee" stroke="#8a9099" stroke-width="0.8" d="M215 372.1 L215 348.6M215 372.1 L215.9 372.9M215 372.1 L773.1 240.1M215 348.6 L486.3 284.4M226.1 382.5 L226.9 383.4M226.9 383.4 L785 251.4M486.3 293.2 L503 289.3M486.3 284.4 L486.3 293.2M486.3 284.4 L493.8 291.5M487.2 287 L487.2 293M487.2 287 L492.2 291.8M503 280.5 L503 289.3M503 280.5 L773.1 216.6M773.1 240.1 L773.1 216.6M773.1 240.1 L773.9 241M773.1 216.6 L785 227.9M773.9 241 L773.9 219.2M773.9 231.2 L784.1 228.8M784.1 250.6 L784.1 228.8M784.1 250.6 L785 251.4M784.1 228.8 L773.9 219.2M785 251.4 L785 227.9"/>
 <path class="etape" stroke="#d9480f" stroke-width="1.6" d="M215.9 372.9 L220.4 377.2M215.9 372.9 L773.9 241M220.4 377.2 L778.5 245.2M221.6 378.3 L221.6 376.8M221.6 378.3 L226.1 382.5M221.6 378.3 L779.6 246.3M226.1 382.5 L784.1 250.6M773.9 241 L215.9 372.9M773.9 241 L773.9 232.2M773.9 241 L778.5 245.2M773.9 232.2 L778.5 236.4M778.5 245.2 L778.5 236.4M778.5 237.8 L779.6 237.5M779.6 246.3 L779.6 237.5M779.6 246.3 L784.1 250.6M779.6 237.5 L784.1 241.8M784.1 250.6 L226.1 382.5M784.1 250.6 L784.1 241.8"/>
+</g>
+<g class="visserie" stroke="#1864ab" fill="none" stroke-linecap="round">
+<g class="fixation" data-repere="VIS-TOLE-3,5x13">
+<path class="axe" d="M220 345 L238.9 362.9" stroke-width="0.7" stroke-dasharray="2 2"/>
+<path d="M220 345 L228.7 353.3" stroke-width="2"/>
+<circle cx="220" cy="345" r="3.5" fill="#1864ab"/>
+</g>
+<g class="fixation" data-repere="VIS-TOLE-3,5x13">
+<path class="axe" d="M322 320.9 L340.9 338.8" stroke-width="0.7" stroke-dasharray="2 2"/>
+<path d="M322 320.9 L330.8 329.1" stroke-width="2"/>
+<circle cx="322" cy="320.9" r="3.5" fill="#1864ab"/>
+</g>
+<g class="fixation" data-repere="VIS-TOLE-3,5x13">
+<path class="axe" d="M424.1 296.8 L443 314.6" stroke-width="0.7" stroke-dasharray="2 2"/>
+<path d="M424.1 296.8 L432.8 305" stroke-width="2"/>
+<circle cx="424.1" cy="296.8" r="3.5" fill="#1864ab"/>
+</g>
+<g class="fixation" data-repere="VIS-TOLE-3,5x13">
+<path class="axe" d="M526.2 272.6 L545.1 290.5" stroke-width="0.7" stroke-dasharray="2 2"/>
+<path d="M526.2 272.6 L534.9 280.9" stroke-width="2"/>
+<circle cx="526.2" cy="272.6" r="3.5" fill="#1864ab"/>
+</g>
+<g class="fixation" data-repere="VIS-TOLE-3,5x13">
+<path class="axe" d="M628.3 248.5 L647.2 266.4" stroke-width="0.7" stroke-dasharray="2 2"/>
+<path d="M628.3 248.5 L637 256.7" stroke-width="2"/>
+<circle cx="628.3" cy="248.5" r="3.5" fill="#1864ab"/>
+</g>
+<g class="fixation" data-repere="VIS-TOLE-3,5x13">
+<path class="axe" d="M726.8 225.2 L745.6 243.1" stroke-width="0.7" stroke-dasharray="2 2"/>
+<path d="M726.8 225.2 L735.5 233.5" stroke-width="2"/>
+<circle cx="726.8" cy="225.2" r="3.5" fill="#1864ab"/>
+</g>
+<g class="fixation" data-repere="VIS-TOLE-3,5x13">
+<path class="axe" d="M269.7 392 L250.8 374.2" stroke-width="0.7" stroke-dasharray="2 2"/>
+<path d="M269.7 392 L261 383.8" stroke-width="2"/>
+<circle cx="269.7" cy="392" r="3.5" fill="#1864ab"/>
+</g>
+<g class="fixation" data-repere="VIS-TOLE-3,5x13">
+<path class="axe" d="M371.8 367.9 L352.9 350" stroke-width="0.7" stroke-dasharray="2 2"/>
+<path d="M371.8 367.9 L363 359.7" stroke-width="2"/>
+<circle cx="371.8" cy="367.9" r="3.5" fill="#1864ab"/>
+</g>
+<g class="fixation" data-repere="VIS-TOLE-3,5x13">
+<path class="axe" d="M473.8 343.8 L454.9 325.9" stroke-width="0.7" stroke-dasharray="2 2"/>
+<path d="M473.8 343.8 L465.1 335.5" stroke-width="2"/>
+<circle cx="473.8" cy="343.8" r="3.5" fill="#1864ab"/>
+</g>
+<g class="fixation" data-repere="VIS-TOLE-3,5x13">
+<path class="axe" d="M575.9 319.6 L557 301.8" stroke-width="0.7" stroke-dasharray="2 2"/>
+<path d="M575.9 319.6 L567.2 311.4" stroke-width="2"/>
+<circle cx="575.9" cy="319.6" r="3.5" fill="#1864ab"/>
+</g>
+<g class="fixation" data-repere="VIS-TOLE-3,5x13">
+<path class="axe" d="M678 295.5 L659.1 277.6" stroke-width="0.7" stroke-dasharray="2 2"/>
+<path d="M678 295.5 L669.2 287.3" stroke-width="2"/>
+<circle cx="678" cy="295.5" r="3.5" fill="#1864ab"/>
+</g>
+<g class="fixation" data-repere="VIS-TOLE-3,5x13">
+<path class="axe" d="M780 271.4 L761.1 253.5" stroke-width="0.7" stroke-dasharray="2 2"/>
+<path d="M780 271.4 L771.3 263.1" stroke-width="2"/>
+<circle cx="780" cy="271.4" r="3.5" fill="#1864ab"/>
+</g>
 </g>
 <g class="cotes">
 <g class="cote" data-numero="1">
@@ -17,11 +79,22 @@
 <text x="521.8" y="310.5" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="700" fill="#7048e8">2</text>
 </g>
 <g class="cote" data-numero="3">
-<path d="M218.1 375 L776.2 243.1" stroke="#7048e8" stroke-width="1" fill="none" marker-start="url(#fleche-cote)" marker-end="url(#fleche-cote)"/>
-<path d="M497.2 309.1 L497.2 328.1" stroke="#7048e8" stroke-width="0.6" fill="none"/>
-<circle cx="497.2" cy="328.1" r="8.5" fill="#ffffff" stroke="#7048e8" stroke-width="1.3"/>
-<text x="497.2" y="328.6" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="700" fill="#7048e8">3</text>
+<path d="M215 368.5 L238.9 362.9" stroke="#7048e8" stroke-width="1" fill="none" marker-start="url(#fleche-cote)" marker-end="url(#fleche-cote)"/>
+<circle cx="226.9" cy="365.7" r="8.5" fill="#ffffff" stroke="#7048e8" stroke-width="1.3"/>
+<text x="226.9" y="366.2" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="700" fill="#7048e8">3</text>
 </g>
+<g class="cote" data-numero="4">
+<path d="M226.9 379.8 L250.8 374.2" stroke="#7048e8" stroke-width="1" fill="none" marker-start="url(#fleche-cote)" marker-end="url(#fleche-cote)"/>
+<path d="M250.8 374.2 L352.9 350" stroke="#7048e8" stroke-width="1" fill="none" marker-start="url(#fleche-cote)" marker-end="url(#fleche-cote)"/>
+<circle cx="301.8" cy="362.1" r="8.5" fill="#ffffff" stroke="#7048e8" stroke-width="1.3"/>
+<text x="301.8" y="362.6" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="700" fill="#7048e8">4</text>
+</g>
+</g>
+<g class="reperes" font-family="sans-serif" font-size="12" font-weight="600" fill="#1864ab" dominant-baseline="middle">
+<path class="renvoi" d="M209 344.4 L220 345M209 344.4 L322 320.9M209 344.4 L424.1 296.8M209 344.4 L269.7 392M209 344.4 L371.8 367.9M209 344.4 L473.8 343.8" stroke="#1864ab" stroke-width="0.5" stroke-opacity="0.6" fill="none"/>
+<text class="repere" data-repere="VIS-TOLE-3,5x13" x="205" y="344.4" text-anchor="end">6 × VIS-TOLE-3,5x13</text>
+<path class="renvoi" d="M791 272.1 L526.2 272.6M791 272.1 L628.3 248.5M791 272.1 L726.8 225.2M791 272.1 L575.9 319.6M791 272.1 L678 295.5M791 272.1 L780 271.4" stroke="#1864ab" stroke-width="0.5" stroke-opacity="0.6" fill="none"/>
+<text class="repere" data-repere="VIS-TOLE-3,5x13" x="795" y="272.1" text-anchor="start">6 × VIS-TOLE-3,5x13</text>
 </g>
 <g class="tableau-cotes" font-family="sans-serif" font-size="12.5" fill="#212529">
 <path d="M20 600 L980 600" stroke="#8a9099" stroke-width="0.8"/>
@@ -39,7 +112,13 @@
 <g class="ligne-cote" data-numero="3">
 <circle cx="28.5" cy="680.5" r="8.5" fill="#ffffff" stroke="#7048e8" stroke-width="1.3"/>
 <text x="28.5" y="681" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="700" fill="#7048e8">3</text>
-<text x="45.0" y="684.5"><tspan font-weight="700">Cordon de mastic-colle :</tspan> 936 mm, le long de chaque patin, de son bord gauche à son bord droit</text>
+<text x="45.0" y="684.5"><tspan font-weight="700">6 × VIS-TOLE-3,5x13 :</tspan> dans le U et le patin avant, à 40, 211,2, 382,4, 553,6, 724,8 et 890 mm du bord gauche du U ; à 6 mm du bas du U</text>
+</g>
+<g class="ligne-cote" data-numero="4">
+<circle cx="28.5" cy="699.5" r="8.5" fill="#ffffff" stroke="#7048e8" stroke-width="1.3"/>
+<text x="28.5" y="700" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="700" fill="#7048e8">4</text>
+<text x="45.0" y="703.5"><tspan font-weight="700">6 × VIS-TOLE-3,5x13 :</tspan> dans le U et le patin arrière, la première à 40 mm du bord gauche du U, puis tous les 171,2 mm, la dernière à 40 mm du bord</text>
+<text x="45.0" y="722.5">droit du U ; à 6 mm du bas du U</text>
 </g>
 </g>
 </svg>
