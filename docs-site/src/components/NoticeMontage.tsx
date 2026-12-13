@@ -25,6 +25,15 @@ type PieceEtape = {
   fournie_avec?: string;
 };
 
+// Les deux façons de faire l’électronique (porte/notice.py, FACONS) : seule une
+// étape en dépend, celle qui porte « sous_etapes_commandee ».
+const FACONS = {main: 'Cartes câblées à la main', commandee: 'Cartes commandées toutes faites'};
+type Facon = keyof typeof FACONS;
+
+const sousEtapes = (e: Etape, facon: Facon): SousEtape[] =>
+  (facon === 'commandee' && (e as {sous_etapes_commandee?: SousEtape[]}).sous_etapes_commandee) || e.sous_etapes;
+const aDeuxFacons = (e: Etape) => 'sous_etapes_commandee' in e;
+
 const nombre = (x: number) => x.toLocaleString('fr-FR', {maximumFractionDigits: 3});
 const suffixe = (n: Notice) => n.prereglage.replace(' × ', 'x');
 
@@ -52,8 +61,8 @@ function quantite(q: Quincaillerie): string {
 
 /** Ce que la notice d’un préréglage lit à côté d’elle : la liste d’achat (les
  *  liens « Où l’acheter ») et la vue 3D du préréglage. */
-type Achats = {lignes: Ligne[]; modele: string};
-const ContexteAchats = createContext<Achats>({lignes: [], modele: ''});
+type Achats = {lignes: Ligne[]; modele: string; total: number};
+const ContexteAchats = createContext<Achats>({lignes: [], modele: '', total: 0});
 
 // Les modèles 3D des articles de visserie : un nœud par repère (extras « reference »).
 const CATALOGUE_3D = '/porte/catalogue.glb';
@@ -199,7 +208,7 @@ function TrousEtFils({sous}: {sous: SousEtape}): ReactNode {
 /** Une sous-étape : son image, ses consignes, ses pièces et sa visserie. */
 function EtapeNotice({etape, sous}: {etape: Etape; sous: SousEtape}): ReactNode {
   const src = useBaseUrl(`/porte/${sous.image}`);
-  const total = etape.sous_etapes.length;
+  const {total} = useContext(ContexteAchats);
   return (
     <section className={styles.etape}>
       <h3 className={styles.titre}>
@@ -231,6 +240,27 @@ function EtapeNotice({etape, sous}: {etape: Etape; sous: SousEtape}): ReactNode 
   );
 }
 
+/** À l’étape de l’électronique : câbler ses cartes, ou les avoir commandées. */
+function ChoixFacon({facon, choisir, nom}: {facon: Facon; choisir: (f: Facon) => void; nom: string}): ReactNode {
+  return (
+    <fieldset className={styles.choix}>
+      <legend>Deux façons de faire cette étape : choisir la sienne</legend>
+      {(Object.keys(FACONS) as Facon[]).map((f) => (
+        <label key={f}>
+          <input type="radio" name={`facon-${nom}`} checked={facon === f} onChange={() => choisir(f)} /> {FACONS[f]}
+        </label>
+      ))}
+      {facon === 'commandee' && (
+        <p className={styles.avertissement}>
+          Ces cartes n’ont encore jamais été essayées : en monter une et faire tous ses contrôles avant d’équiper
+          une autre porte.
+        </p>
+      )}
+      <Link to="/docs/porte/cartes-electroniques">Comparer les deux façons, et commander les cartes</Link>
+    </fieldset>
+  );
+}
+
 /**
  * Les sous-étapes d’un préréglage, une à la fois, comme le guide de montage
  * d’alektor : Suivant passe à la sous-étape suivante, puis à l’étape
@@ -239,12 +269,26 @@ function EtapeNotice({etape, sous}: {etape: Etape; sous: SousEtape}): ReactNode 
  * garde sa position (un état par préréglage).
  */
 function PasAPas({notice}: {notice: Notice}): ReactNode {
-  const csv = useCsv(`/porte/pieces-${suffixe(notice)}.csv`);
-  const achats = {lignes: Array.isArray(csv) ? csv : [], modele: `/porte/porte-${suffixe(notice)}.glb`};
-  const pages = notice.etapes.flatMap((e) => e.sous_etapes.map((s) => ({etape: e, sous: s})));
+  const csvMain = useCsv(`/porte/pieces-${suffixe(notice)}.csv`);
+  const csvCommandee = useCsv(`/porte/pieces-${suffixe(notice)}-commandee.csv`);
+  const [facon, setFacon] = useState<Facon>('main');
+  const pages = notice.etapes.flatMap((e) => sousEtapes(e, facon).map((s) => ({etape: e, sous: s})));
   const [indice, setIndice] = useState(0);
   const derniere = pages.length - 1;
   const {etape, sous} = pages[indice];
+  // Les pièces des cartes commandées ont leur propre vue 3D et leur propre liste d’achat.
+  const commandee = facon === 'commandee' && aDeuxFacons(etape);
+  const csv = commandee ? csvCommandee : csvMain;
+  const achats = {
+    lignes: Array.isArray(csv) ? csv : [],
+    modele: commandee ? '/porte/cartes-commandees.glb' : `/porte/porte-${suffixe(notice)}.glb`,
+    total: sousEtapes(etape, facon).length,
+  };
+  // Changer de façon ramène au début de l’étape : les étapes d’avant sont les mêmes.
+  const choisir = (f: Facon) => {
+    setFacon(f);
+    setIndice(pages.findIndex((p) => p.etape.numero === etape.numero));
+  };
   const aller = (pas: number) => setIndice((i) => Math.min(derniere, Math.max(0, i + pas)));
   return (
     <div className={styles.pasAPas}>
@@ -258,7 +302,7 @@ function PasAPas({notice}: {notice: Notice}): ReactNode {
           ‹ Précédent
         </button>
         <span className={styles.position} aria-live="polite">
-          Étape {etape.numero} sur {notice.etapes.length} · {sous.numero}/{etape.sous_etapes.length}
+          Étape {etape.numero} sur {notice.etapes.length} · {sous.numero}/{achats.total}
         </span>
         <button
           type="button"
@@ -269,6 +313,7 @@ function PasAPas({notice}: {notice: Notice}): ReactNode {
           Suivant ›
         </button>
       </nav>
+      {aDeuxFacons(etape) && <ChoixFacon facon={facon} choisir={choisir} nom={suffixe(notice)} />}
       <ContexteAchats.Provider value={achats}>
         <EtapeNotice etape={etape} sous={sous} />
       </ContexteAchats.Provider>
@@ -321,7 +366,7 @@ export function TelechargerNotice(): ReactNode {
             Notice de montage, porte {n.prereglage} (PDF, A4)
           </a>{' '}
           : {n.etapes.length} étapes, {n.etapes.reduce((t, e) => t + e.sous_etapes.length, 0)}{' '}
-          sous-étapes.
+          sous-étapes ; l’étape de l’électronique y est des deux façons.
         </li>
       ))}
     </ul>

@@ -13,8 +13,8 @@ import pytest
 from lecture_pdf import formats, textes, verifier_structure
 from parametres import PREREGLAGES
 from porte.livrables import nom_notice, nom_notice_pdf
-from porte.notice import REGLAGES
-from porte.notice_pdf import dessiner_svg, notice_pdf, rvb
+from porte.notice import FACONS, REGLAGES
+from porte.notice_pdf import dessiner_svg, facons_de, notice_pdf, rvb
 from porte.pdf import A4_PORTRAIT
 
 STATIQUE = Path(__file__).resolve().parents[2] / "docs-site" / "static" / "porte"
@@ -23,7 +23,7 @@ STATIQUE = Path(__file__).resolve().parents[2] / "docs-site" / "static" / "porte
 def _contenu_et_images(nom):
     contenu = json.loads((STATIQUE / nom_notice(nom)).read_text("utf-8"))
     noms = [contenu["avant_le_montage"]["ouverture"]["image"]]
-    noms += [se["image"] for e in contenu["etapes"] for se in e["sous_etapes"]]
+    noms += [se["image"] for e in contenu["etapes"] for _, sous in facons_de(e) for se in sous]
     return contenu, {n: (STATIQUE / n).read_text("utf-8") for n in noms}
 
 
@@ -49,7 +49,10 @@ def test_le_pdf_a4_a_toutes_les_etapes_leurs_images_et_leurs_listes(nom):
     contenu, images = _contenu_et_images(nom)
     octets = (STATIQUE / nom_notice_pdf(nom)).read_bytes()
     verifier_structure(octets)
-    sous_etapes = [(e, se) for e in contenu["etapes"] for se in e["sous_etapes"]]
+    # Les deux façons de faire l’électronique : câblée à la main et commandée.
+    sous_etapes = [(e, se, facon, len(sous)) for e in contenu["etapes"]
+                   for facon, sous in facons_de(e) for se in sous]
+    assert {x[2] for x in sous_etapes} == {"", *FACONS.values()}
     pages = formats(octets)
     assert pages == [pytest.approx(A4_PORTRAIT, abs=0.01)] * len(pages)
     assert len(pages) >= len(sous_etapes) + 2  # couverture, ouverture du mur
@@ -57,9 +60,9 @@ def test_le_pdf_a4_a_toutes_les_etapes_leurs_images_et_leurs_listes(nom):
     assert len(re.findall(rb" cm 0 0 [\d.]+ [\d.]+ re W n", octets)) == len(sous_etapes) + 1
     texte = re.sub(r"\s+", " ", " ".join(textes(octets)))
     assert "L’ouverture du mur" in texte
-    for etape, se in sous_etapes:
-        assert f"{etape['numero']}.{se['numero']} — sous-étape {se['numero']} sur " \
-               f"{len(etape['sous_etapes'])}" in texte
+    for etape, se, facon, total in sous_etapes:
+        assert f"{etape['numero']}.{se['numero']} — sous-étape {se['numero']} sur {total}" \
+               + (f" · {facon}" if facon else "") in texte
         assert etape["titre"] in texte
         for consigne in se["consignes"]:
             assert _imprime(consigne) in texte, consigne

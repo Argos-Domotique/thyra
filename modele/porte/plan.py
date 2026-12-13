@@ -82,11 +82,13 @@ def dessiner(plaque: Plaque, posees: set[str], nouvelles: set[str], liaisons: li
 
     # Du plus bas au plus haut : le DevKitC-1 recouvre les pièces posées sous lui,
     # dessiné sans fond pour les laisser voir.
-    composants = sorted((c for c in plaque.composants if c.nom in posees | nouvelles),
+    # Ce que le fabricant a soudé arrive avec la carte : posé quand elle l’est.
+    soudes = set(plaque.soudes)
+    composants = sorted((*plaque.soudes, *(c for c in plaque.composants if c.nom in posees | nouvelles)),
                         key=lambda c: (c.nom in nouvelles, c.emprise.h0))
     etiquettes = []
     for c in composants:
-        neuf = c.nom in nouvelles
+        neuf = neuve if c in soudes else c.nom in nouvelles
         trait, fond = (ETAPE, ETAPE_FOND) if neuf else (POSEE, POSEE_FOND)
         dessous = c.emprise.h1 <= 0
         leve = c.emprise.h0 >= 8
@@ -107,7 +109,10 @@ def dessiner(plaque: Plaque, posees: set[str], nouvelles: set[str], liaisons: li
         for numero, p in c.broches:
             px, py = place(p.x, p.y)
             lignes.append(f'<circle cx="{_n(px)}" cy="{_n(py)}" r="2.2" fill="{trait}"/>')
-            if c.designation == "Bornier":
+            if plaque.soudes:  # une carte commandée : le nom imprimé à côté de la borne
+                if p.lieu:
+                    etiquettes.append(_texte(px, py - 10, p.lieu, 9, trait, True, halo=True))
+            elif c.designation == "Bornier":
                 # du côté du bord de la carte, là où entre le fil
                 e = c.emprise
                 if e.x1 - e.x0 > e.y1 - e.y0:
@@ -116,7 +121,13 @@ def dessiner(plaque: Plaque, posees: set[str], nouvelles: set[str], liaisons: li
                     etiquettes.append(_texte(px - 10, py, numero, 8, trait, True))
         e = c.emprise
         cx, cy = place((e.x0 + e.x1) / 2, (e.y0 + e.y1) / 2)
-        if c.designation == "Bornier":
+        if c.designation == "Bornier" and plaque.soudes:
+            (_, a), (_, b) = c.broches[:2]
+            if a.y == b.y:
+                cy += 16
+            else:
+                cx += 24
+        elif c.designation == "Bornier":
             if e.x1 - e.x0 > e.y1 - e.y0:
                 cy += 13
             else:

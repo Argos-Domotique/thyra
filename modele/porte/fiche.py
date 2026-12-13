@@ -82,7 +82,7 @@ REPERE = {
 }
 
 PERIMETRE_PRIX = ("pièces du modèle et leur quincaillerie (vis, rivets, chevilles, colle) ; "
-                  "l’électronique, la réserve et son chargeur compris ; "
+                  "l’électronique (cartes câblées à la main), la réserve et son chargeur compris ; "
                   "ni l’outillage (chiffré à part), ni le câble du bus")
 NOTE_MASSE = ("majorée : chaque pièce est comptée pleine dans son enveloppe du modèle "
               "(le moteur surtout)")

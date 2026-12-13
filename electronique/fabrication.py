@@ -95,6 +95,15 @@ def positions_csv(circuit: Circuit) -> str:
     return _csv(lignes)
 
 
+def soudures(circuit: Circuit) -> dict[str, int]:
+    """Ce que le fabricant soude sur une carte, et facture à la soudure."""
+    posees = {p.reference for p in assemblees(circuit)}
+    pastilles = [q for q in pcb.pastilles_posees(circuit) if q.reference in posees]
+    surface = {q.cle for q in pastilles if len(q.faces) == 1}
+    # Les petits trous sous la puce U2 évacuent sa chaleur : ils sont de la même pastille.
+    return {"surface": len(surface), "traversantes": len({q.cle for q in pastilles} - surface)}
+
+
 def _bornes(circuit: Circuit) -> dict:
     sortie = {}
     for p in sorted(circuit.sur_carte, key=lambda p: _ordre(p.reference)):
@@ -116,6 +125,7 @@ def description() -> dict:
             "largeur_mm": c.largeur, "hauteur_mm": c.hauteur, "epaisseur_mm": pcb.EPAISSEUR, "couches": 2,
             "trous_de_vis": [{"x": x, "y": y, "diametre_mm": 3.2} for x, y in c.vis],
             "bornes": _bornes(c),
+            "soudures": soudures(c),
             "composants": [{
                 "reference": p.reference, "valeur": p.composant.valeur, "role": p.composant.role,
                 "face": "dessous" if p.dessous else "dessus",

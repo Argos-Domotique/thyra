@@ -298,6 +298,10 @@
           ]
         }
       },
+      "soudures": {
+        "surface": 135,
+        "traversantes": 80
+      },
       "composants": [
         {
           "reference": "BT1",
@@ -1599,6 +1603,10 @@
           ]
         }
       },
+      "soudures": {
+        "surface": 72,
+        "traversantes": 0
+      },
       "composants": [
         {
           "reference": "J8",
@@ -1612,7 +1620,7 @@
             29.06
           ],
           "hauteur_mm": 14.0,
-          "article": "C2915639"
+          "article": null
         },
         {
           "reference": "Q11",
@@ -2121,17 +2129,6 @@
       ],
       "articles": [
         {
-          "code": "C2915639",
-          "modele": "DB128V-5.08-2P-GN-S",
-          "boitier": "traversant, pas 5,08",
-          "stock": 10429,
-          "de_base": false,
-          "lien": "https://jlcpcb.com/partdetail/C2915639",
-          "references": [
-            "J8"
-          ]
-        },
-        {
           "code": "C20917",
           "modele": "AO3400A",
           "boitier": "SOT-23",
@@ -2216,6 +2213,15 @@
           "geste": "à souder, déchargés, la patte + sur la pastille carrée",
           "soudure": true,
           "raison": "aucun supercondensateur de 100 F au catalogue du fabricant"
+        },
+        {
+          "quoi": "Bornier à vis 2 bornes",
+          "references": [
+            "J8"
+          ],
+          "geste": "à souder du côté des supercondensateurs, l’entrée des fils vers le bord",
+          "soudure": true,
+          "raison": "seule pièce du fabricant sur cette face : sans lui, une seule face à équiper"
         }
       ],
       "fichiers": [

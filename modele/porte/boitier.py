@@ -406,6 +406,7 @@ class Implantation:
     y_u_avant: float  # face avant de l’aile avant du U : les pattes des capteurs s’y appuient
     pose: float = 0.0  # le débrayage, de 0 (embrayé) à 1 (levier levé, pignon sorti)
     miroir: bool = False  # la porte sera retournée (rangée à gauche) : pas ses cartes
+    plaques: tuple[carte.Plaque, ...] = carte.PLAQUES  # câblées à la main, ou commandées toutes faites
 
 
 def _tourne(centre, point, angle) -> tuple[float, float]:
@@ -641,12 +642,12 @@ def ajouter(pieces: Collecte, imp: Implantation) -> Boitier:
     # leurs entretoises ; puis le contact « débrayée ».
     v0 = M + D.HAUTEUR + M
     places = carte.blocs(M)
-    for plaque in carte.PLAQUES:
+    for plaque in imp.plaques:
         appuis.update({c.nom: plaque.nom for c in plaque.composants})
         du, dv, _, _ = places[plaque.designation]
         formes = carte.formes_plaque(plaque, u(u0 + du), w(v0 + dv), y_platine, imp.miroir)
-        pieces.ajouter("Électronique", plaque.designation, EPOXY, plaque.section, plaque.largeur,
-                       formes[plaque.nom][0])
+        pieces.ajouter("Électronique", plaque.designation, plaque.materiau, plaque.section, plaque.largeur,
+                       formes[plaque.nom][0], teintes=formes[plaque.nom][1])
         for c in plaque.composants:
             e = c.emprise
             pieces.ajouter("Électronique", c.designation, c.materiau, c.section,

@@ -22,6 +22,7 @@ import Part
 
 from parametres import Parametres
 from porte import boitier
+from porte.carte import PLAQUES, Plaque
 from porte.debrayage import Mecanisme
 from porte.boitier import (
     ANGLE_PRESSION,
@@ -285,9 +286,11 @@ def _vis_patins(pieces: list[Piece], longueur: float, x0: float, z: float, y_ava
     return vis
 
 
-def construire(parametres: Parametres, position: str = "fermee", debrayage: float = 0.0) -> Modele:
+def construire(parametres: Parametres, position: str = "fermee", debrayage: float = 0.0,
+               plaques: tuple[Plaque, ...] = PLAQUES) -> Modele:
     """La porte, vantail fermé ou rangé (ouvert) ; débrayage de 0 (embrayé, le
-    repos) à 1 (levier levé en butée, pignon sorti)."""
+    repos) à 1 (levier levé en butée, pignon sorti) ; ses deux cartes câblées
+    à la main, ou celles de ``porte.commandee``."""
     if position not in POSITIONS:
         raise ValueError(f"position {position!r} : fermee ou ouverte")
     L, H, ep = parametres.largeur, parametres.hauteur, parametres.epaisseur_vantail
@@ -472,7 +475,7 @@ def construire(parametres: Parametres, position: str = "fermee", debrayage: floa
         y_vantail_avant=face_vantail[0], x_aimant=x_aimant_ferme + decalage,
         x_aimant_ferme=x_aimant_ferme, course=course, z_appui=z_haut,
         y_appui=y_couvre_joint, y_u_avant=y0, pose=debrayage,
-        miroir=parametres.cote_rangement == "gauche"))
+        miroir=parametres.cote_rangement == "gauche", plaques=plaques))
     fixations.update(choisi.fixations)
     appuis.update(choisi.appuis)
 

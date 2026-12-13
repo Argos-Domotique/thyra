@@ -392,3 +392,24 @@ def test_la_notice_montre_chaque_piece_citee_en_3d_d_emblee_et_lie_son_achat():
         assert anime not in vue, anime
     assert "enableZoom = false" in vue  # la molette fait défiler la page
     assert "Pas de vue 3D pour cette pièce." in vue
+
+
+# Ticket #38 (user stories 15, 16, 20) : câbler ses cartes ou les commander.
+CARTES = PORTE / "cartes-electroniques.mdx"
+
+
+def test_la_page_des_cartes_compare_les_deux_facons_et_mene_a_la_commande():
+    texte = CARTES.read_text("utf-8")
+    for composant in ("<ComparerCartes />", "<DevisCartes />", "<FichiersCartes />"):
+        assert composant in texte
+    assert "ni commandées, ni essayées" in texte
+    for geste in ("Instant Quote", "PCB Assembly", "Economic", "BOM", "CPL", "DDP"):
+        assert geste in texte
+    assert "](./cartes-electroniques)" in (PORTE / "presentation.mdx").read_text("utf-8")
+
+
+def test_la_liste_des_pieces_donne_les_deux_facons_par_prereglage():
+    texte = (PORTE / "liste-des-pieces.mdx").read_text("utf-8")
+    for nom in ("350x450", "400x500"):
+        assert f'src="/porte/pieces-{nom}.csv"' in texte
+        assert f'src="/porte/pieces-{nom}-commandee.csv"' in texte

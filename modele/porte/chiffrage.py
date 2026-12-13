@@ -52,6 +52,7 @@ import re
 from dataclasses import dataclass, replace
 from typing import Callable, Iterable
 
+from porte import commande
 from porte.piece import Piece
 from porte.prix import Article
 
@@ -121,11 +122,16 @@ REGLES: list[Regle] = [
     R("ACCOUPLEMENT-6x8", "u", "Accouplement", r"Accouplement rigide 6 → 8 mm, Ø 14×25"),
     R("INOX-ROND-8", "m", "Arbre", r"Rond Ø 8.*"),
     R("PIGNON-M1-Z20", "u", "Pignon", r"Pignon module 1, 20 dents"),
-    # Électronique : les deux cartes, les fils, chaque module et composant
-    R("CARTE-PASTILLES-80x120", "u", "Carte principale"),
+    # Électronique : les deux cartes, les fils, chaque module et composant. Les
+    # cartes sont à pastilles, ou commandées toutes faites (porte/commandee.py) :
+    # les modules et les petites pièces qu’elles portent alors déjà ne sont
+    # plus des pièces du modèle, donc plus des lignes.
+    R("CARTE-PASTILLES-80x120", "u", "Carte principale", r"Plaque à pastilles.*"),
+    R(commande.CIRCUIT_PRINCIPALE, "u", "Carte principale", r"Circuit imprimé.*"),
     R("FILS-CABLAGE", "u", "Carte principale"),
     R("FIL-0,5", "u", "Carte principale"),
-    R("CARTE-PASTILLES-9x5", "u", "Carte de la réserve"),
+    R("CARTE-PASTILLES-9x5", "u", "Carte de la réserve", r"Plaque à pastilles.*"),
+    R(commande.CIRCUIT_RESERVE, "u", "Carte de la réserve", r"Circuit imprimé.*"),
     R("ESP32-S3-DEVKITC-1", "u", "Module ESP32-S3"),
     R("SUPPORT-1x24", "u", "Support de l’ESP32"),
     R("DRV8871", "u", "Module DRV8871"),
@@ -133,6 +139,7 @@ REGLES: list[Regle] = [
     R("RS485-3V3", "u", "Module RS-485"),
     R("DS3231", "u", "Module DS3231"),
     R("PILE-CR1220", "u", "Module DS3231"),
+    R("PILE-CR1220", "u", "Pile CR1220"),
     R("ABAISSEUR-5V", "u", "Abaisseur 5 V"),
     R("MOSFET-P", "u", "Transistor de coupure"),
     R("ADAPTATEUR-SOT23", "u", "Transistor de coupure"),
@@ -536,6 +543,27 @@ def chiffrer(pieces: Iterable[Piece], prix: dict[str, Article],
                          REGLES_QUINCAILLERIE if quincaillerie is None else quincaillerie)
         + _outillage(pieces, prix, REGLES_OUTILS if outillage is None else outillage)
     ))
+
+
+def chiffrer_commandee(pieces: Iterable[Piece], prix: dict[str, Article],
+                       devis: commande.Devis | None = None) -> Chiffrage:
+    """La liste d’achat d’un modèle à cartes commandées (``pieces`` : celles
+    d’une porte, ou de toutes celles du devis) : leur prix vient du devis, et
+    s’y ajoutent la douane et le port, que personne ne publie."""
+    devis = commande.devis(1) if devis is None else devis
+    articles = devis.articles()
+    chiffrage = chiffrer(pieces, {**prix, **articles})
+
+    def frais(designation: str, reference: str) -> Ligne:
+        article = articles.get(reference)
+        return Ligne(PIECES, "Électronique", designation, "", "", None, 1, "u", 1, reference, article,
+                     None if article is None else 1)
+
+    lignes = list(chiffrage.lignes)
+    fin = max(i for i, l in enumerate(lignes) if l.categorie == PIECES) + 1
+    lignes[fin:fin] = [frais("Douane et frais de traitement des cartes", commande.DOUANE),
+                       frais(commande.PORT, commande.REFERENCE_PORT)]
+    return Chiffrage(tuple(lignes))
 
 
 # --- CSV -------------------------------------------------------------------

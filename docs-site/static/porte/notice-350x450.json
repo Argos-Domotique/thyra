@@ -2214,6 +2214,303 @@
             "contact « débrayée », fil 2 → J6, borne 2 (0V)"
           ]
         }
+      ],
+      "sous_etapes_commandee": [
+        {
+          "numero": 1,
+          "image": "notice-350x450-14-commandee-1.svg",
+          "consignes": [
+            "Ces cartes n’ont encore jamais été essayées. Faire chaque contrôle dans l’ordre ; s’arrêter au premier qui ne donne pas le résultat écrit.",
+            "Comparer la carte reçue à l’image : rien ne manque, rien n’est de travers, aucune goutte de soudure ne joint deux pattes.",
+            "Rien n’est branché. Multimètre sur « continuité ». Ces bornes ne doivent pas sonner entre elles : J3 + et J3 −, J1 12V et J1 0V, J1 0V et J3 −. Un bip bref qui s’arrête est un condensateur qui se charge.",
+            "Dans la barrette P1 (celle du bas), antenne à gauche, les contacts se comptent de gauche à droite : le 1 est le 3,3 V, le 21 le 5 V, le 22 le 0 V. Le 22 ne doit sonner ni avec le 1, ni avec le 21."
+          ],
+          "pieces": [
+            {
+              "designation": "Carte principale",
+              "section": "Circuit imprimé 120×80×1,6, commandé tout fait",
+              "quantite": 1,
+              "references": [
+                "CIRCUIT-PRINCIPALE",
+                "FILS-CABLAGE",
+                "FIL-0,5"
+              ]
+            }
+          ],
+          "quincaillerie": [],
+          "cotes": [
+            "Carte principale : 120 mm de gauche à droite, 15,6 mm d’avant en arrière, 80 mm de haut"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 2,
+          "image": "notice-350x450-14-commandee-2.svg",
+          "consignes": [
+            "Le chargeur remplit la réserve. Vides, les supercondensateurs prendraient tout le courant que l’alimentation peut donner : il limite le courant, et cesse de charger à la bonne tension. Son écran, ses deux boutons et sa molette ne servent qu’à le régler, ici ; ensuite il travaille seul, couvercle fermé.",
+            "Brancher le 12 V sur IN+ et IN−, rien sur OUT. Appuyer sur U/I, le bouton du bas : un chiffre de la tension clignote. Tourner la molette le change, appuyer sur la molette passe au chiffre suivant. Régler 15,00 V.",
+            "Appuyer encore sur U/I : c’est le tour du courant. Régler 0,50 A de même, puis appuyer une dernière fois sur U/I pour sortir (il sort seul après 10 s sans geste). SW, le bouton du haut, ne change que l’affichage.",
+            "Hors réglage, appuyer sur la molette allume ou coupe la sortie : le voyant ON le dit. Ne pas la tourner alors, elle changerait la tension. Couper la sortie.",
+            "Puis appuyer longuement sur U/I : l’écran montre OPEN OFF ou OPEN ON. Appuyer longuement sur la molette jusqu’à lire OPEN ON (la sortie s’allumera dès que le chargeur reçoit du courant), puis longuement sur U/I pour sortir.",
+            "Vérifier, rien sur OUT : couper puis remettre le 12 V. L’écran doit montrer 15,00 V et le voyant ON s’allumer seul. Couper le 12 V."
+          ],
+          "pieces": [
+            {
+              "designation": "Chargeur",
+              "section": "ZK-4KX, 79×43×26",
+              "quantite": 1,
+              "references": [
+                "CHARGEUR-ZK4KX"
+              ]
+            }
+          ],
+          "quincaillerie": [],
+          "cotes": [
+            "Chargeur : 79 mm de gauche à droite, 26 mm d’avant en arrière, 43 mm de haut"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 3,
+          "image": "notice-350x450-14-commandee-3.svg",
+          "consignes": [
+            "L’ESP32 n’est pas encore enfiché. 12 V coupé, relier OUT+ du chargeur à J3 + et OUT− à J3 −, rouge sur +, noir sur −.",
+            "Multimètre sur « tension continue ». Remettre le 12 V et mesurer dans la barrette P1 entre le contact 21 et le contact 22 : entre 4,8 et 5,2 V. Les pointes ne doivent pas se toucher.",
+            "Autre valeur, odeur ou puce brûlante : couper aussitôt et ne pas enficher l’ESP32, il serait détruit.",
+            "Tout est bon : couper le 12 V et retirer les deux fils de J3. Attendre que la tension entre J3 + et J3 − tombe sous 1 V."
+          ],
+          "pieces": [],
+          "quincaillerie": [],
+          "cotes": [],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 4,
+          "image": "notice-350x450-14-commandee-4.svg",
+          "consignes": [
+            "Glisser la pile dans son support, le + vers le haut.",
+            "Retirer la LED d’alimentation de l’ESP32, qui viderait la réserve.",
+            "L’enficher dans les barrettes P1 et P2, antenne à gauche, au bord de la carte. Vérifier que ses 44 broches sont entrées, sans décalage."
+          ],
+          "pieces": [
+            {
+              "designation": "Pile CR1220",
+              "section": "Lithium 3 V, Ø 12,5 × 2",
+              "quantite": 1,
+              "references": [
+                "PILE-CR1220"
+              ]
+            },
+            {
+              "designation": "Module ESP32-S3",
+              "section": "ESP32-S3-DevKitC-1, 62,7×25,4",
+              "quantite": 1,
+              "references": [
+                "ESP32-S3-DEVKITC-1"
+              ]
+            }
+          ],
+          "quincaillerie": [],
+          "cotes": [],
+          "poses": [
+            "Module ESP32-S3 : U1 (dans les deux barrettes P1 et P2, antenne à gauche, au bord de la carte)",
+            "Pile CR1220 : pile (dans son support, le + vers le haut)"
+          ],
+          "liaisons": []
+        },
+        {
+          "numero": 5,
+          "image": "notice-350x450-14-commandee-5.svg",
+          "consignes": [
+            "Les supercondensateurs sont neufs et vides. Chacun a un sens : la patte − est du côté de la bande imprimée, la patte + va dans la pastille carrée, près du « + » de la carte.",
+            "Les poser du côté sans composants, à fond, puis souder leurs douze pattes de l’autre côté. Ne pas toucher du fer les petites pièces voisines. Couper ce qui dépasse.",
+            "Souder le bornier J8 du même côté que les supercondensateurs, l’entrée des fils vers le bord.",
+            "Multimètre sur « continuité » : J8 + et J8 − ne doivent pas sonner en continu."
+          ],
+          "pieces": [
+            {
+              "designation": "Carte de la réserve",
+              "section": "Circuit imprimé 90×50×1,6, commandé tout fait",
+              "quantite": 1,
+              "references": [
+                "CIRCUIT-RESERVE"
+              ]
+            },
+            {
+              "designation": "Supercondensateur",
+              "section": "BIGCAP 100 F 2,8 V, Ø 22,4×45,5",
+              "quantite": 6,
+              "references": [
+                "SUPERCONDENSATEUR"
+              ]
+            },
+            {
+              "designation": "Bornier",
+              "section": "À vis, 2 bornes, pas 5,08",
+              "quantite": 1,
+              "references": [
+                "BORNIER-2"
+              ]
+            }
+          ],
+          "quincaillerie": [],
+          "cotes": [
+            "Carte de la réserve : 90 mm de gauche à droite, 1,6 mm d’avant en arrière, 50 mm de haut"
+          ],
+          "poses": [
+            "Supercondensateur : cellule 6 ; cellule 5 ; cellule 4 ; cellule 3 ; cellule 2 ; cellule 1 (patte + dans la pastille carrée, du côté du « + » imprimé)",
+            "Bornier J8 : du même côté que les supercondensateurs, entrée des fils vers le bord de la carte"
+          ],
+          "liaisons": []
+        },
+        {
+          "numero": 6,
+          "image": "notice-350x450-14-commandee-6.svg",
+          "consignes": [
+            "Attention : une réserve chargée ne pique pas, mais un court-circuit fait fondre un outil. Retirer bagues et bracelets, poser la carte sur du bois, ne rien poser dessus.",
+            "12 V coupé, relier OUT+ du chargeur à J8 + et OUT− à J8 −. Vérifier le sens deux fois : inversée, la réserve serait détruite.",
+            "Remettre le 12 V. Les six cellules se chargent ensemble, en une dizaine de minutes : la carte les équilibre seule, rien à charger une par une.",
+            "Pendant la charge, mesurer chaque cellule entre ses deux pattes, l’une après l’autre, sans arrêt. Si l’une dépasse 2,8 V, couper le 12 V aussitôt et ne pas se servir de la carte.",
+            "Les résistances sous la carte chauffent quand une cellule se vide : ne pas les toucher.",
+            "À la fin, J8 mesure 15 V et chaque cellule entre 2,3 et 2,8 V. Couper le 12 V, retirer les fils de J8 et couvrir la carte."
+          ],
+          "pieces": [],
+          "quincaillerie": [],
+          "cotes": [],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 7,
+          "image": "notice-350x450-14-commandee-7.svg",
+          "consignes": [
+            "Visser quatre entretoises par carte et quatre pour le chargeur, au-dessus du moteur, vis par le dos de la platine.",
+            "Relever d’abord la place des trous sur le chargeur lui-même : son fabricant ne la donne pas."
+          ],
+          "pieces": [],
+          "quincaillerie": [
+            {
+              "designation": "Entretoises des deux cartes et du chargeur sur la platine (4 chacun)",
+              "reference": "ENTRETOISE-M3-10",
+              "article": "Entretoise nylon femelle-femelle M3×10",
+              "quantite": 12,
+              "mesure": "u"
+            },
+            {
+              "designation": "Vis des entretoises (2 par entretoise)",
+              "reference": "VIS-INOX-M3x6",
+              "article": "Vis tête cylindrique inox A2 M3×6",
+              "quantite": 12,
+              "mesure": "u"
+            }
+          ],
+          "cotes": [
+            "4 × ENTRETOISE-M3-10 : dans la platine et la carte principale, à 12 et 126 mm du bord gauche de la platine ; à 39,2 et 113,2 mm du haut de la platine",
+            "4 × ENTRETOISE-M3-10 : dans la platine et la carte de la réserve, à 6 et 88 mm du bord droit de la platine ; à 22,2 et 64,2 mm du haut de la platine",
+            "4 × ENTRETOISE-M3-10 : dans la platine et le chargeur, à 17 et 88 mm du bord droit de la platine ; à 59,8 et 94,8 mm du bas de la platine",
+            "4 × VIS-INOX-M3x6 : dans la platine et la carte principale, à 12 et 126 mm du bord gauche de la platine ; à 39,2 et 113,2 mm du haut de la platine",
+            "4 × VIS-INOX-M3x6 : dans la platine et la carte de la réserve, à 6 et 88 mm du bord droit de la platine ; à 22,2 et 64,2 mm du haut de la platine",
+            "4 × VIS-INOX-M3x6 : dans la platine et le chargeur, à 17 et 88 mm du bord droit de la platine ; à 59,8 et 94,8 mm du bas de la platine"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 8,
+          "image": "notice-350x450-14-commandee-8.svg",
+          "consignes": [
+            "Visser la carte principale, le chargeur et la carte de la réserve sur leurs entretoises.",
+            "Brancher le chargeur et le moteur selon le tableau, en fil de 0,5 mm² (le codeur en fil fin). Les deux fils du moteur vont au bornier J9.",
+            "Ne pas relier la réserve : elle est chargée. J8 se branche en dernier, à la sous-étape 19.2."
+          ],
+          "pieces": [],
+          "quincaillerie": [
+            {
+              "designation": "Vis des entretoises (2 par entretoise)",
+              "reference": "VIS-INOX-M3x6",
+              "article": "Vis tête cylindrique inox A2 M3×6",
+              "quantite": 12,
+              "mesure": "u"
+            }
+          ],
+          "cotes": [
+            "Carte principale : bord gauche 9 mm à droite du bord gauche de la platine ; bord côté mur 10 mm devant le bord avant de la platine ; haut 36,2 mm sous le haut de la platine",
+            "Chargeur : bord droit 13 mm à gauche du bord droit de la platine ; bord côté mur 10 mm devant le bord avant de la platine ; bas 55,8 mm au-dessus du bas de la platine",
+            "Carte de la réserve : bord droit 2 mm à gauche du bord droit de la platine ; bord côté mur 10 mm devant le bord avant de la platine ; haut 18,2 mm sous le haut de la platine",
+            "4 × VIS-INOX-M3x6 : dans la carte principale, à 3 et 117 mm du bord gauche de la carte principale ; à 3 et 77 mm du bas de la carte principale",
+            "4 × VIS-INOX-M3x6 : dans la carte de la réserve, à 4 et 86 mm du bord gauche de la carte de la réserve ; à 4 et 46 mm du bas de la carte de la réserve",
+            "4 × VIS-INOX-M3x6 : dans le chargeur, à 4 et 75 mm du bord gauche du chargeur ; à 4 et 39 mm du bas du chargeur"
+          ],
+          "poses": [],
+          "liaisons": [
+            "chargeur, IN+ → J2, borne 1 (IN+)",
+            "chargeur, IN− → J2, borne 2 (IN−)",
+            "chargeur, OUT+ → J2, borne 3 (OUT+)",
+            "chargeur, OUT− → J2, borne 4 (OUT−)",
+            "moteur, M+ → J9, borne M+",
+            "moteur, M− → J9, borne M-",
+            "codeur, VCC → J4, borne 1 (VCC)",
+            "codeur, GND → J4, borne 2 (GND)",
+            "codeur, A → J4, borne 3 (A)",
+            "codeur, B → J4, borne 4 (B)"
+          ]
+        },
+        {
+          "numero": 9,
+          "image": "notice-350x450-14-commandee-9.svg",
+          "consignes": [
+            "Couper la lame du contact « débrayée » à 32 mm de sa charnière, l’ébavurer.",
+            "Le visser debout au bout du berceau, la lame de son côté et vers le bas. Une rondelle entre lui et la platine à chaque vis : la lame passe ainsi devant le berceau sans le toucher. Écrous derrière la platine.",
+            "Relier J6 à ses cosses COM et NO : le contact se ferme quand le pignon est sorti des dents."
+          ],
+          "pieces": [
+            {
+              "designation": "Contact débrayée",
+              "section": "Micro-rupteur MS12L « débrayée », lame coupée",
+              "quantite": 1,
+              "references": [
+                "MICRO-RUPTEUR"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Contact « débrayée » vissé sur la platine (2 vis M3)",
+              "reference": "VIS-INOX-M3x20",
+              "article": "Vis tête cylindrique inox A2 M3×20 DIN 912",
+              "quantite": 2,
+              "mesure": "u"
+            },
+            {
+              "designation": "Rondelles entre le contact « débrayée » et la platine (2)",
+              "reference": "RONDELLE-INOX-M3",
+              "article": "Rondelle plate inox A2 M3",
+              "quantite": 2,
+              "mesure": "u"
+            },
+            {
+              "designation": "Écrous du contact « débrayée » (2)",
+              "reference": "ECROU-FREIN-M3",
+              "article": "Écrou frein inox A2 M3",
+              "quantite": 2,
+              "mesure": "u"
+            }
+          ],
+          "cotes": [
+            "Contact « débrayée » : bord droit 34,4 mm à gauche du bord droit de la platine ; milieu 5,6 mm devant le bord avant de la platine ; bas 7 mm au-dessus du bas de la platine",
+            "2 × VIS-INOX-M3x20 : dans le contact « débrayée » et la platine, à 9,4 et 19,7 mm du bord gauche du contact « débrayée » ; à 2,8 et 25 mm du haut du contact « débrayée »",
+            "2 × RONDELLE-INOX-M3 : dans la platine et le contact « débrayée », à 45,2 et 55,5 mm du bord droit de la platine ; à 24,6 et 46,8 mm du bas de la platine",
+            "2 × ECROU-FREIN-M3 : dans la platine, à 45,2 et 55,5 mm du bord droit de la platine ; à 24,6 et 46,8 mm du bas de la platine"
+          ],
+          "poses": [],
+          "liaisons": [
+            "contact « débrayée », fil 1 → J6, borne 1 (DÉBRAYÉE)",
+            "contact « débrayée », fil 2 → J6, borne 2 (0V)"
+          ]
+        }
       ]
     },
     {
@@ -2723,7 +3020,7 @@
           "image": "notice-350x450-20-2.svg",
           "consignes": [
             "Fermer le couvercle : le bout de l’axe entre dans son trou de la platine, qui le guide. Bouger doucement le levier jusqu’à ce que le téton tombe dans la lumière du berceau, puis visser le couvercle.",
-            "Brancher le 12 V. Après quelques minutes, la réserve doit mesurer 15 V et chaque cellule moins de 2,7 V."
+            "Brancher le 12 V. Après quelques minutes, la réserve doit mesurer 15 V et chaque cellule moins de 2,7 V (2,8 V sur une carte commandée toute faite)."
           ],
           "pieces": [],
           "quincaillerie": [],

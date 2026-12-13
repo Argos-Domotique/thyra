@@ -25,7 +25,8 @@ from __future__ import annotations
 import re
 import xml.etree.ElementTree as ET
 
-from porte.notice import (CABLE, COTE_TRAIT, COULEUR, FINIE_TRAIT, GRIS, LIAISONS_TITRE, MUR, POSES_TITRE, VISSERIE,
+from porte.notice import (A_LA_MAIN, CABLE, COMMANDEE, COTE_TRAIT, COULEUR, FACONS, FINIE_TRAIT, GRIS, LIAISONS_TITRE, MUR, POSES_TITRE,
+                          POSES_TITRE_COMMANDEE, VISSERIE,
                           hauteur_dessin)
 from porte.pdf import A4_PORTRAIT, POINT, Document, Page, _chaine, _n, couleur_pdf, largeur_texte
 
@@ -477,9 +478,16 @@ def _ouverture(mise: Mise, contenu: dict, images: dict[str, str]) -> None:
     mise.image(images[o["image"]])
 
 
-def _sous_etape(mise: Mise, etape: dict, sous: dict, images: dict[str, str]) -> None:
-    total = len(etape["sous_etapes"])
-    entete = f"Étape {etape['numero']}.{sous['numero']} · {etape['titre']}"
+def facons_de(etape: dict) -> list[tuple[str, list[dict]]]:
+    """Les façons de faire une étape et leurs sous-étapes : une seule, sans
+    nom, sauf pour l’électronique."""
+    if "sous_etapes_commandee" not in etape:
+        return [("", etape["sous_etapes"])]
+    return [(FACONS[A_LA_MAIN], etape["sous_etapes"]), (FACONS[COMMANDEE], etape["sous_etapes_commandee"])]
+
+
+def _sous_etape(mise: Mise, etape: dict, sous: dict, images: dict[str, str], facon: str, total: int) -> None:
+    entete = f"Étape {etape['numero']}.{sous['numero']} · {etape['titre']}" + (f" · {facon}" if facon else "")
     mise.nouvelle_page(entete)
     mise.y -= 6.5
     mise.page.texte(MARGE, mise.y, f"{etape['numero']}", taille=6.5, gras=True,
@@ -488,8 +496,12 @@ def _sous_etape(mise: Mise, etape: dict, sous: dict, images: dict[str, str]) -> 
                     etape["titre"], taille=5.0, gras=True)
     mise.y -= 5
     mise.page.texte(MARGE, mise.y, f"{etape['numero']}.{sous['numero']} — sous-étape "
-                    f"{sous['numero']} sur {total}", taille=3.0, couleur=TEXTE_GRIS)
+                    f"{sous['numero']} sur {total}" + (f" · {facon}" if facon else ""),
+                    taille=3.0, gras=bool(facon), couleur=TEXTE_GRIS)
     mise.y -= 3
+    if facon and sous["numero"] == 1:
+        mise.paragraphe([("Cette étape se fait de deux façons, selon les cartes achetées : ne suivre que les pages "
+                          f"de la sienne. Ici : « {facon} ».", False)])
     svg = images[sous["image"]]
     mise.image(svg, hauteur_dessin(svg), sauter=("tableau-cotes", "tableau-poses", "tableau-liaisons"))
     if etape["reprend"]:
@@ -515,7 +527,8 @@ def _sous_etape(mise: Mise, etape: dict, sous: dict, images: dict[str, str]) -> 
                     mise.place(INTERLIGNE)
                     mise.numero(MARGE + 2.5, n, mise.y - INTERLIGNE)
                 mise.ligne(morceaux, MARGE + 7)
-    for (titre, precision), lignes in ((POSES_TITRE, sous["poses"]), (LIAISONS_TITRE, sous["liaisons"])):
+    poses_titre = POSES_TITRE_COMMANDEE if facon == FACONS[COMMANDEE] else POSES_TITRE
+    for (titre, precision), lignes in ((poses_titre, sous["poses"]), (LIAISONS_TITRE, sous["liaisons"])):
         if not lignes:
             continue
         mise.y -= 2
@@ -552,6 +565,10 @@ def _couverture(page: Page, contenu: dict, sommaire: list[tuple[int, str, int]])
             f"Passage {passage['largeur']} × {passage['hauteur']} mm. {len(contenu['etapes'])} "
             f"étapes, {sous} sous-étapes : une page chacune, avec son image, ses consignes, ses "
             "cotes de pose, ses pièces et sa visserie.",
+            *(f"Étape {e['numero']} : deux façons, au choix. {FACONS[A_LA_MAIN]} ({len(e['sous_etapes'])} "
+              f"sous-étapes) ou {FACONS[COMMANDEE].lower()} ({len(e['sous_etapes_commandee'])}). Les cartes "
+              "commandées n’ont encore jamais été essayées."
+              for e in contenu["etapes"] if "sous_etapes_commandee" in e),
             f"Images vues du côté protégé, porte rangée à {contenu['cote_rangement']} ; rangée de "
             "l’autre côté, monter en miroir. On assemble la porte sur l’établi, on la fixe au mur "
             "percé, puis on monte le boîtier ; les réglages du premier essai sont la dernière étape."):
@@ -587,10 +604,14 @@ def notice_pdf(contenu: dict, images: dict[str, str]) -> Document:
     _ouverture(mise, contenu, images)
     sommaire = [(0, "L’ouverture du mur", 2)]
     for etape in contenu["etapes"]:
-        for sous in etape["sous_etapes"]:
-            if sous["numero"] == 1:
-                sommaire.append((etape["numero"], etape["titre"], len(mise.pages) + 2))
-            _sous_etape(mise, etape, sous, images)
+        for rang, (facon, sous_etapes) in enumerate(facons_de(etape)):
+            page = len(mise.pages) + 2
+            if rang == 0:
+                sommaire.append((etape["numero"], etape["titre"], page))
+            if facon:
+                sommaire.append((0, f"    {facon}", page))
+            for sous in sous_etapes:
+                _sous_etape(mise, etape, sous, images, facon, len(sous_etapes))
     couverture = Page(A4_PORTRAIT)
     _couverture(couverture, contenu, sommaire)
     mise.pages.insert(0, couverture)

@@ -86,6 +86,9 @@ A_LA_MAIN: dict[str, tuple[dict, ...]] = {
         {"quoi": "Supercondensateurs 100 F 2,8 V", "references": [f"SC{k}" for k in range(1, 7)],
          "geste": "à souder, déchargés, la patte + sur la pastille carrée", "soudure": True,
          "raison": "aucun supercondensateur de 100 F au catalogue du fabricant"},
+        {"quoi": "Bornier à vis 2 bornes", "references": ["J8"],
+         "geste": "à souder du côté des supercondensateurs, l’entrée des fils vers le bord", "soudure": True,
+         "raison": "seule pièce du fabricant sur cette face : sans lui, une seule face à équiper"},
     ),
 }
 
@@ -203,11 +206,12 @@ def _c(reference, x, y, angle=0, composant=None) -> Piece:
     return Piece(c, empreinte, x, y, angle, False, c.valeur, hauteur, nom_visible=False)
 
 
-def _bornier(reference, x, y, angle=0, composant=None, empreinte="") -> Piece:
+def _bornier(reference, x, y, angle=0, composant=None, empreinte="", a_la_main=False) -> Piece:
     """``x``, ``y`` : le milieu du bornier."""
     c = composant or carte.composant(reference)
     n = len(c.broches)
-    return Piece(c, empreinte or BORNIERS[n], x, y, angle, article=f"Bornier {n}", hauteur=BORNIER_H)
+    return Piece(c, empreinte or BORNIERS[n], x, y, angle, article="" if a_la_main else f"Bornier {n}",
+                 hauteur=BORNIER_H)
 
 
 # --- Carte principale ---------------------------------------------------------------
@@ -458,8 +462,9 @@ def _chaine() -> tuple[Piste, ...]:
 RESERVE = Circuit(
     "reserve", "Thyra : carte de la réserve, commandée toute faite", "Carte de la réserve", 90, 50,
     ((4, 4), (86, 4), (4, 46), (86, 46)),
-    # J8 : borne 1 (+) en haut, entrée des fils vers le bord droit, comme sur la carte à pastilles.
-    (_bornier("J8", 84.37, 23.73, 90, empreinte="Bornier_DB128V-5.08-2P_inverse"),
+    # J8 : borne 1 (+) en haut, entrée des fils vers le bord droit, comme sur la carte à pastilles. Soudé à la
+    # main : le fabricant n’équipe ainsi que le dessous (équiper les deux faces demande 70 × 70 mm au moins).
+    (_bornier("J8", 84.37, 23.73, 90, empreinte="Bornier_DB128V-5.08-2P_inverse", a_la_main=True),
      *(p for k in range(6, 0, -1) for p in _cellule(k))),
     blocs={"Réserve": (15.24, 20.32, 1, 45.72),
            **{f"Cellule {k}": (60.96 + (6 - k) % 3 * 111.76, 20.32 if k > 3 else 121.92, 2, 50.8)

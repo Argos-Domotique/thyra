@@ -171,6 +171,10 @@ class Plaque:
     vis: tuple[tuple[float, float], ...]
     source: str
     composants: tuple[Composant, ...] = ()
+    # Sur une carte commandée toute faite (porte/commandee.py) : ce que le
+    # fabricant a déjà soudé. Il arrive avec elle : ce ne sont pas des pièces.
+    soudes: tuple[Composant, ...] = ()
+    materiau: str = EPOXY
 
     @cached_property
     def origine(self) -> tuple[float, float]:
@@ -668,8 +672,14 @@ FILS = {
 RETOURS = {"S1": "2", "S2": "4", "S3": "2", "S4": "4"}
 
 
-def liaisons_fils(cle: str, modules: dict) -> list[Liaison]:
-    """Les fils entre une pièce du boîtier et son bornier, un par broche."""
+# Les bornes du moteur sur la carte commandée, telles qu’elles y sont imprimées :
+# la broche du pilote, la borne de J9.
+BORNES_J9 = {"OUT1": "M+", "OUT2": "M-"}
+
+
+def liaisons_fils(cle: str, modules: dict, commandee: bool = False) -> list[Liaison]:
+    """Les fils entre une pièce du boîtier et son bornier, un par broche. Sur la
+    carte commandée, les fils du moteur vont à J9, pas au module DRV8871."""
     sortie = []
     for reference, quoi, bornier, numeros in FILS[cle]:
         fils = sorted(((b, reseau, broches) for reseau, broches in _broches(modules).items() for b in broches
@@ -681,8 +691,12 @@ def liaisons_fils(cle: str, modules: dict) -> list[Liaison]:
                 bornes = [x for x in bornes if x.numero == RETOURS[reference]]
             borne = bornes[0]
             cote = f"fil {b.numero}" if b.nom == b.numero else b.nom
-            ou = (f"{bornier}, borne {borne.numero} ({borne.nom})" if bornier.startswith("J")
-                  else f"bornier du DRV8871, {borne.nom}")
+            if bornier.startswith("J"):
+                ou = f"{bornier}, borne {borne.numero} ({borne.nom})"
+            elif commandee:
+                ou = f"J9, borne {BORNES_J9[borne.nom]}"
+            else:
+                ou = f"bornier du DRV8871, {borne.nom}"
             sortie.append(Liaison(reseau, (b, borne), texte=f"{quoi}, {cote} → {ou}"))
     return sortie
 
@@ -720,7 +734,7 @@ def poses(plaque: Plaque, noms, modules: dict) -> list[Pose]:
             bouts = sorted((p for _, p in trous), key=lambda p: (p.y, p.x))
             if c.designation == "Bornier":
                 ou = ", ".join(f"borne {n} {broches[c.reference, n]} en {p.trou}"
-                               for n, p in sorted(trous, key=lambda t: t[0]))
+                               for n, p in sorted(trous, key=lambda t: t[0])) or c.precision
             elif len(trous) == 2:
                 ou = f"{trous[0][1].trou} et {trous[1][1].trou}"
             elif trous:
@@ -732,6 +746,8 @@ def poses(plaque: Plaque, noms, modules: dict) -> list[Pose]:
                 ou = f"{ou}, {c.precision}" if ou else c.precision
             textes.append(f"{qui} {ou}".strip())
         commun = next(iter(precisions)) if len(precisions) == 1 else ""
+        if commun in textes:  # une carte commandée n’a pas de trous à dire
+            commun = ""
         texte = (", " if designation.startswith("Bornier") else " ; ").join(textes) + (f" ({commun})" if commun else "")
         objet = f"{designation} {section.removeprefix('1/4 W, ')}" if designation == "Résistance" else designation
         sortie.append(Pose(objet, texte, tuple(c.nom for c in composants)))
@@ -771,7 +787,9 @@ def formes_plaque(plaque: Plaque, x0: float, z0: float, y_platine: float, retour
     for x, y in plaque.vis:
         carte = carte.cut(Part.makeCylinder(TROU_VIS / 2, EPAISSEUR_CARTE + 2, FreeCAD.Vector(
             x0 + (plaque.largeur - x if retourner else x), y_face - 1, z0 + y), FreeCAD.Vector(0, 1, 0)))
-    sortie = {plaque.nom: (carte, [])}
+    soudes = [e for c in plaque.soudes for e in place(c.details)]
+    elements = [(carte, "circuit vert"), *soudes] if plaque.soudes else []
+    sortie = {plaque.nom: (reunir([carte, *(f for f, _ in soudes)]), elements)}
     for c in plaque.composants:
         elements = place(c.details)
         volumes = elements or place([(corps, "") for corps in c.corps])

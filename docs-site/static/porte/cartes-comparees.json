@@ -1,0 +1,192 @@
+{
+  "fabricant": "JLCPCB",
+  "releve_le": "2026-12-13",
+  "euro_en_dollars": 1.082,
+  "prix_des_cartes_a_la_main_releves_le": "2026-12-11",
+  "non_connus": [
+    {
+      "quoi": "Port de la commande jusqu’en France",
+      "note": "affiché au paiement, une fois l’adresse saisie"
+    },
+    {
+      "quoi": "Frais du transporteur pour avancer la TVA et la douane",
+      "note": "au moins 15 € chez FedEx, 16,67 € chez DHL et 18,45 € chez UPS, selon JLCPCB ; demander au paiement s’ils sont déjà compris"
+    },
+    {
+      "quoi": "Droit de douane si la marchandise dépasse 150 €",
+      "note": "le forfait ne s’applique plus"
+    }
+  ],
+  "comparaison": [
+    {
+      "portes": 1,
+      "cartes_equipees": 2,
+      "cartes_eur": {
+        "main": 79.82,
+        "commandee": 160.66
+      },
+      "total_eur": {
+        "350 × 450": {
+          "main": 783.69,
+          "commandee": 864.53
+        },
+        "400 × 500": {
+          "main": 790.54,
+          "commandee": 871.38
+        }
+      },
+      "devis": {
+        "postes": [
+          {
+            "circuit": "principale",
+            "poste": "5 circuits nus",
+            "eur": 8.32,
+            "nature": "estimé"
+          },
+          {
+            "circuit": "principale",
+            "poste": "Mise en route et pochoir",
+            "eur": 8.97,
+            "nature": "publié"
+          },
+          {
+            "circuit": "principale",
+            "poste": "Chargement de 17 articles « Extended »",
+            "eur": 48.23,
+            "nature": "publié"
+          },
+          {
+            "circuit": "principale",
+            "poste": "Soudure",
+            "eur": 6.22,
+            "nature": "publié"
+          },
+          {
+            "circuit": "principale",
+            "poste": "Composants de 2 cartes",
+            "eur": 24.75,
+            "nature": "estimé"
+          },
+          {
+            "circuit": "reserve",
+            "poste": "5 circuits nus",
+            "eur": 3.7,
+            "nature": "estimé"
+          },
+          {
+            "circuit": "reserve",
+            "poste": "Mise en route et pochoir",
+            "eur": 8.97,
+            "nature": "publié"
+          },
+          {
+            "circuit": "reserve",
+            "poste": "Chargement de 2 articles « Extended »",
+            "eur": 5.67,
+            "nature": "publié"
+          },
+          {
+            "circuit": "reserve",
+            "poste": "Soudure",
+            "eur": 0.23,
+            "nature": "publié"
+          },
+          {
+            "circuit": "reserve",
+            "poste": "Composants de 2 cartes",
+            "eur": 9.24,
+            "nature": "estimé"
+          }
+        ],
+        "marchandise_eur": 124.3,
+        "tva_eur": 24.86,
+        "douane_eur": 11.2
+      }
+    },
+    {
+      "portes": 3,
+      "cartes_equipees": 3,
+      "cartes_eur": {
+        "main": 237.86,
+        "commandee": 183.58
+      },
+      "total_eur": {
+        "350 × 450": {
+          "main": 1864.21,
+          "commandee": 1809.93
+        },
+        "400 × 500": {
+          "main": 1887.89,
+          "commandee": 1833.61
+        }
+      },
+      "devis": {
+        "postes": [
+          {
+            "circuit": "principale",
+            "poste": "5 circuits nus",
+            "eur": 8.32,
+            "nature": "estimé"
+          },
+          {
+            "circuit": "principale",
+            "poste": "Mise en route et pochoir",
+            "eur": 8.97,
+            "nature": "publié"
+          },
+          {
+            "circuit": "principale",
+            "poste": "Chargement de 17 articles « Extended »",
+            "eur": 48.23,
+            "nature": "publié"
+          },
+          {
+            "circuit": "principale",
+            "poste": "Soudure",
+            "eur": 7.71,
+            "nature": "publié"
+          },
+          {
+            "circuit": "principale",
+            "poste": "Composants de 3 cartes",
+            "eur": 37.13,
+            "nature": "estimé"
+          },
+          {
+            "circuit": "reserve",
+            "poste": "5 circuits nus",
+            "eur": 3.7,
+            "nature": "estimé"
+          },
+          {
+            "circuit": "reserve",
+            "poste": "Mise en route et pochoir",
+            "eur": 8.97,
+            "nature": "publié"
+          },
+          {
+            "circuit": "reserve",
+            "poste": "Chargement de 2 articles « Extended »",
+            "eur": 5.67,
+            "nature": "publié"
+          },
+          {
+            "circuit": "reserve",
+            "poste": "Soudure",
+            "eur": 0.34,
+            "nature": "publié"
+          },
+          {
+            "circuit": "reserve",
+            "poste": "Composants de 3 cartes",
+            "eur": 13.86,
+            "nature": "estimé"
+          }
+        ],
+        "marchandise_eur": 142.9,
+        "tva_eur": 28.58,
+        "douane_eur": 11.2
+      }
+    }
+  ]
+}

@@ -22,7 +22,7 @@ Ne retouche pas un fichier KiCad à la main : change la source et régénère (l
 
 | Fichier | Rôle |
 | --- | --- |
-| `commandee.py` | **La source** : les puces et leurs pièces, l’empreinte et la place de chacune, les pistes de puissance, l’article de chaque pièce au catalogue du fabricant (stock et date du relevé), ce qui reste à poser à la main. |
+| `commandee.py` | **La source** : les puces et leurs pièces, l’empreinte et la place de chacune, les pistes de puissance, l’article de chaque pièce au catalogue du fabricant (stock et date du relevé), ce qui reste à poser à la main (dont le bornier J8 : le fabricant n’équipe ainsi qu’une face par carte, ce que demande l’assemblage économique). |
 | `empreintes.pretty/` | Les empreintes : celles de la bibliothèque KiCad 10, plus les borniers DB128V et la barrette de 22, dessinés d’après les fiches. |
 | `pcb.py` | Écrit les circuits (`.kicad_pcb`) et leur projet, avec les règles que le DRC applique. |
 | `router.py` | Trace les autres pistes et les enregistre dans `commandee/<nom>.pistes.json`. Se lance à la main, seulement quand une pièce ou une piste de puissance bouge ; la CI ne route rien. |

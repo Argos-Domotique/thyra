@@ -81,6 +81,7 @@ from porte.carte import (
     liaisons_plaque,
     poses,
 )
+from porte.commandee import PRINCIPALE_COMMANDEE, RESERVE_COMMANDEE as PLAQUE_RESERVE_COMMANDEE
 from porte.cable import (
     BOUCLE,
     LONGUEUR_RACCORD,
@@ -111,8 +112,15 @@ DESSUS = (1, -1, 2.5)  # côté protégé, de haut (la porte posée, mur derriè
 PORTE, VANTAIL, PLATINE, BOITIER, COUVERCLE, CARTE, RESERVE = (
     "porte", "vantail", "platine", "boîtier", "couvercle", "carte principale", "carte de la réserve")
 
-# Les ensembles qui sont une carte à pastilles : leurs images sont des plans.
-PLANS = {CARTE: CARTE_PRINCIPALE, RESERVE: CARTE_RESERVE}
+# Les cartes dont l’image est un plan : à pastilles, ou commandées toutes faites.
+CARTE_COMMANDEE, RESERVE_COMMANDEE = "carte principale commandée", "carte de la réserve commandée"
+PLANS = {CARTE: CARTE_PRINCIPALE, RESERVE: CARTE_RESERVE,
+         CARTE_COMMANDEE: PRINCIPALE_COMMANDEE, RESERVE_COMMANDEE: PLAQUE_RESERVE_COMMANDEE}
+
+# Les deux façons de faire l’électronique : elles ne diffèrent qu’à l’étape ELECTRONIQUE.
+ELECTRONIQUE = "Monter l’électronique et le contact « débrayée »"
+A_LA_MAIN, COMMANDEE = "main", "commandee"
+FACONS = {A_LA_MAIN: "Cartes câblées à la main", COMMANDEE: "Cartes commandées toutes faites"}
 
 # Les deux images de la première étape, qui ne pose rien.
 FINIE = "finie"  # la porte finie sur le mur percé
@@ -411,7 +419,7 @@ ETAPES: list[Etape] = [
            "Serrer ses vis de pression. Il doit tourner et monter avec le berceau sans rien toucher."),
           pieces=("Accouplement", "Arbre"), vue=DERRIERE),
     )),
-    Etape("Monter l’électronique et le contact « débrayée »", PLATINE, (
+    Etape(ELECTRONIQUE, PLATINE, (
         S(("Dessiner les repères de l’image au feutre fin sur la carte : lettres le long des deux grands "
            "côtés, numéros le long des deux petits. Au dos, les lettres vont de droite à gauche.",
            "Percer ses quatre trous d’angle à Ø 3,2 mm. Couper les deux supports de l’ESP32 à 22 contacts.",
@@ -627,7 +635,7 @@ ETAPES: list[Etape] = [
            "doucement le levier jusqu’à ce que le téton tombe dans la lumière du berceau, puis visser le "
            "couvercle.",
            "Brancher le 12 V. Après quelques minutes, la réserve doit mesurer 15 V et chaque cellule moins "
-           "de 2,7 V."),
+           "de 2,7 V (2,8 V sur une carte commandée toute faite)."),
           reunit=(COUVERCLE,)),
         S(("Débrayage : lever la poignée du levier jusqu’en butée et la tenir. Le berceau pivote et lève "
            "le moteur et le pignon de {debrayage} mm, hors des dents.",
@@ -651,6 +659,76 @@ ETAPES: list[Etape] = [
           montre=("Aimant", "Capteur reed")),
     )),
 ]
+
+
+def _commandees() -> tuple[SousEtape, ...]:
+    """Les sous-étapes de l’électronique quand les cartes sont commandées :
+    les leurs, puis celles de la version à la main qui ne changent pas."""
+    main = next(e for e in ETAPES if e.titre == ELECTRONIQUE).sous_etapes
+    entretoises, vissage, contact = main[-3:]
+    reglage = next(s for s in main if "Chargeur" in s.pieces).consignes
+    ecran, tension, courant, sortie = reglage[1:5]
+    ouverture_auto = next(c for c in reglage if "OPEN OFF" in c)
+    return (
+        S(("Ces cartes n’ont encore jamais été essayées. Faire chaque contrôle dans l’ordre ; s’arrêter au premier "
+           "qui ne donne pas le résultat écrit.",
+           "Comparer la carte reçue à l’image : rien ne manque, rien n’est de travers, aucune goutte de soudure ne "
+           "joint deux pattes.",
+           "Rien n’est branché. Multimètre sur « continuité ». Ces bornes ne doivent pas sonner entre elles : "
+           "J3 + et J3 −, J1 12V et J1 0V, J1 0V et J3 −. Un bip bref qui s’arrête est un condensateur qui se "
+           "charge.",
+           "Dans la barrette P1 (celle du bas), antenne à gauche, les contacts se comptent de gauche à droite : le 1 "
+           "est le 3,3 V, le 21 le 5 V, le 22 le 0 V. Le 22 ne doit sonner ni avec le 1, ni avec le 21."),
+          pieces=("Carte principale",), ensemble=CARTE, plan=CARTE_COMMANDEE),
+        S((ecran, tension.replace("Régler 2,50 V", "Régler 15,00 V"), courant, sortie, ouverture_auto,
+           "Vérifier, rien sur OUT : couper puis remettre le 12 V. L’écran doit montrer 15,00 V et le voyant ON "
+           "s’allumer seul. Couper le 12 V."),
+          pieces=("Chargeur",), ensemble=RESERVE),
+        S(("L’ESP32 n’est pas encore enfiché. 12 V coupé, relier OUT+ du chargeur à J3 + et OUT− à J3 −, rouge sur "
+           "+, noir sur −.",
+           "Multimètre sur « tension continue ». Remettre le 12 V et mesurer dans la barrette P1 entre le contact 21 "
+           "et le contact 22 : entre 4,8 et 5,2 V. Les pointes ne doivent pas se toucher.",
+           "Autre valeur, odeur ou puce brûlante : couper aussitôt et ne pas enficher l’ESP32, il serait détruit.",
+           "Tout est bon : couper le 12 V et retirer les deux fils de J3. Attendre que la tension entre J3 + et "
+           "J3 − tombe sous 1 V."),
+          montre=("Carte principale",), ensemble=CARTE, plan=CARTE_COMMANDEE),
+        S(("Glisser la pile dans son support, le + vers le haut.",
+           "Retirer la LED d’alimentation de l’ESP32, qui viderait la réserve.",
+           "L’enficher dans les barrettes P1 et P2, antenne à gauche, au bord de la carte. Vérifier que ses 44 "
+           "broches sont entrées, sans décalage."),
+          pieces=("Pile CR1220", "Module ESP32-S3"), ensemble=CARTE, plan=CARTE_COMMANDEE),
+        S(("Les supercondensateurs sont neufs et vides. Chacun a un sens : la patte − est du côté de la bande "
+           "imprimée, la patte + va dans la pastille carrée, près du « + » de la carte.",
+           "Les poser du côté sans composants, à fond, puis souder leurs douze pattes de l’autre côté. Ne pas "
+           "toucher du fer les petites pièces voisines. Couper ce qui dépasse.",
+           "Souder le bornier J8 du même côté que les supercondensateurs, l’entrée des fils vers le bord.",
+           "Multimètre sur « continuité » : J8 + et J8 − ne doivent pas sonner en continu."),
+          pieces=("Carte de la réserve", "Supercondensateur", "Bornier J8 1"),
+          ensemble=RESERVE, plan=RESERVE_COMMANDEE),
+        S(("Attention : une réserve chargée ne pique pas, mais un court-circuit fait fondre un outil. Retirer bagues "
+           "et bracelets, poser la carte sur du bois, ne rien poser dessus.",
+           "12 V coupé, relier OUT+ du chargeur à J8 + et OUT− à J8 −. Vérifier le sens deux fois : inversée, la "
+           "réserve serait détruite.",
+           "Remettre le 12 V. Les six cellules se chargent ensemble, en une dizaine de minutes : la carte les "
+           "équilibre seule, rien à charger une par une.",
+           "Pendant la charge, mesurer chaque cellule entre ses deux pattes, l’une après l’autre, sans arrêt. Si "
+           "l’une dépasse 2,8 V, couper le 12 V aussitôt et ne pas se servir de la carte.",
+           "Les résistances sous la carte chauffent quand une cellule se vide : ne pas les toucher.",
+           "À la fin, J8 mesure 15 V et chaque cellule entre 2,3 et 2,8 V. Couper le 12 V, retirer les fils de J8 "
+           "et couvrir la carte."),
+          montre=("Carte de la réserve", "Supercondensateur", "Bornier", "Chargeur"), ensemble=RESERVE),
+        entretoises,
+        replace(vissage, liaisons=("chargeur", "moteur commandée"), consignes=(
+            vissage.consignes[0],
+            "Brancher le chargeur et le moteur selon le tableau, en fil de 0,5 mm² (le codeur en fil fin). Les deux "
+            "fils du moteur vont au bornier J9.",
+            *vissage.consignes[2:])),
+        contact,
+    )
+
+
+ETAPES_COMMANDEE: list[Etape] = [
+    replace(e, sous_etapes=_commandees()) if e.titre == ELECTRONIQUE else e for e in ETAPES]
 
 
 @dataclass(frozen=True)
@@ -1042,6 +1120,8 @@ def _liaisons(se: SousEtape, modules: dict) -> tuple[Liaison, ...]:
             sortie += liaisons_plaque(CARTE_PRINCIPALE, modules, CABLAGES[cle])
         elif cle in FILS:
             sortie += liaisons_fils(cle, modules)
+        elif cle == "moteur commandée":
+            sortie += liaisons_fils("moteur", modules, commandee=True)
         elif cle == "module":
             sortie += liaisons_module(modules)
         elif cle == RESERVE:
@@ -1971,6 +2051,7 @@ def _tableau_lignes(classe: str, titre: str, precision: str, elements, y0: float
 
 
 POSES_TITRE = ("À poser", "(trou : colonne en lettres, rangée en chiffres)")
+POSES_TITRE_COMMANDEE = (POSES_TITRE[0], "(les places sont imprimées sur la carte)")
 LIAISONS_TITRE = ("À relier", "(une ligne : un même fil, dans cet ordre)")
 
 
@@ -1979,7 +2060,8 @@ def _tableaux(posee: Posee, y: float) -> list[str]:
     poses_, liaisons = [p.ligne for p in posee.poses], [l.texte for l in posee.liaisons]
     lignes = _tableau_cotes(posee.cotes, y)
     y += hauteur_tableau(posee.cotes)
-    lignes += _tableau_lignes("poses", *POSES_TITRE, poses_, y)
+    titre = POSES_TITRE_COMMANDEE if posee.sous_etape.plan in (CARTE_COMMANDEE, RESERVE_COMMANDEE) else POSES_TITRE
+    lignes += _tableau_lignes("poses", *titre, poses_, y)
     y += _hauteur_lignes(poses_)
     return lignes + _tableau_lignes("liaisons", *LIAISONS_TITRE, liaisons, y)
 
@@ -2135,6 +2217,7 @@ def _image_plan(posee: Posee) -> str:
     composants : ceux qu’elle pose en orange, les fils qu’elle soude en
     couleur, et dessous les trous de chacun ; en vignette, la porte."""
     plaque = PLANS[posee.sous_etape.plan]
+    face = "supercondensateurs" if posee.sous_etape.plan == RESERVE_COMMANDEE else "composants"
     hauteur = HAUTEUR_PLAN + _hauteur_tableaux(posee)
     lignes = _entete(f"Étape {posee.numero}.{posee.sous} : {posee.titre}", LARGEUR_SOUS, hauteur)
     if posee.cotes:
@@ -2145,7 +2228,7 @@ def _image_plan(posee: Posee) -> str:
     lignes += plan.dessiner(plaque, posees, nouvelles, list(posee.liaisons),
                             (10, 30, droite, HAUTEUR_PLAN - 10))
     lignes.append(f'<text x="10" y="20" font-family="sans-serif" font-size="13" font-weight="700" '
-                  f'fill="#212529">{plaque.designation}, vue du côté des composants'
+                  f'fill="#212529">{plaque.designation}, vue du côté des {face}'
                   '<tspan font-weight="400" fill="#495057"> (au dos, gauche et droite s’échangent)'
                   '</tspan></text>')
     x, y = VIGNETTE[0], 60
@@ -2478,10 +2561,19 @@ def image_mur(prereglage: str, o: Ouverture) -> str:
     return "\n".join(lignes)
 
 
-def nom_image(prereglage: str, numero: int, sous: int) -> str:
+def nom_image(prereglage: str, numero: int, sous: int, facon: str = A_LA_MAIN) -> str:
     """(« 350 × 450 », 3, 2) → « notice-350x450-03-2.svg » : l’étape 3, sa
-    deuxième sous-étape."""
-    return f"notice-{prereglage.replace(' × ', 'x')}-{numero:02d}-{sous}.svg"
+    deuxième sous-étape ; « notice-350x450-14-commandee-2.svg » pour celle des
+    cartes commandées toutes faites."""
+    variante = "" if facon == A_LA_MAIN else f"{facon}-"
+    return f"notice-{prereglage.replace(' × ', 'x')}-{numero:02d}-{variante}{sous}.svg"
+
+
+def poser_commandee(modele: Modele, modules: dict | None = None) -> list[Posee]:
+    """Les sous-étapes de l’électronique aux cartes commandées, sur le modèle
+    qui les porte (``construire(…, plaques=PLAQUES_COMMANDEES)``). Toute la
+    notice est posée : une pièce oubliée est refusée, comme dans l’autre façon."""
+    return [x for x in poser(modele, ETAPES_COMMANDEE, modules) if x.titre == ELECTRONIQUE]
 
 
 # --- Notice ------------------------------------------------------------------
@@ -2627,11 +2719,20 @@ def _pas(modele: Modele, regle: str) -> tuple[int, float]:
     raise ValueError(f"aucune rangée régulière : {regle!r}")
 
 
+@dataclass(frozen=True)
+class Commandee:
+    """La même porte, ses cartes commandées toutes faites."""
+    modele: Modele
+    chiffrage: Chiffrage
+    posees: list[Posee]  # celles de poser_commandee
+
+
 def notice(prereglage: str, modele: Modele, chiffrage: Chiffrage, modules: dict | None = None,
-           posees: list[Posee] | None = None) -> dict:
+           posees: list[Posee] | None = None, commandee: Commandee | None = None) -> dict:
     """La notice d’un préréglage, porte fermée : avant le montage, les étapes
     et leurs sous-étapes (une image chacune, nommée par nom_image) et les
-    réglages du premier essai."""
+    réglages du premier essai. Avec ``commandee``, l’étape de l’électronique
+    porte en plus les sous-étapes de cette façon (``sous_etapes_commandee``)."""
     modules = _modules(modules)
     posees = poser(modele, modules=modules) if posees is None else posees
     articles = _articles(chiffrage)
@@ -2660,6 +2761,25 @@ def notice(prereglage: str, modele: Modele, chiffrage: Chiffrage, modules: dict 
                  premiere_adresse=r["adresse_modbus"]["premiere"],
                  derniere_adresse=r["adresse_modbus"]["derniere"])
     numeros = list(dict.fromkeys(x.numero for x in posees))
+
+    def sous_etape(x: Posee, modele: Modele, chiffrage: Chiffrage, facon: str) -> dict:
+        return {
+            "numero": x.sous,
+            "image": nom_image(prereglage, x.numero, x.sous, facon),
+            "consignes": [c.format(**cotes) for c in x.sous_etape.consignes],
+            "pieces": _pieces(x, chiffrage),
+            "quincaillerie": _quincaillerie(x, modele, articles),
+            "cotes": [c.ligne for c in x.cotes],
+            "poses": [p.ligne for p in x.poses],
+            "liaisons": [l.texte for l in x.liaisons],
+        }
+
+    def variante(titre: str) -> dict:
+        if commandee is None or titre != ELECTRONIQUE:
+            return {}
+        return {"sous_etapes_commandee": [sous_etape(x, commandee.modele, commandee.chiffrage, COMMANDEE)
+                                          for x in commandee.posees]}
+
     return {
         "format": FORMAT,
         "prereglage": prereglage,
@@ -2685,16 +2805,8 @@ def notice(prereglage: str, modele: Modele, chiffrage: Chiffrage, modules: dict 
             "numero": numero,
             "titre": next(x.titre for x in posees if x.numero == numero),
             "reprend": _reprend(numero, posees),
-            "sous_etapes": [{
-                "numero": x.sous,
-                "image": nom_image(prereglage, x.numero, x.sous),
-                "consignes": [c.format(**cotes) for c in x.sous_etape.consignes],
-                "pieces": _pieces(x, chiffrage),
-                "quincaillerie": _quincaillerie(x, modele, articles),
-                "cotes": [c.ligne for c in x.cotes],
-                "poses": [p.ligne for p in x.poses],
-                "liaisons": [l.texte for l in x.liaisons],
-            } for x in posees if x.numero == numero],
+            "sous_etapes": [sous_etape(x, modele, chiffrage, A_LA_MAIN) for x in posees if x.numero == numero],
+            **variante(next(x.titre for x in posees if x.numero == numero)),
         } for numero in numeros],
         "reglages": r,
     }

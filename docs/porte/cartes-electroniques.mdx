@@ -1,0 +1,63 @@
+---
+sidebar_position: 7
+title: Cartes électroniques
+---
+
+import {ComparerCartes, DevisCartes, FichiersCartes} from '@site/src/components/CartesElectroniques';
+
+# Cartes électroniques
+
+La porte a deux cartes : les **câbler à la main**, ou les **commander toutes faites** à un fabricant, JLCPCB. Elles font la même chose.
+
+:::warning Cartes jamais essayées
+
+Les cartes à commander n’ont encore été ni commandées, ni essayées. En équiper une seule porte, faire tous les contrôles de la notice, puis seulement les suivantes.
+
+:::
+
+## Comparer
+
+<ComparerCartes />
+
+Pour une porte, la main est moins chère, mais bien plus longue.
+
+<details>
+<summary>Le devis, poste par poste</summary>
+
+<DevisCartes />
+
+</details>
+
+## Commander
+
+Télécharger les trois fichiers de chaque carte, sans les ouvrir ni les renommer.
+
+<FichiersCartes />
+
+Le site est en anglais ; ses boutons peuvent changer de nom. Commencer par la carte principale.
+
+1. Créer un compte sur [jlcpcb.com](https://jlcpcb.com/).
+
+2. Choisir **Instant Quote** et déposer le fichier **Gerber**. La taille lue doit être celle du tableau.
+
+3. Vérifier : 2 couches (**Layers**), épaisseur 1,6 mm, quantité 5. Laisser le reste tel quel.
+
+4. Activer **PCB Assembly** : type **Economic**, quantité **2**. Face à équiper : **Top** pour la carte principale, **Bottom** pour la réserve.
+
+5. Déposer la liste des composants (**BOM**) et leur place (**CPL**).
+
+6. Toutes les lignes doivent être trouvées et en stock. Sinon s’arrêter là, ne rien remplacer au hasard.
+
+7. Dans l’aperçu, le point de chaque puce doit être en face de celui de la carte.
+
+8. Mettre au panier, puis recommencer pour la réserve.
+
+9. Au paiement, préférer un envoi **DDP** : TVA et douane se paient tout de suite, pas au livreur.
+
+10. Comparer le total au devis. Très différent ? Ne pas payer avant d’avoir compris pourquoi.
+
+## Combien en commander
+
+**Deux de chaque**, le minimum, même pour trois portes. Essayer la première avant d’en commander d’autres : une erreur ne gâche alors que deux cartes.
+
+Ensuite : [le reste à acheter](./liste-des-pieces), puis l’étape 14 de [la notice](./monter-la-porte).

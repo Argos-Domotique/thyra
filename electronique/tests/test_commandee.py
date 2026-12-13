@@ -218,10 +218,23 @@ def test_le_catalogue_est_releve_et_en_stock():
     assert len({a.code for a in ARTICLES.values()}) == len(ARTICLES)
 
 
-def test_rien_n_est_a_souder_a_la_main_sauf_les_cellules():
+def test_seuls_les_cellules_et_le_bornier_de_la_reserve_se_soudent_a_la_main():
     soudes = [m for c in CIRCUITS for m in A_LA_MAIN[c.nom] if m["soudure"]]
-    assert [m["references"] for m in soudes] == [[f"SC{k}" for k in range(1, 7)]]
+    assert [m["references"] for m in soudes] == [[f"SC{k}" for k in range(1, 7)], ["J8"]]
     assert all(m["geste"] and m["raison"] for c in CIRCUITS for m in A_LA_MAIN[c.nom])
+
+
+def test_le_fabricant_n_equipe_qu_une_face_de_chaque_carte(circuit):
+    """L’assemblage économique n’équipe qu’une face. Celui des deux faces veut
+    une carte d’au moins 70 × 70 mm : celle de la réserve (90 × 50) y serait refusée."""
+    faces = {l["Layer"] for l in _lire(circuit, "positions.csv")}
+    assert faces == {"Top" if circuit is PRINCIPALE else "Bottom"}
+
+
+def test_la_description_compte_les_soudures_que_facture_le_fabricant():
+    """Six borniers de 4, deux de 2, les barrettes et les micro-interrupteurs."""
+    assert fabrication.soudures(PRINCIPALE)["traversantes"] == 6 * 4 + 2 * 2 + 2 * 22 + 8
+    assert fabrication.soudures(RESERVE) == {"surface": 6 * (3 + 3 + 2 + 2 + 2), "traversantes": 0}
 
 
 def _lire(circuit, quoi):

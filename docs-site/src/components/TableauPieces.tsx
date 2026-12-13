@@ -11,6 +11,8 @@ type Props = {
   /** La vue 3D du même préréglage, ex. « /porte/porte-350x450.glb » : chaque
    *  pièce s’y voit seule. */
   modele?: string;
+  /** La vue 3D des cartes commandées toutes faites, pour le groupe Électronique. */
+  electronique?: string;
 };
 
 // Valeurs du CSV (modele/porte/chiffrage.py).
@@ -96,11 +98,13 @@ const TITRES: Record<string, string> = {
 const voirEn3D = (ouvrir: (l: Ligne) => void): Colonne => ({
   cle: 'vue',
   titre: '3D',
-  rendu: (l) => (
-    <button type="button" className={stylesApercu.bouton} onClick={() => ouvrir(l)}>
-      Voir en 3D
-    </button>
-  ),
+  // Le port et la douane ne se voient pas.
+  rendu: (l) =>
+    l.section && (
+      <button type="button" className={stylesApercu.bouton} onClick={() => ouvrir(l)}>
+        Voir en 3D
+      </button>
+    ),
 });
 
 function date(iso: string): string {
@@ -167,7 +171,7 @@ function FichePiece({l}: {l: Ligne}): ReactNode {
   );
 }
 
-export default function TableauPieces({src, modele}: Props): ReactNode {
+export default function TableauPieces({src, modele, electronique}: Props): ReactNode {
   const lignes = useCsv(src);
   const [piece, setPiece] = useState<Ligne | null>(null);
   if (lignes === 'erreur') return <p>La liste d’achat n’a pas pu être chargée.</p>;
@@ -176,13 +180,15 @@ export default function TableauPieces({src, modele}: Props): ReactNode {
   const sousTotal = (categorie: string) =>
     lignes.find((l) => l.categorie === SOUS_TOTAL && l.designation.startsWith(categorie));
   const outillage = sousTotal(OUTILLAGE);
+  const sansPrix = lignes.filter((l) => l.montant_eur === SANS_PRIX).map((l) => l.designation);
   return (
     <>
       {total && (
         <p className={styles.total}>
-          {total.designation} : {euros(total.montant_eur)} TTC pour une porte, pièces et
+          {sansPrix.length > 0 ? 'Total partiel' : total.designation} : {euros(total.montant_eur)} TTC pour une porte, pièces et
           quincaillerie — prix relevés au plus tôt le {date(total.date_releve)}.
           {outillage && <> Outillage, à part : {euros(outillage.montant_eur)} TTC.</>}
+          {sansPrix.length > 0 && <> À ajouter, prix non connu : {sansPrix.join(', ')}.</>}
         </p>
       )}
       {CATEGORIES.map((categorie) => {
@@ -203,7 +209,11 @@ export default function TableauPieces({src, modele}: Props): ReactNode {
         );
       })}
       {piece && modele && (
-        <Apercu3D src={modele} titre={piece.designation} garder={estLaPiece(piece)} onFermer={() => setPiece(null)}>
+        <Apercu3D
+          src={electronique && piece.groupe === 'Électronique' ? electronique : modele}
+          titre={piece.designation}
+          garder={estLaPiece(piece)}
+          onFermer={() => setPiece(null)}>
           <FichePiece l={piece} />
         </Apercu3D>
       )}

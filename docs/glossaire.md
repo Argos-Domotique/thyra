@@ -24,6 +24,7 @@
 - **Carte** — la carte principale : la carte à pastilles du boîtier et ses modules du commerce ; son schéma KiCad est généré depuis `electronique/carte.py`.
 - **Carte de la réserve** — la petite carte à pastilles qui porte les six supercondensateurs, à côté de la carte principale.
 - **Version commandée toute faite** — les deux circuits imprimés (carte principale et carte de la réserve) que le fabricant fabrique et assemble, à la place des cartes à pastilles et des modules ; source `electronique/commandee.py`. Le chargeur et l’ESP32-S3 DevKitC-1 restent les mêmes.
+- **Devis calculé** — le prix des cartes commandées toutes faites, calculé depuis les tarifs publiés du fabricant (`modele/tarifs-cartes.csv`), pour une et trois portes ; ce qui n’est pas publié y est « estimé » ou « non connu ».
 - **Purge** — sur la carte de la réserve commandée, ce qui vide une cellule trop chargée (≈ 2,6 V) dans deux résistances, jusqu’à ≈ 2,5 V : les cellules s’équilibrent seules.
 - **Chargeur** — le module qui charge la réserve depuis le 12 V, à courant limité ; vissé à part, jamais soudé sur une carte.
 - **Liste des modules** — `docs-site/static/electronique/modules.json` : chaque module de la carte, son rôle et sa consommation annoncée, le bornier, les broches de l’ESP32-S3 et le dimensionnement de la réserve.

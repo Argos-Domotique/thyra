@@ -107,3 +107,27 @@
   white-space: nowrap;
   font-weight: 600;
 }
+
+/* Le choix entre câbler les cartes et les commander, à l’étape de l’électronique. */
+.choix {
+  max-width: 1000px;
+  margin: 1rem 0;
+  padding: 0.5rem 1rem 0.75rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 6px;
+}
+
+.choix legend {
+  padding: 0 0.4rem;
+  font-weight: 600;
+}
+
+.choix label {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.avertissement {
+  margin: 0.5rem 0;
+  font-weight: 600;
+}
