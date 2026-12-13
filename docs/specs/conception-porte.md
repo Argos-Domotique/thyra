@@ -34,7 +34,9 @@ Cette version livre, sans construire de porte ni écrire le programme de la cart
 
 ### Électronique
 
-- **Modules du commerce sur deux cartes à pastilles** (la carte principale, 120 × 80 mm, et celle de la réserve, 90 × 50 mm) et un chargeur à part, sans circuit imprimé sur mesure : ESP32-S3 DevKitC-1 (Espressif), pilote DRV8871, mesure du courant INA219, émetteur-récepteur RS-485 en 3,3 V, horloge DS3231 sur pile, abaisseur 12 → 5 V, chargeur des supercondensateurs, détection de coupure du 12 V.
+- **Deux façons d’avoir l’électronique, au choix du propriétaire**, avec les mêmes fonctions, le même programme, les mêmes borniers et la même place dans la boîte : à la main, ou commandée toute faite.
+- **À la main : modules du commerce sur deux cartes à pastilles** (la carte principale, 120 × 80 mm, et celle de la réserve, 90 × 50 mm) et un chargeur à part : ESP32-S3 DevKitC-1 (Espressif), pilote DRV8871, mesure du courant INA219, émetteur-récepteur RS-485 en 3,3 V, horloge DS3231 sur pile, abaisseur 12 → 5 V, chargeur des supercondensateurs, détection de coupure du 12 V.
+- **Commandée toute faite : deux circuits imprimés** aux mêmes dimensions et aux mêmes trous de fixation, fabriqués et assemblés par un service en ligne (JLCPCB ou équivalent). Les modules y sont remplacés par leurs puces, déjà soudées ; l’ESP32-S3 DevKitC-1 reste une carte du commerce, enfichée. Le dépôt publie les fichiers à envoyer au fabricant, vérifiés par la CI. Aucune liaison n’est à souder à la main.
 - **Commandes locales** : micro-interrupteurs d’adresse Modbus, une LED tricolore visible et un bouton local (côté protégé). LED : vert fixe au repos, vert clignotant en mouvement, rouge en alarme, orange sur réserve ou en perte de contact. Bouton : un appui court ouvre, ferme ou arrête ; un appui long acquitte. La porte est utilisable sans aucun contrôleur.
 - **Capteurs de position** : deux capteurs reed étanches (ouverte, fermée), aimant sur le vantail. L’état « fermée » vient du capteur, jamais du moteur.
 - **Réserve d’énergie** : supercondensateurs (≈ 6 × 100 F en série, ≈ 1 500 J utiles), dimensionnés pour une fermeture complète plus 24 h de veille, avec une marge ×2. Recharge limitée à ≈ 0,5 A par porte.
@@ -89,7 +91,7 @@ Cette version livre, sans construire de porte ni écrire le programme de la cart
 3. En tant que propriétaire, je lis la liste des pièces chiffrée de chaque préréglage, avec la date des prix et les pièces sans prix signalées, afin de savoir ce que coûte une porte.
 4. En tant que propriétaire, je change la largeur, la hauteur ou le côté de rangement dans le seul fichier de paramètres et je régénère tous les livrables, afin d’adapter la porte à un autre passage.
 5. En tant que propriétaire, je suis averti quand je demande des cotes hors de la plage 250–600 × 300–700 mm, afin de ne pas dessiner une porte que le moteur ne porterait pas.
-6. En tant que propriétaire, je lis le schéma électronique et la liste des modules, afin de câbler la carte sur une carte à pastilles.
+6. En tant que propriétaire, je lis le schéma électronique et la liste des modules, afin de câbler la carte sur une carte à pastilles, si je préfère tout faire à la main.
 7. En tant qu’intégrateur (alektor ou autre), je lis la fiche d’intégration JSON d’un préréglage, afin de placer la porte dans mes plans sans redessiner son encombrement ni ses fixations.
 8. En tant qu’intégrateur, je lis la consommation de la porte (pic, mouvement, veille, recharge), afin de dimensionner l’alimentation de plusieurs portes.
 9. En tant qu’intégrateur, je lis le contrat d’API et sa table de registres Modbus, afin de programmer mon contrôleur sans attendre le firmware.
@@ -103,6 +105,7 @@ Cette version livre, sans construire de porte ni écrire le programme de la cart
 17. En tant que propriétaire, je prépare l’ouverture de mon mur à la cote donnée par la notice, puis je pose la porte sur ce mur déjà percé en suivant les étapes.
 18. En tant que propriétaire, je vois chaque pièce en 3D et je trouve dans le catalogue de quincaillerie la fiche de chaque article, afin de l’acheter ailleurs ou à l’unité si l’article cité n’est pas disponible.
 19. En tant que mainteneur, je sais que la CI échoue si un livrable commité ne correspond plus au modèle, si le schéma exporté ne correspond plus au fichier KiCad, ou si le contrat et ses formes générées divergent.
+20. En tant que propriétaire, je commande la carte électronique toute faite avec les fichiers fournis et un mode d’emploi pas à pas, afin de ne pas souder les liaisons ; je compare avant le prix et le travail des deux façons.
 
 ## Décisions d’implémentation
 
@@ -123,7 +126,7 @@ Cette version livre, sans construire de porte ni écrire le programme de la cart
 - Le programme de la carte → `firmware-porte`.
 - La construction et l’essai d’une vraie porte, la mesure des couples et la calibration des seuils → `essai-porte`.
 - Le coulissement vertical : hors de cette version, idée « Plus tard » de la feuille de route si le besoin apparaît (ajout par `/afr`).
-- Un circuit imprimé sur mesure, des pièces imprimées en 3D obligatoires, un export STEP, un transport MQTT.
+- Des pièces imprimées en 3D obligatoires, un export STEP, un transport MQTT.
 - Ce qui est propre au poulailler (règles soleil et alternance, zones RFID, coffret) → dépôt alektor.
 
 ## Changements apportés aux versions antérieures
