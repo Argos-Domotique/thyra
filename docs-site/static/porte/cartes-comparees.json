@@ -14,11 +14,11 @@
     },
     {
       "quoi": "Frais du transporteur pour avancer la TVA et la douane",
-      "note": "au moins 15 € chez FedEx, 16,67 € chez DHL et 18,45 € chez UPS, selon JLCPCB ; demander au paiement s’ils sont déjà compris"
+      "note": "pour deux cartes de chaque, le site ajoutait 8,27 $ à DHL Express (DDP) et rien à FedEx Express (DDP) ; à relire au paiement"
     },
     {
       "quoi": "Droit de douane si la marchandise dépasse 150 €",
-      "note": "le forfait ne s’applique plus"
+      "note": "le forfait ne s’applique plus ; pour 196 $ de cartes, le site n’ajoutait que 4,34 $ de frais européens"
     }
   ],
   "comparaison": [

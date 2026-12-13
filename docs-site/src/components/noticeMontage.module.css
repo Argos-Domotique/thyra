@@ -18,6 +18,22 @@
   white-space: nowrap;
 }
 
+/* Sur un téléphone, la barre tient dans la page : la position passe sur deux lignes. */
+@media (max-width: 500px) {
+  .navigation {
+    gap: 0.4rem;
+  }
+
+  .navigation :global(.button) {
+    padding-inline: 0.75rem;
+  }
+
+  .position {
+    text-align: center;
+    white-space: normal;
+  }
+}
+
 .titre {
   display: flex;
   align-items: center;

@@ -48,9 +48,10 @@ INCONNUS = (
     ("Port d’un colis plus lourd que 1,80 kg", "relevé jusqu’à ce poids seulement, avec DHL Express (DDP) ; "
      "trois portes pèsent sans doute un peu plus"),
     ("Frais du transporteur pour avancer la TVA et la douane",
-     "au moins 15 € chez FedEx, 16,67 € chez DHL et 18,45 € chez UPS, selon JLCPCB ; "
-     "demander au paiement s’ils sont déjà compris"),
-    ("Droit de douane si la marchandise dépasse 150 €", "le forfait ne s’applique plus"),
+     "pour deux cartes de chaque, le site ajoutait 8,27 $ à DHL Express (DDP) et rien à FedEx Express (DDP) ; "
+     "à relire au paiement"),
+    ("Droit de douane si la marchandise dépasse 150 €", "le forfait ne s’applique plus ; pour 196 $ de cartes, "
+     "le site n’ajoutait que 4,34 $ de frais européens"),
 )
 
 CIRCUIT_PRINCIPALE, CIRCUIT_RESERVE = "CIRCUIT-PRINCIPALE", "CIRCUIT-RESERVE"

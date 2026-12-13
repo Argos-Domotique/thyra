@@ -4,6 +4,7 @@ title: Cartes électroniques
 ---
 
 import {ComparerCartes, DevisCartes, FichiersCartes} from '@site/src/components/CartesElectroniques';
+import CommanderPasAPas from '@site/src/components/CommanderPasAPas';
 
 # Cartes électroniques
 
@@ -50,26 +51,15 @@ Les cinq exemplaires suffisent à trois portes. Les pièces à souder sont dans 
 
 ## Commander les cartes toutes faites
 
-Trois fichiers par carte, deux cartes de chaque au minimum.
+Trois fichiers par carte, deux cartes équipées de chaque au minimum.
 
 <FichiersCartes facon="commandee" />
 
-<details>
-<summary>Le mode d’emploi, geste par geste</summary>
+### Pas à pas
 
-Le site est en anglais ; ses boutons peuvent changer de nom. Les supercondensateurs d’abord : le fabricant les a, mais ne laisse les choisir qu’une fois achetés.
+Dix étapes, du compte à créer au colis reçu. Aucune connaissance n’est nécessaire : chaque mot anglais est expliqué. Les captures montrent le vrai site, où cliquer est entouré. Il peut avoir changé depuis.
 
-1. Créer un compte et ouvrir [la fiche du supercondensateur](https://jlcpcb.com/partdetail/C2891382) (`C2891382`). En acheter 12, six par carte, avec **Add to My Part Lib**. Ils restent chez le fabricant.
-2. Attendre de les voir dans son compte, sous **My Parts Lib**.
-3. Choisir **Instant Quote** et déposer le **Gerber** de la carte principale : 2 couches, 1,6 mm, quantité 5. Dans **Surface Finish**, prendre **HASL**, sinon l’étape suivante est grisée.
-4. Activer **PCB Assembly** : type **Economic**, face **Top**, quantité **2**.
-5. Déposer la liste des composants (**BOM**) et leur place (**CPL**). Toutes les lignes doivent être trouvées et en stock ; sinon s’arrêter là, ne rien remplacer au hasard.
-6. Dans l’aperçu, le point violet de chaque puce doit tomber sur le triangle blanc de la carte, et le + de C2 du côté du + imprimé. Mettre au panier.
-7. Recommencer pour la réserve, avec **Both Sides** (les deux faces), en prenant les supercondensateurs dans **My Inventory**. Le site impose alors le type **Standard** et ajoute deux bandes de 5 mm aux petits côtés : demander qu’il les retire avant l’envoi (**Depaneling**).
-8. Dans l’aperçu de la réserve, la patte + de chaque supercondensateur doit tomber sur la pastille carrée.
-9. Au paiement, prendre un envoi **DDP** et comparer le total au devis. Très différent ? Ne pas payer avant d’avoir compris pourquoi.
-
-</details>
+<CommanderPasAPas />
 
 <details>
 <summary>Si le fabricant refuse les supercondensateurs</summary>

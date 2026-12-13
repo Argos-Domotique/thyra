@@ -404,6 +404,8 @@ def test_la_page_des_cartes_compare_les_trois_facons_et_mene_a_la_commande():
                       '<DevisCartes facon="commandee" />', '<FichiersCartes facon="commandee" />'):
         assert composant in texte
     assert "Jamais essayés" in texte
+    # Les gestes sont dans le tutoriel (ticket #40, test_tutoriel_commande.py).
+    texte += (DEPOT / "docs-site" / "src" / "components" / "commanderCartes.json").read_text("utf-8")
     # Le fabricant ne dit qu’après paiement s’il soude les supercondensateurs : la
     # page dit alors quoi faire.
     assert "refuse les supercondensateurs" in texte and "C2891382" in texte
