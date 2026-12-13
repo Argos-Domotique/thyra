@@ -1,7 +1,8 @@
-"""Écrit les circuits imprimés KiCad (``.kicad_pcb``) et leur projet depuis ``commandee.py``.
+"""Écrit les circuits imprimés KiCad (``.kicad_pcb``) et leur projet depuis
+``commandee.py`` (cartes montées par le fabricant) et ``nue.py`` (à souder).
 
 Les empreintes viennent de ``empreintes.pretty`` ; les pistes de puissance, de
-``commandee.py`` ; les autres, de ``commandee/<nom>.pistes.json``, que le routeur
+la source du circuit ; les autres, de ``<dossier>/<nom>.pistes.json``, que le routeur
 a écrites une fois (``router.py``) et que cette génération relit. Les plans de
 cuivre ne sont pas remplis dans le fichier : KiCad les remplit avant chaque
 contrôle et chaque export (``fabrication.py``). Dans KiCad, touche B.
@@ -23,7 +24,10 @@ from kicad import Feuillet, Sym, _uuid, ecrire
 
 ICI = Path(__file__).resolve().parent
 EMPREINTES = ICI / "empreintes.pretty"
-DOSSIER = ICI / "commandee"
+def dossier(circuit: Circuit) -> Path:
+    return ICI / circuit.dossier
+
+
 VERSION = 20260206  # format des circuits de KiCad 10
 X0, Y0 = 50.0, 50.0  # le coin haut gauche de la carte sur la feuille de KiCad
 EPAISSEUR = 1.6
@@ -42,6 +46,11 @@ LARGEURS = {
     # Le courant de purge d’une cellule, ≈ 0,65 A.
     "reserve": {r: 0.6 for r in ("V_RESERVE", "GND", *(f"RESERVE_{k}" for k in range(1, 6)),
                                  *(f"DRAIN_{k}" for k in range(1, 7)))},
+    # Le circuit nu : toutes ses pistes viennent du routeur, celles de puissance aussi.
+    "nue-principale": {"+12V_BORNIER": 2.2, "+12V_FUSIBLE": 2.2, "+12V": 2.2, "0V_BORNIER": 2.2,
+                       "V_CHARGE": 1.0, "V_RESERVE": 1.2, "V_MOTEUR": 1.0, "GND": 0.8, "+5V": 0.6,
+                       "+3V3": 0.4, "+3V3_PERIPH": 0.4},
+    "nue-reserve": {},
 }
 
 
@@ -182,7 +191,7 @@ def feuillet(circuit: Circuit) -> Feuillet:
                     ("Notes", *circuit.notes, *(f"{p.reference} ({p.composant.valeur}) : {p.composant.note}."
                                                 for p in circuit.sur_carte if p.composant.note)),
                     {p.reference: p.empreinte for p in circuit.sur_carte},
-                    ("Généré par electronique/generer.py depuis electronique/commandee.py : ne pas éditer à la main.",
+                    (f"Généré par electronique/generer.py depuis electronique/{circuit.dossier}.py : ne pas éditer à la main.",
                      "Carte jamais commandée ni essayée (version essai-porte)."),
                     cle=circuit.nom)
 
@@ -346,7 +355,7 @@ _COUCHES = ((0, "F.Cu", "signal", ""), (2, "B.Cu", "signal", ""), (9, "F.Adhes",
 
 
 def fichier_pistes(circuit: Circuit) -> Path:
-    return DOSSIER / f"{circuit.nom}.pistes.json"
+    return dossier(circuit) / f"{circuit.nom}.pistes.json"
 
 
 def pistes_du_routeur(circuit: Circuit) -> tuple[list[Piste], list[Traversee]]:
@@ -377,10 +386,12 @@ def carte_imprimee(circuit: Circuit, avec_routeur: bool = True) -> str:
     expr.append([Sym("gr_rect"), [Sym("start"), *_xy(circuit, 0, circuit.hauteur)], [Sym("end"), *_xy(circuit, circuit.largeur, 0)],
                  [Sym("stroke"), [Sym("width"), 0.1], [Sym("type"), Sym("solid")]], [Sym("fill"), Sym("no")],
                  [Sym("layer"), "Edge.Cuts"], [Sym("uuid"), f.uuid("contour")]])
-    for i, (texte, x, y, taille, angle) in enumerate(circuit.textes):
-        expr.append([Sym("gr_text"), texte, [Sym("at"), *_xy(circuit, x, y), angle], [Sym("layer"), "F.SilkS"],
-                     [Sym("uuid"), f.uuid("texte", str(i))],
-                     [Sym("effects"), [Sym("font"), [Sym("size"), taille, taille], [Sym("thickness"), 0.15]]]])
+    for couche, cle, textes in (("F.SilkS", "texte", circuit.textes), ("B.SilkS", "texte-dessous", circuit.textes_dessous)):
+        for i, (texte, x, y, taille, angle) in enumerate(textes):
+            expr.append([Sym("gr_text"), texte, [Sym("at"), *_xy(circuit, x, y), angle], [Sym("layer"), couche],
+                         [Sym("uuid"), f.uuid(cle, str(i))],
+                         [Sym("effects"), [Sym("font"), [Sym("size"), taille, taille], [Sym("thickness"), 0.15]],
+                          *([[Sym("justify"), Sym("mirror")]] if couche == "B.SilkS" else [])]])
     expr += _pistes(circuit, f, [*circuit.pistes, *pistes], [*circuit.traversees, *traversees])
     for i, (x0, y0, x1, y1) in enumerate(circuit.sans_cuivre):
         expr.append(_zone(circuit, f, ((x0, y0), (x1, y0), (x1, y1), (x0, y1)), ("F.Cu", "B.Cu"), f"sans-cuivre/{i}"))

@@ -56,6 +56,28 @@ TRAJETS: dict[str, tuple[tuple[str, tuple[str, str], tuple[str, str], float], ..
         *(("GND" if k == 1 else f"RESERVE_{k - 1}", (f"Q{10 + k}", "2"), (f"SC{k}", "2"), PURGE_A)
           for k in range(1, 7)),
     ),
+    # Le circuit nu : le shunt est dans le module INA219, les fils du moteur sur le DRV8871.
+    "nue-principale": (
+        ("+12V_BORNIER", ("J1", "1"), ("F1", "1"), FUSIBLE_A),
+        ("+12V_FUSIBLE", ("F1", "2"), ("D1", "1"), FUSIBLE_A),
+        ("+12V", ("D1", "2"), ("J2", "1"), FUSIBLE_A),
+        ("0V_BORNIER", ("J1", "2"), ("J2", "2"), FUSIBLE_A),
+        ("V_CHARGE", ("J2", "3"), ("D3", "1"), CHARGE_A),
+        ("V_RESERVE", ("D3", "2"), ("J3", "1"), CHARGE_A),
+        ("GND", ("J2", "4"), ("J3", "2"), CHARGE_A),
+        ("V_RESERVE", ("J3", "1"), ("U3", "6"), RESERVE_A),
+        ("V_MOTEUR", ("U3", "5"), ("U2", "5"), MOTEUR_A),
+        ("V_MOTEUR", ("U3", "5"), ("C2", "1"), MOTEUR_A),
+        ("GND", ("U2", "4"), ("J3", "2"), RESERVE_A),
+        ("V_RESERVE", ("J3", "1"), ("U6", "2"), ABAISSEUR_A),
+        ("GND", ("U6", "3"), ("J3", "2"), ABAISSEUR_A),
+        ("+5V", ("U6", "4"), ("P1", "21"), CINQ_VOLTS_A),
+    ),
+    "nue-reserve": (
+        ("V_RESERVE", ("J8", "1"), ("SC6", "1"), RESERVE_A),
+        *((f"RESERVE_{k - 1}", (f"SC{k}", "2"), (f"SC{k - 1}", "1"), RESERVE_A) for k in range(6, 1, -1)),
+        ("GND", ("SC1", "2"), ("J8", "2"), RESERVE_A),
+    ),
 }
 
 
@@ -72,15 +94,17 @@ def _distance(p, a, b) -> float:
     return math.dist(p, (a[0] + t * ux, a[1] + t * uy))
 
 
-def relie(circuit: Circuit, reseau: str, depart: tuple[str, str], arrivee: tuple[str, str], largeur: float) -> bool:
+def relie(circuit: Circuit, reseau: str, depart: tuple[str, str], arrivee: tuple[str, str], largeur: float,
+          par_traversee: bool = True) -> bool:
     """Vrai si des pistes d’au moins ``largeur`` joignent ces deux pastilles, sans
-    compter sur le plan de masse."""
+    compter sur le plan de masse ; ``par_traversee`` faux : sans changer de face
+    ailleurs que dans le trou d’une pièce."""
     pistes, traversees = pcb.pistes_du_routeur(circuit)
     segments = [({p.couche}, a, b, p.largeur / 2) for p in (*circuit.pistes, *pistes)
                 if p.reseau == reseau and p.largeur >= largeur - 1e-9 for a, b in zip(p.points, p.points[1:])]
     # Une traversée de 0,3 percée porte ≈ 1 A ; sous un courant plus fort il y en a plusieurs.
     segments += [({"F.Cu", "B.Cu"}, (t.x, t.y), (t.x, t.y), t.diametre / 2)
-                 for t in (*circuit.traversees, *traversees) if t.reseau == reseau]
+                 for t in (*circuit.traversees, *traversees) if par_traversee and t.reseau == reseau]
     pastilles = [(q.cle, q) for q in pcb.pastilles_posees(circuit) if q.reseau == reseau]
 
     def touche_segment(s, t):

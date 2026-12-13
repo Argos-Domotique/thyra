@@ -34,8 +34,9 @@ Cette version livre, sans construire de porte ni écrire le programme de la cart
 
 ### Électronique
 
-- **Deux façons d’avoir l’électronique, au choix du propriétaire**, avec les mêmes fonctions, le même programme, les mêmes borniers et la même place dans la boîte : à la main, ou commandée toute faite.
+- **Trois façons d’avoir l’électronique, au choix du propriétaire**, avec les mêmes fonctions, le même programme, les mêmes borniers et la même place dans la boîte : à la main sur cartes à pastilles, sur circuit nu à souder, ou commandée toute faite.
 - **À la main : modules du commerce sur deux cartes à pastilles** (la carte principale, 120 × 80 mm, et celle de la réserve, 90 × 50 mm) et un chargeur à part : ESP32-S3 DevKitC-1 (Espressif), pilote DRV8871, mesure du courant INA219, émetteur-récepteur RS-485 en 3,3 V, horloge DS3231 sur pile, abaisseur 12 → 5 V, chargeur des supercondensateurs, détection de coupure du 12 V.
+- **Circuit nu à souder : deux circuits imprimés commandés sans composants**, aux mêmes dimensions et aux mêmes trous de fixation, faits pour les mêmes modules du commerce et les mêmes pièces à pattes que la version à la main : tout se soude au fer ordinaire, aucune puce à souder. Les pistes remplacent les fils entre les pièces. Le dépôt publie les fichiers à envoyer au fabricant, vérifiés par la CI ; la notice montre comment souder chaque pièce sur le circuit nu.
 - **Commandée toute faite : deux circuits imprimés** aux mêmes dimensions et aux mêmes trous de fixation, fabriqués et assemblés par un service en ligne (JLCPCB ou équivalent). Les modules y sont remplacés par leurs puces, déjà soudées ; l’ESP32-S3 DevKitC-1 reste une carte du commerce, enfichée. Le dépôt publie les fichiers à envoyer au fabricant, vérifiés par la CI. Aucune liaison n’est à souder à la main.
 - **Commandes locales** : micro-interrupteurs d’adresse Modbus, une LED tricolore visible et un bouton local (côté protégé). LED : vert fixe au repos, vert clignotant en mouvement, rouge en alarme, orange sur réserve ou en perte de contact. Bouton : un appui court ouvre, ferme ou arrête ; un appui long acquitte. La porte est utilisable sans aucun contrôleur.
 - **Capteurs de position** : deux capteurs reed étanches (ouverte, fermée), aimant sur le vantail. L’état « fermée » vient du capteur, jamais du moteur.
@@ -105,7 +106,8 @@ Cette version livre, sans construire de porte ni écrire le programme de la cart
 17. En tant que propriétaire, je prépare l’ouverture de mon mur à la cote donnée par la notice, puis je pose la porte sur ce mur déjà percé en suivant les étapes.
 18. En tant que propriétaire, je vois chaque pièce en 3D et je trouve dans le catalogue de quincaillerie la fiche de chaque article, afin de l’acheter ailleurs ou à l’unité si l’article cité n’est pas disponible.
 19. En tant que mainteneur, je sais que la CI échoue si un livrable commité ne correspond plus au modèle, si le schéma exporté ne correspond plus au fichier KiCad, ou si le contrat et ses formes générées divergent.
-20. En tant que propriétaire, je commande la carte électronique toute faite avec les fichiers fournis et un mode d’emploi pas à pas, afin de ne pas souder les liaisons ; je compare avant le prix et le travail des deux façons.
+20. En tant que propriétaire, je commande la carte électronique toute faite avec les fichiers fournis et un mode d’emploi pas à pas, afin de ne pas souder les liaisons ; je compare avant le prix et le travail des trois façons.
+21. En tant que propriétaire, je commande seulement les circuits imprimés nus et je soude moi-même les modules et les pièces à pattes en suivant la notice, afin de payer moins cher qu’une carte montée sans câbler chaque liaison au fil.
 
 ## Décisions d’implémentation
 

@@ -42,7 +42,7 @@ jobs:
         run: |
           python electronique/generer.py
           if ! git diff --exit-code -- electronique docs-site/static/electronique; then
-            echo "::error::Un projet KiCad ou une liste ne correspond plus à electronique/carte.py ou commandee.py : lance « python3 electronique/generer.py » et commite."
+            echo "::error::Un projet KiCad ou une liste ne correspond plus à electronique/carte.py, nue.py ou commandee.py : lance « python3 electronique/generer.py » et commite."
             exit 1
           fi
 
@@ -58,6 +58,6 @@ jobs:
       - name: Circuits imprimés, règles (ERC, DRC) et fichiers du fabricant
         run: |
           if ! python electronique/fabrication.py --verifier --docker; then
-            echo "::error::L’ERC ou le DRC a trouvé une violation, ou les Gerbers ne correspondent plus à electronique/commandee/ : lance « python3 electronique/fabrication.py » et commite docs-site/static/electronique/fabrication/."
+            echo "::error::L’ERC ou le DRC a trouvé une violation, ou les Gerbers ne correspondent plus à electronique/commandee/ ou nue/ : lance « python3 electronique/fabrication.py » et commite docs-site/static/electronique/fabrication/."
             exit 1
           fi

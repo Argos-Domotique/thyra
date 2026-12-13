@@ -25,8 +25,8 @@ from __future__ import annotations
 import re
 import xml.etree.ElementTree as ET
 
-from porte.notice import (A_LA_MAIN, CABLE, COMMANDEE, COTE_TRAIT, COULEUR, FACONS, FINIE_TRAIT, GRIS, LIAISONS_TITRE, MUR, POSES_TITRE,
-                          POSES_TITRE_COMMANDEE, VISSERIE,
+from porte.notice import (A_LA_MAIN, CABLE, COTE_TRAIT, COULEUR, FACONS, FINIE_TRAIT, GRIS, LIAISONS_TITRE, MUR, POSES_TITRE,
+                          POSES_TITRE_IMPRIMEE, VISSERIE,
                           hauteur_dessin)
 from porte.pdf import A4_PORTRAIT, POINT, Document, Page, _chaine, _n, couleur_pdf, largeur_texte
 
@@ -481,9 +481,10 @@ def _ouverture(mise: Mise, contenu: dict, images: dict[str, str]) -> None:
 def facons_de(etape: dict) -> list[tuple[str, list[dict]]]:
     """Les façons de faire une étape et leurs sous-étapes : une seule, sans
     nom, sauf pour l’électronique."""
-    if "sous_etapes_commandee" not in etape:
+    autres = [(nom, etape[f"sous_etapes_{f}"]) for f, nom in FACONS.items() if f"sous_etapes_{f}" in etape]
+    if not autres:
         return [("", etape["sous_etapes"])]
-    return [(FACONS[A_LA_MAIN], etape["sous_etapes"]), (FACONS[COMMANDEE], etape["sous_etapes_commandee"])]
+    return [(FACONS[A_LA_MAIN], etape["sous_etapes"]), *autres]
 
 
 def _sous_etape(mise: Mise, etape: dict, sous: dict, images: dict[str, str], facon: str, total: int) -> None:
@@ -500,7 +501,7 @@ def _sous_etape(mise: Mise, etape: dict, sous: dict, images: dict[str, str], fac
                     taille=3.0, gras=bool(facon), couleur=TEXTE_GRIS)
     mise.y -= 3
     if facon and sous["numero"] == 1:
-        mise.paragraphe([("Cette étape se fait de deux façons, selon les cartes achetées : ne suivre que les pages "
+        mise.paragraphe([("Cette étape se fait de plusieurs façons, selon les cartes achetées : ne suivre que les pages "
                           f"de la sienne. Ici : « {facon} ».", False)])
     svg = images[sous["image"]]
     mise.image(svg, hauteur_dessin(svg), sauter=("tableau-cotes", "tableau-poses", "tableau-liaisons"))
@@ -527,7 +528,7 @@ def _sous_etape(mise: Mise, etape: dict, sous: dict, images: dict[str, str], fac
                     mise.place(INTERLIGNE)
                     mise.numero(MARGE + 2.5, n, mise.y - INTERLIGNE)
                 mise.ligne(morceaux, MARGE + 7)
-    poses_titre = POSES_TITRE_COMMANDEE if facon == FACONS[COMMANDEE] else POSES_TITRE
+    poses_titre = POSES_TITRE if facon in ("", FACONS[A_LA_MAIN]) else POSES_TITRE_IMPRIMEE
     for (titre, precision), lignes in ((poses_titre, sous["poses"]), (LIAISONS_TITRE, sous["liaisons"])):
         if not lignes:
             continue
@@ -565,10 +566,10 @@ def _couverture(page: Page, contenu: dict, sommaire: list[tuple[int, str, int]])
             f"Passage {passage['largeur']} × {passage['hauteur']} mm. {len(contenu['etapes'])} "
             f"étapes, {sous} sous-étapes : une page chacune, avec son image, ses consignes, ses "
             "cotes de pose, ses pièces et sa visserie.",
-            *(f"Étape {e['numero']} : deux façons, au choix. {FACONS[A_LA_MAIN]} ({len(e['sous_etapes'])} "
-              f"sous-étapes) ou {FACONS[COMMANDEE].lower()} ({len(e['sous_etapes_commandee'])}). Les cartes "
-              "commandées n’ont encore jamais été essayées."
-              for e in contenu["etapes"] if "sous_etapes_commandee" in e),
+            *(f"Étape {e['numero']} : {len(facons)} façons, au choix. "
+              + " ; ".join(f"{nom} ({len(s)} sous-étapes)" for nom, s in facons)
+              + ". Les circuits et les cartes à commander n’ont encore jamais été essayés."
+              for e in contenu["etapes"] if len(facons := facons_de(e)) > 1),
             f"Images vues du côté protégé, porte rangée à {contenu['cote_rangement']} ; rangée de "
             "l’autre côté, monter en miroir. On assemble la porte sur l’établi, on la fixe au mur "
             "percé, puis on monte le boîtier ; les réglages du premier essai sont la dernière étape."):

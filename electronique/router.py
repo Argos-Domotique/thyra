@@ -1,9 +1,9 @@
-"""Trace les pistes que ``commandee.py`` ne dessine pas. Se lance à la main, sur un poste.
+"""Trace les pistes que ``commandee.py`` et ``nue.py`` ne dessinent pas. Se lance à la main, sur un poste.
 
-    modele/.venv/bin/python electronique/router.py [principale|reserve]
+    modele/.venv/bin/python electronique/router.py [principale|reserve|nue-principale|nue-reserve]
 
 À relancer quand une pièce ou une piste de puissance bouge. Le résultat va dans
-``commandee/<nom>.pistes.json``, qui est versionné : la CI ne route rien, elle
+``<dossier>/<nom>.pistes.json``, qui est versionné : la CI ne route rien, elle
 vérifie avec le DRC de KiCad, seul juge du résultat.
 
 La méthode : une grille de 0,25 mm sur les deux faces, le plus court chemin (A*)
@@ -23,7 +23,10 @@ import sys
 import numpy as np
 
 import pcb
-from commandee import CIRCUITS, Circuit
+import nue
+from commandee import CIRCUITS as COMMANDES, Circuit
+
+CIRCUITS = (*COMMANDES, *nue.CIRCUITS)
 
 G = 0.25                 # pas de la grille (mm)
 COUCHES = ("F.Cu", "B.Cu")

@@ -749,7 +749,7 @@
 		)
 		(uuid "eec65d1a-bdde-59c4-8222-ca6975229128")
 	)
-	(text "Les six cellules se posent à la main, déchargées ; on charge ensuite le tout à 15 V, 0,5 A au plus."
+	(text "Les six cellules arrivent soudées, déchargées ; on charge le tout à 15 V, 0,5 A au plus."
 		(exclude_from_sim no)
 		(at 15.24 232.132 0)
 		(effects
@@ -2650,7 +2650,7 @@
 				)
 			)
 		)
-		(property "Value" "100F 2,8V"
+		(property "Value" "100F 3V"
 			(at 86.36 33.782 0)
 			(effects
 				(font
@@ -3058,7 +3058,7 @@
 				)
 			)
 		)
-		(property "Value" "100F 2,8V"
+		(property "Value" "100F 3V"
 			(at 198.12 33.782 0)
 			(effects
 				(font
@@ -3466,7 +3466,7 @@
 				)
 			)
 		)
-		(property "Value" "100F 2,8V"
+		(property "Value" "100F 3V"
 			(at 309.88 33.782 0)
 			(effects
 				(font
@@ -3874,7 +3874,7 @@
 				)
 			)
 		)
-		(property "Value" "100F 2,8V"
+		(property "Value" "100F 3V"
 			(at 86.36 135.382 0)
 			(effects
 				(font
@@ -4282,7 +4282,7 @@
 				)
 			)
 		)
-		(property "Value" "100F 2,8V"
+		(property "Value" "100F 3V"
 			(at 198.12 135.382 0)
 			(effects
 				(font
@@ -4690,7 +4690,7 @@
 				)
 			)
 		)
-		(property "Value" "100F 2,8V"
+		(property "Value" "100F 3V"
 			(at 309.88 135.382 0)
 			(effects
 				(font

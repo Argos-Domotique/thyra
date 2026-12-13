@@ -1,20 +1,23 @@
 cle;poste;montant;unite;nature;date_releve;source
-circuits-grands;5 circuits nus de plus de 100 × 100 mm (carte principale);9,00;USD;estimé;2026-12-13;https://jlcpcb.com/help/article/in-what-cases-will-there-be-charged-extra
-circuits-petits;5 circuits nus de 100 × 100 mm au plus (carte de la réserve);4,00;USD;estimé;2026-12-13;https://jlcpcb.com/help/article/in-what-cases-will-there-be-charged-extra
-mise-en-route;Mise en route de l’assemblage économique;8,18;USD;publié;2026-12-13;https://jlcpcb.com/help/article/pcb-assembly-price
-pochoir;Pochoir de pâte à souder;1,53;USD;publié;2026-12-13;https://jlcpcb.com/help/article/pcb-assembly-price
-article-etendu;Chargement d’un article « Extended »;3,07;USD;publié;2026-12-13;https://jlcpcb.com/help/article/pcb-assembly-price
-soudure-cms;Une soudure en surface;0,0017;USD;publié;2026-12-13;https://jlcpcb.com/help/article/pcb-assembly-faqs
-main-d-oeuvre;Main-d’œuvre des pièces traversantes;3,50;USD;publié;2026-12-13;https://jlcpcb.com/help/article/pcb-assembly-faqs
-soudure-traversante;Une soudure traversante;0,0173;USD;publié;2026-12-13;https://jlcpcb.com/help/article/pcb-assembly-faqs
-C107410;DS3231MZ+TRL;3,30;USD;publié;2026-12-13;https://www.lcsc.com/product-detail/C107410.html
-C75864;DRV8871DDAR;2,12;USD;publié;2026-12-13;https://www.lcsc.com/product-detail/C75864.html
-C5215918;THVD1406DR;1,06;USD;publié;2026-12-13;https://www.lcsc.com/product-detail/C5215918.html
-C138706;INA219AIDR;0,96;USD;publié;2026-12-13;https://www.lcsc.com/product-detail/C138706.html
-C3200405;TPS62933DRLR;0,59;USD;publié;2026-12-13;https://www.lcsc.com/product-detail/C3200405.html
-C2915639;DB128V-5.08-2P-GN-S;0,18;USD;publié;2026-12-13;https://www.lcsc.com/product-detail/C2915639.html
-reste-principale;Les autres composants d’une carte principale;5,00;USD;estimé;2026-12-13;
-reste-reserve;Les composants d’une carte de la réserve;5,00;USD;estimé;2026-12-13;
+circuits-grands;5 circuits nus de plus de 100 × 100 mm (carte principale);8,70;USD;relevé;2026-12-13;https://cart.jlcpcb.com/quote
+circuits-petits;5 circuits nus de 100 × 100 mm au plus (carte de la réserve);4,00;USD;relevé;2026-12-13;https://cart.jlcpcb.com/quote
+mise-en-route;Mise en route de l’assemblage économique;8,24;USD;relevé;2026-12-13;https://cart.jlcpcb.com/quote
+pochoir;Pochoir de pâte à souder;1,55;USD;relevé;2026-12-13;https://cart.jlcpcb.com/quote
+mise-en-route-standard;Mise en route de l’assemblage « Standard », deux faces;51,50;USD;relevé;2026-12-13;https://cart.jlcpcb.com/quote
+pochoir-standard;Pochoirs de l’assemblage « Standard », deux faces;8,27;USD;relevé;2026-12-13;https://cart.jlcpcb.com/quote
+article-etendu;Chargement d’un article « Extended »;3,09;USD;relevé;2026-12-13;https://cart.jlcpcb.com/quote
+article-standard;Chargement d’un article, assemblage « Standard »;1,55;USD;relevé;2026-12-13;https://cart.jlcpcb.com/quote
+soudure-cms;Une soudure en surface;0,0016;USD;publié;2026-12-13;https://jlcpcb.com/help/article/pcb-assembly-price
+main-d-oeuvre;Main-d’œuvre des pièces traversantes;3,61;USD;relevé;2026-12-13;https://cart.jlcpcb.com/quote
+soudure-traversante;Une soudure traversante;0,0165;USD;relevé;2026-12-13;https://cart.jlcpcb.com/quote
+azote;Soudure sous azote, imposée par le site pour la carte principale;0,86;USD;relevé;2026-12-13;https://cart.jlcpcb.com/quote
+gabarit;Gabarit d’assemblage, imposé par le site pour la carte de la réserve;16,54;USD;relevé;2026-12-13;https://cart.jlcpcb.com/quote
+bandes;Emballage et retrait des bandes de bord de la carte de la réserve;2,82;USD;relevé;2026-12-13;https://cart.jlcpcb.com/quote
+composants-principale;Les composants d’une carte principale (par deux);13,80;USD;relevé;2026-12-13;https://cart.jlcpcb.com/quote
+composants-reserve;Les composants d’une carte de la réserve, sans ses supercondensateurs (par deux);4,215;USD;relevé;2026-12-13;https://cart.jlcpcb.com/quote
+C2891382;Un supercondensateur CXP-3R0107R-TW-S1 (par dix au moins);4,1674;USD;relevé;2026-12-13;https://jlcpcb.com/partdetail/C2891382
+port;Port DHL Express (DDP) vers la France, colis de 0,20 à 0,33 kg;22,58;USD;relevé;2026-12-13;https://cart.jlcpcb.com/quote
+port-lourd;Port DHL Express (DDP) vers la France, colis de 1,80 kg;33,36;USD;relevé;2026-12-13;https://cart.jlcpcb.com/quote
 euro;Un euro en dollars (cours de la BCE);1,0820;USD;publié;2026-12-11;https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html
 tva;TVA française (taux normal);20;%;publié;2026-12-13;
 douane;Droit de douane, par catégorie d’article, jusqu’à 150 € de marchandise;3,00;EUR;publié;2026-12-13;https://www.douane.gouv.fr/petits-colis-ce-qui-change-pour-vos-achats-en-ligne

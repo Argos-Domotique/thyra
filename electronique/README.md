@@ -1,8 +1,9 @@
 # Électronique
 
-Les projets KiCad de la porte, **générés** depuis Python, en deux versions :
+Les projets KiCad de la porte, **générés** depuis Python, en trois versions :
 
 - **à la main** : deux cartes à pastilles et des modules du commerce. Source : `carte.py` ;
+- **circuit nu à souder** : deux circuits imprimés (`nue-principale`, `nue-reserve`) commandés sans composants, où l’on soude les modules et les pièces de la version à la main. Source : `nue.py`, qui reprend les broches et les réseaux de `carte.py` ;
 - **commandée toute faite** : deux circuits imprimés (`principale`, `reserve`) que JLCPCB fabrique et assemble. Source : `commandee.py`, qui reprend de `carte.py` les borniers, les broches de l’ESP32 et les petites pièces. Aucune carte n’a été commandée ni essayée.
 
 Ne retouche pas un fichier KiCad à la main : change la source et régénère (la CI refuse un projet qui ne correspond plus à sa source).
@@ -18,18 +19,19 @@ Ne retouche pas un fichier KiCad à la main : change la source et régénère (l
 | `generer.py` | Écrit `thyra.kicad_sch`, `thyra.kicad_pro`, `thyra.kicad_sym`, `sym-lib-table` et `docs-site/static/electronique/modules.json` (la liste des modules, lisible par machine, et les réseaux, `reseaux`, dont la notice tire ses liaisons). |
 | `exporter.py` | Exporte le schéma en PDF et en SVG avec `kicad-cli` vers `docs-site/static/electronique/schema-electronique.{pdf,svg}`, date retirée ; `--verifier` lance l’ERC de KiCad et compare aux exports commités. |
 
-## Version commandée toute faite
+## Circuits imprimés : nus, ou commandés tout faits
 
 | Fichier | Rôle |
 | --- | --- |
-| `commandee.py` | **La source** : les puces et leurs pièces, l’empreinte et la place de chacune, les pistes de puissance, l’article de chaque pièce au catalogue du fabricant (stock et date du relevé), ce qui reste à poser à la main (dont le bornier J8 : le fabricant n’équipe ainsi qu’une face par carte, ce que demande l’assemblage économique). |
-| `empreintes.pretty/` | Les empreintes : celles de la bibliothèque KiCad 10, plus les borniers DB128V et la barrette de 22, dessinés d’après les fiches. |
+| `commandee.py` | **La source** : les puces et leurs pièces, l’empreinte et la place de chacune, les pistes de puissance, l’article de chaque pièce au catalogue du fabricant (stock et date du relevé) et, hors de son catalogue, l’article qu’il doit acheter (les supercondensateurs). |
+| `nue.py` | **La source des circuits nus** : les pièces de la version à la main, aux trous des cartes à pastilles, et ce qui s’imprime à leur place (nom, valeur, sens). |
+| `empreintes.pretty/` | Les empreintes : celles de la bibliothèque KiCad 10, plus celles dessinées d’après les fiches : borniers, barrette de 22, supercondensateur, et chaque module des circuits nus. |
 | `pcb.py` | Écrit les circuits (`.kicad_pcb`) et leur projet, avec les règles que le DRC applique. |
-| `router.py` | Trace les autres pistes et les enregistre dans `commandee/<nom>.pistes.json`. Se lance à la main, seulement quand une pièce ou une piste de puissance bouge ; la CI ne route rien. |
+| `router.py` | Trace les autres pistes et les enregistre dans `<famille>/<nom>.pistes.json` (`commandee/` ou `nue/`). Se lance à la main, seulement quand une pièce ou une piste de puissance bouge ; la CI ne route rien. |
 | `courants.py` | La largeur des pistes pour leur courant (règle IPC-2221) et les trajets à contrôler. |
 | `equilibrage.py` | La charge des six cellules, simulée avec leur purge. |
-| `fabrication.py` | Les fichiers du fabricant, dans `docs-site/static/electronique/fabrication/` : Gerbers et perçages (`.zip`), composants et positions (`.csv`), `fabrication.json`. `--verifier` lance l’ERC et le DRC, puis compare l’archive commitée. |
-| `commandee/` | Généré : les deux projets KiCad, plus les pistes du routeur. |
+| `fabrication.py` | Les fichiers du fabricant, dans `docs-site/static/electronique/fabrication/` : Gerbers et perçages (`.zip`) des quatre circuits, composants et positions (`.csv`) des deux à assembler, `fabrication.json`. `--verifier` lance l’ERC et le DRC, puis compare l’archive commitée. |
+| `commandee/`, `nue/` | Généré : les deux projets KiCad de chaque famille, plus les pistes du routeur. |
 
 Le sens de pose des puces (`ROTATIONS`) vient d’une table de la communauté : à contrôler dans l’aperçu du fabricant avant de payer.
 

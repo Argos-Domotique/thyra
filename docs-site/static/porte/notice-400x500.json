@@ -2215,6 +2215,491 @@
           ]
         }
       ],
+      "sous_etapes_nue": [
+        {
+          "numero": 1,
+          "image": "notice-400x500-14-nue-1.svg",
+          "consignes": [
+            "Ces circuits n’ont encore jamais été essayés. Faire chaque contrôle dans l’ordre ; s’arrêter au premier qui ne donne pas le résultat écrit.",
+            "Rien à percer ni à relier : les pistes de la carte font les liaisons. Le nom et la valeur de chaque pièce sont imprimés à sa place.",
+            "Couper les deux supports de l’ESP32 à 22 contacts. Commencer par les résistances, puis les condensateurs, puis les supports.",
+            "Poser chaque pièce du côté imprimé, retourner la carte, souder chaque patte, couper ce qui dépasse. Laisser vides les petits trous sans anneau doré : ils relient les deux faces.",
+            "Ces résistances et ces condensateurs n’ont pas de sens. Lire la valeur d’une résistance au multimètre avant de la souder."
+          ],
+          "pieces": [
+            {
+              "designation": "Carte principale",
+              "section": "Circuit imprimé 120×80×1,6, nu, à souder",
+              "quantite": 1,
+              "references": [
+                "CIRCUIT-NU-PRINCIPALE",
+                "FILS-CABLAGE",
+                "FIL-0,5"
+              ]
+            },
+            {
+              "designation": "Support de l’ESP32",
+              "section": "Barrette femelle 24 contacts, coupée à 22",
+              "quantite": 2,
+              "references": [
+                "SUPPORT-1x24"
+              ]
+            },
+            {
+              "designation": "Résistance",
+              "section": "1/4 W, 100 kΩ",
+              "quantite": 5,
+              "references": [
+                "RESISTANCE-100K"
+              ]
+            },
+            {
+              "designation": "Résistance",
+              "section": "1/4 W, 10 kΩ",
+              "quantite": 7,
+              "references": [
+                "RESISTANCE-10K"
+              ]
+            },
+            {
+              "designation": "Résistance",
+              "section": "1/4 W, 330 Ω",
+              "quantite": 3,
+              "references": [
+                "RESISTANCE-330"
+              ]
+            },
+            {
+              "designation": "Résistance",
+              "section": "1/4 W, 47 kΩ",
+              "quantite": 1,
+              "references": [
+                "RESISTANCE-47K"
+              ]
+            },
+            {
+              "designation": "Condensateur 100 nF",
+              "section": "Céramique, pas 5,08",
+              "quantite": 5,
+              "references": [
+                "CONDENSATEUR-100N"
+              ]
+            }
+          ],
+          "quincaillerie": [],
+          "cotes": [
+            "Carte principale : 120 mm de gauche à droite, 1,6 mm d’avant en arrière, 80 mm de haut"
+          ],
+          "poses": [
+            "Résistance 100 kΩ : R7 ; R9 ; R11 ; R6 ; R13",
+            "Résistance 10 kΩ : R8 ; R10 ; R12 ; R14 ; R4 ; R5 ; R2",
+            "Résistance 330 Ω : R15 ; R16 ; R17",
+            "Résistance 47 kΩ : R1",
+            "Condensateur 100 nF : C1 ; C3 ; C4 ; C5 ; C6",
+            "Support de l’ESP32 : du bas ; du haut (sur les deux longues rangées de 22 trous)"
+          ],
+          "liaisons": []
+        },
+        {
+          "numero": 2,
+          "image": "notice-400x500-14-nue-2.svg",
+          "consignes": [
+            "Souder les borniers au bord de la carte, l’entrée des fils vers l’extérieur. Un bornier à quatre bornes est fait de deux borniers de deux, côte à côte.",
+            "Souder les deux diodes, le fusible, le condensateur de 100 µF et les micro-interrupteurs. Les diodes et ce condensateur ont un sens : l’anneau va du côté du trait épais imprimé, la patte + (la plus longue) du côté du « + »."
+          ],
+          "pieces": [
+            {
+              "designation": "Bornier",
+              "section": "À vis, 2 bornes, pas 5,08",
+              "quantite": 13,
+              "references": [
+                "BORNIER-2"
+              ]
+            },
+            {
+              "designation": "Fusible réarmable",
+              "section": "RUEF185, 1,85 A",
+              "quantite": 1,
+              "references": [
+                "FUSIBLE-PTC"
+              ]
+            },
+            {
+              "designation": "Diode Schottky",
+              "section": "1N5822, 3 A",
+              "quantite": 1,
+              "references": [
+                "DIODE-1N5822"
+              ]
+            },
+            {
+              "designation": "Diode anti-retour",
+              "section": "1N4007, 1 A",
+              "quantite": 1,
+              "references": [
+                "DIODE-1N4007"
+              ]
+            },
+            {
+              "designation": "Condensateur 100 µF",
+              "section": "Chimique radial, 25 V",
+              "quantite": 1,
+              "references": [
+                "CONDENSATEUR-100U"
+              ]
+            },
+            {
+              "designation": "Micro-interrupteurs",
+              "section": "DIP à 4 voies",
+              "quantite": 1,
+              "references": [
+                "DIP-4"
+              ]
+            }
+          ],
+          "quincaillerie": [],
+          "cotes": [],
+          "poses": [
+            "Bornier J4 : entrée des fils vers le bord de la carte",
+            "Bornier J6 : entrée des fils vers le bord de la carte",
+            "Bornier J7 : entrée des fils vers le bord de la carte",
+            "Bornier J5 : entrée des fils vers le bord de la carte",
+            "Bornier J1 : entrée des fils vers le bord de la carte",
+            "Bornier J2 : entrée des fils vers le bord de la carte",
+            "Bornier J3 : entrée des fils vers le bord de la carte",
+            "Fusible réarmable : F1",
+            "Diode Schottky : D1 (l’anneau du côté du trait épais imprimé)",
+            "Diode anti-retour : D3 (l’anneau du côté du trait épais imprimé)",
+            "Condensateur 100 µF : C2 (patte + (la plus longue) du côté du « + » imprimé)",
+            "Micro-interrupteurs : S5 (voie 1 à gauche)"
+          ],
+          "liaisons": []
+        },
+        {
+          "numero": 3,
+          "image": "notice-400x500-14-nue-3.svg",
+          "consignes": [
+            "Souder d’abord sa barrette sous chaque module, puis le module sur la carte, à la place qui porte son nom. Le transistor se soude sur son adaptateur avant.",
+            "Sur le DRV8871, retirer la résistance de limite de courant et souder R3 à sa place : elle borne la force du moteur. Y monter son bornier du moteur.",
+            "La pile CR1220 du DS3231 se loge sous lui : la mettre avant de le souder, puce dessus, et tenir son circuit à 3,5 mm de la carte, pour que la pile ne la touche pas.",
+            "Le module RS-485 a deux pastilles à son bout droit, A+ et B−, au-dessus des deux trous allongés de la carte. Passer dans chacune un bout de patte coupée et le souder en haut et en bas."
+          ],
+          "pieces": [
+            {
+              "designation": "Module DRV8871",
+              "section": "Pilote de moteur Adafruit 3190, 24,1×20,3",
+              "quantite": 1,
+              "references": [
+                "DRV8871"
+              ]
+            },
+            {
+              "designation": "Résistance",
+              "section": "1/4 W, 220 kΩ",
+              "quantite": 1,
+              "references": [
+                "RESISTANCE-220K"
+              ]
+            },
+            {
+              "designation": "Module INA219",
+              "section": "Mesure de courant Adafruit 904, 25,4×20,3",
+              "quantite": 1,
+              "references": [
+                "INA219"
+              ]
+            },
+            {
+              "designation": "Module DS3231",
+              "section": "Horloge Adafruit 3013, 22,9×17,8",
+              "quantite": 1,
+              "references": [
+                "DS3231",
+                "PILE-CR1220"
+              ]
+            },
+            {
+              "designation": "Module RS-485",
+              "section": "Joy-IT COM-TTL-RS485, 45×15",
+              "quantite": 1,
+              "references": [
+                "RS485-3V3"
+              ]
+            },
+            {
+              "designation": "Abaisseur 5 V",
+              "section": "Pololu D36V6F5, 12,7×10,2",
+              "quantite": 1,
+              "references": [
+                "ABAISSEUR-5V"
+              ]
+            },
+            {
+              "designation": "Transistor de coupure",
+              "section": "IRLML6402 sur adaptateur SOT-23, 13,2×8,6",
+              "quantite": 1,
+              "references": [
+                "MOSFET-P",
+                "ADAPTATEUR-SOT23"
+              ]
+            }
+          ],
+          "quincaillerie": [],
+          "cotes": [],
+          "poses": [
+            "Module DRV8871 : U2 (bornier du moteur vers le bord gauche ; ne pas monter celui de l’alimentation)",
+            "Résistance 220 kΩ : R3 (soudée sur le DRV8871, à la place de sa résistance de limite)",
+            "Module INA219 : U3 (barrette en bas ; ne pas monter son bornier)",
+            "Module DS3231 : U5 (barrette en bas, puce dessus, pile CR1220 dessous ; circuit à 3,5 mm de la carte)",
+            "Module RS-485 : U4 (barrette à gauche, VCC en haut ; A+ et B− au-dessus des deux trous allongés)",
+            "Abaisseur 5 V : U6 (SHDN en haut, VOUT en bas)",
+            "Transistor de coupure : Q1 (les trois broches à gauche : S en haut, D, G en bas)"
+          ],
+          "liaisons": [
+            "R3, une patte : pastille ILIM du DRV8871, où était sa résistance de limite",
+            "R3, autre patte : l’autre pastille, au 0 V du module (aucun fil)"
+          ]
+        },
+        {
+          "numero": 4,
+          "image": "notice-400x500-14-nue-4.svg",
+          "consignes": [
+            "Rien n’est branché. Multimètre sur « continuité ». Ces bornes ne doivent pas sonner entre elles : J3 + et J3 −, J1 12V et J1 0V, J1 0V et J3 −. Un bip bref qui s’arrête est un condensateur qui se charge.",
+            "Dans le support du bas, antenne à gauche, les contacts se comptent de gauche à droite : le 1 est le 3,3 V, le 21 le 5 V, le 22 le 0 V. Le 22 ne doit sonner ni avec le 1, ni avec le 21.",
+            "Tout est bon : retirer la LED d’alimentation de l’ESP32, qui viderait la réserve, puis l’enficher dans ses deux supports, antenne au bord gauche."
+          ],
+          "pieces": [
+            {
+              "designation": "Module ESP32-S3",
+              "section": "ESP32-S3-DevKitC-1, 62,7×25,4",
+              "quantite": 1,
+              "references": [
+                "ESP32-S3-DEVKITC-1"
+              ]
+            }
+          ],
+          "quincaillerie": [],
+          "cotes": [],
+          "poses": [
+            "Module ESP32-S3 : U1 (antenne à gauche, au bord de la carte ; broche 3V3 en bas à gauche)"
+          ],
+          "liaisons": []
+        },
+        {
+          "numero": 5,
+          "image": "notice-400x500-14-nue-5.svg",
+          "consignes": [
+            "Retourner le circuit de la réserve. Au dos, souder d’abord les six résistances couchées à plat : étamer une pastille, y poser une patte, chauffer, puis souder l’autre. Couper ce qui dépasse.",
+            "De l’autre côté, souder le bornier J8, l’entrée des fils vers le bord.",
+            "Les supercondensateurs sont neufs et vides. Chacun a un sens : la patte − est du côté de la bande imprimée, la patte + va dans la pastille carrée, près du « + » de la carte. Les poser à fond, puis souder leurs douze pattes au dos.",
+            "Multimètre sur « continuité » : J8 + et J8 − ne doivent pas sonner en continu. Ne rien brancher sur J8."
+          ],
+          "pieces": [
+            {
+              "designation": "Carte de la réserve",
+              "section": "Circuit imprimé 90×50×1,6, nu, à souder",
+              "quantite": 1,
+              "references": [
+                "CIRCUIT-NU-RESERVE"
+              ]
+            },
+            {
+              "designation": "Supercondensateur",
+              "section": "BIGCAP 100 F 2,8 V, Ø 22,4×45,5",
+              "quantite": 6,
+              "references": [
+                "SUPERCONDENSATEUR"
+              ]
+            },
+            {
+              "designation": "Résistance",
+              "section": "1/4 W, 100 kΩ",
+              "quantite": 6,
+              "references": [
+                "RESISTANCE-100K"
+              ]
+            },
+            {
+              "designation": "Bornier",
+              "section": "À vis, 2 bornes, pas 5,08",
+              "quantite": 1,
+              "references": [
+                "BORNIER-2"
+              ]
+            }
+          ],
+          "quincaillerie": [],
+          "cotes": [
+            "Carte de la réserve : 90 mm de gauche à droite, 1,6 mm d’avant en arrière, 50 mm de haut"
+          ],
+          "poses": [
+            "Supercondensateur : cellule 6 ; cellule 5 ; cellule 4 ; cellule 3 ; cellule 2 ; cellule 1 (patte + dans la pastille carrée, du côté du « + » imprimé)",
+            "Résistance 100 kΩ : R18 ; R19 ; R20 ; R21 ; R22 ; R23 (couchée à plat au dos de la carte, une patte sur chaque pastille)",
+            "Bornier J8 : entrée des fils vers le bord de la carte"
+          ],
+          "liaisons": []
+        },
+        {
+          "numero": 6,
+          "image": "notice-400x500-14-nue-6.svg",
+          "consignes": [
+            "Attention : une réserve chargée ne pique pas, mais un court-circuit fait fondre un outil. Retirer bagues et bracelets, garder la carte sur du bois, ne rien poser dessus.",
+            "Le chargeur remplit la réserve. Vides, les supercondensateurs prendraient tout le courant que l’alimentation peut donner : il limite le courant, et cesse de charger à la bonne tension. Son écran, ses deux boutons et sa molette ne servent qu’à le régler, ici ; ensuite il travaille seul, couvercle fermé.",
+            "Brancher le 12 V sur IN+ et IN−, rien sur OUT. Appuyer sur U/I, le bouton du bas : un chiffre de la tension clignote. Tourner la molette le change, appuyer sur la molette passe au chiffre suivant. Régler 2,50 V.",
+            "Appuyer encore sur U/I : c’est le tour du courant. Régler 0,50 A de même, puis appuyer une dernière fois sur U/I pour sortir (il sort seul après 10 s sans geste). SW, le bouton du haut, ne change que l’affichage.",
+            "Hors réglage, appuyer sur la molette allume ou coupe la sortie : le voyant ON le dit. Ne pas la tourner alors, elle changerait la tension. Couper la sortie.",
+            "Relier OUT+ à la patte + de la cellule 1 et OUT− à sa patte −, puis allumer la sortie. Attendre que le courant tombe presque à zéro (une dizaine de minutes), couper la sortie. Faire de même pour les cellules 2 à 6, une par une.",
+            "Mesurer chaque cellule : 2,5 V, jamais plus de 2,7 V. Toute la réserve fait alors 15 V.",
+            "Débrancher la dernière cellule, rien sur OUT. Par les mêmes gestes, régler 15,00 V et 0,50 A.",
+            "Puis appuyer longuement sur U/I : l’écran montre OPEN OFF ou OPEN ON. Appuyer longuement sur la molette jusqu’à lire OPEN ON (la sortie s’allumera dès que le chargeur reçoit du courant), puis longuement sur U/I pour sortir.",
+            "Vérifier : couper puis remettre le 12 V. L’écran doit montrer 15,00 V et le voyant ON s’allumer seul. Débrancher le chargeur et couvrir la carte de la réserve."
+          ],
+          "pieces": [
+            {
+              "designation": "Chargeur",
+              "section": "ZK-4KX, 79×43×26",
+              "quantite": 1,
+              "references": [
+                "CHARGEUR-ZK4KX"
+              ]
+            }
+          ],
+          "quincaillerie": [],
+          "cotes": [
+            "Chargeur : 79 mm de gauche à droite, 26 mm d’avant en arrière, 43 mm de haut"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 7,
+          "image": "notice-400x500-14-nue-7.svg",
+          "consignes": [
+            "Visser quatre entretoises par carte et quatre pour le chargeur, au-dessus du moteur, vis par le dos de la platine.",
+            "Relever d’abord la place des trous sur le chargeur lui-même : son fabricant ne la donne pas."
+          ],
+          "pieces": [],
+          "quincaillerie": [
+            {
+              "designation": "Entretoises des deux cartes et du chargeur sur la platine (4 chacun)",
+              "reference": "ENTRETOISE-M3-10",
+              "article": "Entretoise nylon femelle-femelle M3×10",
+              "quantite": 12,
+              "mesure": "u"
+            },
+            {
+              "designation": "Vis des entretoises (2 par entretoise)",
+              "reference": "VIS-INOX-M3x6",
+              "article": "Vis tête cylindrique inox A2 M3×6",
+              "quantite": 12,
+              "mesure": "u"
+            }
+          ],
+          "cotes": [
+            "4 × ENTRETOISE-M3-10 : dans la platine et la carte principale, à 12 et 126 mm du bord gauche de la platine ; à 39,2 et 113,2 mm du haut de la platine",
+            "4 × ENTRETOISE-M3-10 : dans la platine et la carte de la réserve, à 6 et 88 mm du bord droit de la platine ; à 22,2 et 64,2 mm du haut de la platine",
+            "4 × ENTRETOISE-M3-10 : dans la platine et le chargeur, à 17 et 88 mm du bord droit de la platine ; à 59,8 et 94,8 mm du bas de la platine",
+            "4 × VIS-INOX-M3x6 : dans la platine et la carte principale, à 12 et 126 mm du bord gauche de la platine ; à 39,2 et 113,2 mm du haut de la platine",
+            "4 × VIS-INOX-M3x6 : dans la platine et la carte de la réserve, à 6 et 88 mm du bord droit de la platine ; à 22,2 et 64,2 mm du haut de la platine",
+            "4 × VIS-INOX-M3x6 : dans la platine et le chargeur, à 17 et 88 mm du bord droit de la platine ; à 59,8 et 94,8 mm du bas de la platine"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 8,
+          "image": "notice-400x500-14-nue-8.svg",
+          "consignes": [
+            "Visser la carte principale, le chargeur et la carte de la réserve sur leurs entretoises.",
+            "Brancher le chargeur et le moteur selon le tableau, en fil de 0,5 mm² (le codeur en fil fin).",
+            "Ne pas relier la réserve : elle est chargée. J8 se branche en dernier, à la sous-étape 19.2."
+          ],
+          "pieces": [],
+          "quincaillerie": [
+            {
+              "designation": "Vis des entretoises (2 par entretoise)",
+              "reference": "VIS-INOX-M3x6",
+              "article": "Vis tête cylindrique inox A2 M3×6",
+              "quantite": 12,
+              "mesure": "u"
+            }
+          ],
+          "cotes": [
+            "Carte principale : bord gauche 9 mm à droite du bord gauche de la platine ; bord côté mur 10 mm devant le bord avant de la platine ; haut 36,2 mm sous le haut de la platine",
+            "Carte de la réserve : bord droit 2 mm à gauche du bord droit de la platine ; bord côté mur 10 mm devant le bord avant de la platine ; haut 18,2 mm sous le haut de la platine",
+            "Chargeur : bord droit 13 mm à gauche du bord droit de la platine ; bord côté mur 10 mm devant le bord avant de la platine ; bas 55,8 mm au-dessus du bas de la platine",
+            "4 × VIS-INOX-M3x6 : dans la carte principale, à 3 et 117 mm du bord gauche de la carte principale ; à 3 et 77 mm du bas de la carte principale",
+            "4 × VIS-INOX-M3x6 : dans la carte de la réserve, à 4 et 86 mm du bord gauche de la carte de la réserve ; à 4 et 46 mm du bas de la carte de la réserve",
+            "4 × VIS-INOX-M3x6 : dans le chargeur, à 4 et 75 mm du bord gauche du chargeur ; à 4 et 39 mm du bas du chargeur"
+          ],
+          "poses": [],
+          "liaisons": [
+            "chargeur, IN+ → J2, borne 1 (IN+)",
+            "chargeur, IN− → J2, borne 2 (IN−)",
+            "chargeur, OUT+ → J2, borne 3 (OUT+)",
+            "chargeur, OUT− → J2, borne 4 (OUT−)",
+            "moteur, M+ → bornier du DRV8871, OUT1",
+            "moteur, M− → bornier du DRV8871, OUT2",
+            "codeur, VCC → J4, borne 1 (VCC)",
+            "codeur, GND → J4, borne 2 (GND)",
+            "codeur, A → J4, borne 3 (A)",
+            "codeur, B → J4, borne 4 (B)"
+          ]
+        },
+        {
+          "numero": 9,
+          "image": "notice-400x500-14-nue-9.svg",
+          "consignes": [
+            "Couper la lame du contact « débrayée » à 32 mm de sa charnière, l’ébavurer.",
+            "Le visser debout au bout du berceau, la lame de son côté et vers le bas. Une rondelle entre lui et la platine à chaque vis : la lame passe ainsi devant le berceau sans le toucher. Écrous derrière la platine.",
+            "Relier J6 à ses cosses COM et NO : le contact se ferme quand le pignon est sorti des dents."
+          ],
+          "pieces": [
+            {
+              "designation": "Contact débrayée",
+              "section": "Micro-rupteur MS12L « débrayée », lame coupée",
+              "quantite": 1,
+              "references": [
+                "MICRO-RUPTEUR"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Contact « débrayée » vissé sur la platine (2 vis M3)",
+              "reference": "VIS-INOX-M3x20",
+              "article": "Vis tête cylindrique inox A2 M3×20 DIN 912",
+              "quantite": 2,
+              "mesure": "u"
+            },
+            {
+              "designation": "Rondelles entre le contact « débrayée » et la platine (2)",
+              "reference": "RONDELLE-INOX-M3",
+              "article": "Rondelle plate inox A2 M3",
+              "quantite": 2,
+              "mesure": "u"
+            },
+            {
+              "designation": "Écrous du contact « débrayée » (2)",
+              "reference": "ECROU-FREIN-M3",
+              "article": "Écrou frein inox A2 M3",
+              "quantite": 2,
+              "mesure": "u"
+            }
+          ],
+          "cotes": [
+            "Contact « débrayée » : bord droit 34,4 mm à gauche du bord droit de la platine ; milieu 5,6 mm devant le bord avant de la platine ; bas 7 mm au-dessus du bas de la platine",
+            "2 × VIS-INOX-M3x20 : dans le contact « débrayée » et la platine, à 9,4 et 19,7 mm du bord gauche du contact « débrayée » ; à 2,8 et 25 mm du haut du contact « débrayée »",
+            "2 × RONDELLE-INOX-M3 : dans la platine et le contact « débrayée », à 45,2 et 55,5 mm du bord droit de la platine ; à 24,6 et 46,8 mm du bas de la platine",
+            "2 × ECROU-FREIN-M3 : dans la platine, à 45,2 et 55,5 mm du bord droit de la platine ; à 24,6 et 46,8 mm du bas de la platine"
+          ],
+          "poses": [],
+          "liaisons": [
+            "contact « débrayée », fil 1 → J6, borne 1 (DÉBRAYÉE)",
+            "contact « débrayée », fil 2 → J6, borne 2 (0V)"
+          ]
+        }
+      ],
       "sous_etapes_commandee": [
         {
           "numero": 1,
@@ -2325,9 +2810,8 @@
           "numero": 5,
           "image": "notice-400x500-14-commandee-5.svg",
           "consignes": [
-            "Les supercondensateurs sont neufs et vides. Chacun a un sens : la patte − est du côté de la bande imprimée, la patte + va dans la pastille carrée, près du « + » de la carte.",
-            "Les poser du côté sans composants, à fond, puis souder leurs douze pattes de l’autre côté. Ne pas toucher du fer les petites pièces voisines. Couper ce qui dépasse.",
-            "Souder le bornier J8 du même côté que les supercondensateurs, l’entrée des fils vers le bord.",
+            "La carte de la réserve arrive avec ses six supercondensateurs et son bornier. S’il en manque, suivre la page « Cartes électroniques » du site avant d’aller plus loin.",
+            "Sur chacun, la bande imprimée marque la patte − : elle doit être du côté opposé au « + » de la carte. Un seul à l’envers : ne pas se servir de la carte.",
             "Multimètre sur « continuité » : J8 + et J8 − ne doivent pas sonner en continu."
           ],
           "pieces": [
@@ -2338,39 +2822,20 @@
               "references": [
                 "CIRCUIT-RESERVE"
               ]
-            },
-            {
-              "designation": "Supercondensateur",
-              "section": "BIGCAP 100 F 2,8 V, Ø 22,4×45,5",
-              "quantite": 6,
-              "references": [
-                "SUPERCONDENSATEUR"
-              ]
-            },
-            {
-              "designation": "Bornier",
-              "section": "À vis, 2 bornes, pas 5,08",
-              "quantite": 1,
-              "references": [
-                "BORNIER-2"
-              ]
             }
           ],
           "quincaillerie": [],
           "cotes": [
-            "Carte de la réserve : 90 mm de gauche à droite, 1,6 mm d’avant en arrière, 50 mm de haut"
+            "Carte de la réserve : 90 mm de gauche à droite, 48,6 mm d’avant en arrière, 50 mm de haut"
           ],
-          "poses": [
-            "Supercondensateur : cellule 6 ; cellule 5 ; cellule 4 ; cellule 3 ; cellule 2 ; cellule 1 (patte + dans la pastille carrée, du côté du « + » imprimé)",
-            "Bornier J8 : du même côté que les supercondensateurs, entrée des fils vers le bord de la carte"
-          ],
+          "poses": [],
           "liaisons": []
         },
         {
           "numero": 6,
           "image": "notice-400x500-14-commandee-6.svg",
           "consignes": [
-            "Attention : une réserve chargée ne pique pas, mais un court-circuit fait fondre un outil. Retirer bagues et bracelets, poser la carte sur du bois, ne rien poser dessus.",
+            "Attention : une réserve chargée ne pique pas, mais un court-circuit fait fondre un outil. Retirer bagues et bracelets. Retourner la carte sur du bois, debout sur ses six supercondensateurs, et ne rien poser dessus.",
             "12 V coupé, relier OUT+ du chargeur à J8 + et OUT− à J8 −. Vérifier le sens deux fois : inversée, la réserve serait détruite.",
             "Remettre le 12 V. Les six cellules se chargent ensemble, en une dizaine de minutes : la carte les équilibre seule, rien à charger une par une.",
             "Pendant la charge, mesurer chaque cellule entre ses deux pattes, l’une après l’autre, sans arrêt. Si l’une dépasse 2,8 V, couper le 12 V aussitôt et ne pas se servir de la carte.",

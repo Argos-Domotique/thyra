@@ -1180,6 +1180,8 @@
           "stock": 5179,
           "de_base": false,
           "lien": "https://jlcpcb.com/partdetail/C238097",
+          "a_acheter_avant": false,
+          "traversant": false,
           "references": [
             "BT1"
           ]
@@ -1191,6 +1193,8 @@
           "stock": 37449719,
           "de_base": true,
           "lien": "https://jlcpcb.com/partdetail/C14663",
+          "a_acheter_avant": false,
+          "traversant": false,
           "references": [
             "C1",
             "C3",
@@ -1212,6 +1216,8 @@
           "stock": 26654,
           "de_base": false,
           "lien": "https://jlcpcb.com/partdetail/C2836443",
+          "a_acheter_avant": false,
+          "traversant": false,
           "references": [
             "C2"
           ]
@@ -1223,6 +1229,8 @@
           "stock": 8949864,
           "de_base": true,
           "lien": "https://jlcpcb.com/partdetail/C15850",
+          "a_acheter_avant": false,
+          "traversant": false,
           "references": [
             "C8",
             "C10"
@@ -1235,6 +1243,8 @@
           "stock": 804079,
           "de_base": true,
           "lien": "https://jlcpcb.com/partdetail/C21117",
+          "a_acheter_avant": false,
+          "traversant": false,
           "references": [
             "C13"
           ]
@@ -1246,6 +1256,8 @@
           "stock": 2636808,
           "de_base": true,
           "lien": "https://jlcpcb.com/partdetail/C12891",
+          "a_acheter_avant": false,
+          "traversant": false,
           "references": [
             "C14",
             "C15"
@@ -1258,6 +1270,8 @@
           "stock": 1535424,
           "de_base": true,
           "lien": "https://jlcpcb.com/partdetail/C8678",
+          "a_acheter_avant": false,
+          "traversant": false,
           "references": [
             "D1"
           ]
@@ -1269,6 +1283,8 @@
           "stock": 4583212,
           "de_base": true,
           "lien": "https://jlcpcb.com/partdetail/C95872",
+          "a_acheter_avant": false,
+          "traversant": false,
           "references": [
             "D3"
           ]
@@ -1280,6 +1296,8 @@
           "stock": 145563,
           "de_base": true,
           "lien": "https://jlcpcb.com/partdetail/C32677",
+          "a_acheter_avant": false,
+          "traversant": false,
           "references": [
             "D4"
           ]
@@ -1291,6 +1309,8 @@
           "stock": 20343,
           "de_base": false,
           "lien": "https://jlcpcb.com/partdetail/C20812",
+          "a_acheter_avant": false,
+          "traversant": false,
           "references": [
             "F1"
           ]
@@ -1302,6 +1322,8 @@
           "stock": 48625,
           "de_base": false,
           "lien": "https://jlcpcb.com/partdetail/C2915641",
+          "a_acheter_avant": false,
+          "traversant": true,
           "references": [
             "J1",
             "J2",
@@ -1318,6 +1340,8 @@
           "stock": 10429,
           "de_base": false,
           "lien": "https://jlcpcb.com/partdetail/C2915639",
+          "a_acheter_avant": false,
+          "traversant": true,
           "references": [
             "J3",
             "J9"
@@ -1330,6 +1354,8 @@
           "stock": 21175,
           "de_base": false,
           "lien": "https://jlcpcb.com/partdetail/C57254",
+          "a_acheter_avant": false,
+          "traversant": false,
           "references": [
             "L1"
           ]
@@ -1341,6 +1367,8 @@
           "stock": 396,
           "de_base": false,
           "lien": "https://jlcpcb.com/partdetail/C46595983",
+          "a_acheter_avant": false,
+          "traversant": true,
           "references": [
             "P1",
             "P2"
@@ -1353,6 +1381,8 @@
           "stock": 17308,
           "de_base": false,
           "lien": "https://jlcpcb.com/partdetail/C2593",
+          "a_acheter_avant": false,
+          "traversant": false,
           "references": [
             "Q1"
           ]
@@ -1364,6 +1394,8 @@
           "stock": 3980979,
           "de_base": true,
           "lien": "https://jlcpcb.com/partdetail/C25819",
+          "a_acheter_avant": false,
+          "traversant": false,
           "references": [
             "R1"
           ]
@@ -1375,6 +1407,8 @@
           "stock": 45719877,
           "de_base": true,
           "lien": "https://jlcpcb.com/partdetail/C25804",
+          "a_acheter_avant": false,
+          "traversant": false,
           "references": [
             "R2",
             "R4",
@@ -1392,6 +1426,8 @@
           "stock": 109859,
           "de_base": false,
           "lien": "https://jlcpcb.com/partdetail/C17956",
+          "a_acheter_avant": false,
+          "traversant": false,
           "references": [
             "R3"
           ]
@@ -1403,6 +1439,8 @@
           "stock": 18261676,
           "de_base": true,
           "lien": "https://jlcpcb.com/partdetail/C25803",
+          "a_acheter_avant": false,
+          "traversant": false,
           "references": [
             "R6",
             "R7",
@@ -1419,6 +1457,8 @@
           "stock": 2186963,
           "de_base": true,
           "lien": "https://jlcpcb.com/partdetail/C23138",
+          "a_acheter_avant": false,
+          "traversant": false,
           "references": [
             "R15",
             "R16",
@@ -1432,6 +1472,8 @@
           "stock": 13423,
           "de_base": false,
           "lien": "https://jlcpcb.com/partdetail/C2962787",
+          "a_acheter_avant": false,
+          "traversant": false,
           "references": [
             "R24"
           ]
@@ -1443,6 +1485,8 @@
           "stock": 199617,
           "de_base": false,
           "lien": "https://jlcpcb.com/partdetail/C22897",
+          "a_acheter_avant": false,
+          "traversant": false,
           "references": [
             "R26"
           ]
@@ -1454,6 +1498,8 @@
           "stock": 18603190,
           "de_base": true,
           "lien": "https://jlcpcb.com/partdetail/C23162",
+          "a_acheter_avant": false,
+          "traversant": false,
           "references": [
             "R27",
             "R28"
@@ -1466,6 +1512,8 @@
           "stock": 54529,
           "de_base": false,
           "lien": "https://jlcpcb.com/partdetail/C99418",
+          "a_acheter_avant": false,
+          "traversant": true,
           "references": [
             "S5"
           ]
@@ -1477,6 +1525,8 @@
           "stock": 8458,
           "de_base": false,
           "lien": "https://jlcpcb.com/partdetail/C75864",
+          "a_acheter_avant": false,
+          "traversant": false,
           "references": [
             "U2"
           ]
@@ -1488,6 +1538,8 @@
           "stock": 8018,
           "de_base": false,
           "lien": "https://jlcpcb.com/partdetail/C138706",
+          "a_acheter_avant": false,
+          "traversant": false,
           "references": [
             "U3"
           ]
@@ -1499,6 +1551,8 @@
           "stock": 13840,
           "de_base": false,
           "lien": "https://jlcpcb.com/partdetail/C5215918",
+          "a_acheter_avant": false,
+          "traversant": false,
           "references": [
             "U4"
           ]
@@ -1510,6 +1564,8 @@
           "stock": 23449,
           "de_base": false,
           "lien": "https://jlcpcb.com/partdetail/C107410",
+          "a_acheter_avant": false,
+          "traversant": false,
           "references": [
             "U5"
           ]
@@ -1521,6 +1577,8 @@
           "stock": 17735,
           "de_base": false,
           "lien": "https://jlcpcb.com/partdetail/C3200405",
+          "a_acheter_avant": false,
+          "traversant": false,
           "references": [
             "U6"
           ]
@@ -1605,7 +1663,7 @@
       },
       "soudures": {
         "surface": 72,
-        "traversantes": 0
+        "traversantes": 14
       },
       "composants": [
         {
@@ -1620,7 +1678,7 @@
             29.06
           ],
           "hauteur_mm": 14.0,
-          "article": null
+          "article": "C2915639"
         },
         {
           "reference": "Q11",
@@ -1628,10 +1686,10 @@
           "role": "Cellule 1 : la vide dans ses deux résistances",
           "face": "dessous",
           "emprise": [
-            69.06,
-            72.92,
-            6.67,
-            10.07
+            69.57,
+            73.43,
+            6.3,
+            9.7
           ],
           "hauteur_mm": 1.1,
           "article": "C20917"
@@ -1642,10 +1700,10 @@
           "role": "Cellule 2 : la vide dans ses deux résistances",
           "face": "dessous",
           "emprise": [
-            46.2,
-            50.06,
-            6.67,
-            10.07
+            45.97,
+            49.83,
+            6.3,
+            9.7
           ],
           "hauteur_mm": 1.1,
           "article": "C20917"
@@ -1656,10 +1714,10 @@
           "role": "Cellule 3 : la vide dans ses deux résistances",
           "face": "dessous",
           "emprise": [
-            23.34,
-            27.2,
-            6.67,
-            10.07
+            22.37,
+            26.23,
+            6.3,
+            9.7
           ],
           "hauteur_mm": 1.1,
           "article": "C20917"
@@ -1670,10 +1728,10 @@
           "role": "Cellule 4 : la vide dans ses deux résistances",
           "face": "dessous",
           "emprise": [
-            14.54,
-            18.4,
-            39.93,
-            43.33
+            13.57,
+            17.43,
+            40.3,
+            43.7
           ],
           "hauteur_mm": 1.1,
           "article": "C20917"
@@ -1684,10 +1742,10 @@
           "role": "Cellule 5 : la vide dans ses deux résistances",
           "face": "dessous",
           "emprise": [
-            37.4,
-            41.26,
-            39.93,
-            43.33
+            37.17,
+            41.03,
+            40.3,
+            43.7
           ],
           "hauteur_mm": 1.1,
           "article": "C20917"
@@ -1698,10 +1756,10 @@
           "role": "Cellule 6 : la vide dans ses deux résistances",
           "face": "dessous",
           "emprise": [
-            60.26,
-            64.12,
-            39.93,
-            43.33
+            60.77,
+            64.63,
+            40.3,
+            43.7
           ],
           "hauteur_mm": 1.1,
           "article": "C20917"
@@ -1712,10 +1770,10 @@
           "role": "Équilibrage de la cellule entre V_RESERVE et RESERVE_5",
           "face": "dessous",
           "emprise": [
-            64.71,
-            67.67,
-            28.5,
-            29.96
+            65.22,
+            68.18,
+            28.87,
+            30.33
           ],
           "hauteur_mm": 0.55,
           "article": "C25803"
@@ -1726,10 +1784,10 @@
           "role": "Équilibrage de la cellule entre RESERVE_5 et RESERVE_4",
           "face": "dessous",
           "emprise": [
-            41.85,
-            44.81,
-            28.5,
-            29.96
+            41.62,
+            44.58,
+            28.87,
+            30.33
           ],
           "hauteur_mm": 0.55,
           "article": "C25803"
@@ -1740,10 +1798,10 @@
           "role": "Équilibrage de la cellule entre RESERVE_4 et RESERVE_3",
           "face": "dessous",
           "emprise": [
-            18.99,
-            21.95,
-            28.5,
-            29.96
+            18.02,
+            20.98,
+            28.87,
+            30.33
           ],
           "hauteur_mm": 0.55,
           "article": "C25803"
@@ -1754,10 +1812,10 @@
           "role": "Équilibrage de la cellule entre RESERVE_3 et RESERVE_2",
           "face": "dessous",
           "emprise": [
-            19.79,
-            22.75,
-            20.04,
-            21.5
+            18.82,
+            21.78,
+            19.67,
+            21.13
           ],
           "hauteur_mm": 0.55,
           "article": "C25803"
@@ -1768,10 +1826,10 @@
           "role": "Équilibrage de la cellule entre RESERVE_2 et RESERVE_1",
           "face": "dessous",
           "emprise": [
-            42.65,
-            45.61,
-            20.04,
-            21.5
+            42.42,
+            45.38,
+            19.67,
+            21.13
           ],
           "hauteur_mm": 0.55,
           "article": "C25803"
@@ -1782,10 +1840,10 @@
           "role": "Équilibrage de la cellule entre RESERVE_1 et GND",
           "face": "dessous",
           "emprise": [
-            65.51,
-            68.47,
-            20.04,
-            21.5
+            66.02,
+            68.98,
+            19.67,
+            21.13
           ],
           "hauteur_mm": 0.55,
           "article": "C25803"
@@ -1796,10 +1854,10 @@
           "role": "Cellule 1 : purge",
           "face": "dessous",
           "emprise": [
-            60.16,
-            67.82,
-            7.04,
-            10.9
+            60.67,
+            68.33,
+            6.67,
+            10.53
           ],
           "hauteur_mm": 0.65,
           "article": "C876264"
@@ -1810,10 +1868,10 @@
           "role": "Cellule 1 : purge",
           "face": "dessous",
           "emprise": [
-            60.16,
-            67.82,
-            3.04,
-            6.9
+            60.67,
+            68.33,
+            2.67,
+            6.53
           ],
           "hauteur_mm": 0.65,
           "article": "C876264"
@@ -1824,10 +1882,10 @@
           "role": "Cellule 2 : purge",
           "face": "dessous",
           "emprise": [
-            37.3,
-            44.96,
-            7.04,
-            10.9
+            37.07,
+            44.73,
+            6.67,
+            10.53
           ],
           "hauteur_mm": 0.65,
           "article": "C876264"
@@ -1838,10 +1896,10 @@
           "role": "Cellule 2 : purge",
           "face": "dessous",
           "emprise": [
-            37.3,
-            44.96,
-            3.04,
-            6.9
+            37.07,
+            44.73,
+            2.67,
+            6.53
           ],
           "hauteur_mm": 0.65,
           "article": "C876264"
@@ -1852,10 +1910,10 @@
           "role": "Cellule 3 : purge",
           "face": "dessous",
           "emprise": [
-            14.44,
-            22.1,
-            7.04,
-            10.9
+            13.47,
+            21.13,
+            6.67,
+            10.53
           ],
           "hauteur_mm": 0.65,
           "article": "C876264"
@@ -1866,10 +1924,10 @@
           "role": "Cellule 3 : purge",
           "face": "dessous",
           "emprise": [
-            14.44,
-            22.1,
-            3.04,
-            6.9
+            13.47,
+            21.13,
+            2.67,
+            6.53
           ],
           "hauteur_mm": 0.65,
           "article": "C876264"
@@ -1880,10 +1938,10 @@
           "role": "Cellule 4 : purge",
           "face": "dessous",
           "emprise": [
-            19.64,
-            27.3,
-            39.1,
-            42.96
+            18.67,
+            26.33,
+            39.47,
+            43.33
           ],
           "hauteur_mm": 0.65,
           "article": "C876264"
@@ -1894,10 +1952,10 @@
           "role": "Cellule 4 : purge",
           "face": "dessous",
           "emprise": [
-            19.64,
-            27.3,
-            43.1,
-            46.96
+            18.67,
+            26.33,
+            43.47,
+            47.33
           ],
           "hauteur_mm": 0.65,
           "article": "C876264"
@@ -1908,10 +1966,10 @@
           "role": "Cellule 5 : purge",
           "face": "dessous",
           "emprise": [
-            42.5,
-            50.16,
-            39.1,
-            42.96
+            42.27,
+            49.93,
+            39.47,
+            43.33
           ],
           "hauteur_mm": 0.65,
           "article": "C876264"
@@ -1922,10 +1980,10 @@
           "role": "Cellule 5 : purge",
           "face": "dessous",
           "emprise": [
-            42.5,
-            50.16,
-            43.1,
-            46.96
+            42.27,
+            49.93,
+            43.47,
+            47.33
           ],
           "hauteur_mm": 0.65,
           "article": "C876264"
@@ -1936,10 +1994,10 @@
           "role": "Cellule 6 : purge",
           "face": "dessous",
           "emprise": [
-            65.36,
-            73.02,
-            39.1,
-            42.96
+            65.87,
+            73.53,
+            39.47,
+            43.33
           ],
           "hauteur_mm": 0.65,
           "article": "C876264"
@@ -1950,97 +2008,157 @@
           "role": "Cellule 6 : purge",
           "face": "dessous",
           "emprise": [
-            65.36,
-            73.02,
-            43.1,
-            46.96
+            65.87,
+            73.53,
+            43.47,
+            47.33
           ],
           "hauteur_mm": 0.65,
           "article": "C876264"
         },
         {
           "reference": "SC1",
-          "valeur": "100F 2,8V",
+          "valeur": "100F 3V",
           "role": "Supercondensateur, cellule 1",
           "face": "dessus",
           "emprise": [
-            55.34,
-            77.84,
-            2.32,
-            24.82
+            55.85,
+            78.35,
+            1.95,
+            24.45
           ],
-          "hauteur_mm": 45.5,
-          "article": null
+          "hauteur_mm": 47,
+          "article": "C2891382",
+          "pattes": {
+            "+": [
+              62.1,
+              13.2
+            ],
+            "−": [
+              72.1,
+              13.2
+            ]
+          }
         },
         {
           "reference": "SC2",
-          "valeur": "100F 2,8V",
+          "valeur": "100F 3V",
           "role": "Supercondensateur, cellule 2",
           "face": "dessus",
           "emprise": [
-            32.48,
-            54.98,
-            2.32,
-            24.82
+            32.25,
+            54.75,
+            1.95,
+            24.45
           ],
-          "hauteur_mm": 45.5,
-          "article": null
+          "hauteur_mm": 47,
+          "article": "C2891382",
+          "pattes": {
+            "+": [
+              38.5,
+              13.2
+            ],
+            "−": [
+              48.5,
+              13.2
+            ]
+          }
         },
         {
           "reference": "SC3",
-          "valeur": "100F 2,8V",
+          "valeur": "100F 3V",
           "role": "Supercondensateur, cellule 3",
           "face": "dessus",
           "emprise": [
-            9.62,
-            32.12,
-            2.32,
-            24.82
+            8.65,
+            31.15,
+            1.95,
+            24.45
           ],
-          "hauteur_mm": 45.5,
-          "article": null
+          "hauteur_mm": 47,
+          "article": "C2891382",
+          "pattes": {
+            "+": [
+              14.9,
+              13.2
+            ],
+            "−": [
+              24.9,
+              13.2
+            ]
+          }
         },
         {
           "reference": "SC4",
-          "valeur": "100F 2,8V",
+          "valeur": "100F 3V",
           "role": "Supercondensateur, cellule 4",
           "face": "dessus",
           "emprise": [
-            9.62,
-            32.12,
-            25.18,
-            47.68
+            8.65,
+            31.15,
+            25.55,
+            48.05
           ],
-          "hauteur_mm": 45.5,
-          "article": null
+          "hauteur_mm": 47,
+          "article": "C2891382",
+          "pattes": {
+            "+": [
+              24.9,
+              36.8
+            ],
+            "−": [
+              14.9,
+              36.8
+            ]
+          }
         },
         {
           "reference": "SC5",
-          "valeur": "100F 2,8V",
+          "valeur": "100F 3V",
           "role": "Supercondensateur, cellule 5",
           "face": "dessus",
           "emprise": [
-            32.48,
-            54.98,
-            25.18,
-            47.68
+            32.25,
+            54.75,
+            25.55,
+            48.05
           ],
-          "hauteur_mm": 45.5,
-          "article": null
+          "hauteur_mm": 47,
+          "article": "C2891382",
+          "pattes": {
+            "+": [
+              48.5,
+              36.8
+            ],
+            "−": [
+              38.5,
+              36.8
+            ]
+          }
         },
         {
           "reference": "SC6",
-          "valeur": "100F 2,8V",
+          "valeur": "100F 3V",
           "role": "Supercondensateur, cellule 6",
           "face": "dessus",
           "emprise": [
-            55.34,
-            77.84,
-            25.18,
-            47.68
+            55.85,
+            78.35,
+            25.55,
+            48.05
           ],
-          "hauteur_mm": 45.5,
-          "article": null
+          "hauteur_mm": 47,
+          "article": "C2891382",
+          "pattes": {
+            "+": [
+              72.1,
+              36.8
+            ],
+            "−": [
+              62.1,
+              36.8
+            ]
+          }
         },
         {
           "reference": "U11",
@@ -2048,10 +2166,10 @@
           "role": "Détecteur de tension : se déclenche à ≈ 2,6 V, retombe à ≈ 2,5 V",
           "face": "dessous",
           "emprise": [
-            64.16,
-            68.02,
-            15.47,
-            18.87
+            64.67,
+            68.53,
+            15.1,
+            18.5
           ],
           "hauteur_mm": 1.1,
           "article": "C216610"
@@ -2062,10 +2180,10 @@
           "role": "Détecteur de tension : se déclenche à ≈ 2,6 V, retombe à ≈ 2,5 V",
           "face": "dessous",
           "emprise": [
-            41.3,
-            45.16,
-            15.47,
-            18.87
+            41.07,
+            44.93,
+            15.1,
+            18.5
           ],
           "hauteur_mm": 1.1,
           "article": "C216610"
@@ -2076,10 +2194,10 @@
           "role": "Détecteur de tension : se déclenche à ≈ 2,6 V, retombe à ≈ 2,5 V",
           "face": "dessous",
           "emprise": [
-            18.44,
-            22.3,
-            15.47,
-            18.87
+            17.47,
+            21.33,
+            15.1,
+            18.5
           ],
           "hauteur_mm": 1.1,
           "article": "C216610"
@@ -2090,10 +2208,10 @@
           "role": "Détecteur de tension : se déclenche à ≈ 2,6 V, retombe à ≈ 2,5 V",
           "face": "dessous",
           "emprise": [
-            19.44,
-            23.3,
-            31.13,
-            34.53
+            18.47,
+            22.33,
+            31.5,
+            34.9
           ],
           "hauteur_mm": 1.1,
           "article": "C216610"
@@ -2104,10 +2222,10 @@
           "role": "Détecteur de tension : se déclenche à ≈ 2,6 V, retombe à ≈ 2,5 V",
           "face": "dessous",
           "emprise": [
-            42.3,
-            46.16,
-            31.13,
-            34.53
+            42.07,
+            45.93,
+            31.5,
+            34.9
           ],
           "hauteur_mm": 1.1,
           "article": "C216610"
@@ -2118,10 +2236,10 @@
           "role": "Détecteur de tension : se déclenche à ≈ 2,6 V, retombe à ≈ 2,5 V",
           "face": "dessous",
           "emprise": [
-            65.16,
-            69.02,
-            31.13,
-            34.53
+            65.67,
+            69.53,
+            31.5,
+            34.9
           ],
           "hauteur_mm": 1.1,
           "article": "C216610"
@@ -2129,12 +2247,27 @@
       ],
       "articles": [
         {
+          "code": "C2915639",
+          "modele": "DB128V-5.08-2P-GN-S",
+          "boitier": "traversant, pas 5,08",
+          "stock": 10429,
+          "de_base": false,
+          "lien": "https://jlcpcb.com/partdetail/C2915639",
+          "a_acheter_avant": false,
+          "traversant": true,
+          "references": [
+            "J8"
+          ]
+        },
+        {
           "code": "C20917",
           "modele": "AO3400A",
           "boitier": "SOT-23",
           "stock": 1411921,
           "de_base": true,
           "lien": "https://jlcpcb.com/partdetail/C20917",
+          "a_acheter_avant": false,
+          "traversant": false,
           "references": [
             "Q11",
             "Q12",
@@ -2151,6 +2284,8 @@
           "stock": 18261676,
           "de_base": true,
           "lien": "https://jlcpcb.com/partdetail/C25803",
+          "a_acheter_avant": false,
+          "traversant": false,
           "references": [
             "R18",
             "R19",
@@ -2167,6 +2302,8 @@
           "stock": 7590,
           "de_base": false,
           "lien": "https://jlcpcb.com/partdetail/C876264",
+          "a_acheter_avant": false,
+          "traversant": false,
           "references": [
             "R31",
             "R32",
@@ -2183,12 +2320,32 @@
           ]
         },
         {
+          "code": "C2891382",
+          "modele": "CXP-3R0107R-TW-S1",
+          "boitier": "traversant, Ø 22 × 45, pas 10",
+          "stock": 174,
+          "de_base": false,
+          "lien": "https://jlcpcb.com/partdetail/C2891382",
+          "a_acheter_avant": true,
+          "traversant": true,
+          "references": [
+            "SC1",
+            "SC2",
+            "SC3",
+            "SC4",
+            "SC5",
+            "SC6"
+          ]
+        },
+        {
           "code": "C216610",
           "modele": "XC61CC2502MR-G",
           "boitier": "SOT-23",
           "stock": 2565,
           "de_base": false,
           "lien": "https://jlcpcb.com/partdetail/C216610",
+          "a_acheter_avant": false,
+          "traversant": false,
           "references": [
             "U11",
             "U12",
@@ -2199,35 +2356,919 @@
           ]
         }
       ],
-      "a_la_main": [
-        {
-          "quoi": "Supercondensateurs 100 F 2,8 V",
-          "references": [
-            "SC1",
-            "SC2",
-            "SC3",
-            "SC4",
-            "SC5",
-            "SC6"
-          ],
-          "geste": "à souder, déchargés, la patte + sur la pastille carrée",
-          "soudure": true,
-          "raison": "aucun supercondensateur de 100 F au catalogue du fabricant"
-        },
-        {
-          "quoi": "Bornier à vis 2 bornes",
-          "references": [
-            "J8"
-          ],
-          "geste": "à souder du côté des supercondensateurs, l’entrée des fils vers le bord",
-          "soudure": true,
-          "raison": "seule pièce du fabricant sur cette face : sans lui, une seule face à équiper"
-        }
-      ],
+      "a_la_main": [],
       "fichiers": [
         "thyra-reserve-gerbers.zip",
         "thyra-reserve-composants.csv",
         "thyra-reserve-positions.csv"
+      ]
+    }
+  ],
+  "circuits_nus": [
+    {
+      "nom": "nue-principale",
+      "titre": "Thyra : carte principale, circuit nu à souder",
+      "remplace": "Carte principale",
+      "largeur_mm": 120,
+      "hauteur_mm": 80,
+      "epaisseur_mm": 1.6,
+      "couches": 2,
+      "trous_de_vis": [
+        {
+          "x": 3,
+          "y": 3,
+          "diametre_mm": 3.2
+        },
+        {
+          "x": 117,
+          "y": 3,
+          "diametre_mm": 3.2
+        },
+        {
+          "x": 3,
+          "y": 77,
+          "diametre_mm": 3.2
+        },
+        {
+          "x": 117,
+          "y": 77,
+          "diametre_mm": 3.2
+        }
+      ],
+      "bornes": {
+        "J1": {
+          "role": "Bornier : 12 V, 0 V et bus RS-485 (A, B)",
+          "bornes": [
+            {
+              "numero": "1",
+              "nom": "12V",
+              "reseau": "+12V_BORNIER",
+              "x": 91.75,
+              "y": 5.71
+            },
+            {
+              "numero": "2",
+              "nom": "0V",
+              "reseau": "0V_BORNIER",
+              "x": 96.83,
+              "y": 5.71
+            },
+            {
+              "numero": "3",
+              "nom": "A",
+              "reseau": "RS485_A",
+              "x": 101.91,
+              "y": 5.71
+            },
+            {
+              "numero": "4",
+              "nom": "B",
+              "reseau": "RS485_B",
+              "x": 106.99,
+              "y": 5.71
+            }
+          ]
+        },
+        "J2": {
+          "role": "Bornier : les quatre fils du chargeur U7",
+          "bornes": [
+            {
+              "numero": "1",
+              "nom": "IN+",
+              "reseau": "+12V",
+              "x": 112.07,
+              "y": 13.33
+            },
+            {
+              "numero": "2",
+              "nom": "IN−",
+              "reseau": "0V_BORNIER",
+              "x": 112.07,
+              "y": 18.41
+            },
+            {
+              "numero": "3",
+              "nom": "OUT+",
+              "reseau": "V_CHARGE",
+              "x": 112.07,
+              "y": 23.49
+            },
+            {
+              "numero": "4",
+              "nom": "OUT−",
+              "reseau": "GND",
+              "x": 112.07,
+              "y": 28.57
+            }
+          ]
+        },
+        "J3": {
+          "role": "Bornier : fils de la carte de la réserve",
+          "bornes": [
+            {
+              "numero": "1",
+              "nom": "+",
+              "reseau": "V_RESERVE",
+              "x": 112.07,
+              "y": 33.65
+            },
+            {
+              "numero": "2",
+              "nom": "−",
+              "reseau": "GND",
+              "x": 112.07,
+              "y": 38.73
+            }
+          ]
+        },
+        "J4": {
+          "role": "Bornier : codeur du moteur (les deux fils du moteur vont au bornier de U2)",
+          "bornes": [
+            {
+              "numero": "1",
+              "nom": "VCC",
+              "reseau": "+3V3_PERIPH",
+              "x": 10.47,
+              "y": 5.71
+            },
+            {
+              "numero": "2",
+              "nom": "GND",
+              "reseau": "GND",
+              "x": 15.55,
+              "y": 5.71
+            },
+            {
+              "numero": "3",
+              "nom": "A",
+              "reseau": "CODEUR_A",
+              "x": 20.63,
+              "y": 5.71
+            },
+            {
+              "numero": "4",
+              "nom": "B",
+              "reseau": "CODEUR_B",
+              "x": 25.71,
+              "y": 5.71
+            }
+          ]
+        },
+        "J5": {
+          "role": "Bornier : les quatre fils de la rallonge des capteurs",
+          "bornes": [
+            {
+              "numero": "1",
+              "nom": "FERMÉE",
+              "reseau": "REED_FERMEE",
+              "x": 71.43,
+              "y": 5.71
+            },
+            {
+              "numero": "2",
+              "nom": "0V",
+              "reseau": "GND",
+              "x": 76.51,
+              "y": 5.71
+            },
+            {
+              "numero": "3",
+              "nom": "OUVERTE",
+              "reseau": "REED_OUVERTE",
+              "x": 81.59,
+              "y": 5.71
+            },
+            {
+              "numero": "4",
+              "nom": "0V",
+              "reseau": "GND",
+              "x": 86.67,
+              "y": 5.71
+            }
+          ]
+        },
+        "J6": {
+          "role": "Bornier : contact « débrayée » et bouton local",
+          "bornes": [
+            {
+              "numero": "1",
+              "nom": "DÉBRAYÉE",
+              "reseau": "CONTACT_DEBRAYAGE",
+              "x": 30.79,
+              "y": 5.71
+            },
+            {
+              "numero": "2",
+              "nom": "0V",
+              "reseau": "GND",
+              "x": 35.87,
+              "y": 5.71
+            },
+            {
+              "numero": "3",
+              "nom": "BOUTON",
+              "reseau": "BOUTON_CONTACT",
+              "x": 40.95,
+              "y": 5.71
+            },
+            {
+              "numero": "4",
+              "nom": "0V",
+              "reseau": "GND",
+              "x": 46.03,
+              "y": 5.71
+            }
+          ]
+        },
+        "J7": {
+          "role": "Bornier : les quatre fils de la LED tricolore",
+          "bornes": [
+            {
+              "numero": "1",
+              "nom": "R",
+              "reseau": "LED_ROUGE_A",
+              "x": 51.11,
+              "y": 5.71
+            },
+            {
+              "numero": "2",
+              "nom": "G",
+              "reseau": "LED_VERTE_A",
+              "x": 56.19,
+              "y": 5.71
+            },
+            {
+              "numero": "3",
+              "nom": "B",
+              "reseau": "LED_BLEUE_A",
+              "x": 61.27,
+              "y": 5.71
+            },
+            {
+              "numero": "4",
+              "nom": "K",
+              "reseau": "GND",
+              "x": 66.35,
+              "y": 5.71
+            }
+          ]
+        }
+      },
+      "composants": [
+        {
+          "reference": "C1",
+          "valeur": "100n",
+          "face": "dessus",
+          "emprise": [
+            32.08,
+            34.58,
+            57.85,
+            65.33
+          ]
+        },
+        {
+          "reference": "C2",
+          "valeur": "100µ 25V",
+          "face": "dessus",
+          "emprise": [
+            46.09,
+            53.59,
+            34.98,
+            42.48
+          ]
+        },
+        {
+          "reference": "C3",
+          "valeur": "100n",
+          "face": "dessus",
+          "emprise": [
+            37.16,
+            39.66,
+            57.85,
+            65.33
+          ]
+        },
+        {
+          "reference": "C4",
+          "valeur": "100n",
+          "face": "dessus",
+          "emprise": [
+            42.24,
+            44.74,
+            57.85,
+            65.33
+          ]
+        },
+        {
+          "reference": "C5",
+          "valeur": "100n",
+          "face": "dessus",
+          "emprise": [
+            47.32,
+            49.82,
+            57.85,
+            65.33
+          ]
+        },
+        {
+          "reference": "C6",
+          "valeur": "100n",
+          "face": "dessus",
+          "emprise": [
+            52.4,
+            54.9,
+            57.85,
+            65.33
+          ]
+        },
+        {
+          "reference": "D1",
+          "valeur": "Diode Schottky 3 A",
+          "face": "dessus",
+          "emprise": [
+            80.19,
+            98.23,
+            25.92,
+            31.22
+          ]
+        },
+        {
+          "reference": "D3",
+          "valeur": "1N4007",
+          "face": "dessus",
+          "emprise": [
+            83.13,
+            95.29,
+            34.84,
+            37.54
+          ]
+        },
+        {
+          "reference": "F1",
+          "valeur": "Fusible réarmable 1,85 A",
+          "face": "dessus",
+          "emprise": [
+            80.67,
+            92.67,
+            19.35,
+            22.55
+          ]
+        },
+        {
+          "reference": "J1",
+          "valeur": "Bornier 4 conducteurs",
+          "face": "dessus",
+          "emprise": [
+            89.21,
+            109.53,
+            1.91,
+            9.51
+          ]
+        },
+        {
+          "reference": "J2",
+          "valeur": "Bornier du chargeur",
+          "face": "dessus",
+          "emprise": [
+            108.27,
+            115.87,
+            10.79,
+            31.11
+          ]
+        },
+        {
+          "reference": "J3",
+          "valeur": "Bornier de la réserve",
+          "face": "dessus",
+          "emprise": [
+            108.27,
+            115.87,
+            31.11,
+            41.27
+          ]
+        },
+        {
+          "reference": "J4",
+          "valeur": "Bornier du codeur",
+          "face": "dessus",
+          "emprise": [
+            7.93,
+            28.25,
+            1.91,
+            9.51
+          ]
+        },
+        {
+          "reference": "J5",
+          "valeur": "Bornier des capteurs",
+          "face": "dessus",
+          "emprise": [
+            68.89,
+            89.21,
+            1.91,
+            9.51
+          ]
+        },
+        {
+          "reference": "J6",
+          "valeur": "Bornier des commandes",
+          "face": "dessus",
+          "emprise": [
+            28.25,
+            48.57,
+            1.91,
+            9.51
+          ]
+        },
+        {
+          "reference": "J7",
+          "valeur": "Bornier de la LED",
+          "face": "dessus",
+          "emprise": [
+            48.57,
+            68.89,
+            1.91,
+            9.51
+          ]
+        },
+        {
+          "reference": "P1",
+          "valeur": "Barrette femelle 22 (J1)",
+          "face": "dessus",
+          "emprise": [
+            6.35,
+            62.85,
+            44.83,
+            47.87
+          ]
+        },
+        {
+          "reference": "P2",
+          "valeur": "Barrette femelle 22 (J3)",
+          "face": "dessus",
+          "emprise": [
+            6.35,
+            62.85,
+            67.69,
+            70.73
+          ]
+        },
+        {
+          "reference": "Q1",
+          "valeur": "IRLML6402 sur adaptateur",
+          "face": "dessus",
+          "emprise": [
+            9.2,
+            22.4,
+            34.43,
+            43.03
+          ]
+        },
+        {
+          "reference": "R1",
+          "valeur": "47k",
+          "face": "dessus",
+          "emprise": [
+            11.31,
+            14.71,
+            58.25,
+            67.47
+          ]
+        },
+        {
+          "reference": "R2",
+          "valeur": "10k",
+          "face": "dessus",
+          "emprise": [
+            16.39,
+            19.79,
+            58.25,
+            67.47
+          ]
+        },
+        {
+          "reference": "R4",
+          "valeur": "10k",
+          "face": "dessus",
+          "emprise": [
+            46.87,
+            50.27,
+            48.09,
+            57.31
+          ]
+        },
+        {
+          "reference": "R5",
+          "valeur": "10k",
+          "face": "dessus",
+          "emprise": [
+            51.95,
+            55.35,
+            48.09,
+            57.31
+          ]
+        },
+        {
+          "reference": "R6",
+          "valeur": "100k",
+          "face": "dessus",
+          "emprise": [
+            6.23,
+            9.63,
+            58.25,
+            67.47
+          ]
+        },
+        {
+          "reference": "R7",
+          "valeur": "100k",
+          "face": "dessus",
+          "emprise": [
+            6.23,
+            9.63,
+            48.09,
+            57.31
+          ]
+        },
+        {
+          "reference": "R8",
+          "valeur": "10k",
+          "face": "dessus",
+          "emprise": [
+            11.31,
+            14.71,
+            48.09,
+            57.31
+          ]
+        },
+        {
+          "reference": "R9",
+          "valeur": "100k",
+          "face": "dessus",
+          "emprise": [
+            41.79,
+            45.19,
+            48.09,
+            57.31
+          ]
+        },
+        {
+          "reference": "R10",
+          "valeur": "10k",
+          "face": "dessus",
+          "emprise": [
+            16.39,
+            19.79,
+            48.09,
+            57.31
+          ]
+        },
+        {
+          "reference": "R11",
+          "valeur": "100k",
+          "face": "dessus",
+          "emprise": [
+            57.03,
+            60.43,
+            48.09,
+            57.31
+          ]
+        },
+        {
+          "reference": "R12",
+          "valeur": "10k",
+          "face": "dessus",
+          "emprise": [
+            21.47,
+            24.87,
+            48.09,
+            57.31
+          ]
+        },
+        {
+          "reference": "R13",
+          "valeur": "100k",
+          "face": "dessus",
+          "emprise": [
+            21.47,
+            24.87,
+            58.25,
+            67.47
+          ]
+        },
+        {
+          "reference": "R14",
+          "valeur": "10k",
+          "face": "dessus",
+          "emprise": [
+            26.55,
+            29.95,
+            48.09,
+            57.31
+          ]
+        },
+        {
+          "reference": "R15",
+          "valeur": "330",
+          "face": "dessus",
+          "emprise": [
+            31.63,
+            35.03,
+            48.09,
+            57.31
+          ]
+        },
+        {
+          "reference": "R16",
+          "valeur": "330",
+          "face": "dessus",
+          "emprise": [
+            36.71,
+            40.11,
+            48.09,
+            57.31
+          ]
+        },
+        {
+          "reference": "R17",
+          "valeur": "330",
+          "face": "dessus",
+          "emprise": [
+            26.55,
+            29.95,
+            58.25,
+            67.47
+          ]
+        },
+        {
+          "reference": "S5",
+          "valeur": "Micro-interrupteurs d’adresse ×4",
+          "face": "dessus",
+          "emprise": [
+            56.54,
+            68.54,
+            34.6,
+            44.4
+          ]
+        },
+        {
+          "reference": "U2",
+          "valeur": "Module DRV8871",
+          "face": "dessus",
+          "emprise": [
+            1.58,
+            25.71,
+            12.06,
+            32.38
+          ]
+        },
+        {
+          "reference": "U3",
+          "valeur": "Module INA219",
+          "face": "dessus",
+          "emprise": [
+            26.98,
+            52.38,
+            13.33,
+            33.65
+          ]
+        },
+        {
+          "reference": "U4",
+          "valeur": "Module RS-485",
+          "face": "dessus",
+          "emprise": [
+            69.93,
+            116.33,
+            55.36,
+            70.36
+          ]
+        },
+        {
+          "reference": "U5",
+          "valeur": "Module DS3231",
+          "face": "dessus",
+          "emprise": [
+            53.65,
+            76.51,
+            13.33,
+            31.11
+          ]
+        },
+        {
+          "reference": "U6",
+          "valeur": "Module D36V6F5",
+          "face": "dessus",
+          "emprise": [
+            32.06,
+            44.76,
+            34.42,
+            44.58
+          ]
+        }
+      ],
+      "fichiers": [
+        "thyra-nue-principale-gerbers.zip"
+      ]
+    },
+    {
+      "nom": "nue-reserve",
+      "titre": "Thyra : carte de la réserve, circuit nu à souder",
+      "remplace": "Carte de la réserve",
+      "largeur_mm": 90,
+      "hauteur_mm": 50,
+      "epaisseur_mm": 1.6,
+      "couches": 2,
+      "trous_de_vis": [
+        {
+          "x": 4,
+          "y": 4,
+          "diametre_mm": 3.2
+        },
+        {
+          "x": 86,
+          "y": 4,
+          "diametre_mm": 3.2
+        },
+        {
+          "x": 4,
+          "y": 46,
+          "diametre_mm": 3.2
+        },
+        {
+          "x": 86,
+          "y": 46,
+          "diametre_mm": 3.2
+        }
+      ],
+      "bornes": {
+        "J8": {
+          "role": "Bornier sur la carte de la réserve : vers J3",
+          "bornes": [
+            {
+              "numero": "1",
+              "nom": "+",
+              "reseau": "V_RESERVE",
+              "x": 84.37,
+              "y": 26.27
+            },
+            {
+              "numero": "2",
+              "nom": "−",
+              "reseau": "GND",
+              "x": 84.37,
+              "y": 21.19
+            }
+          ]
+        }
+      },
+      "composants": [
+        {
+          "reference": "J8",
+          "valeur": "Bornier du banc",
+          "face": "dessus",
+          "emprise": [
+            80.57,
+            88.17,
+            18.65,
+            28.81
+          ]
+        },
+        {
+          "reference": "R18",
+          "valeur": "100k",
+          "face": "dessous",
+          "emprise": [
+            59.29,
+            73.89,
+            40.13,
+            42.73
+          ]
+        },
+        {
+          "reference": "R19",
+          "valeur": "100k",
+          "face": "dessous",
+          "emprise": [
+            36.43,
+            51.03,
+            40.13,
+            42.73
+          ]
+        },
+        {
+          "reference": "R20",
+          "valeur": "100k",
+          "face": "dessous",
+          "emprise": [
+            13.57,
+            28.17,
+            40.13,
+            42.73
+          ]
+        },
+        {
+          "reference": "R21",
+          "valeur": "100k",
+          "face": "dessous",
+          "emprise": [
+            13.57,
+            28.17,
+            7.27,
+            9.87
+          ]
+        },
+        {
+          "reference": "R22",
+          "valeur": "100k",
+          "face": "dessous",
+          "emprise": [
+            36.43,
+            51.03,
+            7.27,
+            9.87
+          ]
+        },
+        {
+          "reference": "R23",
+          "valeur": "100k",
+          "face": "dessous",
+          "emprise": [
+            59.29,
+            73.89,
+            7.27,
+            9.87
+          ]
+        },
+        {
+          "reference": "SC1",
+          "valeur": "100F 2,8V",
+          "face": "dessus",
+          "emprise": [
+            55.34,
+            77.84,
+            2.32,
+            24.82
+          ]
+        },
+        {
+          "reference": "SC2",
+          "valeur": "100F 2,8V",
+          "face": "dessus",
+          "emprise": [
+            32.48,
+            54.98,
+            2.32,
+            24.82
+          ]
+        },
+        {
+          "reference": "SC3",
+          "valeur": "100F 2,8V",
+          "face": "dessus",
+          "emprise": [
+            9.62,
+            32.12,
+            2.32,
+            24.82
+          ]
+        },
+        {
+          "reference": "SC4",
+          "valeur": "100F 2,8V",
+          "face": "dessus",
+          "emprise": [
+            9.62,
+            32.12,
+            25.18,
+            47.68
+          ]
+        },
+        {
+          "reference": "SC5",
+          "valeur": "100F 2,8V",
+          "face": "dessus",
+          "emprise": [
+            32.48,
+            54.98,
+            25.18,
+            47.68
+          ]
+        },
+        {
+          "reference": "SC6",
+          "valeur": "100F 2,8V",
+          "face": "dessus",
+          "emprise": [
+            55.34,
+            77.84,
+            25.18,
+            47.68
+          ]
+        }
+      ],
+      "fichiers": [
+        "thyra-nue-reserve-gerbers.zip"
       ]
     }
   ]

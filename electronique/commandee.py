@@ -35,6 +35,11 @@ class Article:
     boitier: str
     stock: int
     base: bool = False  # « basic » : déjà sur ses machines, sans supplément
+    a_acheter_avant: bool = False  # en stock, mais à payer d’abord pour pouvoir le choisir
+
+    @property
+    def page(self) -> str:
+        return CATALOGUE + self.code
 
 
 ARTICLES: dict[str, Article] = {
@@ -70,6 +75,10 @@ ARTICLES: dict[str, Article] = {
     "Barrette femelle 22": Article("C46595983", "PM254V-11-22-H85", "traversant, pas 2,54", 396),
     "Bornier 4": Article("C2915641", "DB128V-5.08-4P-GN-S", "traversant, pas 5,08", 48625),
     "Bornier 2": Article("C2915639", "DB128V-5.08-2P-GN-S", "traversant, pas 5,08", 10429),
+    # Sa fiche l’annonce soudable, mais l’assemblage refuse de le choisir : « This
+    # part was removed from our assembly library ». Il faut l’acheter avant.
+    "Supercondensateur 100 F": Article("C2891382", "CXP-3R0107R-TW-S1", "traversant, Ø 22 × 45, pas 10", 174,
+                                       a_acheter_avant=True),
 }
 
 # Ce que le fabricant ne pose pas, et pourquoi.
@@ -82,14 +91,7 @@ A_LA_MAIN: dict[str, tuple[dict, ...]] = {
          "geste": "à glisser dans son support, le + vers le haut", "soudure": False,
          "raison": "le fabricant ne pose pas de pile"},
     ),
-    "reserve": (
-        {"quoi": "Supercondensateurs 100 F 2,8 V", "references": [f"SC{k}" for k in range(1, 7)],
-         "geste": "à souder, déchargés, la patte + sur la pastille carrée", "soudure": True,
-         "raison": "aucun supercondensateur de 100 F au catalogue du fabricant"},
-        {"quoi": "Bornier à vis 2 bornes", "references": ["J8"],
-         "geste": "à souder du côté des supercondensateurs, l’entrée des fils vers le bord", "soudure": True,
-         "raison": "seule pièce du fabricant sur cette face : sans lui, une seule face à équiper"},
-    ),
+    "reserve": (),
 }
 
 
@@ -158,7 +160,9 @@ class Circuit:
     plans: tuple[Plan, ...] = ()
     sans_cuivre: tuple[tuple[float, float, float, float], ...] = ()  # x0, y0, x1, y1
     textes: tuple[tuple[str, float, float, float, float], ...] = ()  # texte, x, y, taille, angle (dessus)
+    textes_dessous: tuple[tuple[str, float, float, float, float], ...] = ()  # les mêmes, lus carte retournée
     notes: tuple[str, ...] = ()
+    dossier: str = "commandee"  # où vit son projet KiCad
 
     @property
     def sur_carte(self) -> tuple[Piece, ...]:
@@ -206,11 +210,11 @@ def _c(reference, x, y, angle=0, composant=None) -> Piece:
     return Piece(c, empreinte, x, y, angle, False, c.valeur, hauteur, nom_visible=False)
 
 
-def _bornier(reference, x, y, angle=0, composant=None, empreinte="", a_la_main=False) -> Piece:
+def _bornier(reference, x, y, angle=0, composant=None, empreinte="") -> Piece:
     """``x``, ``y`` : le milieu du bornier."""
     c = composant or carte.composant(reference)
     n = len(c.broches)
-    return Piece(c, empreinte or BORNIERS[n], x, y, angle, article="" if a_la_main else f"Bornier {n}",
+    return Piece(c, empreinte or BORNIERS[n], x, y, angle, article=f"Bornier {n}",
                  hauteur=BORNIER_H)
 
 
@@ -407,12 +411,14 @@ PRINCIPALE = Circuit(
 
 # --- Carte de la réserve -----------------------------------------------------------------
 
-# Le centre de chaque cellule et le côté de sa patte + (1 : à droite), comme sur
-# la carte à pastilles : de la borne + (cellule 6) à la borne − (cellule 1).
-CELLULES = {6: (66.59, 36.43, 1), 5: (43.73, 36.43, 1), 4: (20.87, 36.43, 1),
-            3: (20.87, 13.57, -1), 2: (43.73, 13.57, -1), 1: (66.59, 13.57, -1)}
+# Le centre de chaque cellule et le côté de sa patte + (1 : à droite), dans
+# l’ordre de la carte à pastilles : de la borne + (cellule 6) à la borne −
+# (cellule 1). Écartées de 23,6 mm : le Ø 22 de la fiche peut faire 23,5.
+CELLULES = {6: (67.1, 36.8, 1), 5: (43.5, 36.8, 1), 4: (19.9, 36.8, 1),
+            3: (19.9, 13.2, -1), 2: (43.5, 13.2, -1), 1: (67.1, 13.2, -1)}
 PATTES = 5.0  # du centre à une patte (pas de 10 mm)
-CELLULE_H = 45.5
+CELLULE_H = 47  # au plus : 45 ± 2
+CELLULE_DIAMETRE, CELLULE_DIAMETRE_MAX = 22.0, 23.5
 
 
 def noeuds(k: int) -> tuple[str, str]:
@@ -430,9 +436,9 @@ def _cellule(k: int) -> list[Piece]:
     tourne = 180 if s > 0 else 0  # la broche 1 du côté du +
     droit = 180 - tourne          # la broche 3 des SOT-23 du côté du +
     return [
-        Piece(_dipole(f"SC{k}", "100F 2,8V", f"Supercondensateur, cellule {k}", "CP", bloc, haut, bas),
-              "CP_Radial_D22.0mm_P10.00mm_SnapIn", x + s * PATTES, y, tourne, hauteur=CELLULE_H,
-              nom_visible=False),
+        Piece(_dipole(f"SC{k}", "100F 3V", f"Supercondensateur, cellule {k}", "CP", bloc, haut, bas),
+              "CP_Radial_D22.0mm_P10.00mm_SnapIn", x + s * PATTES, y, tourne, article="Supercondensateur 100 F",
+              hauteur=CELLULE_H, nom_visible=False),
         Piece(_puce(f"U{10 + k}", "XC61CC2502", "Détecteur de tension : se déclenche à ≈ 2,6 V, retombe à ≈ 2,5 V",
                     bloc, ("OUT", f"PURGE_{k}", "droite"), ("VSS", bas), ("VIN", haut)),
               SOT23, x + s * 0.5, y - v * 3.6, droit, True, "XC61CC2502", 1.1, False),
@@ -454,17 +460,17 @@ def _chaine() -> tuple[Piste, ...]:
     sortie = []
     for couche in ("F.Cu", "B.Cu"):
         sortie += [Piste(f"RESERVE_{k - 1}", couche, 3, (patte(k, -1), patte(k - 1, 1))) for k in range(6, 1, -1)]
-        sortie.append(Piste("V_RESERVE", couche, 3, (patte(6, 1), (74.21, 36.43), (84.37, 26.27))))
-        sortie.append(Piste("GND", couche, 3, (patte(1, -1), (76.75, 13.57), (84.37, 21.19))))
+        sortie.append(Piste("V_RESERVE", couche, 3, (patte(6, 1), (73.84, 36.8), (84.37, 26.27))))
+        sortie.append(Piste("GND", couche, 3, (patte(1, -1), (76.38, 13.2), (84.37, 21.19))))
     return tuple(sortie)
 
 
 RESERVE = Circuit(
     "reserve", "Thyra : carte de la réserve, commandée toute faite", "Carte de la réserve", 90, 50,
     ((4, 4), (86, 4), (4, 46), (86, 46)),
-    # J8 : borne 1 (+) en haut, entrée des fils vers le bord droit, comme sur la carte à pastilles. Soudé à la
-    # main : le fabricant n’équipe ainsi que le dessous (équiper les deux faces demande 70 × 70 mm au moins).
-    (_bornier("J8", 84.37, 23.73, 90, empreinte="Bornier_DB128V-5.08-2P_inverse", a_la_main=True),
+    # J8 : borne 1 (+) en haut, entrée des fils vers le bord droit, comme sur la carte à pastilles. Avec les
+    # cellules au-dessus et les puces au-dessous, le fabricant équipe les deux faces.
+    (_bornier("J8", 84.37, 23.73, 90, empreinte="Bornier_DB128V-5.08-2P_inverse"),
      *(p for k in range(6, 0, -1) for p in _cellule(k))),
     blocs={"Réserve": (15.24, 20.32, 1, 45.72),
            **{f"Cellule {k}": (60.96 + (6 - k) % 3 * 111.76, 20.32 if k > 3 else 121.92, 2, 50.8)
@@ -479,7 +485,7 @@ RESERVE = Circuit(
     notes=(
         "Au-dessus de ≈ 2,6 V, le détecteur d’une cellule ferme son transistor : deux résistances la vident plus vite "
         "que le chargeur ne la remplit, jusqu’à ≈ 2,5 V.",
-        "Les six cellules se posent à la main, déchargées ; on charge ensuite le tout à 15 V, 0,5 A au plus.",
+        "Les six cellules arrivent soudées, déchargées ; on charge le tout à 15 V, 0,5 A au plus.",
     ),
 )
 

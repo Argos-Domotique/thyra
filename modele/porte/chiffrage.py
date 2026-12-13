@@ -123,15 +123,17 @@ REGLES: list[Regle] = [
     R("INOX-ROND-8", "m", "Arbre", r"Rond Ø 8.*"),
     R("PIGNON-M1-Z20", "u", "Pignon", r"Pignon module 1, 20 dents"),
     # Électronique : les deux cartes, les fils, chaque module et composant. Les
-    # cartes sont à pastilles, ou commandées toutes faites (porte/commandee.py) :
-    # les modules et les petites pièces qu’elles portent alors déjà ne sont
-    # plus des pièces du modèle, donc plus des lignes.
+    # cartes sont à pastilles, des circuits nus à souder (porte/nue.py), ou
+    # commandées toutes faites (porte/commandee.py) : ce que ces dernières
+    # portent déjà n’est plus une pièce du modèle, donc plus une ligne.
     R("CARTE-PASTILLES-80x120", "u", "Carte principale", r"Plaque à pastilles.*"),
-    R(commande.CIRCUIT_PRINCIPALE, "u", "Carte principale", r"Circuit imprimé.*"),
+    R(commande.CIRCUIT_PRINCIPALE, "u", "Carte principale", r"Circuit imprimé.*commandé tout fait"),
+    R(commande.CIRCUIT_NU_PRINCIPALE, "u", "Carte principale", r"Circuit imprimé.*nu, à souder"),
     R("FILS-CABLAGE", "u", "Carte principale"),
     R("FIL-0,5", "u", "Carte principale"),
     R("CARTE-PASTILLES-9x5", "u", "Carte de la réserve", r"Plaque à pastilles.*"),
-    R(commande.CIRCUIT_RESERVE, "u", "Carte de la réserve", r"Circuit imprimé.*"),
+    R(commande.CIRCUIT_RESERVE, "u", "Carte de la réserve", r"Circuit imprimé.*commandé tout fait"),
+    R(commande.CIRCUIT_NU_RESERVE, "u", "Carte de la réserve", r"Circuit imprimé.*nu, à souder"),
     R("ESP32-S3-DEVKITC-1", "u", "Module ESP32-S3"),
     R("SUPPORT-1x24", "u", "Support de l’ESP32"),
     R("DRV8871", "u", "Module DRV8871"),
@@ -545,12 +547,11 @@ def chiffrer(pieces: Iterable[Piece], prix: dict[str, Article],
     ))
 
 
-def chiffrer_commandee(pieces: Iterable[Piece], prix: dict[str, Article],
-                       devis: commande.Devis | None = None) -> Chiffrage:
-    """La liste d’achat d’un modèle à cartes commandées (``pieces`` : celles
-    d’une porte, ou de toutes celles du devis) : leur prix vient du devis, et
-    s’y ajoutent la douane et le port, que personne ne publie."""
-    devis = commande.devis(1) if devis is None else devis
+def chiffrer_circuits(pieces: Iterable[Piece], prix: dict[str, Article], devis: commande.Devis) -> Chiffrage:
+    """La liste d’achat d’un modèle à circuits imprimés, nus ou tout faits
+    (``pieces`` : celles d’une porte, ou de toutes celles du devis) : leur prix
+    vient du devis, et s’y ajoutent la douane (sans prix au-delà du forfait) et
+    le port."""
     articles = devis.articles()
     chiffrage = chiffrer(pieces, {**prix, **articles})
 

@@ -147,14 +147,15 @@ def _cellules(capacites=(100,) * 6, depart=(0,) * 6, seuils=((2.5, 0.05),) * 6):
 
 @pytest.mark.parametrize("cellules", [
     _cellules(),
-    _cellules((80, 120, 100, 110, 90, 100)),                 # la tolérance de ± 20 % des cellules
+    _cellules((90, 130, 100, 110, 95, 120)),                 # la tolérance des cellules, −10 à +30 %
+    _cellules((80, 120, 100, 110, 90, 100)),                 # et au-delà : ± 20 %
     _cellules(depart=(2.0, 0, 1.0, 0, 0.5, 0)),              # posées sans les décharger
     _cellules((80, 120, 120, 120, 100, 80),
               seuils=((2.55, 0.08), (2.45, 0.02), (2.45, 0.02), (2.55, 0.08), (2.5, 0.05), (2.45, 0.02))),
-], ids=["identiques", "capacites", "tensions", "pire"])
+], ids=["identiques", "capacites", "capacites_20", "tensions", "pire"])
 def test_aucune_cellule_ne_depasse_sa_tension_sans_charge_une_par_une(cellules):
     charge = equilibrage.charger(cellules)
-    assert max(charge.tension_max_V) < equilibrage.TENSION_MAX_CELLULE_V
+    assert max(charge.tension_max_V) <= 2.77 < equilibrage.TENSION_MAX_CELLULE_V
     assert sum(charge.tensions_V) == pytest.approx(bilan.TENSION_CHARGE_V, abs=0.01)
     assert charge.duree_s < 15 * 60
 
@@ -169,6 +170,13 @@ def test_la_purge_vide_plus_vite_que_le_chargeur_ne_remplit():
     assert equilibrage.COURANT_PURGE_MIN_A > bilan.COURANT_RECHARGE_A
     assert equilibrage.DECLENCHEMENT_MAX_V < equilibrage.TENSION_MAX_CELLULE_V
     assert equilibrage.DECLENCHEMENT_MAX_V ** 2 / 8.2 < equilibrage.PUISSANCE_RESISTANCE_W / 2
+
+
+def test_l_energie_suffit_meme_avec_les_cellules_les_plus_faibles():
+    """−10 % au pire (fiche CDA) : une fermeture et 24 h de veille, marge ×2."""
+    v = {m: bilan.puissance_sur_reserve(m, postes=commandee.POSTES) for m in ("mouvement", "veille")}
+    besoin = bilan.MARGE_RESERVE * (v["mouvement"] * bilan.DUREE_COURSE_MAX_S + v["veille"] * bilan.DUREE_VEILLE_S)
+    assert 0.9 * bilan.reserve().energie_utile_J >= besoin
 
 
 def test_la_veille_tient_dans_la_marge_de_la_reserve():
@@ -192,10 +200,10 @@ def test_les_pieces_tiennent_sur_la_carte_sans_se_recouvrir(circuit):
 # --- Les fichiers -----------------------------------------------------------------------------
 
 def test_deux_generations_donnent_les_memes_fichiers_et_ils_sont_a_jour(tmp_path):
-    ecrits = generer.ecrire_la_version_commandee(tmp_path / "kicad", tmp_path / "livrables")
-    assert len(ecrits) == 14
+    ecrits = generer.ecrire_les_circuits(tmp_path / "kicad", tmp_path / "livrables")
+    assert len(ecrits) == 5 + 2 * 9
     for chemin in ecrits:
-        dossier = pcb.DOSSIER if chemin.parent.name == "kicad" else fabrication.DOSSIER
+        dossier = pcb.ICI / chemin.parent.name if chemin.parent.parent.name == "kicad" else fabrication.DOSSIER
         assert (dossier / chemin.name).read_text("utf-8") == chemin.read_text("utf-8"), (
             f"{chemin.name} n’est plus à jour : lance « python3 electronique/generer.py »")
 
@@ -214,27 +222,50 @@ def test_le_catalogue_est_releve_et_en_stock():
     assert set(utilises) == set(ARTICLES)
     for nom, a in ARTICLES.items():
         besoin = sum(p.article == nom for c in CIRCUITS for p in c.sur_carte)
-        assert re.fullmatch(r"C\d+", a.code) and a.stock >= 100 * besoin, nom  # cinq cartes, vingt fois
+        # Cinq cartes, vingt fois ; les cellules, rares, s’achètent avant : cinq cartes, cinq fois.
+        assert a.stock >= (25 if a.a_acheter_avant else 100) * besoin, nom
+        assert re.fullmatch(r"C\d+", a.code), nom
     assert len({a.code for a in ARTICLES.values()}) == len(ARTICLES)
+    assert [a.modele for a in ARTICLES.values() if a.a_acheter_avant] == ["CXP-3R0107R-TW-S1"]
 
 
-def test_seuls_les_cellules_et_le_bornier_de_la_reserve_se_soudent_a_la_main():
-    soudes = [m for c in CIRCUITS for m in A_LA_MAIN[c.nom] if m["soudure"]]
-    assert [m["references"] for m in soudes] == [[f"SC{k}" for k in range(1, 7)], ["J8"]]
-    assert all(m["geste"] and m["raison"] for c in CIRCUITS for m in A_LA_MAIN[c.nom])
+def test_rien_ne_se_soude_a_la_main_sur_les_cartes_commandees(circuit):
+    """Les fichiers du fabricant couvrent tout ce qui a des pastilles, les six
+    cellules et le bornier J8 compris (ticket #39)."""
+    posees = {p.reference for p in circuit.sur_carte}
+    for quoi in ("composants.csv", "positions.csv"):
+        listees = {r for l in _lire(circuit, quoi) for r in l["Designator"].split(",")}
+        assert listees == posees, quoi
+    if circuit is RESERVE:
+        assert {f"SC{k}" for k in range(1, 7)} | {"J8"} <= posees
+    assert all(m["geste"] and m["raison"] and not m["soudure"] for m in A_LA_MAIN[circuit.nom])
 
 
-def test_le_fabricant_n_equipe_qu_une_face_de_chaque_carte(circuit):
-    """L’assemblage économique n’équipe qu’une face. Celui des deux faces veut
-    une carte d’au moins 70 × 70 mm : celle de la réserve (90 × 50) y serait refusée."""
+def test_la_face_equipee_est_celle_que_dit_la_page(circuit):
+    """La réserve s’équipe des deux côtés : JLCPCB l’accepte, en assemblage
+    « Standard », parce qu’il porte lui-même la carte à 90 × 70 mm avec ses bords."""
     faces = {l["Layer"] for l in _lire(circuit, "positions.csv")}
-    assert faces == {"Top" if circuit is PRINCIPALE else "Bottom"}
+    assert faces == ({"Top"} if circuit is PRINCIPALE else {"Top", "Bottom"})
+    assert all(not RESERVE.piece(r).dessous for r in ("J8", "SC1", "SC6"))
+
+
+def test_les_cellules_ont_leur_place_au_plus_gros():
+    """Ø 22 ± 1,5 mm (fiche CDA) : deux voisines ne se touchent pas, et elles ne
+    débordent ni de la carte ni sur J8 et les vis."""
+    d = commandee.CELLULE_DIAMETRE_MAX
+    centres = [(x, y) for x, y, _ in commandee.CELLULES.values()]
+    assert all(math.dist(a, b) > d for a, b in itertools.combinations(centres, 2))
+    x0, x1, y0, y1 = pcb.emprise(RESERVE.piece("J8"))
+    for x, y in centres:
+        assert d / 2 < x < RESERVE.largeur - d / 2 and d / 2 < y < RESERVE.hauteur - d / 2
+        assert math.dist((x, y), (min(max(x, x0), x1), min(max(y, y0), y1))) > d / 2
+        assert all(math.dist((x, y), v) > d / 2 + 3 for v in RESERVE.vis)
 
 
 def test_la_description_compte_les_soudures_que_facture_le_fabricant():
     """Six borniers de 4, deux de 2, les barrettes et les micro-interrupteurs."""
     assert fabrication.soudures(PRINCIPALE)["traversantes"] == 6 * 4 + 2 * 2 + 2 * 22 + 8
-    assert fabrication.soudures(RESERVE) == {"surface": 6 * (3 + 3 + 2 + 2 + 2), "traversantes": 0}
+    assert fabrication.soudures(RESERVE) == {"surface": 6 * (3 + 3 + 2 + 2 + 2), "traversantes": 6 * 2 + 2}
 
 
 def _lire(circuit, quoi):
@@ -247,7 +278,7 @@ def test_les_listes_du_fabricant_disent_les_memes_pieces(circuit):
     assert sorted(references) == sorted(l["Designator"] for l in positions)
     assert sorted(references) == sorted(p.reference for p in circuit.sur_carte if p.article)
     for l in composants:
-        assert l["LCSC Part #"] in {a.code for a in ARTICLES.values()}
+        assert (l["Comment"], l["LCSC Part #"]) in {(a.modele, a.code) for a in ARTICLES.values()}
     for l in positions:
         x, y = (float(l[k].removesuffix("mm")) for k in ("Mid X", "Mid Y"))
         assert 0 < x < circuit.largeur and 0 < y < circuit.hauteur
@@ -283,3 +314,33 @@ def test_une_piece_du_dessous_est_posee_en_miroir():
     p = RESERVE.piece("Q16")
     assert p.dessous and {q.faces for q in pcb.pastilles_posees(RESERVE) if q.reference == "Q16"} == {frozenset({"B.Cu"})}
     assert math.dist(pcb.centre(p), (p.x, p.y)) < 0.3
+
+
+# La broche 1 (ou la cathode, ou le « + ») de chaque boîtier à la rotation 0 du
+# fabricant, depuis le centre : lue dans son aperçu, jlcpcb.com, 13 décembre 2026.
+BROCHE_1_CHEZ_LE_FABRICANT = {"D4": (1, -1), "Q1": (1, -1), "U6": (1, -1), "C2": (-1, 0), "S5": (-1, -1),
+                              "U2": (-1, -1), "U3": (-1, -1), "U4": (-1, -1), "U5": (-1, -1),
+                              "D1": (-1, 0), "D3": (-1, 0)}
+
+
+@pytest.mark.parametrize("reference", BROCHE_1_CHEZ_LE_FABRICANT)
+def test_chaque_piece_orientee_est_posee_dans_le_sens_des_pastilles(reference):
+    """Une puce ou un condensateur tourné ne marche pas, ou brûle."""
+    principale = next(c for c in commandee.CIRCUITS if c.nom == "principale")
+    piece = next(p for p in principale.sur_carte if p.reference == reference)
+    x, y = BROCHE_1_CHEZ_LE_FABRICANT[reference]
+    for _ in range(int(fabrication.rotation(piece)) // 90):
+        x, y = -y, x
+    cx, cy = pcb.centre(piece)
+    broche = next(q for q in pcb.pastilles_posees(principale) if (q.reference, q.numero) == (reference, "1"))
+
+    def signe(d):
+        return 0 if abs(d) < 0.01 else (1 if d > 0 else -1)
+
+    assert (signe(broche.x - cx), signe(broche.y - cy)) == (x, y)
+
+
+@pytest.mark.parametrize("circuit", commandee.CIRCUITS, ids=lambda c: c.nom)
+def test_le_fabricant_lit_la_liste_sans_caractere_abime(circuit):
+    """Son site affiche « 脳 » à la place de « × »."""
+    assert fabrication.composants_csv(circuit).isascii()

@@ -11,7 +11,7 @@ type Props = {
   /** La vue 3D du même préréglage, ex. « /porte/porte-350x450.glb » : chaque
    *  pièce s’y voit seule. */
   modele?: string;
-  /** La vue 3D des cartes commandées toutes faites, pour le groupe Électronique. */
+  /** La vue 3D des circuits nus ou des cartes commandées, pour le groupe Électronique. */
   electronique?: string;
 };
 

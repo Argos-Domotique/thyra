@@ -7,11 +7,17 @@ import {ComparerCartes, DevisCartes, FichiersCartes} from '@site/src/components/
 
 # Cartes électroniques
 
-La porte a deux cartes : les **câbler à la main**, ou les **commander toutes faites** à un fabricant, JLCPCB. Elles font la même chose.
+La porte a deux cartes. Trois façons de les avoir, pour le même résultat :
 
-:::warning Cartes jamais essayées
+- les **câbler à la main**, sur des plaques à pastilles ;
+- commander les **circuits nus** et y souder soi-même les pièces ;
+- les **commander toutes faites** : rien à souder dessus.
 
-Les cartes à commander n’ont encore été ni commandées, ni essayées. En équiper une seule porte, faire tous les contrôles de la notice, puis seulement les suivantes.
+Les deux dernières se commandent chez un fabricant, JLCPCB.
+
+:::warning Jamais essayés
+
+Ni les circuits nus, ni les cartes toutes faites n’ont encore été commandés. En équiper une seule porte, faire tous les contrôles de la notice, puis seulement les suivantes.
 
 :::
 
@@ -19,45 +25,66 @@ Les cartes à commander n’ont encore été ni commandées, ni essayées. En é
 
 <ComparerCartes />
 
-Pour une porte, la main est moins chère, mais bien plus longue.
+## Commander les circuits nus
+
+Un fichier par carte, à ne pas ouvrir ni renommer.
+
+<FichiersCartes facon="nue" />
+
+1. Sur [jlcpcb.com](https://jlcpcb.com/), choisir **Instant Quote** et déposer le fichier.
+
+2. Vérifier la taille, 2 couches (**Layers**), 1,6 mm d’épaisseur, quantité 5.
+
+3. Dans **Surface Finish**, prendre **HASL** : plus facile à souder, au même prix. Laisser **PCB Assembly** éteint, mettre au panier, recommencer pour l’autre carte.
+
+4. Au paiement, prendre un envoi **DDP** : TVA et douane se paient tout de suite.
+
+Les cinq exemplaires suffisent à trois portes. Les pièces à souder sont dans [la liste d’achat](./liste-des-pieces).
 
 <details>
-<summary>Le devis, poste par poste</summary>
+<summary>Le devis des circuits nus</summary>
 
-<DevisCartes />
+<DevisCartes facon="nue" />
 
 </details>
 
-## Commander
+## Commander les cartes toutes faites
 
-Télécharger les trois fichiers de chaque carte, sans les ouvrir ni les renommer.
+Trois fichiers par carte, deux cartes de chaque au minimum.
 
-<FichiersCartes />
+<FichiersCartes facon="commandee" />
 
-Le site est en anglais ; ses boutons peuvent changer de nom. Commencer par la carte principale.
+<details>
+<summary>Le mode d’emploi, geste par geste</summary>
 
-1. Créer un compte sur [jlcpcb.com](https://jlcpcb.com/).
+Le site est en anglais ; ses boutons peuvent changer de nom. Les supercondensateurs d’abord : le fabricant les a, mais ne laisse les choisir qu’une fois achetés.
 
-2. Choisir **Instant Quote** et déposer le fichier **Gerber**. La taille lue doit être celle du tableau.
+1. Créer un compte et ouvrir [la fiche du supercondensateur](https://jlcpcb.com/partdetail/C2891382) (`C2891382`). En acheter 12, six par carte, avec **Add to My Part Lib**. Ils restent chez le fabricant.
+2. Attendre de les voir dans son compte, sous **My Parts Lib**.
+3. Choisir **Instant Quote** et déposer le **Gerber** de la carte principale : 2 couches, 1,6 mm, quantité 5. Dans **Surface Finish**, prendre **HASL**, sinon l’étape suivante est grisée.
+4. Activer **PCB Assembly** : type **Economic**, face **Top**, quantité **2**.
+5. Déposer la liste des composants (**BOM**) et leur place (**CPL**). Toutes les lignes doivent être trouvées et en stock ; sinon s’arrêter là, ne rien remplacer au hasard.
+6. Dans l’aperçu, le point violet de chaque puce doit tomber sur le triangle blanc de la carte, et le + de C2 du côté du + imprimé. Mettre au panier.
+7. Recommencer pour la réserve, avec **Both Sides** (les deux faces), en prenant les supercondensateurs dans **My Inventory**. Le site impose alors le type **Standard** et ajoute deux bandes de 5 mm aux petits côtés : demander qu’il les retire avant l’envoi (**Depaneling**).
+8. Dans l’aperçu de la réserve, la patte + de chaque supercondensateur doit tomber sur la pastille carrée.
+9. Au paiement, prendre un envoi **DDP** et comparer le total au devis. Très différent ? Ne pas payer avant d’avoir compris pourquoi.
 
-3. Vérifier : 2 couches (**Layers**), épaisseur 1,6 mm, quantité 5. Laisser le reste tel quel.
+</details>
 
-4. Activer **PCB Assembly** : type **Economic**, quantité **2**. Face à équiper : **Top** pour la carte principale, **Bottom** pour la réserve.
+<details>
+<summary>Si le fabricant refuse les supercondensateurs</summary>
 
-5. Déposer la liste des composants (**BOM**) et leur place (**CPL**).
+Sa fiche dit qu’il sait les souder, mais il ne le confirme qu’une fois les pièces achetées. S’il refuse, ou s’il n’en a plus, commander la carte de la réserve sans eux (lignes SC1 à SC6 non posées), et en acheter six du même modèle chez un vendeur.
 
-6. Toutes les lignes doivent être trouvées et en stock. Sinon s’arrêter là, ne rien remplacer au hasard.
+Les souder soi-même, avant l’étape 14 : du côté sans puces, la patte + dans la pastille carrée, près du « + » ; la bande imprimée marque la patte −. Douze soudures, sans toucher du fer les petites pièces voisines.
 
-7. Dans l’aperçu, le point de chaque puce doit être en face de celui de la carte.
+</details>
 
-8. Mettre au panier, puis recommencer pour la réserve.
+<details>
+<summary>Le devis des cartes toutes faites</summary>
 
-9. Au paiement, préférer un envoi **DDP** : TVA et douane se paient tout de suite, pas au livreur.
+<DevisCartes facon="commandee" />
 
-10. Comparer le total au devis. Très différent ? Ne pas payer avant d’avoir compris pourquoi.
-
-## Combien en commander
-
-**Deux de chaque**, le minimum, même pour trois portes. Essayer la première avant d’en commander d’autres : une erreur ne gâche alors que deux cartes.
+</details>
 
 Ensuite : [le reste à acheter](./liste-des-pieces), puis l’étape 14 de [la notice](./monter-la-porte).

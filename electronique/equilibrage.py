@@ -19,7 +19,7 @@ from bilan import CAPACITE_CELLULE_F, CELLULES, COURANT_RECHARGE_A, TENSION_CHAR
 SEUIL_V, SEUIL_TOLERANCE = 2.5, 0.02
 HYSTERESIS = (0.02, 0.05, 0.08)  # la plus faible, la moyenne, la plus forte
 RESISTANCE_OHM = 8.2 / 2
-TENSION_MAX_CELLULE_V = 2.8      # annonce du fabricant des cellules
+TENSION_MAX_CELLULE_V = 3.0      # fiche CDA de la série CXP ; 3,15 V en pointe
 PUISSANCE_RESISTANCE_W = 2.0
 
 

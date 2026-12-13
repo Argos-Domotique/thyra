@@ -15,10 +15,11 @@ Le modèle paramétrique de la porte, en Python, piloté par FreeCAD (sur le mod
 | `prix.csv` | La table de prix, **tenue à la main** : référence, article, mesure du besoin (u, m, m²), conditionnement, unité d’achat, prix TTC, date du relevé, vendeur et lien vers l’article chez un vendeur français en ligne (vide : la ligne est signalée « sans lien »). |
 | `porte/prix.py` | Copié d’alektor : lit et valide `prix.csv` (colonnes, mesure, prix, conditionnement, date, référence en double refusée). |
 | `porte/chiffrage.py` | La liste d’achat chiffrée : les pièces du modèle reliées à leurs références (`REGLES`), la quincaillerie de chaque assemblage comptée depuis les pièces (`REGLES_QUINCAILLERIE` : un trou, une vis) et l’outillage, à part et hors du total (`REGLES_OUTILS`) ; une ligne sans prix ou sans lien est signalée, jamais comptée à zéro ; le total est daté du relevé le plus ancien. |
-| `tarifs-cartes.csv` | Les tarifs du fabricant des cartes commandées, **tenus à la main** : montant, unité, « publié » ou « estimé », date, source ; et le cours de l’euro. |
+| `tarifs-cartes.csv` | Les tarifs du fabricant des cartes commandées, **tenus à la main** : montant, unité, « publié », « relevé » ou « estimé », date, source ; et le cours de l’euro. |
 | `porte/commandee.py` | Les deux cartes commandées toutes faites, lues dans `fabrication.json` : ce que le fabricant soude (`Plaque.soudes`) et ce qui reste à poser. `construire(…, plaques=PLAQUES_COMMANDEES)` donne la porte qui les porte. |
+| `porte/nue.py` | De même, les deux circuits nus à souder (`PLAQUES_NUES`) : les pièces des cartes à pastilles, sans trous à chercher. |
 | `porte/commande.py` | Le devis calculé de ces cartes (`devis(portes)`), leurs articles pour la liste d’achat, et ce qui n’est pas connu (`INCONNUS`). |
-| `porte/comparaison.py` | Les deux façons côte à côte, pour une et trois portes : `cartes-comparees.json`. |
+| `porte/comparaison.py` | Les trois façons côte à côte, pour une et trois portes : `cartes-comparees.json`. |
 | `porte/pdf.py` | Copié d’alektor : écrivain PDF vectoriel minimal, A3 paysage (A4 portrait pour la notice), déterministe octet pour octet (aucune date, aucune métadonnée). Chaque page s’écrit aussi en SVG (`Page.svg`), mêmes traits et mêmes nombres en points : l’aperçu du plan que montre la page « Plans ». |
 | `porte/dessin.py` | Copié d’alektor (sans les repères de niveau) : vues calculées par TechDraw (`projectEx`, lignes cachées retirées), coupes, mise en page sur une planche A3 (échelle normalisée, cotes, cartouche, tableaux). |
 | `porte/planches.py` | Les six plans A3 d’un préréglage (`dessiner_planches` : chacune en PDF et en aperçu SVG) : ensemble, vantail (découpe), cadre (profilés, trous de fixation, lumières du U et du capot), perçages du boîtier (`Percage` de `porte/boitier.py`) et chemin du câble du bus, positions de pose (les cotes de la notice, mot pour mot). |
@@ -47,7 +48,7 @@ Les pages de « La porte » (`docs/porte/`) s’adressent au propriétaire : ell
 
 Corrige la ligne de `prix.csv`, sa date de relevé et son lien, puis régénère (la liste chiffrée et la fiche d’intégration changent). Une nouvelle pièce du modèle demande une règle dans `porte/chiffrage.py`, sa quincaillerie une règle dans `REGLES_QUINCAILLERIE` (et une fiche dans `porte/catalogue.py` pour une nouvelle référence, ses emplacements dans `porte/fixations.py` si elle se compte à l’unité), et l’une et l’autre une étape dans `porte/notice.py` (`ETAPES`) (les tests refusent une pièce qu’aucune règle ne relie à une référence, un assemblage sans quincaillerie, une ligne d’achat sans lien ou sans prix, et une pièce ou une règle qu’aucune étape de la notice n’utilise).
 
-Le prix des cartes commandées se change dans `tarifs-cartes.csv` (montant et date), puis en régénérant.
+Le prix des circuits nus et des cartes commandées se change dans `tarifs-cartes.csv` (montant et date), puis en régénérant.
 
 ## Régénérer
 

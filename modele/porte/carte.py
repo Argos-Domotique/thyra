@@ -191,6 +191,12 @@ class Plaque:
         return Point(*self.xy(c, r), trou=f"{nom_colonne(c)}{r + 1}")
 
     @property
+    def imprimee(self) -> bool:
+        """Un circuit imprimé, nu ou équipé : ses places sont écrites dessus, il
+        n’a pas de grille de trous à repérer."""
+        return self.colonnes == 0
+
+    @property
     def nom(self) -> str:
         return f"{self.designation} 1"
 
@@ -203,7 +209,7 @@ class Plaque:
     @property
     def epaisseur(self) -> float:
         """De la platine au plus haut composant."""
-        return ENTRETOISE + EPAISSEUR_CARTE + max(c.emprise.h1 for c in self.composants)
+        return ENTRETOISE + EPAISSEUR_CARTE + max(c.emprise.h1 for c in (*self.composants, *self.soudes))
 
 
 # --- Sources des cotes ------------------------------------------------------------
@@ -746,7 +752,8 @@ def poses(plaque: Plaque, noms, modules: dict) -> list[Pose]:
                 ou = f"{ou}, {c.precision}" if ou else c.precision
             textes.append(f"{qui} {ou}".strip())
         commun = next(iter(precisions)) if len(precisions) == 1 else ""
-        if commun in textes:  # une carte commandée n’a pas de trous à dire
+        textes = list(dict.fromkeys(textes))  # sur un circuit imprimé, les deux moitiés d’un bornier disent la même chose
+        if commun in textes:  # un circuit imprimé n’a pas de trous à dire
             commun = ""
         texte = (", " if designation.startswith("Bornier") else " ; ").join(textes) + (f" ({commun})" if commun else "")
         objet = f"{designation} {section.removeprefix('1/4 W, ')}" if designation == "Résistance" else designation
@@ -788,7 +795,7 @@ def formes_plaque(plaque: Plaque, x0: float, z0: float, y_platine: float, retour
         carte = carte.cut(Part.makeCylinder(TROU_VIS / 2, EPAISSEUR_CARTE + 2, FreeCAD.Vector(
             x0 + (plaque.largeur - x if retourner else x), y_face - 1, z0 + y), FreeCAD.Vector(0, 1, 0)))
     soudes = [e for c in plaque.soudes for e in place(c.details)]
-    elements = [(carte, "circuit vert"), *soudes] if plaque.soudes else []
+    elements = [(carte, "circuit vert"), *soudes] if plaque.imprimee else []
     sortie = {plaque.nom: (reunir([carte, *(f for f, _ in soudes)]), elements)}
     for c in plaque.composants:
         elements = place(c.details)

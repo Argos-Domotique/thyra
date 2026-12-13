@@ -1,4 +1,4 @@
-"""Le plan d’une carte à pastilles, en SVG : ses trous repérés (colonnes en
+"""Le plan d’une carte, en SVG : ses trous repérés (colonnes en
 lettres, rangées en chiffres), ses composants à leurs cotes et les fils à
 souder, numérotés. Vu du côté des composants."""
 
@@ -35,6 +35,12 @@ def _texte(x, y, texte, corps, couleur, gras=False, halo=False) -> str:
 
 def _etiquette(c) -> str:
     return c.etiquette.replace("cellule ", "") or c.reference
+
+
+def _au_dos(plaque: Plaque, c) -> bool:
+    """Une pièce à souder au dos d’un circuit imprimé : son contour se voit à
+    travers celles du dessus."""
+    return plaque.imprimee and c not in plaque.soudes and c.emprise.h1 <= 0
 
 
 def dessiner(plaque: Plaque, posees: set[str], nouvelles: set[str], liaisons: list[Liaison],
@@ -85,7 +91,7 @@ def dessiner(plaque: Plaque, posees: set[str], nouvelles: set[str], liaisons: li
     # Ce que le fabricant a soudé arrive avec la carte : posé quand elle l’est.
     soudes = set(plaque.soudes)
     composants = sorted((*plaque.soudes, *(c for c in plaque.composants if c.nom in posees | nouvelles)),
-                        key=lambda c: (c.nom in nouvelles, c.emprise.h0))
+                        key=lambda c: (c.nom in nouvelles, _au_dos(plaque, c), c.emprise.h0))
     etiquettes = []
     for c in composants:
         neuf = neuve if c in soudes else c.nom in nouvelles
@@ -109,7 +115,7 @@ def dessiner(plaque: Plaque, posees: set[str], nouvelles: set[str], liaisons: li
         for numero, p in c.broches:
             px, py = place(p.x, p.y)
             lignes.append(f'<circle cx="{_n(px)}" cy="{_n(py)}" r="2.2" fill="{trait}"/>')
-            if plaque.soudes:  # une carte commandée : le nom imprimé à côté de la borne
+            if plaque.imprimee:  # le nom imprimé à côté de la borne
                 if p.lieu:
                     etiquettes.append(_texte(px, py - 10, p.lieu, 9, trait, True, halo=True))
             elif c.designation == "Bornier":
@@ -121,7 +127,7 @@ def dessiner(plaque: Plaque, posees: set[str], nouvelles: set[str], liaisons: li
                     etiquettes.append(_texte(px - 10, py, numero, 8, trait, True))
         e = c.emprise
         cx, cy = place((e.x0 + e.x1) / 2, (e.y0 + e.y1) / 2)
-        if c.designation == "Bornier" and plaque.soudes:
+        if c.designation == "Bornier" and plaque.imprimee:
             (_, a), (_, b) = c.broches[:2]
             if a.y == b.y:
                 cy += 16
@@ -134,7 +140,7 @@ def dessiner(plaque: Plaque, posees: set[str], nouvelles: set[str], liaisons: li
                 cx += 12
         if leve:
             cy += 14
-        elif dessous:
+        elif dessous and not plaque.imprimee:
             cy += 18
         petit = min(e.x1 - e.x0, e.y1 - e.y0) < 4
         etiquettes.append(_texte(cx, cy, _etiquette(c), 9 if petit else 12, trait, True, halo=True))

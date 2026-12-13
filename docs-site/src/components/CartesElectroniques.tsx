@@ -14,14 +14,15 @@ const euros = (x: number) =>
 const date = (iso: string) => iso.split('-').reverse().join('/');
 const portes = (n: number) => (n === 1 ? 'une porte' : 'trois portes');
 
-/** Les deux façons côte à côte : prix pour une et trois portes, travail, outils. */
+// Les trois façons (modele/porte/notice.py, FACONS), de la plus longue à la plus courte.
+const FACONS = {main: 'Câblées à la main', nue: 'Circuits nus à souder', commandee: 'Commandées toutes faites'};
+type Facon = keyof typeof FACONS;
+const COLONNES = Object.keys(FACONS) as Facon[];
+
+/** Les trois façons côte à côte : prix pour une et trois portes, travail, outils. */
 export function ComparerCartes(): ReactNode {
-  const prix = (c: Comparaison, facon: 'main' | 'commandee') => (
-    <td>
-      <strong>≈ {euros(c.cartes_eur[facon])}</strong>
-      {facon === 'commandee' && ' + port'}
-    </td>
-  );
+  // Sans forfait de douane, le droit ordinaire n’est pas connu d’avance.
+  const reste = (c: Comparaison, f: Facon) => (f !== 'main' && c.devis[f].douane_eur === null ? ' + douane' : '');
   return (
     <>
       <div className={styles.defilement}>
@@ -29,16 +30,21 @@ export function ComparerCartes(): ReactNode {
           <thead>
             <tr>
               <th />
-              <th>Câblées à la main</th>
-              <th>Commandées toutes faites</th>
+              {COLONNES.map((f) => (
+                <th key={f}>{FACONS[f]}</th>
+              ))}
             </tr>
           </thead>
           <tbody>
             {cartes.comparaison.map((c) => (
               <tr key={c.portes}>
                 <th>Les cartes, pour {portes(c.portes)}</th>
-                {prix(c, 'main')}
-                {prix(c, 'commandee')}
+                {COLONNES.map((f) => (
+                  <td key={f}>
+                    <strong>≈ {euros(c.cartes_eur[f])}</strong>
+                    {reste(c, f)}
+                  </td>
+                ))}
               </tr>
             ))}
             {cartes.comparaison.map((c) =>
@@ -47,18 +53,24 @@ export function ComparerCartes(): ReactNode {
                   <th>
                     Toutes les pièces, {portes(c.portes)} {nom.replace(/ /g, '\u00a0')}
                   </th>
-                  <td>≈ {euros(t.main)}</td>
-                  <td>≈ {euros(t.commandee)} + port</td>
+                  {COLONNES.map((f) => (
+                    <td key={f}>
+                      ≈ {euros(t[f])}
+                      {reste(c, f)}
+                    </td>
+                  ))}
                 </tr>
               )),
             )}
             <tr>
               <th>Le travail qui reste</th>
               <td>Percer, souder une soixantaine de pièces, relier leurs trous au dos par des fils, tout contrôler.</td>
-              <td>Souder six supercondensateurs et un bornier (14 soudures), enficher l’ESP32 et la pile, contrôler.</td>
+              <td>Souder les mêmes pièces, chacune à sa place imprimée. Aucun fil entre elles. Contrôler.</td>
+              <td>Rien à souder sur les cartes : enficher l’ESP32 et la pile, contrôler.</td>
             </tr>
             <tr>
               <th>La charge de la réserve</th>
+              <td>Une cellule après l’autre.</td>
               <td>Une cellule après l’autre.</td>
               <td>Les six ensemble, surveillées au multimètre.</td>
             </tr>
@@ -66,30 +78,45 @@ export function ComparerCartes(): ReactNode {
               <th>Les outils</th>
               <td>Fer à souder, étain, pince à dénuder, multimètre, perceuse, scie.</td>
               <td>Fer à souder, étain, pince à dénuder, multimètre.</td>
+              <td>Pince à dénuder, multimètre ; fer et étain pour les fils du moteur et du contact.</td>
+            </tr>
+            <tr>
+              <th>L’attente</th>
+              <td>Celle des vendeurs.</td>
+              <td>Environ une semaine : 2 jours de fabrication, 2 à 4 jours ouvrés de port.</td>
+              <td>Au moins dix jours : 6 jours d’assemblage et 2 à 4 jours ouvrés de port, une fois les supercondensateurs achetés.</td>
             </tr>
             <tr>
               <th>Déjà essayées ?</th>
               <td>Non.</td>
+              <td>Non : ni commandés, ni essayés.</td>
               <td>Non : ni commandées, ni essayées.</td>
             </tr>
           </tbody>
         </table>
       </div>
       <p>
-        Prix TTC. Cartes à commander : devis calculé le {date(cartes.releve_le)} depuis les tarifs publiés du
-        fabricant, TVA et forfait de douane compris. Le port vers la France n’est pas connu. Le prix pour trois portes suppose une seule commande : en
-        essayer une d’abord en fait deux, donc environ deux fois le prix pour une porte. Outillage non compris. Articles de la version à
-        la main : prix relevés à partir du {date(cartes.prix_des_cartes_a_la_main_releves_le)}, port non compris.
+        Prix TTC, pour les pièces qui changent d’une façon à l’autre. À commander : devis calculé le{' '}
+        {date(cartes.releve_le)} depuis les tarifs du fabricant, avec la TVA, le port vers la France et, sous 150 € de
+        marchandise, le forfait de douane. Le prix pour trois portes suppose une seule commande. Outillage non compris.
+        Les autres articles : prix relevés à partir du {date(cartes.prix_des_cartes_a_la_main_releves_le)}, port non
+        compris.
       </p>
     </>
   );
 }
 
-const CIRCUITS: Record<string, string> = {principale: 'Carte principale', reserve: 'Carte de la réserve'};
+const CIRCUITS: Record<string, string> = {
+  principale: 'Carte principale',
+  reserve: 'Carte de la réserve',
+  'nue-principale': 'Carte principale',
+  'nue-reserve': 'Carte de la réserve',
+};
 
-/** Le devis poste par poste, ce qui est estimé et ce que personne ne publie. */
-export function DevisCartes(): ReactNode {
-  const [une, trois] = cartes.comparaison;
+/** Le devis d’une façon poste par poste, et ce que personne ne donne d’avance. */
+export function DevisCartes({facon}: {facon: 'nue' | 'commandee'}): ReactNode {
+  const [une, trois] = cartes.comparaison.map((c) => c.devis[facon]);
+  const quoi = facon === 'nue' ? 'circuits' : 'cartes';
   const montant = (x: number | null) =>
     x === null ? 'non connu' : `${x.toLocaleString('fr-FR', {minimumFractionDigits: 2})} €`;
   return (
@@ -99,46 +126,52 @@ export function DevisCartes(): ReactNode {
           <thead>
             <tr>
               <th>Poste</th>
-              <th>Une porte ({une.cartes_equipees} cartes de chaque)</th>
-              <th>Trois portes ({trois.cartes_equipees} cartes de chaque)</th>
+              <th>Une porte ({une.cartes} {quoi} de chaque)</th>
+              <th>Trois portes ({trois.cartes} {quoi} de chaque)</th>
               <th>D’où vient le prix</th>
             </tr>
           </thead>
           <tbody>
-            {une.devis.postes.map((p, i) => (
+            {une.postes.map((p, i) => (
               <tr key={`${p.circuit} ${p.poste}`}>
                 <td>
-                  {CIRCUITS[p.circuit]} : {p.poste.replace(/ de \d+ cartes$/, '').replace(/^./, (x) => x.toLowerCase())}
+                  {CIRCUITS[p.circuit]} : {p.poste.replace(/ de \d+ cartes$/, '').replace(/^\d+ supercond/, 'supercond').replace(/^./, (x) => x.toLowerCase())}
                 </td>
                 <td className={styles.nombre}>{montant(p.eur)}</td>
-                <td className={styles.nombre}>{montant(trois.devis.postes[i].eur)}</td>
+                <td className={styles.nombre}>{montant(trois.postes[i].eur)}</td>
                 <td>{p.nature}</td>
               </tr>
             ))}
             <tr>
               <td>TVA (20 %)</td>
-              <td className={styles.nombre}>{montant(une.devis.tva_eur)}</td>
-              <td className={styles.nombre}>{montant(trois.devis.tva_eur)}</td>
+              <td className={styles.nombre}>{montant(une.tva_eur)}</td>
+              <td className={styles.nombre}>{montant(trois.tva_eur)}</td>
               <td>calculée</td>
             </tr>
             <tr>
               <td>Douane et frais de traitement européens</td>
-              <td className={styles.nombre}>{montant(une.devis.douane_eur)}</td>
-              <td className={styles.nombre}>{montant(trois.devis.douane_eur)}</td>
-              <td>publié ; compté pour deux articles</td>
+              <td className={styles.nombre}>{montant(une.douane_eur)}</td>
+              <td className={styles.nombre}>{montant(trois.douane_eur)}</td>
+              <td>forfait publié jusqu’à 150 € de marchandise ; compté pour deux articles</td>
+            </tr>
+            <tr>
+              <td>Port vers la France, TVA comprise (DHL Express, DDP)</td>
+              <td className={styles.nombre}>{montant(une.port_eur)}</td>
+              <td className={styles.nombre}>{montant(trois.port_eur)}</td>
+              <td>relevé pour un colis de {facon === 'nue' ? '0,33' : '1,80'} kg au plus</td>
             </tr>
           </tbody>
         </table>
       </div>
       <p>Non connus, à lire avant de payer :</p>
       <ul>
-        {cartes.non_connus.map((n) => (
+        {cartes.non_connus.filter((n) => facon === 'commandee' || /^Frais/.test(n.quoi)).map((n) => (
           <li key={n.quoi}>
             <strong>{n.quoi}</strong> : {n.note}.
           </li>
         ))}
       </ul>
-      <p>1 € = {cartes.euro_en_dollars.toLocaleString('fr-FR')} $. « Estimé » : le fabricant ne publie pas ce prix.</p>
+      <p>1 € = {cartes.euro_en_dollars.toLocaleString('fr-FR')} $. « Relevé » : lu sur le site du fabricant, nos fichiers déposés.</p>
     </>
   );
 }
@@ -149,16 +182,19 @@ const ROLES = [
   ['positions.csv', 'leur place sur la carte (CPL)'],
 ];
 
-/** Les trois fichiers de chaque carte, à envoyer au fabricant. */
-export function FichiersCartes(): ReactNode {
+/** Les fichiers de chaque carte, à envoyer au fabricant : un seul pour un circuit nu, trois pour une carte équipée. */
+export function FichiersCartes({facon}: {facon: 'nue' | 'commandee'}): ReactNode {
   const base = useBaseUrl('/electronique/fabrication/');
+  const circuits: {nom: string; remplace: string; largeur_mm: number; hauteur_mm: number; fichiers: string[]}[] =
+    facon === 'nue' ? fabrication.circuits_nus : fabrication.circuits;
+  const roles = facon === 'nue' ? ROLES.slice(0, 1) : ROLES;
   return (
     <div className={styles.defilement}>
       <table>
         <thead>
           <tr>
             <th>Fichier</th>
-            {fabrication.circuits.map((c) => (
+            {circuits.map((c) => (
               <th key={c.nom}>
                 {c.remplace} ({c.largeur_mm} × {c.hauteur_mm} mm)
               </th>
@@ -166,10 +202,10 @@ export function FichiersCartes(): ReactNode {
           </tr>
         </thead>
         <tbody>
-          {ROLES.map(([fin, role]) => (
+          {roles.map(([fin, role]) => (
             <tr key={fin}>
               <td>{role}</td>
-              {fabrication.circuits.map((c) => {
+              {circuits.map((c) => {
                 const fichier = c.fichiers.find((f) => f.endsWith(fin));
                 return (
                   <td key={c.nom}>

@@ -3,7 +3,7 @@ from pathlib import Path
 from comparer_livrables import comparer_dossiers
 from porte.livrables import (ecrire_livrables, nom_apercu_plan, nom_csv, nom_fiche, nom_fichier,
                               nom_notice, nom_notice_pdf, nom_plan)
-from porte.notice import ETAPES, ETAPES_COMMANDEE
+from porte.notice import ETAPES, ETAPES_COMMANDEE, ETAPES_NUE
 from porte.planches import PLANCHES
 
 RACINE = Path(__file__).resolve().parents[2]
@@ -11,8 +11,9 @@ COMMITES = RACINE / "docs-site" / "static" / "porte"
 
 
 LIVRABLES = sorted(["catalogue.glb", "catalogue.json",
-                    "cartes-commandees.glb", "cartes-comparees.json",
+                    "cartes-commandees.glb", "cartes-nues.glb", "cartes-comparees.json",
                     "pieces-350x450-commandee.csv", "pieces-400x500-commandee.csv",
+                    "pieces-350x450-nue.csv", "pieces-400x500-nue.csv",
                     "pieces-350x450.csv", "pieces-400x500.csv",
                     "porte-350x450.glb", "porte-400x500.glb",
                     "integration-350x450.json", "integration-400x500.json"]
@@ -24,8 +25,9 @@ LIVRABLES = sorted(["catalogue.glb", "catalogue.json",
                    + [f"notice-{p}-{n:02d}-{k}.svg" for p in ("350x450", "400x500")
                       for n, etape in enumerate(ETAPES, 1)
                       for k in range(1, len(etape.sous_etapes) + 1)]
-                   + [f"notice-{p}-14-commandee-{k}.svg" for p in ("350x450", "400x500")
-                      for k in range(1, len(ETAPES_COMMANDEE[13].sous_etapes) + 1)])
+                   + [f"notice-{p}-14-{facon}-{k}.svg" for p in ("350x450", "400x500")
+                      for facon, etapes in (("nue", ETAPES_NUE), ("commandee", ETAPES_COMMANDEE))
+                      for k in range(1, len(etapes[13].sous_etapes) + 1)])
 
 
 def test_un_glb_un_csv_chiffre_six_plans_et_leurs_apercus_une_fiche_et_une_notice_par_prereglage_et_le_catalogue(tmp_path):

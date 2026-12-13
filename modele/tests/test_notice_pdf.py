@@ -49,7 +49,7 @@ def test_le_pdf_a4_a_toutes_les_etapes_leurs_images_et_leurs_listes(nom):
     contenu, images = _contenu_et_images(nom)
     octets = (STATIQUE / nom_notice_pdf(nom)).read_bytes()
     verifier_structure(octets)
-    # Les deux façons de faire l’électronique : câblée à la main et commandée.
+    # Les trois façons de faire l’électronique : à la main, circuits nus, commandée.
     sous_etapes = [(e, se, facon, len(sous)) for e in contenu["etapes"]
                    for facon, sous in facons_de(e) for se in sous]
     assert {x[2] for x in sous_etapes} == {"", *FACONS.values()}

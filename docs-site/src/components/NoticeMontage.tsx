@@ -25,14 +25,19 @@ type PieceEtape = {
   fournie_avec?: string;
 };
 
-// Les deux façons de faire l’électronique (porte/notice.py, FACONS) : seule une
-// étape en dépend, celle qui porte « sous_etapes_commandee ».
-const FACONS = {main: 'Cartes câblées à la main', commandee: 'Cartes commandées toutes faites'};
+// Les trois façons de faire l’électronique (porte/notice.py, FACONS) : seule une
+// étape en dépend, celle qui porte « sous_etapes_nue » et « sous_etapes_commandee ».
+const FACONS = {
+  main: 'Cartes câblées à la main',
+  nue: 'Circuits nus à souder',
+  commandee: 'Cartes commandées toutes faites',
+};
 type Facon = keyof typeof FACONS;
+type EtapeAuChoix = {sous_etapes_nue?: SousEtape[]; sous_etapes_commandee?: SousEtape[]};
 
 const sousEtapes = (e: Etape, facon: Facon): SousEtape[] =>
-  (facon === 'commandee' && (e as {sous_etapes_commandee?: SousEtape[]}).sous_etapes_commandee) || e.sous_etapes;
-const aDeuxFacons = (e: Etape) => 'sous_etapes_commandee' in e;
+  (facon !== 'main' && (e as EtapeAuChoix)[`sous_etapes_${facon}`]) || e.sous_etapes;
+const auChoix = (e: Etape) => 'sous_etapes_commandee' in e;
 
 const nombre = (x: number) => x.toLocaleString('fr-FR', {maximumFractionDigits: 3});
 const suffixe = (n: Notice) => n.prereglage.replace(' × ', 'x');
@@ -240,23 +245,23 @@ function EtapeNotice({etape, sous}: {etape: Etape; sous: SousEtape}): ReactNode 
   );
 }
 
-/** À l’étape de l’électronique : câbler ses cartes, ou les avoir commandées. */
+/** À l’étape de l’électronique : câbler ses cartes, souder des circuits nus, ou les avoir commandées. */
 function ChoixFacon({facon, choisir, nom}: {facon: Facon; choisir: (f: Facon) => void; nom: string}): ReactNode {
   return (
     <fieldset className={styles.choix}>
-      <legend>Deux façons de faire cette étape : choisir la sienne</legend>
+      <legend>Trois façons de faire cette étape : choisir la sienne</legend>
       {(Object.keys(FACONS) as Facon[]).map((f) => (
         <label key={f}>
           <input type="radio" name={`facon-${nom}`} checked={facon === f} onChange={() => choisir(f)} /> {FACONS[f]}
         </label>
       ))}
-      {facon === 'commandee' && (
+      {facon !== 'main' && (
         <p className={styles.avertissement}>
           Ces cartes n’ont encore jamais été essayées : en monter une et faire tous ses contrôles avant d’équiper
           une autre porte.
         </p>
       )}
-      <Link to="/docs/porte/cartes-electroniques">Comparer les deux façons, et commander les cartes</Link>
+      <Link to="/docs/porte/cartes-electroniques">Comparer les trois façons, et commander</Link>
     </fieldset>
   );
 }
@@ -270,18 +275,20 @@ function ChoixFacon({facon, choisir, nom}: {facon: Facon; choisir: (f: Facon) =>
  */
 function PasAPas({notice}: {notice: Notice}): ReactNode {
   const csvMain = useCsv(`/porte/pieces-${suffixe(notice)}.csv`);
+  const csvNue = useCsv(`/porte/pieces-${suffixe(notice)}-nue.csv`);
   const csvCommandee = useCsv(`/porte/pieces-${suffixe(notice)}-commandee.csv`);
   const [facon, setFacon] = useState<Facon>('main');
   const pages = notice.etapes.flatMap((e) => sousEtapes(e, facon).map((s) => ({etape: e, sous: s})));
   const [indice, setIndice] = useState(0);
   const derniere = pages.length - 1;
   const {etape, sous} = pages[indice];
-  // Les pièces des cartes commandées ont leur propre vue 3D et leur propre liste d’achat.
-  const commandee = facon === 'commandee' && aDeuxFacons(etape);
-  const csv = commandee ? csvCommandee : csvMain;
+  // Les circuits nus et les cartes commandées ont leur propre vue 3D et leur propre liste d’achat.
+  const choisie = auChoix(etape) ? facon : 'main';
+  const csv = {main: csvMain, nue: csvNue, commandee: csvCommandee}[choisie];
+  const cartes3d = {nue: '/porte/cartes-nues.glb', commandee: '/porte/cartes-commandees.glb'};
   const achats = {
     lignes: Array.isArray(csv) ? csv : [],
-    modele: commandee ? '/porte/cartes-commandees.glb' : `/porte/porte-${suffixe(notice)}.glb`,
+    modele: choisie === 'main' ? `/porte/porte-${suffixe(notice)}.glb` : cartes3d[choisie],
     total: sousEtapes(etape, facon).length,
   };
   // Changer de façon ramène au début de l’étape : les étapes d’avant sont les mêmes.
@@ -313,7 +320,7 @@ function PasAPas({notice}: {notice: Notice}): ReactNode {
           Suivant ›
         </button>
       </nav>
-      {aDeuxFacons(etape) && <ChoixFacon facon={facon} choisir={choisir} nom={suffixe(notice)} />}
+      {auChoix(etape) && <ChoixFacon facon={facon} choisir={choisir} nom={suffixe(notice)} />}
       <ContexteAchats.Provider value={achats}>
         <EtapeNotice etape={etape} sous={sous} />
       </ContexteAchats.Provider>
@@ -366,7 +373,7 @@ export function TelechargerNotice(): ReactNode {
             Notice de montage, porte {n.prereglage} (PDF, A4)
           </a>{' '}
           : {n.etapes.length} étapes, {n.etapes.reduce((t, e) => t + e.sous_etapes.length, 0)}{' '}
-          sous-étapes ; l’étape de l’électronique y est des deux façons.
+          sous-étapes ; l’étape de l’électronique y est des trois façons.
         </li>
       ))}
     </ul>

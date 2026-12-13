@@ -11,6 +11,8 @@ Pour chaque circuit, dans ``docs-site/static/electronique/fabrication/`` :
   chacun au catalogue du fabricant (« BOM ») ;
 - ``thyra-<nom>-positions.csv`` : où et dans quel sens les poser (« CPL »).
 
+Un circuit nu (``nue.py``) n’a que ses Gerbers : on le commande sans composants.
+
 Et ``fabrication.json`` : les deux circuits, leurs bornes, la place et la hauteur
 de chaque composant, le catalogue relevé, ce qui reste à poser à la main.
 
@@ -31,7 +33,8 @@ from pathlib import Path
 
 import carte
 import pcb
-from commandee import A_LA_MAIN, ARTICLES, CATALOGUE, CIRCUITS, DATE_RELEVE, Circuit, Piece
+import nue
+from commandee import A_LA_MAIN, ARTICLES, CIRCUITS, DATE_RELEVE, Circuit, Piece
 from exporter import DEPOT, LIVRABLES, _kicad_cli
 
 DOSSIER = LIVRABLES / "fabrication"
@@ -39,9 +42,9 @@ NOM_JSON = "fabrication.json"
 COUCHES = ("F.Cu", "B.Cu", "F.Mask", "B.Mask", "F.Paste", "B.Paste", "F.SilkS", "B.SilkS", "Edge.Cuts")
 
 # Le zéro d’un boîtier n’est pas tourné pareil dans KiCad et chez le fabricant.
-# Écarts relevés par la communauté (matthewlai/JLCKicadTools,
-# cpl_rotations_db.csv) ; à contrôler dans l’aperçu du fabricant avant de payer.
-ROTATIONS = (("SOT-23", 270), ("SOIC-8", 270), ("Texas_HSOP-8", 270), ("CP_Elec", 180))
+# Écarts lus dans son aperçu avec nos fichiers, le 13 décembre 2026 (les valeurs
+# publiées par la communauté retournaient C2, Q1 et D4).
+ROTATIONS = (("SOT-23", 180), ("SOT-583", 180), ("SOIC-8", 270), ("Texas_HSOP-8", 270), ("SW_DIP", 270))
 
 
 def nom_fichier(circuit: Circuit, quoi: str) -> str:
@@ -76,7 +79,8 @@ def composants_csv(circuit: Circuit) -> str:
     lignes = [("Comment", "Designator", "Footprint", "LCSC Part #")]
     for article, refs in sorted(_par_article(circuit).items(), key=lambda g: _ordre(g[1][0])):
         a = ARTICLES[article]
-        lignes.append((a.modele, ",".join(refs), a.boitier, a.code))
+        boitier = a.boitier.translate(str.maketrans({"×": "x", "Ø": "D"}))  # son site abîme ces signes
+        lignes.append((a.modele, ",".join(refs), boitier, a.code))
     return _csv(lignes)
 
 
@@ -131,11 +135,16 @@ def description() -> dict:
                 "face": "dessous" if p.dessous else "dessus",
                 "emprise": [round(v, 2) for v in pcb.emprise(p)], "hauteur_mm": p.hauteur,
                 "article": ARTICLES[p.article].code if p.article else None,
+                # La patte + d’une cellule (1) et sa patte − : leur sens se contrôle à la réception.
+                **({"pattes": {signe: list(pcb.broche_en(c, p.reference, n)) for signe, n in (("+", "1"), ("−", "2"))}}
+                   if p.reference.startswith("SC") else {}),
             } for p in sorted(c.sur_carte, key=lambda p: _ordre(p.reference))],
             "articles": [{
                 "code": ARTICLES[a].code, "modele": ARTICLES[a].modele, "boitier": ARTICLES[a].boitier,
                 "stock": ARTICLES[a].stock, "de_base": ARTICLES[a].base,
-                "lien": CATALOGUE + ARTICLES[a].code, "references": refs,
+                "lien": ARTICLES[a].page, "a_acheter_avant": ARTICLES[a].a_acheter_avant,
+                # Les pièces traversantes, posées à la main, ne se chargent pas sur ses machines.
+                "traversant": ARTICLES[a].boitier.startswith("traversant"), "references": refs,
             } for a, refs in sorted(_par_article(c).items(), key=lambda g: _ordre(g[1][0]))],
             "a_la_main": list(A_LA_MAIN[c.nom]),
             "fichiers": [nom_fichier(c, q) for q in ("gerbers.zip", "composants.csv", "positions.csv")],
@@ -146,6 +155,18 @@ def description() -> dict:
         "catalogue": {"fabricant": "JLCPCB", "releve_le": DATE_RELEVE},
         "broches_esp32": {nom: reseau for nom, (reseau, _) in carte.AFFECTATION_ESP32.items()},
         "circuits": circuits,
+        # À commander sans composants : le propriétaire y soude ses modules.
+        "circuits_nus": [{
+            "nom": c.nom, "titre": c.titre, "remplace": c.remplace,
+            "largeur_mm": c.largeur, "hauteur_mm": c.hauteur, "epaisseur_mm": pcb.EPAISSEUR, "couches": 2,
+            "trous_de_vis": [{"x": x, "y": y, "diametre_mm": 3.2} for x, y in c.vis],
+            "bornes": _bornes(c),
+            "composants": [{
+                "reference": p.reference, "valeur": p.composant.valeur, "face": "dessous" if p.dessous else "dessus",
+                "emprise": [round(v, 2) for v in pcb.emprise(p)],
+            } for p in sorted(c.sur_carte, key=lambda p: _ordre(p.reference))],
+            "fichiers": [nom_fichier(c, "gerbers.zip")],
+        } for c in nue.CIRCUITS],
     }
 
 
@@ -175,7 +196,7 @@ def normaliser(texte: str) -> str:
 
 
 def _source(circuit: Circuit, extension: str) -> str:
-    return "{depot}/" + str((pcb.DOSSIER / f"{circuit.nom}.{extension}").relative_to(DEPOT))
+    return "{depot}/" + str((pcb.dossier(circuit) / f"{circuit.nom}.{extension}").relative_to(DEPOT))
 
 
 def gerbers(circuit: Circuit, docker: bool = False) -> bytes:
@@ -214,7 +235,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--docker", action="store_true", help="kicad-cli de l’image Docker même s’il est installé")
     args = parser.parse_args(argv)
     differents = []
-    for c in CIRCUITS:
+    for c in (*CIRCUITS, *nue.CIRCUITS):
         chemin = DOSSIER / nom_fichier(c, "gerbers.zip")
         if args.verifier:
             verifier_regles(c, args.docker)
@@ -226,7 +247,7 @@ def main(argv: list[str] | None = None) -> int:
             chemin.write_bytes(gerbers(c, args.docker))
             print(chemin.relative_to(DEPOT))
     for nom in differents:
-        print(f"{nom} ne correspond plus à electronique/commandee/", file=sys.stderr)
+        print(f"{nom} ne correspond plus à electronique/commandee/ ou nue/", file=sys.stderr)
     return 1 if differents else 0
 
 
