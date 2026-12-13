@@ -42,23 +42,24 @@ TENSION_MOTEUR_V = 12.0  # MLI : le moteur voit 12 V moyens quelle que soit la r
 MODES = ("repos", "mouvement", "veille")
 
 
-def _courant(mode: str, rails: tuple[str, ...]) -> float:
+def _courant(mode: str, rails: tuple[str, ...], postes=POSTES) -> float:
     """Somme des courants (A) annoncés sur ces rails, dans ce mode."""
-    return sum(getattr(c, f"{mode}_mA") for _, c in POSTES if c.rail in rails) / 1000
+    return sum(getattr(c, f"{mode}_mA") for _, c in postes if c.rail in rails) / 1000
 
 
-def puissance_sur_reserve(mode: str, tension_reserve: float = TENSION_MOYENNE_V) -> float:
-    """Puissance (W) tirée sur la réserve dans ce mode.
+def puissance_sur_reserve(mode: str, tension_reserve: float = TENSION_MOYENNE_V, postes=POSTES) -> float:
+    """Puissance (W) tirée sur la réserve dans ce mode ; ``postes`` : ceux des
+    cartes à pastilles, ou ``commandee.POSTES``.
 
     Le 3,3 V vient du régulateur linéaire de la DevKitC-1 : son courant se
     retrouve tel quel sur le 5 V, que l’abaisseur tire de la réserve.
     """
     if mode not in MODES:
         raise ValueError(f"mode {mode!r} : {', '.join(MODES)}")
-    p_5v = _courant(mode, (RAIL_5V, RAIL_3V3)) * 5.0
+    p_5v = _courant(mode, (RAIL_5V, RAIL_3V3), postes) * 5.0
     return (p_5v / RENDEMENT_ABAISSEUR
-            + _courant(mode, (RAIL_RESERVE,)) * tension_reserve
-            + _courant(mode, (RAIL_MOTEUR,)) * TENSION_MOTEUR_V)
+            + _courant(mode, (RAIL_RESERVE,), postes) * tension_reserve
+            + _courant(mode, (RAIL_MOTEUR,), postes) * TENSION_MOTEUR_V)
 
 
 def _au_12v(puissance_reserve: float) -> dict:

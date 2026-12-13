@@ -1,10 +1,13 @@
-"""Régénère le projet KiCad et la liste des modules depuis ``carte.py``.
+"""Régénère les projets KiCad et leurs listes depuis ``carte.py`` et ``commandee.py``.
 
     python3 electronique/generer.py
 
 Écrit ``electronique/thyra.kicad_sch``, ``electronique/thyra.kicad_pro`` et
-``docs-site/static/electronique/modules.json``. Les exports PDF et SVG du schéma
-viennent ensuite de ``kicad-cli`` (``electronique/exporter.sh``).
+``docs-site/static/electronique/modules.json`` pour les cartes à pastilles ; pour les
+circuits imprimés, ``electronique/commandee/`` et, dans
+``docs-site/static/electronique/fabrication/``, les listes du fabricant. Les exports du
+schéma et les Gerbers viennent ensuite de ``kicad-cli`` (``exporter.py``,
+``fabrication.py``).
 """
 
 from __future__ import annotations
@@ -18,8 +21,11 @@ sys.path.insert(0, str(ICI))
 
 import bilan  # noqa: E402
 import carte  # noqa: E402
+import fabrication  # noqa: E402
 import kicad  # noqa: E402
 import moteur  # noqa: E402
+import pcb  # noqa: E402
+from commandee import CIRCUITS  # noqa: E402
 
 DEPOT = ICI.parent
 LIVRABLES = DEPOT / "docs-site" / "static" / "electronique"
@@ -107,6 +113,26 @@ def ecrire_tout(dossier_kicad: Path = ICI, dossier_livrables: Path = LIVRABLES) 
     return list(fichiers)
 
 
+def ecrire_la_version_commandee(dossier_kicad: Path = pcb.DOSSIER,
+                                dossier_livrables: Path = fabrication.DOSSIER) -> list[Path]:
+    """Le projet KiCad de chaque circuit imprimé et les listes du fabricant."""
+    for dossier in (dossier_kicad, dossier_livrables):
+        dossier.mkdir(parents=True, exist_ok=True)
+    feuillets = {c: pcb.feuillet(c) for c in CIRCUITS}
+    fichiers = {dossier_livrables / nom: texte for nom, texte in fabrication.fichiers_sans_kicad().items()}
+    for c, f in feuillets.items():
+        fichiers[dossier_kicad / f"{c.nom}.kicad_sch"] = kicad.schema(f)
+        fichiers[dossier_kicad / f"{c.nom}.kicad_pcb"] = pcb.carte_imprimee(c)
+        fichiers[dossier_kicad / f"{c.nom}.kicad_pro"] = pcb.projet(c)
+    fichiers[dossier_kicad / "commandee.kicad_sym"] = kicad.bibliotheque(
+        [composant for f in feuillets.values() for composant in f.composants])
+    fichiers[dossier_kicad / "sym-lib-table"] = kicad.table_des_bibliotheques("commandee")
+    fichiers[dossier_kicad / "fp-lib-table"] = pcb.table_des_empreintes()
+    for chemin, texte in fichiers.items():
+        chemin.write_text(texte, "utf-8")
+    return list(fichiers)
+
+
 if __name__ == "__main__":
-    for chemin in ecrire_tout():
+    for chemin in ecrire_tout() + ecrire_la_version_commandee():
         print(chemin.relative_to(DEPOT))

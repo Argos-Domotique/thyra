@@ -4,7 +4,9 @@ name: Électronique
 # la liste des modules depuis electronique/carte.py, puis vérifie les règles
 # électriques de KiCad et réexporte le schéma en PDF et en SVG avec kicad-cli
 # (image Docker officielle, même version qu’en local) : échoue si un fichier
-# commité ne correspond plus.
+# commité ne correspond plus. Même chose pour les deux circuits imprimés de
+# electronique/commandee.py : règles électriques (ERC), règles de dessin (DRC) et
+# fichiers du fabricant.
 
 on:
   pull_request:
@@ -36,11 +38,11 @@ jobs:
           python -m pip install --quiet pytest
           python -m pytest -q -p no:cacheprovider
 
-      - name: Régénérer le projet KiCad et la liste des modules
+      - name: Régénérer les projets KiCad et leurs listes
         run: |
           python electronique/generer.py
-          if ! git diff --exit-code -- electronique docs-site/static/electronique/modules.json; then
-            echo "::error::Le projet KiCad ou modules.json ne correspond plus à electronique/carte.py : lance « python3 electronique/generer.py » et commite."
+          if ! git diff --exit-code -- electronique docs-site/static/electronique; then
+            echo "::error::Un projet KiCad ou une liste ne correspond plus à electronique/carte.py ou commandee.py : lance « python3 electronique/generer.py » et commite."
             exit 1
           fi
 
@@ -50,5 +52,12 @@ jobs:
           docker pull --quiet "$image"
           if ! python electronique/exporter.py --verifier --docker; then
             echo "::error::Le schéma exporté ne correspond plus à electronique/thyra.kicad_sch (ou l’ERC a trouvé une violation) : lance « python3 electronique/exporter.py » et commite docs-site/static/electronique/."
+            exit 1
+          fi
+
+      - name: Circuits imprimés, règles (ERC, DRC) et fichiers du fabricant
+        run: |
+          if ! python electronique/fabrication.py --verifier --docker; then
+            echo "::error::L’ERC ou le DRC a trouvé une violation, ou les Gerbers ne correspondent plus à electronique/commandee/ : lance « python3 electronique/fabrication.py » et commite docs-site/static/electronique/fabrication/."
             exit 1
           fi

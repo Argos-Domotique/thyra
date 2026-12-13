@@ -1,0 +1,2228 @@
+{
+  "source": "electronique/commandee.py",
+  "avertissement": "Cartes jamais commandées ni essayées (version essai-porte).",
+  "catalogue": {
+    "fabricant": "JLCPCB",
+    "releve_le": "2026-12-13"
+  },
+  "broches_esp32": {
+    "GPIO1": "ALIM_PERIPH",
+    "GPIO2": "PRESENCE_12V",
+    "GPIO4": "CAPTEUR_FERMEE",
+    "GPIO5": "CAPTEUR_OUVERTE",
+    "GPIO6": "DEBRAYEE",
+    "GPIO7": "BOUTON",
+    "GPIO8": "I2C_SDA",
+    "GPIO9": "I2C_SCL",
+    "GPIO10": "RTC_ALARME",
+    "GPIO11": "CODEUR_A",
+    "GPIO12": "CODEUR_B",
+    "GPIO13": "MOTEUR_IN1",
+    "GPIO14": "MOTEUR_IN2",
+    "GPIO15": "LED_ROUGE",
+    "GPIO16": "LED_VERTE",
+    "GPIO21": "LED_BLEUE",
+    "GPIO17": "RS485_TX",
+    "GPIO18": "RS485_RX",
+    "GPIO39": "ADRESSE_0",
+    "GPIO40": "ADRESSE_1",
+    "GPIO41": "ADRESSE_2",
+    "GPIO42": "ADRESSE_3"
+  },
+  "circuits": [
+    {
+      "nom": "principale",
+      "titre": "Thyra : carte principale, commandée toute faite",
+      "remplace": "Carte principale",
+      "largeur_mm": 120,
+      "hauteur_mm": 80,
+      "epaisseur_mm": 1.6,
+      "couches": 2,
+      "trous_de_vis": [
+        {
+          "x": 3,
+          "y": 3,
+          "diametre_mm": 3.2
+        },
+        {
+          "x": 117,
+          "y": 3,
+          "diametre_mm": 3.2
+        },
+        {
+          "x": 3,
+          "y": 77,
+          "diametre_mm": 3.2
+        },
+        {
+          "x": 117,
+          "y": 77,
+          "diametre_mm": 3.2
+        }
+      ],
+      "bornes": {
+        "J1": {
+          "role": "Bornier : 12 V, 0 V et bus RS-485 (A, B)",
+          "bornes": [
+            {
+              "numero": "1",
+              "nom": "12V",
+              "reseau": "+12V_BORNIER",
+              "x": 93.15,
+              "y": 5.71
+            },
+            {
+              "numero": "2",
+              "nom": "0V",
+              "reseau": "0V_BORNIER",
+              "x": 98.23,
+              "y": 5.71
+            },
+            {
+              "numero": "3",
+              "nom": "A",
+              "reseau": "RS485_A",
+              "x": 103.31,
+              "y": 5.71
+            },
+            {
+              "numero": "4",
+              "nom": "B",
+              "reseau": "RS485_B",
+              "x": 108.39,
+              "y": 5.71
+            }
+          ]
+        },
+        "J2": {
+          "role": "Bornier : les quatre fils du chargeur U7",
+          "bornes": [
+            {
+              "numero": "1",
+              "nom": "IN+",
+              "reseau": "+12V",
+              "x": 112.07,
+              "y": 14.93
+            },
+            {
+              "numero": "2",
+              "nom": "IN−",
+              "reseau": "0V_BORNIER",
+              "x": 112.07,
+              "y": 20.01
+            },
+            {
+              "numero": "3",
+              "nom": "OUT+",
+              "reseau": "V_CHARGE",
+              "x": 112.07,
+              "y": 25.09
+            },
+            {
+              "numero": "4",
+              "nom": "OUT−",
+              "reseau": "GND",
+              "x": 112.07,
+              "y": 30.17
+            }
+          ]
+        },
+        "J3": {
+          "role": "Bornier : fils de la carte de la réserve",
+          "bornes": [
+            {
+              "numero": "1",
+              "nom": "+",
+              "reseau": "V_RESERVE",
+              "x": 112.07,
+              "y": 36.25
+            },
+            {
+              "numero": "2",
+              "nom": "−",
+              "reseau": "GND",
+              "x": 112.07,
+              "y": 41.33
+            }
+          ]
+        },
+        "J4": {
+          "role": "Bornier : codeur du moteur (les deux fils du moteur vont au bornier de U2)",
+          "bornes": [
+            {
+              "numero": "1",
+              "nom": "VCC",
+              "reseau": "+3V3_PERIPH",
+              "x": 9.26,
+              "y": 5.71
+            },
+            {
+              "numero": "2",
+              "nom": "GND",
+              "reseau": "GND",
+              "x": 14.34,
+              "y": 5.71
+            },
+            {
+              "numero": "3",
+              "nom": "A",
+              "reseau": "CODEUR_A",
+              "x": 19.42,
+              "y": 5.71
+            },
+            {
+              "numero": "4",
+              "nom": "B",
+              "reseau": "CODEUR_B",
+              "x": 24.5,
+              "y": 5.71
+            }
+          ]
+        },
+        "J5": {
+          "role": "Bornier : les quatre fils de la rallonge des capteurs",
+          "bornes": [
+            {
+              "numero": "1",
+              "nom": "FERMÉE",
+              "reseau": "REED_FERMEE",
+              "x": 72.13,
+              "y": 5.71
+            },
+            {
+              "numero": "2",
+              "nom": "0V",
+              "reseau": "GND",
+              "x": 77.21,
+              "y": 5.71
+            },
+            {
+              "numero": "3",
+              "nom": "OUVERTE",
+              "reseau": "REED_OUVERTE",
+              "x": 82.29,
+              "y": 5.71
+            },
+            {
+              "numero": "4",
+              "nom": "0V",
+              "reseau": "GND",
+              "x": 87.37,
+              "y": 5.71
+            }
+          ]
+        },
+        "J6": {
+          "role": "Bornier : contact « débrayée » et bouton local",
+          "bornes": [
+            {
+              "numero": "1",
+              "nom": "DÉBRAYÉE",
+              "reseau": "CONTACT_DEBRAYAGE",
+              "x": 30.09,
+              "y": 5.71
+            },
+            {
+              "numero": "2",
+              "nom": "0V",
+              "reseau": "GND",
+              "x": 35.17,
+              "y": 5.71
+            },
+            {
+              "numero": "3",
+              "nom": "BOUTON",
+              "reseau": "BOUTON_CONTACT",
+              "x": 40.25,
+              "y": 5.71
+            },
+            {
+              "numero": "4",
+              "nom": "0V",
+              "reseau": "GND",
+              "x": 45.33,
+              "y": 5.71
+            }
+          ]
+        },
+        "J7": {
+          "role": "Bornier : les quatre fils de la LED tricolore",
+          "bornes": [
+            {
+              "numero": "1",
+              "nom": "R",
+              "reseau": "LED_ROUGE_A",
+              "x": 51.11,
+              "y": 5.71
+            },
+            {
+              "numero": "2",
+              "nom": "G",
+              "reseau": "LED_VERTE_A",
+              "x": 56.19,
+              "y": 5.71
+            },
+            {
+              "numero": "3",
+              "nom": "B",
+              "reseau": "LED_BLEUE_A",
+              "x": 61.27,
+              "y": 5.71
+            },
+            {
+              "numero": "4",
+              "nom": "K",
+              "reseau": "GND",
+              "x": 66.35,
+              "y": 5.71
+            }
+          ]
+        },
+        "J9": {
+          "role": "Bornier : les deux fils du moteur (sur la carte à pastilles, le bornier du module DRV8871)",
+          "bornes": [
+            {
+              "numero": "1",
+              "nom": "OUT1",
+              "reseau": "MOTEUR_OUT1",
+              "x": 5.5,
+              "y": 20.39
+            },
+            {
+              "numero": "2",
+              "nom": "OUT2",
+              "reseau": "MOTEUR_OUT2",
+              "x": 5.5,
+              "y": 15.31
+            }
+          ]
+        }
+      },
+      "composants": [
+        {
+          "reference": "BT1",
+          "valeur": "Support de pile CR1220",
+          "role": "Pile de l’horloge",
+          "face": "dessus",
+          "emprise": [
+            81.85,
+            102.15,
+            53.24,
+            67.35
+          ],
+          "hauteur_mm": 4.1,
+          "article": "C238097"
+        },
+        {
+          "reference": "C1",
+          "valeur": "100n",
+          "role": "Détection de coupure du 12 V : filtre",
+          "face": "dessus",
+          "emprise": [
+            19.87,
+            21.33,
+            62.02,
+            64.98
+          ],
+          "hauteur_mm": 0.95,
+          "article": "C14663"
+        },
+        {
+          "reference": "C2",
+          "valeur": "100µ 25V",
+          "role": "Réserve locale du pilote du moteur",
+          "face": "dessus",
+          "emprise": [
+            9.3,
+            18.7,
+            23.45,
+            30.55
+          ],
+          "hauteur_mm": 7.7,
+          "article": "C2836443"
+        },
+        {
+          "reference": "C3",
+          "valeur": "100n",
+          "role": "Capteur « fermée » : filtre",
+          "face": "dessus",
+          "emprise": [
+            70.72,
+            73.68,
+            16.47,
+            17.93
+          ],
+          "hauteur_mm": 0.95,
+          "article": "C14663"
+        },
+        {
+          "reference": "C4",
+          "valeur": "100n",
+          "role": "Capteur « ouverte » : filtre",
+          "face": "dessus",
+          "emprise": [
+            80.82,
+            83.78,
+            16.47,
+            17.93
+          ],
+          "hauteur_mm": 0.95,
+          "article": "C14663"
+        },
+        {
+          "reference": "C5",
+          "valeur": "100n",
+          "role": "Contact « débrayée » : filtre",
+          "face": "dessus",
+          "emprise": [
+            29.52,
+            32.48,
+            16.57,
+            18.03
+          ],
+          "hauteur_mm": 0.95,
+          "article": "C14663"
+        },
+        {
+          "reference": "C6",
+          "valeur": "100n",
+          "role": "Bouton : filtre",
+          "face": "dessus",
+          "emprise": [
+            39.02,
+            41.98,
+            16.57,
+            18.03
+          ],
+          "hauteur_mm": 0.95,
+          "article": "C14663"
+        },
+        {
+          "reference": "C7",
+          "valeur": "100n",
+          "role": "Pilote du moteur : découplage",
+          "face": "dessus",
+          "emprise": [
+            14.12,
+            17.08,
+            21.47,
+            22.93
+          ],
+          "hauteur_mm": 0.95,
+          "article": "C14663"
+        },
+        {
+          "reference": "C8",
+          "valeur": "10µ 25V",
+          "role": "Pilote du moteur : découplage",
+          "face": "dessus",
+          "emprise": [
+            20.8,
+            24.2,
+            22.52,
+            24.48
+          ],
+          "hauteur_mm": 1.45,
+          "article": "C15850"
+        },
+        {
+          "reference": "C9",
+          "valeur": "100n",
+          "role": "INA219 : découplage",
+          "face": "dessus",
+          "emprise": [
+            40.27,
+            41.73,
+            24.12,
+            27.08
+          ],
+          "hauteur_mm": 0.95,
+          "article": "C14663"
+        },
+        {
+          "reference": "C10",
+          "valeur": "10µ 25V",
+          "role": "Abaisseur : entrée",
+          "face": "dessus",
+          "emprise": [
+            72.62,
+            74.58,
+            23.8,
+            27.2
+          ],
+          "hauteur_mm": 1.45,
+          "article": "C15850"
+        },
+        {
+          "reference": "C11",
+          "valeur": "100n",
+          "role": "Abaisseur : entrée, au plus près",
+          "face": "dessus",
+          "emprise": [
+            75.17,
+            76.63,
+            24.02,
+            26.98
+          ],
+          "hauteur_mm": 0.95,
+          "article": "C14663"
+        },
+        {
+          "reference": "C12",
+          "valeur": "100n",
+          "role": "Abaisseur : amorçage",
+          "face": "dessus",
+          "emprise": [
+            78.42,
+            81.38,
+            28.47,
+            29.93
+          ],
+          "hauteur_mm": 0.95,
+          "article": "C14663"
+        },
+        {
+          "reference": "C13",
+          "valeur": "33n",
+          "role": "Abaisseur : démarrage en ≈ 5 ms",
+          "face": "dessus",
+          "emprise": [
+            83.12,
+            86.08,
+            29.67,
+            31.13
+          ],
+          "hauteur_mm": 0.95,
+          "article": "C21117"
+        },
+        {
+          "reference": "C14",
+          "valeur": "22µ 25V",
+          "role": "Abaisseur : sortie",
+          "face": "dessus",
+          "emprise": [
+            87.1,
+            91.7,
+            25.05,
+            27.35
+          ],
+          "hauteur_mm": 1.8,
+          "article": "C12891"
+        },
+        {
+          "reference": "C15",
+          "valeur": "22µ 25V",
+          "role": "Abaisseur : sortie",
+          "face": "dessus",
+          "emprise": [
+            87.1,
+            91.7,
+            22.05,
+            24.35
+          ],
+          "hauteur_mm": 1.8,
+          "article": "C12891"
+        },
+        {
+          "reference": "C16",
+          "valeur": "100n",
+          "role": "RS-485 : découplage",
+          "face": "dessus",
+          "emprise": [
+            95.52,
+            98.48,
+            28.27,
+            29.73
+          ],
+          "hauteur_mm": 0.95,
+          "article": "C14663"
+        },
+        {
+          "reference": "C17",
+          "valeur": "100n",
+          "role": "Horloge : découplage",
+          "face": "dessus",
+          "emprise": [
+            73.27,
+            74.73,
+            42.12,
+            45.08
+          ],
+          "hauteur_mm": 0.95,
+          "article": "C14663"
+        },
+        {
+          "reference": "D1",
+          "valeur": "SS34",
+          "role": "Protège d’une inversion du 12 V",
+          "face": "dessus",
+          "emprise": [
+            99.6,
+            106.6,
+            13.18,
+            16.68
+          ],
+          "hauteur_mm": 2.4,
+          "article": "C8678"
+        },
+        {
+          "reference": "D3",
+          "valeur": "1N4007",
+          "role": "Empêche la réserve de se vider dans le chargeur",
+          "face": "dessus",
+          "emprise": [
+            102.05,
+            105.55,
+            24.8,
+            31.8
+          ],
+          "hauteur_mm": 2.4,
+          "article": "C95872"
+        },
+        {
+          "reference": "D4",
+          "valeur": "PSM712",
+          "role": "Protège le bus des surtensions venues du câble",
+          "face": "dessus",
+          "emprise": [
+            101.67,
+            105.53,
+            17.5,
+            20.9
+          ],
+          "hauteur_mm": 1.1,
+          "article": "C32677"
+        },
+        {
+          "reference": "F1",
+          "valeur": "Fusible réarmable 2 A",
+          "role": "Protège le câble et la carte",
+          "face": "dessus",
+          "emprise": [
+            93.55,
+            99.45,
+            12.98,
+            16.88
+          ],
+          "hauteur_mm": 1.5,
+          "article": "C20812"
+        },
+        {
+          "reference": "J1",
+          "valeur": "Bornier 4 conducteurs",
+          "role": "Bornier : 12 V, 0 V et bus RS-485 (A, B)",
+          "face": "dessus",
+          "emprise": [
+            90.36,
+            111.18,
+            0.36,
+            11.06
+          ],
+          "hauteur_mm": 14.0,
+          "article": "C2915641"
+        },
+        {
+          "reference": "J2",
+          "valeur": "Bornier du chargeur",
+          "role": "Bornier : les quatre fils du chargeur U7",
+          "face": "dessus",
+          "emprise": [
+            106.72,
+            117.42,
+            12.14,
+            32.96
+          ],
+          "hauteur_mm": 14.0,
+          "article": "C2915641"
+        },
+        {
+          "reference": "J3",
+          "valeur": "Bornier de la réserve",
+          "role": "Bornier : fils de la carte de la réserve",
+          "face": "dessus",
+          "emprise": [
+            106.72,
+            117.42,
+            33.46,
+            44.12
+          ],
+          "hauteur_mm": 14.0,
+          "article": "C2915639"
+        },
+        {
+          "reference": "J4",
+          "valeur": "Bornier du codeur",
+          "role": "Bornier : codeur du moteur (les deux fils du moteur vont au bornier de U2)",
+          "face": "dessus",
+          "emprise": [
+            6.47,
+            27.29,
+            0.36,
+            11.06
+          ],
+          "hauteur_mm": 14.0,
+          "article": "C2915641"
+        },
+        {
+          "reference": "J5",
+          "valeur": "Bornier des capteurs",
+          "role": "Bornier : les quatre fils de la rallonge des capteurs",
+          "face": "dessus",
+          "emprise": [
+            69.34,
+            90.16,
+            0.36,
+            11.06
+          ],
+          "hauteur_mm": 14.0,
+          "article": "C2915641"
+        },
+        {
+          "reference": "J6",
+          "valeur": "Bornier des commandes",
+          "role": "Bornier : contact « débrayée » et bouton local",
+          "face": "dessus",
+          "emprise": [
+            27.3,
+            48.12,
+            0.36,
+            11.06
+          ],
+          "hauteur_mm": 14.0,
+          "article": "C2915641"
+        },
+        {
+          "reference": "J7",
+          "valeur": "Bornier de la LED",
+          "role": "Bornier : les quatre fils de la LED tricolore",
+          "face": "dessus",
+          "emprise": [
+            48.32,
+            69.14,
+            0.36,
+            11.06
+          ],
+          "hauteur_mm": 14.0,
+          "article": "C2915641"
+        },
+        {
+          "reference": "J9",
+          "valeur": "Bornier du moteur",
+          "role": "Bornier : les deux fils du moteur (sur la carte à pastilles, le bornier du module DRV8871)",
+          "face": "dessus",
+          "emprise": [
+            0.15,
+            10.85,
+            12.52,
+            23.18
+          ],
+          "hauteur_mm": 14.0,
+          "article": "C2915639"
+        },
+        {
+          "reference": "L1",
+          "valeur": "6µ8",
+          "role": "Abaisseur : bobine",
+          "face": "dessus",
+          "emprise": [
+            79.55,
+            86.25,
+            21.35,
+            27.85
+          ],
+          "hauteur_mm": 4.5,
+          "article": "C57254"
+        },
+        {
+          "reference": "P1",
+          "valeur": "Barrette femelle 22 (J1)",
+          "role": "Barrette où s’enfiche le connecteur J1 de la DevKitC-1",
+          "face": "dessus",
+          "emprise": [
+            6.35,
+            62.85,
+            44.83,
+            47.87
+          ],
+          "hauteur_mm": 8.5,
+          "article": "C46595983"
+        },
+        {
+          "reference": "P2",
+          "valeur": "Barrette femelle 22 (J3)",
+          "role": "Barrette où s’enfiche le connecteur J3 de la DevKitC-1",
+          "face": "dessus",
+          "emprise": [
+            6.35,
+            62.85,
+            67.69,
+            70.73
+          ],
+          "hauteur_mm": 8.5,
+          "article": "C46595983"
+        },
+        {
+          "reference": "Q1",
+          "valeur": "IRLML6402",
+          "role": "Coupe le 3,3 V des périphériques (codeur, RS-485) en veille",
+          "face": "dessus",
+          "emprise": [
+            10.57,
+            14.43,
+            38.3,
+            41.7
+          ],
+          "hauteur_mm": 1.1,
+          "article": "C2593"
+        },
+        {
+          "reference": "R1",
+          "valeur": "47k",
+          "role": "Détection de coupure du 12 V : diviseur, haut",
+          "face": "dessus",
+          "emprise": [
+            96.52,
+            99.48,
+            17.87,
+            19.33
+          ],
+          "hauteur_mm": 0.55,
+          "article": "C25819"
+        },
+        {
+          "reference": "R2",
+          "valeur": "10k",
+          "role": "Détection de coupure du 12 V : diviseur, bas",
+          "face": "dessus",
+          "emprise": [
+            17.27,
+            18.73,
+            62.02,
+            64.98
+          ],
+          "hauteur_mm": 0.55,
+          "article": "C25804"
+        },
+        {
+          "reference": "R3",
+          "valeur": "220k",
+          "role": "Limite de courant du DRV8871 : plafond de force ≈ 50 N au calage (à calibrer à l’essai)",
+          "face": "dessus",
+          "emprise": [
+            26.47,
+            28.73,
+            19.12,
+            23.68
+          ],
+          "hauteur_mm": 0.65,
+          "article": "C17956"
+        },
+        {
+          "reference": "R4",
+          "valeur": "10k",
+          "role": "Codeur, voie A : rappel",
+          "face": "dessus",
+          "emprise": [
+            25.12,
+            28.08,
+            12.97,
+            14.43
+          ],
+          "hauteur_mm": 0.55,
+          "article": "C25804"
+        },
+        {
+          "reference": "R5",
+          "valeur": "10k",
+          "role": "Codeur, voie B : rappel",
+          "face": "dessus",
+          "emprise": [
+            25.12,
+            28.08,
+            14.67,
+            16.13
+          ],
+          "hauteur_mm": 0.55,
+          "article": "C25804"
+        },
+        {
+          "reference": "R6",
+          "valeur": "100k",
+          "role": "Garde Q1 bloqué tant que GPIO1 flotte",
+          "face": "dessus",
+          "emprise": [
+            15.52,
+            18.48,
+            39.27,
+            40.73
+          ],
+          "hauteur_mm": 0.55,
+          "article": "C25803"
+        },
+        {
+          "reference": "R7",
+          "valeur": "100k",
+          "role": "Capteur « fermée » : rappel",
+          "face": "dessus",
+          "emprise": [
+            70.72,
+            73.68,
+            12.87,
+            14.33
+          ],
+          "hauteur_mm": 0.55,
+          "article": "C25803"
+        },
+        {
+          "reference": "R8",
+          "valeur": "10k",
+          "role": "Capteur « fermée » : filtre",
+          "face": "dessus",
+          "emprise": [
+            70.72,
+            73.68,
+            14.67,
+            16.13
+          ],
+          "hauteur_mm": 0.55,
+          "article": "C25804"
+        },
+        {
+          "reference": "R9",
+          "valeur": "100k",
+          "role": "Capteur « ouverte » : rappel",
+          "face": "dessus",
+          "emprise": [
+            80.82,
+            83.78,
+            12.87,
+            14.33
+          ],
+          "hauteur_mm": 0.55,
+          "article": "C25803"
+        },
+        {
+          "reference": "R10",
+          "valeur": "10k",
+          "role": "Capteur « ouverte » : filtre",
+          "face": "dessus",
+          "emprise": [
+            80.82,
+            83.78,
+            14.67,
+            16.13
+          ],
+          "hauteur_mm": 0.55,
+          "article": "C25804"
+        },
+        {
+          "reference": "R11",
+          "valeur": "100k",
+          "role": "Contact « débrayée » : rappel",
+          "face": "dessus",
+          "emprise": [
+            29.52,
+            32.48,
+            12.97,
+            14.43
+          ],
+          "hauteur_mm": 0.55,
+          "article": "C25803"
+        },
+        {
+          "reference": "R12",
+          "valeur": "10k",
+          "role": "Contact « débrayée » : filtre",
+          "face": "dessus",
+          "emprise": [
+            29.52,
+            32.48,
+            14.77,
+            16.23
+          ],
+          "hauteur_mm": 0.55,
+          "article": "C25804"
+        },
+        {
+          "reference": "R13",
+          "valeur": "100k",
+          "role": "Bouton : rappel",
+          "face": "dessus",
+          "emprise": [
+            39.02,
+            41.98,
+            12.97,
+            14.43
+          ],
+          "hauteur_mm": 0.55,
+          "article": "C25803"
+        },
+        {
+          "reference": "R14",
+          "valeur": "10k",
+          "role": "Bouton : filtre",
+          "face": "dessus",
+          "emprise": [
+            39.02,
+            41.98,
+            14.77,
+            16.23
+          ],
+          "hauteur_mm": 0.55,
+          "article": "C25804"
+        },
+        {
+          "reference": "R15",
+          "valeur": "330",
+          "role": "LED rouge : courant",
+          "face": "dessus",
+          "emprise": [
+            50.37,
+            51.83,
+            12.92,
+            15.88
+          ],
+          "hauteur_mm": 0.55,
+          "article": "C23138"
+        },
+        {
+          "reference": "R16",
+          "valeur": "330",
+          "role": "LED verte : courant",
+          "face": "dessus",
+          "emprise": [
+            55.47,
+            56.93,
+            12.92,
+            15.88
+          ],
+          "hauteur_mm": 0.55,
+          "article": "C23138"
+        },
+        {
+          "reference": "R17",
+          "valeur": "330",
+          "role": "LED bleue : courant",
+          "face": "dessus",
+          "emprise": [
+            60.57,
+            62.03,
+            12.92,
+            15.88
+          ],
+          "hauteur_mm": 0.55,
+          "article": "C23138"
+        },
+        {
+          "reference": "R24",
+          "valeur": "0R1 2W",
+          "role": "Shunt de l’INA219, 0,1 Ω comme sur le module",
+          "face": "dessus",
+          "emprise": [
+            22.17,
+            29.83,
+            29.07,
+            32.93
+          ],
+          "hauteur_mm": 0.8,
+          "article": "C2962787"
+        },
+        {
+          "reference": "R25",
+          "valeur": "100k",
+          "role": "Abaisseur : réglage du 5 V, haut",
+          "face": "dessus",
+          "emprise": [
+            76.72,
+            79.68,
+            35.47,
+            36.93
+          ],
+          "hauteur_mm": 0.55,
+          "article": "C25803"
+        },
+        {
+          "reference": "R26",
+          "valeur": "19k1",
+          "role": "Abaisseur : réglage du 5 V, bas",
+          "face": "dessus",
+          "emprise": [
+            76.72,
+            79.68,
+            33.67,
+            35.13
+          ],
+          "hauteur_mm": 0.55,
+          "article": "C22897"
+        },
+        {
+          "reference": "R27",
+          "valeur": "4k7",
+          "role": "I²C, données : rappel (il était sur les modules)",
+          "face": "dessus",
+          "emprise": [
+            40.77,
+            42.23,
+            40.92,
+            43.88
+          ],
+          "hauteur_mm": 0.55,
+          "article": "C23162"
+        },
+        {
+          "reference": "R28",
+          "valeur": "4k7",
+          "role": "I²C, horloge : rappel (il était sur les modules)",
+          "face": "dessus",
+          "emprise": [
+            43.77,
+            45.23,
+            40.92,
+            43.88
+          ],
+          "hauteur_mm": 0.55,
+          "article": "C23162"
+        },
+        {
+          "reference": "S5",
+          "valeur": "Micro-interrupteurs d’adresse ×4",
+          "role": "Micro-interrupteurs d’adresse Modbus : adresse = valeur binaire + 1 (1 à 16)",
+          "face": "dessus",
+          "emprise": [
+            56.06,
+            69.02,
+            34.17,
+            44.45
+          ],
+          "hauteur_mm": 6.6,
+          "article": "C99418"
+        },
+        {
+          "reference": "U2",
+          "valeur": "DRV8871",
+          "role": "Pilote du moteur, courant limité par R3",
+          "face": "dessus",
+          "emprise": [
+            17.25,
+            24.75,
+            15.1,
+            20.6
+          ],
+          "hauteur_mm": 1.7,
+          "article": "C75864"
+        },
+        {
+          "reference": "U3",
+          "valeur": "INA219",
+          "role": "Mesure du courant du moteur (shunt 0,1 Ω) et de la tension de la réserve",
+          "face": "dessus",
+          "emprise": [
+            32.9,
+            38.3,
+            20.5,
+            27.9
+          ],
+          "hauteur_mm": 1.75,
+          "article": "C138706"
+        },
+        {
+          "reference": "U4",
+          "valeur": "THVD1406",
+          "role": "Émetteur-récepteur RS-485 en 3,3 V, sens automatique : Modbus RTU",
+          "face": "dessus",
+          "emprise": [
+            93.3,
+            100.7,
+            20.9,
+            26.3
+          ],
+          "hauteur_mm": 1.75,
+          "article": "C5215918"
+        },
+        {
+          "reference": "U5",
+          "valeur": "DS3231M",
+          "role": "Horloge DS3231 sur pile CR1220 : heure et alarme du crépuscule",
+          "face": "dessus",
+          "emprise": [
+            75.3,
+            82.7,
+            44.8,
+            50.2
+          ],
+          "hauteur_mm": 1.75,
+          "article": "C107410"
+        },
+        {
+          "reference": "U6",
+          "valeur": "TPS62933",
+          "role": "Abaisseur 12 → 5 V à faible courant de repos (12 µA) : alimente la DevKitC-1 (sa broche 5V)",
+          "face": "dessus",
+          "emprise": [
+            76.68,
+            79.32,
+            24.7,
+            27.3
+          ],
+          "hauteur_mm": 0.6,
+          "article": "C3200405"
+        }
+      ],
+      "articles": [
+        {
+          "code": "C238097",
+          "modele": "Keystone 3000",
+          "boitier": "CMS",
+          "stock": 5179,
+          "de_base": false,
+          "lien": "https://jlcpcb.com/partdetail/C238097",
+          "references": [
+            "BT1"
+          ]
+        },
+        {
+          "code": "C14663",
+          "modele": "CC0603KRX7R9BB104",
+          "boitier": "0603",
+          "stock": 37449719,
+          "de_base": true,
+          "lien": "https://jlcpcb.com/partdetail/C14663",
+          "references": [
+            "C1",
+            "C3",
+            "C4",
+            "C5",
+            "C6",
+            "C7",
+            "C9",
+            "C11",
+            "C12",
+            "C16",
+            "C17"
+          ]
+        },
+        {
+          "code": "C2836443",
+          "modele": "RVT100UF25V67RV0011",
+          "boitier": "SMD D6,3×7,7",
+          "stock": 26654,
+          "de_base": false,
+          "lien": "https://jlcpcb.com/partdetail/C2836443",
+          "references": [
+            "C2"
+          ]
+        },
+        {
+          "code": "C15850",
+          "modele": "CL21A106KAYNNNE",
+          "boitier": "0805",
+          "stock": 8949864,
+          "de_base": true,
+          "lien": "https://jlcpcb.com/partdetail/C15850",
+          "references": [
+            "C8",
+            "C10"
+          ]
+        },
+        {
+          "code": "C21117",
+          "modele": "CL10B333KB8NNNC",
+          "boitier": "0603",
+          "stock": 804079,
+          "de_base": true,
+          "lien": "https://jlcpcb.com/partdetail/C21117",
+          "references": [
+            "C13"
+          ]
+        },
+        {
+          "code": "C12891",
+          "modele": "CL31A226KAHNNNE",
+          "boitier": "1206",
+          "stock": 2636808,
+          "de_base": true,
+          "lien": "https://jlcpcb.com/partdetail/C12891",
+          "references": [
+            "C14",
+            "C15"
+          ]
+        },
+        {
+          "code": "C8678",
+          "modele": "SS34",
+          "boitier": "SMA",
+          "stock": 1535424,
+          "de_base": true,
+          "lien": "https://jlcpcb.com/partdetail/C8678",
+          "references": [
+            "D1"
+          ]
+        },
+        {
+          "code": "C95872",
+          "modele": "M7",
+          "boitier": "SMA",
+          "stock": 4583212,
+          "de_base": true,
+          "lien": "https://jlcpcb.com/partdetail/C95872",
+          "references": [
+            "D3"
+          ]
+        },
+        {
+          "code": "C32677",
+          "modele": "PSM712-LF-T7",
+          "boitier": "SOT-23",
+          "stock": 145563,
+          "de_base": true,
+          "lien": "https://jlcpcb.com/partdetail/C32677",
+          "references": [
+            "D4"
+          ]
+        },
+        {
+          "code": "C20812",
+          "modele": "SMD1812P200TF16",
+          "boitier": "1812",
+          "stock": 20343,
+          "de_base": false,
+          "lien": "https://jlcpcb.com/partdetail/C20812",
+          "references": [
+            "F1"
+          ]
+        },
+        {
+          "code": "C2915641",
+          "modele": "DB128V-5.08-4P-GN-S",
+          "boitier": "traversant, pas 5,08",
+          "stock": 48625,
+          "de_base": false,
+          "lien": "https://jlcpcb.com/partdetail/C2915641",
+          "references": [
+            "J1",
+            "J2",
+            "J4",
+            "J5",
+            "J6",
+            "J7"
+          ]
+        },
+        {
+          "code": "C2915639",
+          "modele": "DB128V-5.08-2P-GN-S",
+          "boitier": "traversant, pas 5,08",
+          "stock": 10429,
+          "de_base": false,
+          "lien": "https://jlcpcb.com/partdetail/C2915639",
+          "references": [
+            "J3",
+            "J9"
+          ]
+        },
+        {
+          "code": "C57254",
+          "modele": "SWPA6045S6R8MT",
+          "boitier": "SMD 6×6",
+          "stock": 21175,
+          "de_base": false,
+          "lien": "https://jlcpcb.com/partdetail/C57254",
+          "references": [
+            "L1"
+          ]
+        },
+        {
+          "code": "C46595983",
+          "modele": "PM254V-11-22-H85",
+          "boitier": "traversant, pas 2,54",
+          "stock": 396,
+          "de_base": false,
+          "lien": "https://jlcpcb.com/partdetail/C46595983",
+          "references": [
+            "P1",
+            "P2"
+          ]
+        },
+        {
+          "code": "C2593",
+          "modele": "IRLML6402TRPBF",
+          "boitier": "SOT-23",
+          "stock": 17308,
+          "de_base": false,
+          "lien": "https://jlcpcb.com/partdetail/C2593",
+          "references": [
+            "Q1"
+          ]
+        },
+        {
+          "code": "C25819",
+          "modele": "0603WAF4702T5E",
+          "boitier": "0603",
+          "stock": 3980979,
+          "de_base": true,
+          "lien": "https://jlcpcb.com/partdetail/C25819",
+          "references": [
+            "R1"
+          ]
+        },
+        {
+          "code": "C25804",
+          "modele": "0603WAF1002T5E",
+          "boitier": "0603",
+          "stock": 45719877,
+          "de_base": true,
+          "lien": "https://jlcpcb.com/partdetail/C25804",
+          "references": [
+            "R2",
+            "R4",
+            "R5",
+            "R8",
+            "R10",
+            "R12",
+            "R14"
+          ]
+        },
+        {
+          "code": "C17956",
+          "modele": "1206W4F2203T5E",
+          "boitier": "1206",
+          "stock": 109859,
+          "de_base": false,
+          "lien": "https://jlcpcb.com/partdetail/C17956",
+          "references": [
+            "R3"
+          ]
+        },
+        {
+          "code": "C25803",
+          "modele": "0603WAF1003T5E",
+          "boitier": "0603",
+          "stock": 18261676,
+          "de_base": true,
+          "lien": "https://jlcpcb.com/partdetail/C25803",
+          "references": [
+            "R6",
+            "R7",
+            "R9",
+            "R11",
+            "R13",
+            "R25"
+          ]
+        },
+        {
+          "code": "C23138",
+          "modele": "0603WAF3300T5E",
+          "boitier": "0603",
+          "stock": 2186963,
+          "de_base": true,
+          "lien": "https://jlcpcb.com/partdetail/C23138",
+          "references": [
+            "R15",
+            "R16",
+            "R17"
+          ]
+        },
+        {
+          "code": "C2962787",
+          "modele": "HoLLR2512-2W-100mR-1%",
+          "boitier": "2512",
+          "stock": 13423,
+          "de_base": false,
+          "lien": "https://jlcpcb.com/partdetail/C2962787",
+          "references": [
+            "R24"
+          ]
+        },
+        {
+          "code": "C22897",
+          "modele": "0603WAF1912T5E",
+          "boitier": "0603",
+          "stock": 199617,
+          "de_base": false,
+          "lien": "https://jlcpcb.com/partdetail/C22897",
+          "references": [
+            "R26"
+          ]
+        },
+        {
+          "code": "C23162",
+          "modele": "0603WAF4701T5E",
+          "boitier": "0603",
+          "stock": 18603190,
+          "de_base": true,
+          "lien": "https://jlcpcb.com/partdetail/C23162",
+          "references": [
+            "R27",
+            "R28"
+          ]
+        },
+        {
+          "code": "C99418",
+          "modele": "DSWB04LHGET",
+          "boitier": "traversant, pas 2,54",
+          "stock": 54529,
+          "de_base": false,
+          "lien": "https://jlcpcb.com/partdetail/C99418",
+          "references": [
+            "S5"
+          ]
+        },
+        {
+          "code": "C75864",
+          "modele": "DRV8871DDAR",
+          "boitier": "SO-8-EP",
+          "stock": 8458,
+          "de_base": false,
+          "lien": "https://jlcpcb.com/partdetail/C75864",
+          "references": [
+            "U2"
+          ]
+        },
+        {
+          "code": "C138706",
+          "modele": "INA219AIDR",
+          "boitier": "SOIC-8",
+          "stock": 8018,
+          "de_base": false,
+          "lien": "https://jlcpcb.com/partdetail/C138706",
+          "references": [
+            "U3"
+          ]
+        },
+        {
+          "code": "C5215918",
+          "modele": "THVD1406DR",
+          "boitier": "SOIC-8",
+          "stock": 13840,
+          "de_base": false,
+          "lien": "https://jlcpcb.com/partdetail/C5215918",
+          "references": [
+            "U4"
+          ]
+        },
+        {
+          "code": "C107410",
+          "modele": "DS3231MZ+TRL",
+          "boitier": "SOIC-8",
+          "stock": 23449,
+          "de_base": false,
+          "lien": "https://jlcpcb.com/partdetail/C107410",
+          "references": [
+            "U5"
+          ]
+        },
+        {
+          "code": "C3200405",
+          "modele": "TPS62933DRLR",
+          "boitier": "SOT-583",
+          "stock": 17735,
+          "de_base": false,
+          "lien": "https://jlcpcb.com/partdetail/C3200405",
+          "references": [
+            "U6"
+          ]
+        }
+      ],
+      "a_la_main": [
+        {
+          "quoi": "ESP32-S3 DevKitC-1",
+          "references": [
+            "U1"
+          ],
+          "geste": "à enficher dans P1 et P2, antenne au bord de la carte",
+          "soudure": false,
+          "raison": "carte du commerce, remplaçable ; retirer d’abord sa LED d’alimentation"
+        },
+        {
+          "quoi": "Pile CR1220",
+          "references": [
+            "BT1"
+          ],
+          "geste": "à glisser dans son support, le + vers le haut",
+          "soudure": false,
+          "raison": "le fabricant ne pose pas de pile"
+        }
+      ],
+      "fichiers": [
+        "thyra-principale-gerbers.zip",
+        "thyra-principale-composants.csv",
+        "thyra-principale-positions.csv"
+      ]
+    },
+    {
+      "nom": "reserve",
+      "titre": "Thyra : carte de la réserve, commandée toute faite",
+      "remplace": "Carte de la réserve",
+      "largeur_mm": 90,
+      "hauteur_mm": 50,
+      "epaisseur_mm": 1.6,
+      "couches": 2,
+      "trous_de_vis": [
+        {
+          "x": 4,
+          "y": 4,
+          "diametre_mm": 3.2
+        },
+        {
+          "x": 86,
+          "y": 4,
+          "diametre_mm": 3.2
+        },
+        {
+          "x": 4,
+          "y": 46,
+          "diametre_mm": 3.2
+        },
+        {
+          "x": 86,
+          "y": 46,
+          "diametre_mm": 3.2
+        }
+      ],
+      "bornes": {
+        "J8": {
+          "role": "Bornier sur la carte de la réserve : vers J3",
+          "bornes": [
+            {
+              "numero": "1",
+              "nom": "+",
+              "reseau": "V_RESERVE",
+              "x": 84.37,
+              "y": 26.27
+            },
+            {
+              "numero": "2",
+              "nom": "−",
+              "reseau": "GND",
+              "x": 84.37,
+              "y": 21.19
+            }
+          ]
+        }
+      },
+      "composants": [
+        {
+          "reference": "J8",
+          "valeur": "Bornier du banc",
+          "role": "Bornier sur la carte de la réserve : vers J3",
+          "face": "dessus",
+          "emprise": [
+            79.02,
+            89.72,
+            18.4,
+            29.06
+          ],
+          "hauteur_mm": 14.0,
+          "article": "C2915639"
+        },
+        {
+          "reference": "Q11",
+          "valeur": "AO3400A",
+          "role": "Cellule 1 : la vide dans ses deux résistances",
+          "face": "dessous",
+          "emprise": [
+            69.06,
+            72.92,
+            6.67,
+            10.07
+          ],
+          "hauteur_mm": 1.1,
+          "article": "C20917"
+        },
+        {
+          "reference": "Q12",
+          "valeur": "AO3400A",
+          "role": "Cellule 2 : la vide dans ses deux résistances",
+          "face": "dessous",
+          "emprise": [
+            46.2,
+            50.06,
+            6.67,
+            10.07
+          ],
+          "hauteur_mm": 1.1,
+          "article": "C20917"
+        },
+        {
+          "reference": "Q13",
+          "valeur": "AO3400A",
+          "role": "Cellule 3 : la vide dans ses deux résistances",
+          "face": "dessous",
+          "emprise": [
+            23.34,
+            27.2,
+            6.67,
+            10.07
+          ],
+          "hauteur_mm": 1.1,
+          "article": "C20917"
+        },
+        {
+          "reference": "Q14",
+          "valeur": "AO3400A",
+          "role": "Cellule 4 : la vide dans ses deux résistances",
+          "face": "dessous",
+          "emprise": [
+            14.54,
+            18.4,
+            39.93,
+            43.33
+          ],
+          "hauteur_mm": 1.1,
+          "article": "C20917"
+        },
+        {
+          "reference": "Q15",
+          "valeur": "AO3400A",
+          "role": "Cellule 5 : la vide dans ses deux résistances",
+          "face": "dessous",
+          "emprise": [
+            37.4,
+            41.26,
+            39.93,
+            43.33
+          ],
+          "hauteur_mm": 1.1,
+          "article": "C20917"
+        },
+        {
+          "reference": "Q16",
+          "valeur": "AO3400A",
+          "role": "Cellule 6 : la vide dans ses deux résistances",
+          "face": "dessous",
+          "emprise": [
+            60.26,
+            64.12,
+            39.93,
+            43.33
+          ],
+          "hauteur_mm": 1.1,
+          "article": "C20917"
+        },
+        {
+          "reference": "R18",
+          "valeur": "100k",
+          "role": "Équilibrage de la cellule entre V_RESERVE et RESERVE_5",
+          "face": "dessous",
+          "emprise": [
+            64.71,
+            67.67,
+            28.5,
+            29.96
+          ],
+          "hauteur_mm": 0.55,
+          "article": "C25803"
+        },
+        {
+          "reference": "R19",
+          "valeur": "100k",
+          "role": "Équilibrage de la cellule entre RESERVE_5 et RESERVE_4",
+          "face": "dessous",
+          "emprise": [
+            41.85,
+            44.81,
+            28.5,
+            29.96
+          ],
+          "hauteur_mm": 0.55,
+          "article": "C25803"
+        },
+        {
+          "reference": "R20",
+          "valeur": "100k",
+          "role": "Équilibrage de la cellule entre RESERVE_4 et RESERVE_3",
+          "face": "dessous",
+          "emprise": [
+            18.99,
+            21.95,
+            28.5,
+            29.96
+          ],
+          "hauteur_mm": 0.55,
+          "article": "C25803"
+        },
+        {
+          "reference": "R21",
+          "valeur": "100k",
+          "role": "Équilibrage de la cellule entre RESERVE_3 et RESERVE_2",
+          "face": "dessous",
+          "emprise": [
+            19.79,
+            22.75,
+            20.04,
+            21.5
+          ],
+          "hauteur_mm": 0.55,
+          "article": "C25803"
+        },
+        {
+          "reference": "R22",
+          "valeur": "100k",
+          "role": "Équilibrage de la cellule entre RESERVE_2 et RESERVE_1",
+          "face": "dessous",
+          "emprise": [
+            42.65,
+            45.61,
+            20.04,
+            21.5
+          ],
+          "hauteur_mm": 0.55,
+          "article": "C25803"
+        },
+        {
+          "reference": "R23",
+          "valeur": "100k",
+          "role": "Équilibrage de la cellule entre RESERVE_1 et GND",
+          "face": "dessous",
+          "emprise": [
+            65.51,
+            68.47,
+            20.04,
+            21.5
+          ],
+          "hauteur_mm": 0.55,
+          "article": "C25803"
+        },
+        {
+          "reference": "R31",
+          "valeur": "8R2 2W",
+          "role": "Cellule 1 : purge",
+          "face": "dessous",
+          "emprise": [
+            60.16,
+            67.82,
+            7.04,
+            10.9
+          ],
+          "hauteur_mm": 0.65,
+          "article": "C876264"
+        },
+        {
+          "reference": "R32",
+          "valeur": "8R2 2W",
+          "role": "Cellule 1 : purge",
+          "face": "dessous",
+          "emprise": [
+            60.16,
+            67.82,
+            3.04,
+            6.9
+          ],
+          "hauteur_mm": 0.65,
+          "article": "C876264"
+        },
+        {
+          "reference": "R33",
+          "valeur": "8R2 2W",
+          "role": "Cellule 2 : purge",
+          "face": "dessous",
+          "emprise": [
+            37.3,
+            44.96,
+            7.04,
+            10.9
+          ],
+          "hauteur_mm": 0.65,
+          "article": "C876264"
+        },
+        {
+          "reference": "R34",
+          "valeur": "8R2 2W",
+          "role": "Cellule 2 : purge",
+          "face": "dessous",
+          "emprise": [
+            37.3,
+            44.96,
+            3.04,
+            6.9
+          ],
+          "hauteur_mm": 0.65,
+          "article": "C876264"
+        },
+        {
+          "reference": "R35",
+          "valeur": "8R2 2W",
+          "role": "Cellule 3 : purge",
+          "face": "dessous",
+          "emprise": [
+            14.44,
+            22.1,
+            7.04,
+            10.9
+          ],
+          "hauteur_mm": 0.65,
+          "article": "C876264"
+        },
+        {
+          "reference": "R36",
+          "valeur": "8R2 2W",
+          "role": "Cellule 3 : purge",
+          "face": "dessous",
+          "emprise": [
+            14.44,
+            22.1,
+            3.04,
+            6.9
+          ],
+          "hauteur_mm": 0.65,
+          "article": "C876264"
+        },
+        {
+          "reference": "R37",
+          "valeur": "8R2 2W",
+          "role": "Cellule 4 : purge",
+          "face": "dessous",
+          "emprise": [
+            19.64,
+            27.3,
+            39.1,
+            42.96
+          ],
+          "hauteur_mm": 0.65,
+          "article": "C876264"
+        },
+        {
+          "reference": "R38",
+          "valeur": "8R2 2W",
+          "role": "Cellule 4 : purge",
+          "face": "dessous",
+          "emprise": [
+            19.64,
+            27.3,
+            43.1,
+            46.96
+          ],
+          "hauteur_mm": 0.65,
+          "article": "C876264"
+        },
+        {
+          "reference": "R39",
+          "valeur": "8R2 2W",
+          "role": "Cellule 5 : purge",
+          "face": "dessous",
+          "emprise": [
+            42.5,
+            50.16,
+            39.1,
+            42.96
+          ],
+          "hauteur_mm": 0.65,
+          "article": "C876264"
+        },
+        {
+          "reference": "R40",
+          "valeur": "8R2 2W",
+          "role": "Cellule 5 : purge",
+          "face": "dessous",
+          "emprise": [
+            42.5,
+            50.16,
+            43.1,
+            46.96
+          ],
+          "hauteur_mm": 0.65,
+          "article": "C876264"
+        },
+        {
+          "reference": "R41",
+          "valeur": "8R2 2W",
+          "role": "Cellule 6 : purge",
+          "face": "dessous",
+          "emprise": [
+            65.36,
+            73.02,
+            39.1,
+            42.96
+          ],
+          "hauteur_mm": 0.65,
+          "article": "C876264"
+        },
+        {
+          "reference": "R42",
+          "valeur": "8R2 2W",
+          "role": "Cellule 6 : purge",
+          "face": "dessous",
+          "emprise": [
+            65.36,
+            73.02,
+            43.1,
+            46.96
+          ],
+          "hauteur_mm": 0.65,
+          "article": "C876264"
+        },
+        {
+          "reference": "SC1",
+          "valeur": "100F 2,8V",
+          "role": "Supercondensateur, cellule 1",
+          "face": "dessus",
+          "emprise": [
+            55.34,
+            77.84,
+            2.32,
+            24.82
+          ],
+          "hauteur_mm": 45.5,
+          "article": null
+        },
+        {
+          "reference": "SC2",
+          "valeur": "100F 2,8V",
+          "role": "Supercondensateur, cellule 2",
+          "face": "dessus",
+          "emprise": [
+            32.48,
+            54.98,
+            2.32,
+            24.82
+          ],
+          "hauteur_mm": 45.5,
+          "article": null
+        },
+        {
+          "reference": "SC3",
+          "valeur": "100F 2,8V",
+          "role": "Supercondensateur, cellule 3",
+          "face": "dessus",
+          "emprise": [
+            9.62,
+            32.12,
+            2.32,
+            24.82
+          ],
+          "hauteur_mm": 45.5,
+          "article": null
+        },
+        {
+          "reference": "SC4",
+          "valeur": "100F 2,8V",
+          "role": "Supercondensateur, cellule 4",
+          "face": "dessus",
+          "emprise": [
+            9.62,
+            32.12,
+            25.18,
+            47.68
+          ],
+          "hauteur_mm": 45.5,
+          "article": null
+        },
+        {
+          "reference": "SC5",
+          "valeur": "100F 2,8V",
+          "role": "Supercondensateur, cellule 5",
+          "face": "dessus",
+          "emprise": [
+            32.48,
+            54.98,
+            25.18,
+            47.68
+          ],
+          "hauteur_mm": 45.5,
+          "article": null
+        },
+        {
+          "reference": "SC6",
+          "valeur": "100F 2,8V",
+          "role": "Supercondensateur, cellule 6",
+          "face": "dessus",
+          "emprise": [
+            55.34,
+            77.84,
+            25.18,
+            47.68
+          ],
+          "hauteur_mm": 45.5,
+          "article": null
+        },
+        {
+          "reference": "U11",
+          "valeur": "XC61CC2502",
+          "role": "Détecteur de tension : se déclenche à ≈ 2,6 V, retombe à ≈ 2,5 V",
+          "face": "dessous",
+          "emprise": [
+            64.16,
+            68.02,
+            15.47,
+            18.87
+          ],
+          "hauteur_mm": 1.1,
+          "article": "C216610"
+        },
+        {
+          "reference": "U12",
+          "valeur": "XC61CC2502",
+          "role": "Détecteur de tension : se déclenche à ≈ 2,6 V, retombe à ≈ 2,5 V",
+          "face": "dessous",
+          "emprise": [
+            41.3,
+            45.16,
+            15.47,
+            18.87
+          ],
+          "hauteur_mm": 1.1,
+          "article": "C216610"
+        },
+        {
+          "reference": "U13",
+          "valeur": "XC61CC2502",
+          "role": "Détecteur de tension : se déclenche à ≈ 2,6 V, retombe à ≈ 2,5 V",
+          "face": "dessous",
+          "emprise": [
+            18.44,
+            22.3,
+            15.47,
+            18.87
+          ],
+          "hauteur_mm": 1.1,
+          "article": "C216610"
+        },
+        {
+          "reference": "U14",
+          "valeur": "XC61CC2502",
+          "role": "Détecteur de tension : se déclenche à ≈ 2,6 V, retombe à ≈ 2,5 V",
+          "face": "dessous",
+          "emprise": [
+            19.44,
+            23.3,
+            31.13,
+            34.53
+          ],
+          "hauteur_mm": 1.1,
+          "article": "C216610"
+        },
+        {
+          "reference": "U15",
+          "valeur": "XC61CC2502",
+          "role": "Détecteur de tension : se déclenche à ≈ 2,6 V, retombe à ≈ 2,5 V",
+          "face": "dessous",
+          "emprise": [
+            42.3,
+            46.16,
+            31.13,
+            34.53
+          ],
+          "hauteur_mm": 1.1,
+          "article": "C216610"
+        },
+        {
+          "reference": "U16",
+          "valeur": "XC61CC2502",
+          "role": "Détecteur de tension : se déclenche à ≈ 2,6 V, retombe à ≈ 2,5 V",
+          "face": "dessous",
+          "emprise": [
+            65.16,
+            69.02,
+            31.13,
+            34.53
+          ],
+          "hauteur_mm": 1.1,
+          "article": "C216610"
+        }
+      ],
+      "articles": [
+        {
+          "code": "C2915639",
+          "modele": "DB128V-5.08-2P-GN-S",
+          "boitier": "traversant, pas 5,08",
+          "stock": 10429,
+          "de_base": false,
+          "lien": "https://jlcpcb.com/partdetail/C2915639",
+          "references": [
+            "J8"
+          ]
+        },
+        {
+          "code": "C20917",
+          "modele": "AO3400A",
+          "boitier": "SOT-23",
+          "stock": 1411921,
+          "de_base": true,
+          "lien": "https://jlcpcb.com/partdetail/C20917",
+          "references": [
+            "Q11",
+            "Q12",
+            "Q13",
+            "Q14",
+            "Q15",
+            "Q16"
+          ]
+        },
+        {
+          "code": "C25803",
+          "modele": "0603WAF1003T5E",
+          "boitier": "0603",
+          "stock": 18261676,
+          "de_base": true,
+          "lien": "https://jlcpcb.com/partdetail/C25803",
+          "references": [
+            "R18",
+            "R19",
+            "R20",
+            "R21",
+            "R22",
+            "R23"
+          ]
+        },
+        {
+          "code": "C876264",
+          "modele": "RC2512FK-7W8R2L",
+          "boitier": "2512",
+          "stock": 7590,
+          "de_base": false,
+          "lien": "https://jlcpcb.com/partdetail/C876264",
+          "references": [
+            "R31",
+            "R32",
+            "R33",
+            "R34",
+            "R35",
+            "R36",
+            "R37",
+            "R38",
+            "R39",
+            "R40",
+            "R41",
+            "R42"
+          ]
+        },
+        {
+          "code": "C216610",
+          "modele": "XC61CC2502MR-G",
+          "boitier": "SOT-23",
+          "stock": 2565,
+          "de_base": false,
+          "lien": "https://jlcpcb.com/partdetail/C216610",
+          "references": [
+            "U11",
+            "U12",
+            "U13",
+            "U14",
+            "U15",
+            "U16"
+          ]
+        }
+      ],
+      "a_la_main": [
+        {
+          "quoi": "Supercondensateurs 100 F 2,8 V",
+          "references": [
+            "SC1",
+            "SC2",
+            "SC3",
+            "SC4",
+            "SC5",
+            "SC6"
+          ],
+          "geste": "à souder, déchargés, la patte + sur la pastille carrée",
+          "soudure": true,
+          "raison": "aucun supercondensateur de 100 F au catalogue du fabricant"
+        }
+      ],
+      "fichiers": [
+        "thyra-reserve-gerbers.zip",
+        "thyra-reserve-composants.csv",
+        "thyra-reserve-positions.csv"
+      ]
+    }
+  ]
+}

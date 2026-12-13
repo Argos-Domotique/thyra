@@ -1,6 +1,7 @@
-"""Écrit le schéma KiCad de la carte (``.kicad_sch``) depuis ``carte.py``.
+"""Écrit les schémas KiCad (``.kicad_sch``) : celui des cartes à pastilles depuis
+``carte.py``, ceux des circuits imprimés depuis ``commandee.py``.
 
-Un seul feuillet A3. Chaque composant est dessiné dans son bloc ; chaque broche
+Un seul feuillet A3 par schéma (``Feuillet``). Chaque composant est dessiné dans son bloc ; chaque broche
 reçoit un bout de fil et une étiquette au nom de son réseau : KiCad relie les
 étiquettes de même nom. Une broche sans réseau reçoit une croix (non
 connectée). Les identifiants (UUID) sont tirés des références : deux
@@ -12,11 +13,9 @@ from __future__ import annotations
 import re
 import unicodedata
 import uuid
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
-from carte import COMPOSANTS, Composant
-
-COMPOSANTS_PAR_REF = {c.reference: c for c in COMPOSANTS}
+from carte import COMPOSANTS, Composant, composant
 
 ESPACE_NOMS = uuid.UUID("6f0a8a5e-3c1d-4f7a-9a51-7468797261aa")  # « thyra »
 VERSION_FICHIER = 20250114  # format des schémas de KiCad 9, lu par KiCad 10
@@ -201,6 +200,8 @@ def _gabarit_dipole(forme: str) -> Gabarit:
                trait, _remplissage()],
               [Sym("polyline"), [Sym("pts"), _xy(1.27, 1.27), _xy(1.27, -1.27)], trait, _remplissage()],
               [Sym("polyline"), [Sym("pts"), _xy(-2.54, 0), _xy(2.54, 0)], trait, _remplissage()]],
+        "L": [[Sym("rectangle"), [Sym("start"), -2.54, 1.016], [Sym("end"), 2.54, -1.016], trait,
+               _remplissage("outline")]],
         "SW": [[Sym("circle"), [Sym("center"), -1.778, 0], [Sym("radius"), 0.508], trait, _remplissage()],
                [Sym("circle"), [Sym("center"), 1.778, 0], [Sym("radius"), 0.508], trait, _remplissage()],
                [Sym("polyline"), [Sym("pts"), _xy(-1.27, 0.254), _xy(1.778, 1.524)], trait, _remplissage()],
@@ -210,20 +211,24 @@ def _gabarit_dipole(forme: str) -> Gabarit:
     dessins["REED"] = dessins["SW"] + [
         [Sym("rectangle"), [Sym("start"), -2.54, 2.286], [Sym("end"), 2.54, -1.016], _trait(0.1524, "dash"),
          _remplissage()]]
+    # « DK » : la diode des empreintes, dont la broche 1 est la cathode (à droite).
+    dessins["DK"] = dessins["D"]
+    gauche, droite = ("2", "1") if forme == "DK" else ("1", "2")
     corps = [Sym("symbol"), f"{forme}_0_1", *dessins[forme]]
-    unite = [Sym("symbol"), f"{forme}_1_1", _broche("1", "~", -3.81, 0, 0, 1.27), _broche("2", "~", 3.81, 0, 180, 1.27)]
-    lettre = {"R": "R", "F": "F", "C": "C", "CP": "C", "D": "D", "SW": "S", "REED": "S"}[forme]
+    unite = [Sym("symbol"), f"{forme}_1_1", _broche(gauche, "~", -3.81, 0, 0, 1.27),
+             _broche(droite, "~", 3.81, 0, 180, 1.27)]
+    lettre = {"R": "R", "F": "F", "C": "C", "CP": "C", "D": "D", "SW": "S", "REED": "S", "L": "L", "DK": "D"}[forme]
     expr = _entete(nom, lettre, False) + [corps, unite]
-    return Gabarit(nom, expr, {"1": (-3.81, 0, "gauche"), "2": (3.81, 0, "droite")}, 2.54, 3.81)
+    return Gabarit(nom, expr, {gauche: (-3.81, 0, "gauche"), droite: (3.81, 0, "droite")}, 2.54, 3.81)
 
 
-DIPOLES = ("R", "F", "C", "CP", "D", "SW", "REED")
+DIPOLES = ("R", "F", "C", "CP", "D", "SW", "REED", "L", "DK")
 
 
-def gabarits() -> dict[str, Gabarit]:
+def gabarits(composants=COMPOSANTS) -> dict[str, Gabarit]:
     """Le gabarit de chaque composant, par référence."""
     communs = {f: _gabarit_dipole(f) for f in DIPOLES}
-    return {c.reference: communs[c.forme] if c.forme in DIPOLES else _gabarit_module(c) for c in COMPOSANTS}
+    return {c.reference: communs[c.forme] if c.forme in DIPOLES else _gabarit_module(c) for c in composants}
 
 
 # --- Mise en page --------------------------------------------------------------
@@ -238,6 +243,53 @@ BLOCS = {
     "Moteur": (177.8, 25.4, 1, 78.74),
     "Commandes et capteurs": (256.54, 25.4, 2, 76.2),
 }
+NOTES = (15.24, 226.06)  # coin haut gauche du bloc de notes
+
+
+def notes() -> list[str]:
+    """Le bloc « Notes » : ce que le dessin ne dit pas, pour câbler la carte."""
+    lignes = ["Notes"]
+    lignes.append(f"R3 = {composant('R3').valeur}Ω : limite du DRV8871 = 64 / R3 (kΩ) A, "
+                  "force au calage sous 50 N au bord du vantail (à calibrer à l’essai).")
+    lignes.append("Tout passe par la réserve : le chargeur (U7, 0,5 A) borne le courant pris au 12 V ; "
+                  "le moteur est piloté en MLI à 12 V moyens.")
+    lignes.append("Rappels de 100 kΩ côté câble, filtres 10 kΩ / 100 nF côté broche ; contacts au 0 V. "
+                  "Adresse Modbus = valeur des micro-interrupteurs + 1.")
+    for c in COMPOSANTS:
+        if c.note:
+            lignes.append(f"{c.reference} ({c.valeur}) : {c.note}.")
+    return lignes
+
+
+@dataclass(frozen=True)
+class Feuillet:
+    """Un schéma : ce qui le distingue d’un autre."""
+    projet: str
+    titre: str
+    composants: tuple[Composant, ...]
+    blocs: dict
+    notes: tuple[str, ...]
+    empreintes: dict[str, str] = field(default_factory=dict)  # référence → empreinte (circuit imprimé)
+    commentaires: tuple[str, ...] = COMMENTAIRES
+    cle: str = ""  # distingue ses identifiants de ceux d’un autre schéma
+
+    def uuid(self, *cles: str) -> str:
+        return _uuid(self.cle, *cles) if self.cle else _uuid(*cles)
+
+    @property
+    def racine(self) -> str:
+        return self.uuid("feuillet")
+
+    def sur_carte(self, reference: str) -> bool:
+        """Faux : hors du circuit imprimé, au bout d’un fil ou enfiché."""
+        return not self.empreintes or reference in self.empreintes
+
+
+def feuillet_a_la_main() -> Feuillet:
+    """Le schéma des cartes à pastilles."""
+    return Feuillet("thyra", TITRE, COMPOSANTS, BLOCS, tuple(notes()))
+
+
 ECART = PAS  # entre deux composants d’une colonne
 TITRE_BLOC = 3.0
 
@@ -254,12 +306,13 @@ class Place:
     y: float
 
 
-def placer() -> list[Place]:
+def placer(feuillet: Feuillet | None = None) -> list[Place]:
     """Place chaque composant dans son bloc, en colonnes, de haut en bas."""
-    tous = gabarits()
+    feuillet = feuillet or feuillet_a_la_main()
+    tous = gabarits(feuillet.composants)
     places = []
-    for bloc, (x0, y0, colonnes, largeur) in BLOCS.items():
-        membres = [c for c in COMPOSANTS if c.bloc == bloc]
+    for bloc, (x0, y0, colonnes, largeur) in feuillet.blocs.items():
+        membres = [c for c in feuillet.composants if c.bloc == bloc]
         hauteurs = [0.0] * colonnes
         for i, c in enumerate(membres):
             g = tous[c.reference]
@@ -274,7 +327,7 @@ def placer() -> list[Place]:
 
 # --- Feuillet ------------------------------------------------------------------
 
-def _instance(p: Place, racine: str) -> list:
+def _instance(p: Place, f: Feuillet) -> list:
     c, g = p.composant, p.gabarit
     haut = p.y - g.demi_hauteur - PAS * 0.5
     bas = p.y + g.demi_hauteur + PAS * 0.5
@@ -284,22 +337,24 @@ def _instance(p: Place, racine: str) -> list:
     else:
         ref = (p.x, haut - 0.254)
         val = (p.x, bas + 0.762)
+    empreinte = f.empreintes.get(c.reference, "")
     expr = [Sym("symbol"), [Sym("lib_id"), g.nom], [Sym("at"), p.x, p.y, 0], [Sym("unit"), 1],
-            [Sym("exclude_from_sim"), Sym("no")], [Sym("in_bom"), Sym("yes")], [Sym("on_board"), Sym("yes")],
-            [Sym("dnp"), Sym("no")], [Sym("uuid"), _uuid("symbole", c.reference)],
+            [Sym("exclude_from_sim"), Sym("no")], [Sym("in_bom"), Sym("yes")],
+            [Sym("on_board"), Sym("yes" if f.sur_carte(c.reference) else "no")],
+            [Sym("dnp"), Sym("no")], [Sym("uuid"), f.uuid("symbole", c.reference)],
             _propriete("Reference", c.reference, *ref),
             _propriete("Value", c.valeur, *val),
-            _propriete("Footprint", "", p.x, p.y, cache=True),
+            _propriete("Footprint", f"thyra:{empreinte}" if empreinte else "", p.x, p.y, cache=True),
             _propriete("Datasheet", "", p.x, p.y, cache=True),
             _propriete("Description", c.role, p.x, p.y, cache=True)]
     for b in c.broches:
-        expr.append([Sym("pin"), b.numero, [Sym("uuid"), _uuid("broche", c.reference, b.numero)]])
-    expr.append([Sym("instances"), [Sym("project"), "thyra",
-                                     [Sym("path"), f"/{racine}", [Sym("reference"), c.reference], [Sym("unit"), 1]]]])
+        expr.append([Sym("pin"), b.numero, [Sym("uuid"), f.uuid("broche", c.reference, b.numero)]])
+    expr.append([Sym("instances"), [Sym("project"), f.projet,
+                                     [Sym("path"), f"/{f.racine}", [Sym("reference"), c.reference], [Sym("unit"), 1]]]])
     return expr
 
 
-def _connexions(p: Place) -> list:
+def _connexions(p: Place, f: Feuillet) -> list:
     """Le bout de fil et l’étiquette de chaque broche, ou sa croix."""
     sortie = []
     for b in p.composant.broches:
@@ -307,65 +362,47 @@ def _connexions(p: Place) -> list:
         x, y = p.x + bx, p.y - by
         cle = (p.composant.reference, b.numero)
         if b.reseau is None:
-            sortie.append([Sym("no_connect"), [Sym("at"), x, y], [Sym("uuid"), _uuid("croix", *cle)]])
+            sortie.append([Sym("no_connect"), [Sym("at"), x, y], [Sym("uuid"), f.uuid("croix", *cle)]])
             continue
         fin = x - FIL if cote == "gauche" else x + FIL
         sortie.append([Sym("wire"), [Sym("pts"), _xy(x, y), _xy(fin, y)], _trait(0),
-                       [Sym("uuid"), _uuid("fil", *cle)]])
+                       [Sym("uuid"), f.uuid("fil", *cle)]])
         angle, justifier = (180, ("right", "bottom")) if cote == "gauche" else (0, ("left", "bottom"))
         sortie.append([Sym("label"), b.reseau, [Sym("at"), fin, y, angle],
-                       _effets(justifier=justifier), [Sym("uuid"), _uuid("etiquette", *cle)]])
+                       _effets(justifier=justifier), [Sym("uuid"), f.uuid("etiquette", *cle)]])
     return sortie
 
 
-NOTES = (15.24, 226.06)  # coin haut gauche du bloc de notes
-
-
-def notes() -> list[str]:
-    """Le bloc « Notes » : ce que le dessin ne dit pas, pour câbler la carte."""
-    lignes = ["Notes"]
-    lignes.append(f"R3 = {COMPOSANTS_PAR_REF['R3'].valeur}Ω : limite du DRV8871 = 64 / R3 (kΩ) A, "
-                  "force au calage sous 50 N au bord du vantail (à calibrer à l’essai).")
-    lignes.append("Tout passe par la réserve : le chargeur (U7, 0,5 A) borne le courant pris au 12 V ; "
-                  "le moteur est piloté en MLI à 12 V moyens.")
-    lignes.append("Rappels de 100 kΩ côté câble, filtres 10 kΩ / 100 nF côté broche ; contacts au 0 V. "
-                  "Adresse Modbus = valeur des micro-interrupteurs + 1.")
-    for c in COMPOSANTS:
-        if c.note:
-            lignes.append(f"{c.reference} ({c.valeur}) : {c.note}.")
-    return lignes
-
-
-def _texte(texte, x, y, taille=POLICE, gras=False, cle=None):
+def _texte(f: Feuillet, texte, x, y, cle, taille=POLICE, gras=False):
     return [Sym("text"), texte, [Sym("exclude_from_sim"), Sym("no")], [Sym("at"), x, y, 0],
-            _effets(taille, justifier=("left", "bottom"), gras=gras), [Sym("uuid"), _uuid("texte", cle or texte)]]
+            _effets(taille, justifier=("left", "bottom"), gras=gras), [Sym("uuid"), f.uuid("texte", cle)]]
 
 
-def schema() -> str:
-    """Le contenu du fichier ``thyra.kicad_sch``."""
-    racine = _uuid("feuillet")
-    places = placer()
+def schema(f: Feuillet | None = None) -> str:
+    """Le contenu d’un ``.kicad_sch`` ; sans argument, celui des cartes à pastilles."""
+    f = f or feuillet_a_la_main()
+    places = placer(f)
     vus, bibliotheque = set(), [Sym("lib_symbols")]
     for p in places:
         if p.gabarit.nom not in vus:
             vus.add(p.gabarit.nom)
             bibliotheque.append(p.gabarit.expr)
-    bloc_cartouche = [Sym("title_block"), [Sym("title"), TITRE], [Sym("rev"), REVISION],
+    bloc_cartouche = [Sym("title_block"), [Sym("title"), f.titre], [Sym("rev"), REVISION],
                       [Sym("company"), SOCIETE]]
-    for i, texte in enumerate(COMMENTAIRES, start=1):
+    for i, texte in enumerate(f.commentaires, start=1):
         bloc_cartouche.append([Sym("comment"), i, texte])
     expr = [Sym("kicad_sch"), [Sym("version"), VERSION_FICHIER], [Sym("generator"), "thyra-generer"],
-            [Sym("generator_version"), "1"], [Sym("uuid"), racine], [Sym("paper"), "A3"],
+            [Sym("generator_version"), "1"], [Sym("uuid"), f.racine], [Sym("paper"), "A3"],
             bloc_cartouche, bibliotheque]
-    for bloc, (x0, y0, _, _) in BLOCS.items():
-        expr.append(_texte(bloc, x0, y0 + TITRE_BLOC, 2.54, gras=True, cle=f"bloc/{bloc}"))
-    for i, ligne in enumerate(notes()):
-        expr.append(_texte(ligne, NOTES[0], NOTES[1] + i * 1.8 * POLICE + (0 if i == 0 else 1.5),
-                           2.54 if i == 0 else POLICE, gras=i == 0, cle=f"note/{i}"))
+    for bloc, (x0, y0, _, _) in f.blocs.items():
+        expr.append(_texte(f, bloc, x0, y0 + TITRE_BLOC, f"bloc/{bloc}", 2.54, gras=True))
+    for i, ligne in enumerate(f.notes):
+        expr.append(_texte(f, ligne, NOTES[0], NOTES[1] + i * 1.8 * POLICE + (0 if i == 0 else 1.5),
+                           f"note/{i}", 2.54 if i == 0 else POLICE, gras=i == 0))
     for p in places:
-        expr += _connexions(p)
+        expr += _connexions(p, f)
     for p in places:
-        expr.append(_instance(p, racine))
+        expr.append(_instance(p, f))
     expr.append([Sym("sheet_instances"), [Sym("path"), "/", [Sym("page"), "1"]]])
     expr.append([Sym("embedded_fonts"), Sym("no")])
     return ecrire(expr) + "\n"
@@ -376,21 +413,21 @@ def _renomme(expr: list, nouveau: str) -> list:
     return [expr[0], nouveau, *expr[2:]]
 
 
-def bibliotheque() -> str:
-    """Le contenu de ``thyra.kicad_sym`` : les symboles du schéma."""
+def bibliotheque(composants=COMPOSANTS) -> str:
+    """Une bibliothèque ``.kicad_sym`` : les symboles de ces composants."""
     vus, expr = set(), [Sym("kicad_symbol_lib"), [Sym("version"), VERSION_BIBLIOTHEQUE],
                         [Sym("generator"), "thyra-generer"], [Sym("generator_version"), "1"]]
-    for g in gabarits().values():
+    for g in gabarits(composants).values():
         if g.nom not in vus:
             vus.add(g.nom)
             expr.append(_renomme(g.expr, _court(g.nom)))
     return ecrire(expr) + "\n"
 
 
-def table_des_bibliotheques() -> str:
+def table_des_bibliotheques(nom: str = "thyra") -> str:
     """``sym-lib-table`` : la bibliothèque du projet."""
     return ('(sym_lib_table\n\t(version 7)\n\t(lib (name "thyra") (type "KiCad") '
-            '(uri "${KIPRJMOD}/thyra.kicad_sym") (options "") (descr "Symboles de la carte Thyra"))\n)\n')
+            f'(uri "${{KIPRJMOD}}/{nom}.kicad_sym") (options "") (descr "Symboles de la carte Thyra"))\n)\n')
 
 
 def projet() -> str:
