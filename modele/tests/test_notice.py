@@ -11,6 +11,7 @@ import re
 from dataclasses import replace
 from fractions import Fraction
 
+import FreeCAD
 import pytest
 
 from parametres import PREREGLAGES
@@ -21,7 +22,7 @@ from porte.chiffrage import DECOUPEES_DANS, FOURNIES_AVEC, PIECES, QUINCAILLERIE
 from porte.fixations import emplacements
 from porte.modele import MONTANT_Y, construire
 from porte.notice import (ETAPES, FINIE, MUR_SEUL, REGLAGES, genre, image, image_mur, json_notice,
-                          nom_image, nom_image_mur, notice, ouverture, poser)
+                          mise_en_scene, nom_image, nom_image_mur, notice, ouverture, poser)
 from porte.pdf import largeur_texte
 from porte.prix import table_versionnee
 
@@ -877,3 +878,83 @@ def test_l_etape_de_la_boite_dit_ce_qui_referme_chaque_trou(nom):
     percages = contenu["avant_le_montage"]["percages_boitier"]
     for p in percages:
         assert f"« {p['nom']} »" in consignes and p["etancheite"] in consignes, p["nom"]
+
+
+# --- Les corrections des tests humains : 2.2, 6.2, 11.1 et 14.10 (ticket #36) ------
+
+
+def _sous_etape(nom, cote, numero, sous):
+    return _notice(nom, cote)["etapes"][numero - 1]["sous_etapes"][sous - 1]
+
+
+@pytest.mark.parametrize("nom,cote", CAS)
+def test_l_image_des_patins_montre_le_u_ouverture_vers_le_haut(nom, cote):
+    """La consigne pose le U à l’envers : l’image dessine le fond du U en bas,
+    les patins et les vis en haut, le bord gauche resté à gauche."""
+    x = next(x for x in poser(_modele(nom, cote)) if (x.numero, x.sous) == (2, 2))
+    assert "ouverture vers le haut" in " ".join(_sous_etape(nom, cote, 2, 2)["consignes"])
+    vu = mise_en_scene(x)
+    u, = [p.forme.BoundBox for p in vu.deja_posees if p.designation == "U du haut"]
+    patins = [p.forme.BoundBox for p in vu.en_valeur]
+    assert len(patins) == 2
+    for b in patins:
+        assert b.ZMax == pytest.approx(u.ZMax, abs=0.01) and b.ZMin > u.Center.z
+    for (_, avant), (_, dessine) in zip(x.fixations, vu.fixations):
+        assert dessine.point[0] == avant.point[0]
+        assert dessine.point[2] == pytest.approx(u.ZMax - 6, abs=0.01)
+    assert vu.vue[2] > 0  # vu d’en haut : on voit dans le U
+    svg = image(x)
+    assert svg != image(replace(x, sous_etape=replace(x.sous_etape, a_l_envers=False)))
+
+
+@pytest.mark.parametrize("numero,sous,designation", [(2, 2, "Patin"), (6, 2, "couvre-joint"),
+                                                     (17, 2, "capot")])
+@pytest.mark.parametrize("nom,cote", CAS)
+def test_l_espacement_des_fixations_est_celui_des_cotes_de_l_image(nom, cote, numero, sous, designation):
+    """Ce que dit la consigne est ce que cote l’image, et la carte de
+    l’article n’annonce pas un autre espacement."""
+    se = _sous_etape(nom, cote, numero, sous)
+    cotes = {m for c in se["cotes"] for m in re.findall(r"tous les ([\d,]+) mm", c)}
+    dits = {m for c in se["consignes"] for m in re.findall(r"tous les ([\d,]+) mm", c)}
+    assert len(cotes) == 1 and dits == cotes
+    articles = [q["designation"] for q in se["quincaillerie"]]
+    assert any(designation in a for a in articles)
+    assert not any("tous les" in a for a in articles)
+
+
+@pytest.mark.parametrize("nom,cote", CAS)
+def test_les_trous_du_couvercle_sont_cotes_sur_le_couvercle_dessine(nom, cote):
+    """11.1 dessine le couvercle à côté de la boîte, percé : chaque trou coté
+    est un trou du couvercle dessiné, et rien de la boîte ne le recouvre."""
+    modele = _modele(nom, cote)
+    x = next(x for x in poser(modele) if (x.numero, x.sous) == (11, 1))
+    vu = mise_en_scene(x)
+    couvercle, = [p for p in vu.en_valeur if p.designation == "Couvercle"]
+    boite, = [p for p in vu.en_valeur if p.designation == "Boîte étanche"]
+    b = couvercle.forme.BoundBox
+    assert b.XMax < boite.forme.BoundBox.XMin  # à sa gauche
+    trous = [p for p in modele.percages_boitier if p.face == "couvercle"]
+    assert {p.nom for p in trous} == {"Bouton local", "LED tricolore", "Axe du levier"}
+    for trou in trous:
+        c, = [c for c in vu.cotes if f"« {trou.nom} »" in c.objet]
+        px, py, pz = c.ancre
+        assert b.XMin < px < b.XMax and b.ZMin < pz < b.ZMax and py == pytest.approx(b.YMin)
+        milieu = FreeCAD.Vector(px, (b.YMin + b.YMax) / 2, pz)
+        assert not couvercle.forme.isInside(milieu, 0.01, True), trou.nom  # le trou y est
+        for trait in c.traits:
+            assert all(b.XMin - 0.01 <= q[0] <= b.XMax + 0.01 for q in trait)
+    # Il n’est pas posé pour autant : il l’est à « Équiper le couvercle ».
+    assert all(p.designation != "Couvercle" for p in x.nouvelles + x.en_valeur)
+
+
+@pytest.mark.parametrize("nom", PREREGLAGES)
+def test_le_chargeur_dit_a_quoi_sert_son_ecran_et_quels_boutons_presser(nom):
+    consignes = _sous_etape(nom, "droite", 14, 10)["consignes"]
+    texte = " ".join(consignes)
+    for mot in ("limite le courant", "ne servent qu’à le régler", "U/I", "la molette", "2,50 V", "0,50 A",
+                "15,00 V", "OPEN ON", "rien sur OUT"):
+        assert mot in texte, mot
+    # Les gestes avant la première cellule, la sortie automatique après la dernière.
+    ordre = [next(i for i, c in enumerate(consignes) if mot in c) for mot in
+             ("ne servent qu’à le régler", "2,50 V", "cellules 2 à 6", "15,00 V", "OPEN ON")]
+    assert ordre == sorted(ordre)

@@ -73,6 +73,7 @@ from porte.carte import (
     CARTE_PRINCIPALE,
     CARTE_RESERVE,
     FILS,
+    LEVE_DS3231,
     Liaison,
     Pose,
     liaisons_fils,
@@ -103,6 +104,7 @@ FORMAT = 2  # version du format de la notice : change si un champ change de sens
 # à gauche, x change de signe. Côté protégé : y < 0.
 DEVANT = (1, -2, 1.2)  # côté protégé, au-dessus, du côté du rangement
 DESSOUS = (1, -2, -1.2)  # côté protégé, par en dessous (l’intérieur du U)
+DANS_LE_U = (1, -2, 1.8)  # d’un peu plus haut : dans le U retourné
 DERRIERE = (1, 2, 1.2)  # côté du mur, au-dessus (avant la pose : le mur cacherait tout)
 DESSUS = (1, -1, 2.5)  # côté protégé, de haut (la porte posée, mur derrière)
 
@@ -140,6 +142,8 @@ class SousEtape:
     ensemble: str | None = None  # celui de l’étape si None
     plan: str = ""  # l’image est le plan de cette carte (PLANS)
     liaisons: tuple[str, ...] = ()  # ce qu’elle relie : CABLAGES, FILS, « module », « carte de la réserve »
+    a_l_envers: bool = False  # l’image retourne tout sur sa longueur, comme on le pose sur l’établi
+    a_cote: tuple[str, ...] = ()  # pièces posées plus tard, dessinées à gauche des autres
 
 
 @dataclass(frozen=True)
@@ -174,6 +178,9 @@ RIVETS_CLOISON = "Rivets des équerres de la cloison arrière (4 par équerre)"
 RALLONGE = "Rallonge des capteurs, des raccords à la carte (1 m)"
 RACCORDS = "Raccords étanches des fils des capteurs sur la rallonge (2 par capteur)"
 RALLONGE_COLLEE = "Rallonge collée sur la face avant du U (points de mastic)"
+VIS_PATINS = "Patins PEHD vissés à travers les ailes du U"
+RIVETS_COUVRE_JOINT = "Rivets du couvre-joint sur le U"
+VIS_CAPOT = "Vis du capot sur le couvre-joint et sur le montant (2)"
 VIS_ENTRETOISES = "Vis des entretoises (2 par entretoise)"
 VIS_MOYEUX = "Moyeux vissés sur la manivelle et sur le levier (3 vis M3 chacun)"
 LEVIER = "levier de débrayage"  # le gros plan du couvercle
@@ -211,13 +218,16 @@ ETAPES: list[Etape] = [
           pieces=("U du haut",), vue=DEVANT, cotes=("lumière",)),
         S(("Les patins sont deux bandes de plastique (PEHD) : le vantail glisse entre elles sans "
            "toucher l’aluminium du U. Aucune colle ne tient sur ce plastique : ils se vissent.",
-           "Poser le U à l’envers sur l’établi, ouverture vers le haut. Percer ses ailes à Ø 4 aux "
-           "cotes de l’image.",
+           "Retourner le U sur sa longueur et le poser à l’envers sur l’établi, ouverture vers le haut, "
+           "comme sur l’image : son bord gauche reste à gauche, son aile avant (celle de la lumière) passe "
+           "derrière, et le « bas du U » des cotes est en haut.",
+           "Percer chaque aile à Ø 4 aux cotes de l’image : {vis_patins} trous, tous les {pas_patins} mm. "
+           "Dans l’aile avant, un trou s’en écarte un peu : il laisse la place à la patte d’un capteur.",
            "Serrer un patin contre chaque aile, au ras du bord. Par chaque trou, percer le patin à "
            "Ø 2 sur 10 mm, pas plus, puis visser de l’extérieur, sans écraser le plastique.",
            "Le vantail doit glisser entre les deux patins sans forcer : vérifier avec une chute de tôle."),
           pieces=("Patin PEHD",),
-          quincaillerie=(_q("Patins PEHD vissés à travers les ailes du U (tous les 200 mm)"),)),
+          quincaillerie=(_q(VIS_PATINS),), vue=DANS_LE_U, a_l_envers=True),
     ), vue=DESSOUS),
     Etape("Équiper le vantail", VANTAIL, (
         S(("Poser le vantail à plat sur l’établi, face protégée vers soi.",
@@ -268,9 +278,9 @@ ETAPES: list[Etape] = [
     Etape("Poser le couvre-joint", PORTE, (
         S(("Poser le couvre-joint sur le dessus du U, contre le côté du mur, d’un montant à l’autre.",),
           pieces=("Couvre-joint",)),
-        S(("Le riveter sur le U tous les 200 mm : percer à Ø 4,9 à travers le plat et le U.",),
+        S(("Le riveter sur le U tous les {pas_couvre_joint} mm : percer à Ø 4,9 à travers le plat et le U.",),
           montre=("Couvre-joint",),
-          quincaillerie=(_q("Rivets du couvre-joint sur le U (tous les 200 mm)"),)),
+          quincaillerie=(_q(RIVETS_COUVRE_JOINT),)),
     )),
     Etape("Poser les capteurs", PORTE, (
         S(("Percer la patte aux cotes de l’image : en haut, deux trous Ø 4,9 pour les rivets ; en "
@@ -349,14 +359,14 @@ ETAPES: list[Etape] = [
     ), au_mur=True),
     Etape("Préparer la boîte", BOITIER, (
         S(("Sur l’établi, percer la boîte et son couvercle selon la planche 4/6 (foret étagé), "
-           "ébavurer.",
+           "ébavurer. Le couvercle, livré avec elle, est dessiné à sa gauche.",
            "Le passage de l’arbre est une lumière, car l’arbre monte quand on débraye : percer deux trous "
            "Ø 9, l’un {debrayage} mm au-dessus de l’autre, et limer ce qui reste entre eux.",
            "La boîte est vendue {indice} : elle ne laisse pas entrer l’eau. Pour qu’elle le reste, "
            "chaque trou percé sera refermé par sa pièce. {etancheites}.",
            "Ne percer aucun autre trou, pas même les trous de fixation amorcés dans le fond : ils "
            "restent bouchés."),
-          pieces=("Boîte étanche",), cotes=("perçages",)),
+          pieces=("Boîte étanche",), cotes=("perçages",), a_cote=("Couvercle",)),
         S(("Visser les deux presse-étoupes dessous, leur joint plat dehors contre la boîte, l’écrou dedans.",),
           pieces=("Presse-étoupe",), vue=DESSOUS),
     )),
@@ -422,7 +432,9 @@ ETAPES: list[Etape] = [
            "tableau. Le transistor se soude sur son adaptateur avant.",
            "Sur le DRV8871, retirer la résistance de limite de courant et souder R3 à sa place : elle "
            "borne la force du moteur. Y monter son bornier du moteur.",
-           "Mettre la pile CR1220 dans le DS3231. L’ESP32 attend la sous-étape 14.8."),
+           "La pile CR1220 du DS3231 se loge sous lui : la mettre avant de le souder, puce dessus, et tenir "
+           "son circuit à {leve_ds3231} mm de la carte, pour que la pile ne la touche pas.",
+           "L’ESP32 attend la sous-étape 14.8."),
           pieces=("Module DRV8871", "Résistance R3 1", "Module INA219", "Module DS3231", "Module RS-485",
                   "Abaisseur 5 V", "Transistor de coupure"), ensemble=CARTE, plan=CARTE,
           liaisons=("module",)),
@@ -460,14 +472,28 @@ ETAPES: list[Etape] = [
           ensemble=RESERVE, plan=RESERVE, liaisons=("carte de la réserve",)),
         S(("Attention : une réserve chargée ne pique pas, mais un court-circuit fait fondre un outil. "
            "Retirer bagues et bracelets, garder la carte sur du bois, ne rien poser dessus.",
-           "Brancher le 12 V sur IN+ et IN− du chargeur, rien sur OUT. Le régler à 2,50 V et 0,50 A, "
-           "puis couper sa sortie.",
+           "Le chargeur remplit la réserve. Vides, les supercondensateurs prendraient tout le courant que "
+           "l’alimentation peut donner : il limite le courant, et cesse de charger à la bonne tension. Son "
+           "écran, ses deux boutons et sa molette ne servent qu’à le régler, ici ; ensuite il travaille seul, "
+           "couvercle fermé.",
+           "Brancher le 12 V sur IN+ et IN−, rien sur OUT. Appuyer sur U/I, le bouton du bas : un chiffre de "
+           "la tension clignote. Tourner la molette le change, appuyer sur la molette passe au chiffre "
+           "suivant. Régler 2,50 V.",
+           "Appuyer encore sur U/I : c’est le tour du courant. Régler 0,50 A de même, puis appuyer une "
+           "dernière fois sur U/I pour sortir (il sort seul après 10 s sans geste). SW, le bouton du "
+           "haut, ne change que l’affichage.",
+           "Hors réglage, appuyer sur la molette allume ou coupe la sortie : le voyant ON le dit. Ne pas la "
+           "tourner alors, elle changerait la tension. Couper la sortie.",
            "Relier OUT+ à la patte + de la cellule 1 et OUT− à sa patte −, puis allumer la sortie. "
            "Attendre que le courant tombe presque à zéro (une dizaine de minutes), couper la sortie. "
            "Faire de même pour les cellules 2 à 6, une par une.",
            "Mesurer chaque cellule : 2,5 V, jamais plus de 2,7 V. Toute la réserve fait alors 15 V.",
-           "Régler enfin le chargeur à 15,0 V et 0,50 A, sortie allumée dès qu’il reçoit du courant "
-           "(réglage « OPEN » sur ON), puis le débrancher. Couvrir la carte de la réserve."),
+           "Débrancher la dernière cellule, rien sur OUT. Par les mêmes gestes, régler 15,00 V et 0,50 A.",
+           "Puis appuyer longuement sur U/I : l’écran montre OPEN OFF ou OPEN ON. Appuyer longuement sur la "
+           "molette jusqu’à lire OPEN ON (la sortie s’allumera dès que le chargeur reçoit du courant), puis "
+           "longuement sur U/I pour sortir.",
+           "Vérifier : couper puis remettre le 12 V. L’écran doit montrer 15,00 V et le voyant ON s’allumer "
+           "seul. Débrancher le chargeur et couvrir la carte de la réserve."),
           pieces=("Chargeur",), montre=("Supercondensateur",), ensemble=RESERVE),
         S(("Visser quatre entretoises par carte et quatre pour le chargeur, au-dessus du moteur, vis par "
            "le dos de la platine.",
@@ -524,10 +550,10 @@ ETAPES: list[Etape] = [
            "Le poser sur la zone de rangement, l’arbre dans sa lumière ; sa face avant couvre le "
            "bord du montant côté rangement."),
           pieces=("Capot", "Mousse du joint")),
-        S(("Le visser sur le couvre-joint tous les 150 mm et, par sa face avant, sur le montant "
+        S(("Le visser sur le couvre-joint tous les {pas_capot} mm et, par sa face avant, sur le montant "
            "côté rangement (2 vis).",),
           montre=("Capot",),
-          quincaillerie=(_q("Vis du capot sur le couvre-joint (tous les 150 mm) et sur le montant (2)"),)),
+          quincaillerie=(_q(VIS_CAPOT),)),
     )),
     Etape("Équiper le couvercle", COUVERCLE, (
         S(("Sur l’établi, monter le bouton local dans son trou du couvercle.",),
@@ -649,6 +675,7 @@ class Posee:
     cotes: tuple[Cote, ...] = ()  # où se pose ce qu’elle pose (porte/cotes.py)
     poses: tuple[Pose, ...] = ()  # les trous des composants qu’elle pose sur une carte
     liaisons: tuple[Liaison, ...] = ()  # ce qu’elle relie
+    a_cote: tuple[Piece, ...] = ()  # posées plus tard, dessinées à gauche des autres (mise_en_scene)
     leve: tuple[Piece, ...] = ()  # les mêmes pièces, levier levé : le second panneau du ressort
     geste: tuple[Point, ...] = ()  # le chemin du bout de la poignée quand on lève le levier
 
@@ -916,7 +943,8 @@ def cotes_percages(modele: Modele) -> list[Cote]:
     """Les perçages de la boîte et du couvercle, comme la planche 4 : x depuis
     le bord gauche de la pièce percée, z depuis son bas (fond, couvercle), y
     depuis le bord ouvert de la boîte (dessous)."""
-    corps, couvercle = (modele.piece(n).forme.BoundBox for n in ("Boîte étanche 1", "Couvercle 1"))
+    couvercle_nom = "Couvercle 1"
+    corps, couvercle = (modele.piece(n).forme.BoundBox for n in ("Boîte étanche 1", couvercle_nom))
     sortie = []
     for x in modele.percages_boitier:
         x0, h0, du_cote, du_bas = C.origine_percage(modele, x)
@@ -931,7 +959,8 @@ def cotes_percages(modele: Modele) -> list[Cote]:
         sortie.append(Cote(f"Perçage « {x.nom} », Ø {mm(x.diametre_mm)}{allonge}",
                            f"dans {FACES_PERCAGE[x.face]}, à {mm(x.x_mm - x0)} mm {du_cote} ; "
                            f"à {mm(x.h_mm - h0)} mm {du_bas}", traits, point,
-                           (round(x.x_mm - x0, 1), round(x.h_mm - h0, 1))))
+                           (round(x.x_mm - x0, 1), round(x.h_mm - h0, 1)),
+                           (couvercle_nom,) if x.face == "couvercle" else ()))
     return sortie
 
 
@@ -1101,6 +1130,7 @@ def poser(modele: Modele, etapes: list[Etape] | None = None, modules: dict | Non
                 mur_vignette=mur if porte_ailleurs and PORTE in au_mur else None,
                 fixations=tuple(fixations), fixations_posees=tuple(visserie_etape),
                 cable=CABLES[se.cable](modele) if se.cable else None,
+                a_cote=tuple(p for p in modele.pieces if _designe(p, se.a_cote)),
                 cotes=_cotes(modele, se, [p for p in nouvelles if p.nom not in sur_plan], reunies,
                              [p.nom for p in scene + reunies + nouvelles], fixations),
                 poses=tuple(poses(PLANS[se.plan], {p.nom for p in nouvelles}, modules)) if se.plan else (),
@@ -1112,6 +1142,67 @@ def poser(modele: Modele, etapes: list[Etape] | None = None, modules: dict | Non
     if restantes:
         raise ValueError(f"pièces posées par aucune étape : {[p.nom for p in restantes]}")
     return posees
+
+
+# --- Ce que l’image dessine autrement que le modèle -------------------------------
+
+ECART_A_COTE = 60  # mm entre les pièces de la sous-étape et celles dessinées à côté : rien ne se recouvre
+
+
+def _deplacee(piece: Piece, deplacer) -> Piece:
+    return depuis_forme(piece.nom, piece.groupe, piece.designation, piece.materiau, piece.section,
+                        piece.longueur_mm, deplacer(piece.forme))
+
+
+def _cote_deplacee(cote: Cote, point) -> Cote:
+    """La cote, ses points dessinés déplacés ; son texte ne change pas."""
+    def segments(traits):
+        return tuple((point(a), point(b)) for a, b in traits)
+
+    return replace(cote, traits=segments(cote.traits), attaches=segments(cote.attaches),
+                   ancre=None if cote.ancre is None else point(cote.ancre))
+
+
+def mise_en_scene(posee: Posee) -> Posee:
+    """La sous-étape telle que son image la dessine : retournée sur l’établi
+    (`a_l_envers`), ou avec des pièces posées à gauche des autres (`a_cote`).
+    Seul le dessin change : les cotes gardent leur texte."""
+    if posee.a_cote:
+        gauche = min(p.forme.BoundBox.XMin for p in posee.en_valeur + posee.deja_posees)
+        dx = gauche - ECART_A_COTE - max(p.forme.BoundBox.XMax for p in posee.a_cote)
+        noms = {p.nom for p in posee.a_cote}
+
+        def glisser(forme):
+            forme.translate(FreeCAD.Vector(dx, 0, 0))
+            return forme
+
+        posee = replace(
+            posee, en_valeur=posee.en_valeur + tuple(_deplacee(p, glisser) for p in posee.a_cote), a_cote=(),
+            cotes=tuple(_cote_deplacee(c, lambda q: (q[0] + dx, q[1], q[2])) if noms & set(c.pieces) else c
+                        for c in posee.cotes))
+    if posee.sous_etape.a_l_envers:
+        # Un demi-tour autour de la longueur (x) : la gauche reste à gauche.
+        toutes = [p.forme.BoundBox for p in posee.en_valeur + posee.deja_posees]
+        y0, y1 = min(b.YMin for b in toutes), max(b.YMax for b in toutes)
+        z0, z1 = min(b.ZMin for b in toutes), max(b.ZMax for b in toutes)
+
+        def tourner(forme):
+            forme.rotate(FreeCAD.Vector(0, (y0 + y1) / 2, (z0 + z1) / 2), FreeCAD.Vector(1, 0, 0), 180)
+            return forme
+
+        def point(q):
+            return q[0], y0 + y1 - q[1], z0 + z1 - q[2]
+
+        def emplacement(e: Emplacement) -> Emplacement:
+            return replace(e, point=point(e.point), sens=(e.sens[0], -e.sens[1], -e.sens[2]))
+
+        posee = replace(
+            posee, en_valeur=tuple(_deplacee(p, tourner) for p in posee.en_valeur),
+            deja_posees=tuple(_deplacee(p, tourner) for p in posee.deja_posees),
+            fixations=tuple((r, emplacement(e)) for r, e in posee.fixations),
+            fixations_posees=tuple(emplacement(e) for e in posee.fixations_posees),
+            cotes=tuple(_cote_deplacee(c, point) for c in posee.cotes))
+    return posee
 
 
 # --- Le mur percé --------------------------------------------------------------
@@ -1917,6 +2008,7 @@ def image(posee: Posee) -> str:
         return _image_plan(posee)
     if posee.sous_etape.gros_plan:
         return _image_gros_plan(posee)
+    posee = mise_en_scene(posee)
     murs = [forme_mur(posee.mur)] if posee.mur is not None else []
     bord = projeter([], posee.vue, bord_ouverture(posee.mur)).coupes if murs else ()
     valeur, reste, mur, scene = _classer(list(posee.en_valeur), list(posee.deja_posees), murs,
@@ -1927,6 +2019,8 @@ def image(posee: Posee) -> str:
                if posee.en_valeur and not valeur else [])
     classes = (bord, mur, reste, valeur, posee.apercu, cachees)
     cadre = (COLONNE, MARGE_IMAGE, LARGEUR_SOUS - COLONNE, HAUTEUR_SOUS - MARGE_IMAGE)
+    if posee.sous_etape.a_cote and not posee.fixations:
+        cadre = (MARGE_IMAGE, *cadre[1:])  # pas de repères à gauche : la place de ce qu’on dessine à côté
     place, echelle = _cadrage(scene.boite(), cadre)
     ecran = _projete(posee.vue)
     loupe = _loupe(posee, place, ecran)
@@ -1935,7 +2029,7 @@ def image(posee: Posee) -> str:
     lignes = _entete(f"Étape {posee.numero}.{posee.sous} : {posee.titre}", LARGEUR_SOUS, hauteur)
     if posee.cotes:
         lignes.append(FLECHE_COTE)
-    places = _Places((COLONNE, MARGE_IMAGE, LARGEUR_SOUS - COLONNE, HAUTEUR_SOUS - MARGE_IMAGE))
+    places = _Places(cadre)
     lignes.append('<g fill="none" stroke-linecap="round" stroke-linejoin="round">')
     lignes += _traits(classes, place)
     lignes.append("</g>")
@@ -2518,6 +2612,21 @@ def _reglages(modele: Modele, modules: dict) -> dict:
     }
 
 
+def _pas(modele: Modele, regle: str) -> tuple[int, float]:
+    """(nombre, pas en mm) de la rangée régulière de ces fixations le long de la
+    porte : celle que cotent les images. Une rangée dont une vis s’écarte d’un
+    obstacle ne compte pas."""
+    rangees: dict[tuple, list[float]] = {}
+    for e in emplacements(modele)[regle]:
+        rangees.setdefault((e.sens, e.sur), []).append(e.point[0])
+    for xs in rangees.values():
+        xs.sort()
+        pas = [b - a for a, b in zip(xs, xs[1:])]
+        if len(xs) > 2 and max(pas) - min(pas) < 0.15:
+            return len(xs), pas[0]
+    raise ValueError(f"aucune rangée régulière : {regle!r}")
+
+
 def notice(prereglage: str, modele: Modele, chiffrage: Chiffrage, modules: dict | None = None,
            posees: list[Posee] | None = None) -> dict:
     """La notice d’un préréglage, porte fermée : avant le montage, les étapes
@@ -2535,6 +2644,10 @@ def notice(prereglage: str, modele: Modele, chiffrage: Chiffrage, modules: dict 
              "boucle": BOUCLE, "pas_attaches": PAS_ATTACHES,
              "reglages": next(x.numero for x in posees if x.titre == REGLAGES),
              "reserve": next(f"{x.numero}.{x.sous}" for x in posees if x.sous_etape.liaisons == ("réserve",))}
+    cotes["leve_ds3231"] = mm(LEVE_DS3231)
+    for cle, regle in (("patins", VIS_PATINS), ("couvre_joint", RIVETS_COUVRE_JOINT), ("capot", VIS_CAPOT)):
+        cotes[f"vis_{cle}"], pas = _pas(modele, regle)
+        cotes[f"pas_{cle}"] = mm(pas)
     for cle, numero in (("trou_3v3", "J1-1"), ("trou_5v", "J1-21"), ("trou_0v", "J1-22")):
         cotes[cle] = CARTE_PRINCIPALE.points("U1", numero)[0].trou
     r = _reglages(modele, modules)

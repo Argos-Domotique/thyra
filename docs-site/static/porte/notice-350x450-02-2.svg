@@ -3,98 +3,98 @@
 <rect width="1000" height="737" fill="#ffffff"/>
 <defs><marker id="fleche-cote" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#7048e8"/></marker></defs>
 <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-<path class="posee" stroke="#8a9099" stroke-width="0.8" d="M215 372.6 L215 346.4M215 372.6 L216 373.6M215 372.6 L771.7 241M215 346.4 L484.7 282.6M227.4 384.3 L228.3 385.2M228.3 385.2 L785 253.6M484.7 292.4 L503.3 288.1M484.7 282.6 L484.7 292.4M484.7 282.6 L493 290.5M485.7 285.5 L485.7 292.2M485.7 285.5 L491.3 290.9M503.3 278.2 L503.3 288.1M503.3 278.2 L771.7 214.8M771.7 241 L771.7 214.8M771.7 241 L772.6 242M771.7 214.8 L785 227.4M772.6 242 L772.6 217.7M772.6 231.1 L784 228.4M784 252.7 L784 228.4M784 252.7 L785 253.6M784 228.4 L772.6 217.7M785 253.6 L785 227.4"/>
-<path class="etape" stroke="#d9480f" stroke-width="1.6" d="M216 373.6 L220.8 378.1M216 373.6 L772.6 242M220.8 378.1 L777.5 246.5M222.5 379.7 L222.5 377.8M222.5 379.7 L227.4 384.3M222.5 379.7 L779.1 248.1M227.4 384.3 L784 252.7M772.6 242 L216 373.6M772.6 242 L772.6 232.1M772.6 242 L777.5 246.5M772.6 232.1 L777.5 236.7M777.5 246.5 L777.5 236.7M777.5 238.7 L779.1 238.3M779.1 248.1 L779.1 238.3M779.1 248.1 L784 252.7M779.1 238.3 L784 242.9M784 252.7 L227.4 384.3M784 252.7 L784 242.9"/>
+<path class="posee" stroke="#8a9099" stroke-width="0.8" d="M215 232.7 L771.7 407.2M215 209.5 L215 232.7M215 209.5 L771.7 384M216 208.2 L215 209.5M228.3 192.8 L227.4 194.1M228.3 192.8 L785 367.3M771.7 384 L771.7 407.2M772.6 404.2 L784 390M772.6 382.8 L771.7 384M772.6 382.8 L772.6 404.2M775.8 387.5 L784 390M784 368.6 L784 390M785 390.5 L771.7 407.2M785 367.3 L784 368.6M785 367.3 L785 390.5"/>
+<path class="etape" stroke="#d9480f" stroke-width="1.6" d="M216 208.2 L772.6 382.8M220.8 202.2 L216 208.2M220.8 202.2 L777.5 376.7M222.5 200.1 L222.5 202.7M222.5 200.1 L779.1 374.6M227.4 194.1 L222.5 200.1M227.4 194.1 L784 368.6M772.6 382.8 L216 208.2M772.6 382.8 L772.6 391.5M777.5 385.4 L772.6 391.5M777.5 382.8 L779.1 383.3M777.5 376.7 L772.6 382.8M777.5 376.7 L777.5 385.4M779.1 374.6 L779.1 383.3M784 377.3 L779.1 383.3M784 368.6 L227.4 194.1M784 368.6 L779.1 374.6M784 368.6 L784 377.3"/>
 </g>
 <g class="visserie" stroke="#1864ab" fill="none" stroke-linecap="round">
 <g class="fixation" data-repere="VIS-TOLE-3,5x13">
-<path class="axe" d="M222.8 344.5 L241.6 362.4" stroke-width="0.7" stroke-dasharray="2 2"/>
-<path d="M222.8 344.5 L231.5 352.8" stroke-width="2"/>
-<circle cx="222.8" cy="344.5" r="3.5" fill="#1864ab"/>
+<path class="axe" d="M271.2 184.3 L255 204.6" stroke-width="0.7" stroke-dasharray="2 2"/>
+<path d="M271.2 184.3 L263.7 193.7" stroke-width="2"/>
+<circle cx="271.2" cy="184.3" r="3.5" fill="#1864ab"/>
 </g>
 <g class="fixation" data-repere="VIS-TOLE-3,5x13">
-<path class="axe" d="M323.4 320.7 L342.3 338.6" stroke-width="0.7" stroke-dasharray="2 2"/>
-<path d="M323.4 320.7 L332.2 329" stroke-width="2"/>
-<circle cx="323.4" cy="320.7" r="3.5" fill="#1864ab"/>
+<path class="axe" d="M371.8 215.9 L355.6 236.2" stroke-width="0.7" stroke-dasharray="2 2"/>
+<path d="M371.8 215.9 L364.4 225.2" stroke-width="2"/>
+<circle cx="371.8" cy="215.9" r="3.5" fill="#1864ab"/>
 </g>
 <g class="fixation" data-repere="VIS-TOLE-3,5x13">
-<path class="axe" d="M424.1 296.9 L443 314.8" stroke-width="0.7" stroke-dasharray="2 2"/>
-<path d="M424.1 296.9 L432.8 305.2" stroke-width="2"/>
-<circle cx="424.1" cy="296.9" r="3.5" fill="#1864ab"/>
+<path class="axe" d="M472.5 247.4 L456.3 267.7" stroke-width="0.7" stroke-dasharray="2 2"/>
+<path d="M472.5 247.4 L465 256.8" stroke-width="2"/>
+<circle cx="472.5" cy="247.4" r="3.5" fill="#1864ab"/>
 </g>
 <g class="fixation" data-repere="VIS-TOLE-3,5x13">
-<path class="axe" d="M524.8 273.1 L543.7 291" stroke-width="0.7" stroke-dasharray="2 2"/>
-<path d="M524.8 273.1 L533.5 281.4" stroke-width="2"/>
-<circle cx="524.8" cy="273.1" r="3.5" fill="#1864ab"/>
+<path class="axe" d="M573.2 279 L557 299.3" stroke-width="0.7" stroke-dasharray="2 2"/>
+<path d="M573.2 279 L565.7 288.4" stroke-width="2"/>
+<circle cx="573.2" cy="279" r="3.5" fill="#1864ab"/>
 </g>
 <g class="fixation" data-repere="VIS-TOLE-3,5x13">
-<path class="axe" d="M625.5 249.3 L644.3 267.2" stroke-width="0.7" stroke-dasharray="2 2"/>
-<path d="M625.5 249.3 L634.2 257.6" stroke-width="2"/>
-<circle cx="625.5" cy="249.3" r="3.5" fill="#1864ab"/>
+<path class="axe" d="M673.9 310.5 L657.7 330.9" stroke-width="0.7" stroke-dasharray="2 2"/>
+<path d="M673.9 310.5 L666.4 319.9" stroke-width="2"/>
+<circle cx="673.9" cy="310.5" r="3.5" fill="#1864ab"/>
 </g>
 <g class="fixation" data-repere="VIS-TOLE-3,5x13">
-<path class="axe" d="M722.1 226.5 L741 244.3" stroke-width="0.7" stroke-dasharray="2 2"/>
-<path d="M722.1 226.5 L730.8 234.7" stroke-width="2"/>
-<circle cx="722.1" cy="226.5" r="3.5" fill="#1864ab"/>
+<path class="axe" d="M770.5 340.9 L754.3 361.2" stroke-width="0.7" stroke-dasharray="2 2"/>
+<path d="M770.5 340.9 L763.1 350.2" stroke-width="2"/>
+<circle cx="770.5" cy="340.9" r="3.5" fill="#1864ab"/>
 </g>
 <g class="fixation" data-repere="VIS-TOLE-3,5x13">
-<path class="axe" d="M273.9 392.9 L255 375" stroke-width="0.7" stroke-dasharray="2 2"/>
-<path d="M273.9 392.9 L265.1 384.6" stroke-width="2"/>
-<circle cx="273.9" cy="392.9" r="3.5" fill="#1864ab"/>
+<path class="axe" d="M225.4 241.6 L241.6 221.3" stroke-width="0.7" stroke-dasharray="2 2"/>
+<path d="M225.4 241.6 L232.9 232.3" stroke-width="2"/>
+<circle cx="225.4" cy="241.6" r="3.5" fill="#1864ab"/>
 </g>
 <g class="fixation" data-repere="VIS-TOLE-3,5x13">
-<path class="axe" d="M374.5 369.1 L355.6 351.2" stroke-width="0.7" stroke-dasharray="2 2"/>
-<path d="M374.5 369.1 L365.8 360.8" stroke-width="2"/>
-<circle cx="374.5" cy="369.1" r="3.5" fill="#1864ab"/>
+<path class="axe" d="M326.1 273.2 L342.3 252.9" stroke-width="0.7" stroke-dasharray="2 2"/>
+<path d="M326.1 273.2 L333.6 263.8" stroke-width="2"/>
+<circle cx="326.1" cy="273.2" r="3.5" fill="#1864ab"/>
 </g>
 <g class="fixation" data-repere="VIS-TOLE-3,5x13">
-<path class="axe" d="M475.2 345.3 L456.3 327.4" stroke-width="0.7" stroke-dasharray="2 2"/>
-<path d="M475.2 345.3 L466.5 337" stroke-width="2"/>
-<circle cx="475.2" cy="345.3" r="3.5" fill="#1864ab"/>
+<path class="axe" d="M426.8 304.8 L443 284.4" stroke-width="0.7" stroke-dasharray="2 2"/>
+<path d="M426.8 304.8 L434.3 295.4" stroke-width="2"/>
+<circle cx="426.8" cy="304.8" r="3.5" fill="#1864ab"/>
 </g>
 <g class="fixation" data-repere="VIS-TOLE-3,5x13">
-<path class="axe" d="M575.9 321.4 L557 303.6" stroke-width="0.7" stroke-dasharray="2 2"/>
-<path d="M575.9 321.4 L567.2 313.2" stroke-width="2"/>
-<circle cx="575.9" cy="321.4" r="3.5" fill="#1864ab"/>
+<path class="axe" d="M527.5 336.3 L543.7 316" stroke-width="0.7" stroke-dasharray="2 2"/>
+<path d="M527.5 336.3 L534.9 327" stroke-width="2"/>
+<circle cx="527.5" cy="336.3" r="3.5" fill="#1864ab"/>
 </g>
 <g class="fixation" data-repere="VIS-TOLE-3,5x13">
-<path class="axe" d="M676.5 297.6 L657.7 279.8" stroke-width="0.7" stroke-dasharray="2 2"/>
-<path d="M676.5 297.6 L667.8 289.4" stroke-width="2"/>
-<circle cx="676.5" cy="297.6" r="3.5" fill="#1864ab"/>
+<path class="axe" d="M628.1 367.9 L644.3 347.6" stroke-width="0.7" stroke-dasharray="2 2"/>
+<path d="M628.1 367.9 L635.6 358.5" stroke-width="2"/>
+<circle cx="628.1" cy="367.9" r="3.5" fill="#1864ab"/>
 </g>
 <g class="fixation" data-repere="VIS-TOLE-3,5x13">
-<path class="axe" d="M777.2 273.8 L758.3 256" stroke-width="0.7" stroke-dasharray="2 2"/>
-<path d="M777.2 273.8 L768.5 265.6" stroke-width="2"/>
-<circle cx="777.2" cy="273.8" r="3.5" fill="#1864ab"/>
+<path class="axe" d="M728.8 399.5 L745 379.1" stroke-width="0.7" stroke-dasharray="2 2"/>
+<path d="M728.8 399.5 L736.3 390.1" stroke-width="2"/>
+<circle cx="728.8" cy="399.5" r="3.5" fill="#1864ab"/>
 </g>
 </g>
 <g class="cotes">
 <g class="cote" data-numero="1">
-<circle cx="496.7" cy="305.1" r="8.5" fill="#ffffff" stroke="#7048e8" stroke-width="1.3"/>
-<text x="496.7" y="305.6" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="700" fill="#7048e8">1</text>
+<circle cx="503.2" cy="288.7" r="8.5" fill="#ffffff" stroke="#7048e8" stroke-width="1.3"/>
+<text x="503.2" y="289.2" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="700" fill="#7048e8">1</text>
 </g>
 <g class="cote" data-numero="2">
-<path d="M503.2 311.3 L522.2 311.3" stroke="#7048e8" stroke-width="0.6" fill="none"/>
-<circle cx="522.2" cy="311.3" r="8.5" fill="#ffffff" stroke="#7048e8" stroke-width="1.3"/>
-<text x="522.2" y="311.8" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="700" fill="#7048e8">2</text>
+<path d="M496.7 296.8 L510.2 310.3" stroke="#7048e8" stroke-width="0.6" fill="none"/>
+<circle cx="510.2" cy="310.3" r="8.5" fill="#ffffff" stroke="#7048e8" stroke-width="1.3"/>
+<text x="510.2" y="310.8" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="700" fill="#7048e8">2</text>
 </g>
 <g class="cote" data-numero="3">
-<path d="M215 368.7 L241.6 362.4" stroke="#7048e8" stroke-width="1" fill="none" marker-start="url(#fleche-cote)" marker-end="url(#fleche-cote)"/>
-<circle cx="228.3" cy="365.5" r="8.5" fill="#ffffff" stroke="#7048e8" stroke-width="1.3"/>
-<text x="228.3" y="366" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="700" fill="#7048e8">3</text>
+<path d="M228.3 196.3 L255 204.6" stroke="#7048e8" stroke-width="1" fill="none" marker-start="url(#fleche-cote)" marker-end="url(#fleche-cote)"/>
+<circle cx="241.6" cy="200.4" r="8.5" fill="#ffffff" stroke="#7048e8" stroke-width="1.3"/>
+<text x="241.6" y="200.9" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="700" fill="#7048e8">3</text>
 </g>
 <g class="cote" data-numero="4">
-<path d="M228.3 381.3 L255 375" stroke="#7048e8" stroke-width="1" fill="none" marker-start="url(#fleche-cote)" marker-end="url(#fleche-cote)"/>
-<path d="M255 375 L355.6 351.2" stroke="#7048e8" stroke-width="1" fill="none" marker-start="url(#fleche-cote)" marker-end="url(#fleche-cote)"/>
-<circle cx="305.3" cy="363.1" r="8.5" fill="#ffffff" stroke="#7048e8" stroke-width="1.3"/>
-<text x="305.3" y="363.6" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="700" fill="#7048e8">4</text>
+<path d="M215 213 L241.6 221.3" stroke="#7048e8" stroke-width="1" fill="none" marker-start="url(#fleche-cote)" marker-end="url(#fleche-cote)"/>
+<path d="M241.6 221.3 L342.3 252.9" stroke="#7048e8" stroke-width="1" fill="none" marker-start="url(#fleche-cote)" marker-end="url(#fleche-cote)"/>
+<circle cx="292" cy="237.1" r="8.5" fill="#ffffff" stroke="#7048e8" stroke-width="1.3"/>
+<text x="292" y="237.6" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="700" fill="#7048e8">4</text>
 </g>
 </g>
 <g class="reperes" font-family="sans-serif" font-size="12" font-weight="600" fill="#1864ab" dominant-baseline="middle">
-<path class="renvoi" d="M209 344.9 L222.8 344.5M209 344.9 L323.4 320.7M209 344.9 L424.1 296.9M209 344.9 L273.9 392.9M209 344.9 L374.5 369.1M209 344.9 L475.2 345.3" stroke="#1864ab" stroke-width="0.5" stroke-opacity="0.6" fill="none"/>
-<text class="repere" data-repere="VIS-TOLE-3,5x13" x="205" y="344.9" text-anchor="end">6 × VIS-TOLE-3,5x13</text>
-<path class="renvoi" d="M791 273.6 L524.8 273.1M791 273.6 L625.5 249.3M791 273.6 L722.1 226.5M791 273.6 L575.9 321.4M791 273.6 L676.5 297.6M791 273.6 L777.2 273.8" stroke="#1864ab" stroke-width="0.5" stroke-opacity="0.6" fill="none"/>
-<text class="repere" data-repere="VIS-TOLE-3,5x13" x="795" y="273.6" text-anchor="start">6 × VIS-TOLE-3,5x13</text>
+<path class="renvoi" d="M209 244.5 L271.2 184.3M209 244.5 L371.8 215.9M209 244.5 L472.5 247.4M209 244.5 L225.4 241.6M209 244.5 L326.1 273.2M209 244.5 L426.8 304.8" stroke="#1864ab" stroke-width="0.5" stroke-opacity="0.6" fill="none"/>
+<text class="repere" data-repere="VIS-TOLE-3,5x13" x="205" y="244.5" text-anchor="end">6 × VIS-TOLE-3,5x13</text>
+<path class="renvoi" d="M791 339 L573.2 279M791 339 L673.9 310.5M791 339 L770.5 340.9M791 339 L527.5 336.3M791 339 L628.1 367.9M791 339 L728.8 399.5" stroke="#1864ab" stroke-width="0.5" stroke-opacity="0.6" fill="none"/>
+<text class="repere" data-repere="VIS-TOLE-3,5x13" x="795" y="339" text-anchor="start">6 × VIS-TOLE-3,5x13</text>
 </g>
 <g class="tableau-cotes" font-family="sans-serif" font-size="12.5" fill="#212529">
 <path d="M20 600 L980 600" stroke="#8a9099" stroke-width="0.8"/>

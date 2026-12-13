@@ -18,6 +18,9 @@ class Piece:
     longueur_mm: int  # longueur de découpe
     locale: Part.Shape  # la forme dans son propre repère
     position: FreeCAD.Vector  # où son repère est posé dans le modèle (mm)
+    # Les éléments qui la font reconnaître en 3D (forme dans son repère, teinte
+    # de porte.export.TEINTES) ; vide : toute la pièce a la couleur de son matériau.
+    teintes: tuple[tuple[Part.Shape, str], ...] = ()
 
     @property
     def forme(self) -> Part.Shape:
@@ -33,17 +36,23 @@ def boite(x0, x1, y0, y1, z0, z1) -> Part.Shape:
 
 
 def depuis_forme(nom, groupe, designation, materiau, section, longueur,
-                 forme: Part.Shape) -> Piece:
+                 forme: Part.Shape, teintes=()) -> Piece:
     """Une pièce dont la forme est déjà à sa place : son repère est posé au coin
-    bas de sa boîte englobante (au millième de mm, pour un export stable)."""
+    bas de sa boîte englobante (au millième de mm, pour un export stable).
+    `teintes` : ses éléments colorés, eux aussi à leur place."""
     boite = forme.BoundBox
     position = FreeCAD.Vector(
         round(boite.XMin, 3), round(boite.YMin, 3), round(boite.ZMin, 3)
     )
-    locale = forme.copy()
-    locale.translate(-position)
+
+    def dans_son_repere(f: Part.Shape) -> Part.Shape:
+        f = f.copy()
+        f.translate(-position)
+        return f
+
     return Piece(nom, groupe, designation, materiau, section, round(longueur),
-                 locale, position)
+                 dans_son_repere(forme), position,
+                 tuple((dans_son_repere(f), teinte) for f, teinte in teintes))
 
 
 class Collecte:
@@ -56,11 +65,11 @@ class Collecte:
         self.compte: dict[str, int] = {}
 
     def ajouter(self, groupe, designation, materiau, section, longueur, forme,
-                lieu="") -> Piece:
+                lieu="", teintes=()) -> Piece:
         cle = f"{designation} {lieu}".strip()
         self.compte[cle] = self.compte.get(cle, 0) + 1
         nom = f"{cle} {self.compte[cle]}"
-        piece = depuis_forme(nom, groupe, designation, materiau, section, longueur, forme)
+        piece = depuis_forme(nom, groupe, designation, materiau, section, longueur, forme, teintes)
         self.par_groupe[groupe].append(piece)
         return piece
 

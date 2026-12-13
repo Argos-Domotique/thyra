@@ -59,15 +59,36 @@ MATERIAUX = {
     MOUSSE: Rendu((0.04, 0.04, 0.04), 0.0, 0.95),
     NBR: Rendu((0.05, 0.05, 0.05), 0.0, 0.80),
     EPOXY: Rendu((0.10, 0.35, 0.15), 0.0, 0.50),
-    carte.MODULE: Rendu((0.05, 0.12, 0.35), 0.0, 0.50),
+    carte.MODULE: Rendu((1.0, 1.0, 1.0), 0.0, 0.50),  # la couleur vient de ses éléments (TEINTES)
     carte.PLASTIQUE: Rendu((0.10, 0.45, 0.60), 0.0, 0.55),
     carte.COMPOSANT: Rendu((0.60, 0.42, 0.22), 0.0, 0.50),
     carte.CONDENSATEUR: Rendu((0.12, 0.10, 0.30), 0.2, 0.40),
-    carte.CHARGEUR_MATERIAU: Rendu((0.55, 0.10, 0.10), 0.2, 0.50),
+    carte.CHARGEUR_MATERIAU: Rendu((1.0, 1.0, 1.0), 0.0, 0.50),  # de même
     ABS: Rendu((0.08, 0.08, 0.09), 0.0, 0.50),
     POLYCARBONATE: Rendu((0.90, 0.30, 0.20), 0.0, 0.20),
     PBT: Rendu((0.10, 0.10, 0.11), 0.0, 0.60),
     POLYAMIDE: Rendu((0.12, 0.12, 0.13), 0.0, 0.60),
+}
+
+# La couleur (RVB linéaire) de chaque élément visible d’une pièce (Piece.teintes) :
+# elle multiplie celle du matériau, blanc, et voyage dans les sommets (COLOR_0).
+# Une seule primitive par pièce : le site cherche un mesh par pièce.
+TEINTES = {
+    "circuit bleu": (0.01, 0.07, 0.28),
+    "circuit noir": (0.015, 0.015, 0.02),
+    "circuit vert": (0.01, 0.14, 0.04),
+    "puce": (0.07, 0.07, 0.08),
+    "barrette": (0.03, 0.03, 0.03),
+    "métal": (0.32, 0.32, 0.34),
+    "pile": (0.45, 0.42, 0.34),
+    "bornier vert": (0.05, 0.38, 0.12),
+    "connecteur blanc": (0.85, 0.84, 0.78),
+    "céramique": (0.40, 0.26, 0.14),
+    "gris": (0.20, 0.20, 0.21),
+    "écran": (0.03, 0.06, 0.75),
+    "bouton bleu": (0.02, 0.28, 0.75),
+    "voyant rouge": (0.75, 0.03, 0.03),
+    "voyant vert": (0.05, 0.65, 0.10),
 }
 
 
@@ -118,6 +139,19 @@ def _triangles(forme, tolerance: float = TOLERANCE_MAILLAGE,
     return positions, normales
 
 
+def _colorier(piece: Piece) -> tuple[array, array, array]:
+    """Positions, normales et couleurs d’une pièce, élément par élément."""
+    positions, normales, couleurs = array("f"), array("f"), array("f")
+    for forme, teinte in piece.teintes:
+        if teinte not in TEINTES:
+            raise KeyError(f"teinte inconnue : {teinte!r} ; l’ajouter à export.TEINTES")
+        p, n = _triangles(forme)
+        positions.extend(p)
+        normales.extend(n)
+        couleurs.extend(TEINTES[teinte] * (len(p) // 3))
+    return positions, normales, couleurs
+
+
 def _extras(piece: Piece) -> dict:
     return {
         "designation": piece.designation,
@@ -162,11 +196,15 @@ def glb(modele: Modele, prereglage: str) -> bytes:
     for groupe in modele.groupes():
         enfants = []
         for piece in modele.groupe(groupe):
-            positions, normales = _triangles(piece.locale)
+            if piece.teintes:
+                positions, normales, couleurs = _colorier(piece)
+            else:
+                (positions, normales), couleurs = _triangles(piece.locale), None
+            attributs = {"POSITION": ajouter(positions, True), "NORMAL": ajouter(normales, False)}
+            if couleurs is not None:
+                attributs["COLOR_0"] = ajouter(couleurs, False)
             maillages.append({"name": piece.designation, "primitives": [{
-                "attributes": {"POSITION": ajouter(positions, True),
-                               "NORMAL": ajouter(normales, False)},
-                "material": noms.index(piece.materiau)}]})
+                "attributes": attributs, "material": noms.index(piece.materiau)}]})
             extras = _extras(piece)
             if piece.nom in modele.mobiles:
                 extras["suit_le_vantail"] = True

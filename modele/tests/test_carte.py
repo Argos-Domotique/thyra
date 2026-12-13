@@ -11,8 +11,11 @@ from porte.carte import (
     CABLAGES,
     CARTE_PRINCIPALE,
     CARTE_RESERVE,
+    CHARGEUR,
+    CHARGEUR_DETAILS,
     EPAISSEUR_CARTE,
     FILS,
+    MODULE,
     PLAQUES,
     blocs,
     emprise,
@@ -41,7 +44,7 @@ def _recouvre(a, b):
 
 def test_aucun_composant_n_en_recouvre_un_autre(plaque):
     for a, b in itertools.combinations(plaque.composants, 2):
-        assert not any(_recouvre(emprise(p), emprise(q)) for p in a.corps for q in b.corps), (a.nom, b.nom)
+        assert not any(_recouvre(emprise(p), emprise(q)) for p in a.volumes for q in b.volumes), (a.nom, b.nom)
 
 
 def test_chaque_composant_tient_sur_sa_carte_et_laisse_la_place_des_tetes_de_vis(plaque):
@@ -172,3 +175,51 @@ def test_le_volume_de_l_electronique_contient_ses_trois_blocs():
         ecart = max(ub - ua - la, ua - ub - lb, vb - va - ha, va - vb - hb)
         assert ecart >= MARGE_BOITIER
     assert profondeur == pytest.approx(10 + EPAISSEUR_CARTE + 45.5)
+
+
+# --- Chaque module se reconnaît (ticket #36) -----------------------------------------
+
+MODULES_VISIBLES = {
+    "Module ESP32-S3": {"circuit noir", "métal", "puce", "barrette"},
+    "Module DRV8871": {"circuit bleu", "bornier vert", "métal", "puce", "barrette"},
+    "Module INA219": {"circuit noir", "connecteur blanc", "puce", "barrette"},
+    "Module DS3231": {"circuit bleu", "puce", "pile", "barrette"},
+    "Module RS-485": {"circuit noir", "puce", "barrette"},
+    "Abaisseur 5 V": {"circuit vert", "puce", "céramique", "barrette"},
+    "Transistor de coupure": {"circuit vert", "puce", "barrette"},
+}
+
+
+def _aspect(c):
+    """Ce qu’on voit du module : ses éléments, leur teinte et leurs dimensions."""
+    return sorted((teinte, *(round(v, 1) for v in (e.x1 - e.x0, e.y1 - e.y0, e.h1 - e.h0)))
+                  for corps, teinte in c.details for e in [emprise(corps)])
+
+
+def test_chaque_module_se_distingue_par_ses_elements_visibles():
+    modules = {c.designation: c for c in CARTE_PRINCIPALE.composants if c.materiau == MODULE}
+    assert set(modules) == set(MODULES_VISIBLES)
+    for nom, c in modules.items():
+        assert {t for _, t in c.details} >= MODULES_VISIBLES[nom], nom
+    aspects = [_aspect(c) for c in modules.values()]
+    assert all(a != b for a, b in itertools.combinations(aspects, 2))
+
+
+def test_les_elements_d_un_module_tiennent_dans_son_enveloppe():
+    """L’enveloppe cotée par la fiche reste celle du module : ses éléments n’en
+    sortent pas, et la carte est dessous."""
+    for c in CARTE_PRINCIPALE.composants:
+        for corps, _ in c.details:
+            d, e = emprise(corps), c.emprise
+            assert e.x0 - 0.01 <= d.x0 and d.x1 <= e.x1 + 0.01, (c.nom, corps)
+            assert e.y0 - 0.01 <= d.y0 and d.y1 <= e.y1 + 0.01, (c.nom, corps)
+            assert 0 <= d.h0 and d.h1 <= e.h1 + 0.01, (c.nom, corps)
+
+
+def test_le_chargeur_montre_son_ecran_ses_boutons_et_sa_molette():
+    teintes = [t for _, t in CHARGEUR_DETAILS]
+    assert teintes.count("écran") == 1 and teintes.count("bouton bleu") == 2 and "métal" in teintes
+    boites = [emprise(c) for c, _ in CHARGEUR_DETAILS]
+    assert (min(b.x0 for b in boites), max(b.x1 for b in boites)) == (0, CHARGEUR[0])
+    assert (min(b.y0 for b in boites), max(b.y1 for b in boites)) == (0, CHARGEUR[1])
+    assert (min(b.h0 for b in boites), max(b.h1 for b in boites)) == (0, CHARGEUR[2])

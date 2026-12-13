@@ -63,12 +63,13 @@ DENSITES_G_CM3 = {
     INOX: 7.90,
     EPOXY: 1.85,
     # L’électronique : des enveloppes, comptées à la masse annoncée ou estimée
-    # de leur contenu (une cellule de 100 F : ≈ 22 g ; le chargeur : ≈ 80 g).
-    carte.MODULE: 1.2,
+    # de leur contenu (une cellule de 100 F : ≈ 22 g ; le chargeur : ≈ 80 g) ; un
+    # module, par ses éléments visibles, comme l’époxy de son circuit.
+    carte.MODULE: 1.85,
     carte.PLASTIQUE: 1.14,
     carte.COMPOSANT: 1.85,
     carte.CONDENSATEUR: 1.25,
-    carte.CHARGEUR_MATERIAU: 0.9,
+    carte.CHARGEUR_MATERIAU: 1.3,
     # Boîtier plein de PBT chargé à 20 % de verre ; l’aimant du 57140 compté de même.
     PBT: 1.45,
 }

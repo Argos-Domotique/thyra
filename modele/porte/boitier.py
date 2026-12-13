@@ -646,18 +646,17 @@ def ajouter(pieces: Collecte, imp: Implantation) -> Boitier:
         du, dv, _, _ = places[plaque.designation]
         formes = carte.formes_plaque(plaque, u(u0 + du), w(v0 + dv), y_platine, imp.miroir)
         pieces.ajouter("Électronique", plaque.designation, EPOXY, plaque.section, plaque.largeur,
-                       formes[plaque.nom])
+                       formes[plaque.nom][0])
         for c in plaque.composants:
             e = c.emprise
             pieces.ajouter("Électronique", c.designation, c.materiau, c.section,
-                           max(e.x1 - e.x0, e.y1 - e.y0, e.h1 - e.h0), formes[c.nom],
-                           lieu=c.lieu or c.reference)
-    du, dv, long_ch, haut_ch = places["Chargeur"]
+                           max(e.x1 - e.x0, e.y1 - e.y0, e.h1 - e.h0), formes[c.nom][0],
+                           lieu=c.lieu or c.reference, teintes=formes[c.nom][1])
+    du, dv, long_ch, _ = places["Chargeur"]
     y_dos = y_platine - carte.ENTRETOISE
-    chargeur = boite(u(u0 + du), u(u0 + du + long_ch), y_dos - carte.CHARGEUR[2], y_dos,
-                     w(v0 + dv), w(v0 + dv + haut_ch))
+    elements = carte.formes_details(carte.CHARGEUR_DETAILS, long_ch, u(u0 + du), y_dos, w(v0 + dv), imp.miroir)
     pieces.ajouter("Électronique", "Chargeur", carte.CHARGEUR_MATERIAU, carte.CHARGEUR_SECTION,
-                   long_ch, chargeur)
+                   long_ch, carte.reunir([f for f, _ in elements]), teintes=elements)
     pieces.ajouter("Électronique", "Contact débrayée", ABS, "Micro-rupteur MS12L « débrayée », lame coupée",
                    D.CONTACT_CORPS[1], D.contact(rep, meca, pose))
 

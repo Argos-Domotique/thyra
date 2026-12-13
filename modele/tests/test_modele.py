@@ -255,6 +255,12 @@ def test_le_cote_gauche_est_le_miroir_exact_du_cote_droit(nom, position):
         for axe in ("YMin", "YMax", "ZMin", "ZMax"):
             assert getattr(bg, axe) == pytest.approx(getattr(bd, axe), abs=1e-6), d.nom
         assert g.forme.Volume == pytest.approx(d.forme.Volume, rel=1e-9), d.nom
+        if d.designation == "Chargeur":
+            # Sa place est le miroir, pas lui : son écran et ses boutons gardent leur sens.
+            meme = d.forme.copy()
+            meme.translate(FreeCAD.Vector(bg.XMin - bd.XMin, 0, 0))
+            assert meme.common(g.forme).Volume == pytest.approx(g.forme.Volume, rel=1e-6), d.nom
+            continue
         miroir = d.forme.mirror(FreeCAD.Vector(largeur / 2, 0, 0), FreeCAD.Vector(1, 0, 0))
         assert miroir.common(g.forme).Volume == pytest.approx(g.forme.Volume, rel=1e-6), d.nom
     assert sorted((largeur - t.x_mm, t.z_mm) for t in droite.trous_fixation) == \

@@ -1,8 +1,12 @@
+from array import array
+from dataclasses import replace
+
 import pytest
 
 from lecture_glb import lire
 from parametres import PREREGLAGES
-from porte.export import MATERIAUX, glb
+from porte import carte
+from porte.export import MATERIAUX, TEINTES, glb
 from porte.modele import construire
 
 
@@ -34,8 +38,6 @@ def test_un_materiau_3d_par_materiau_reel(modele, document):
 
 
 def test_un_materiau_sans_rendu_est_refuse(modele):
-    from dataclasses import replace
-
     piece = replace(modele.pieces[0], materiau="Bois flotté")
     autre = replace(modele, pieces=[piece, *modele.pieces[1:]])
     with pytest.raises(KeyError, match="MATERIAUX"):
@@ -82,3 +84,48 @@ def test_les_pieces_qui_suivent_le_vantail_le_disent(modele, document):
     marques = {n["name"] for n in document["nodes"]
                if n.get("extras", {}).get("suit_le_vantail")}
     assert marques == set(modele.mobiles) == {"Vantail 1", "Crémaillère 1", "Boudin EPDM 1", "Aimant 1"}
+
+
+def test_les_modules_ont_les_couleurs_de_leurs_elements(modele, document):
+    """Un seul nœud, un seul mesh et une seule primitive par module (la page
+    « Monter la porte » montre un mesh par pièce) : ses éléments se
+    distinguent par la couleur de leurs sommets."""
+    binaire = lire(glb(modele, "350 × 450"))[1]
+    vues = {}
+    for piece in modele.pieces:
+        noeud = next(n for n in document["nodes"] if n["name"] == piece.nom)
+        primitive, = document["meshes"][noeud["mesh"]]["primitives"]
+        assert ("COLOR_0" in primitive["attributes"]) == bool(piece.teintes), piece.nom
+        assert bool(piece.teintes) == (piece.materiau in (carte.MODULE, carte.CHARGEUR_MATERIAU)), piece.nom
+        if not piece.teintes:
+            continue
+        assert document["materials"][primitive["material"]]["pbrMetallicRoughness"][
+            "baseColorFactor"] == [1.0, 1.0, 1.0, 1.0]
+        position, couleur = (document["accessors"][primitive["attributes"][a]] for a in ("POSITION", "COLOR_0"))
+        assert position["count"] == couleur["count"]
+        vue = document["bufferViews"][couleur["bufferView"]]
+        valeurs = array("f", binaire[vue["byteOffset"]:vue["byteOffset"] + vue["byteLength"]])
+        couleurs = {tuple(round(v, 3) for v in valeurs[i:i + 3]) for i in range(0, len(valeurs), 3)}
+        assert couleurs == {TEINTES[t] for _, t in piece.teintes}, piece.nom
+        vues[piece.designation] = couleurs
+    assert len(vues) == 8
+
+
+@pytest.mark.parametrize("cote", ["droite", "gauche"])
+def test_les_elements_colores_sont_a_la_place_de_la_piece(cote):
+    """Rangée à gauche, la porte est un miroir : les éléments suivent, et les
+    modules, eux, ne sont pas retournés."""
+    m = construire(replace(PREREGLAGES["350 × 450"], cote_rangement=cote))
+    for piece in m.pieces:
+        if not piece.teintes:
+            continue
+        b = piece.locale.BoundBox
+        boites = [f.BoundBox for f, _ in piece.teintes]
+        for axe in ("X", "Y", "Z"):
+            assert min(getattr(x, axe + "Min") for x in boites) == pytest.approx(getattr(b, axe + "Min"), abs=0.01)
+            assert max(getattr(x, axe + "Max") for x in boites) == pytest.approx(getattr(b, axe + "Max"), abs=0.01)
+    chargeur = m.piece("Chargeur 1")
+    ecran, = [f for f, t in chargeur.teintes if t == "écran"]
+    molette, = [f for f, t in chargeur.teintes if t == "métal"]
+    assert ecran.BoundBox.Center.x < molette.BoundBox.Center.x  # comme sur le vrai
+    assert ecran.BoundBox.YMin < chargeur.locale.BoundBox.Center.y  # face au couvercle

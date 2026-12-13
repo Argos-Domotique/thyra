@@ -475,7 +475,8 @@
           "image": "notice-350x450-02-2.svg",
           "consignes": [
             "Les patins sont deux bandes de plastique (PEHD) : le vantail glisse entre elles sans toucher l’aluminium du U. Aucune colle ne tient sur ce plastique : ils se vissent.",
-            "Poser le U à l’envers sur l’établi, ouverture vers le haut. Percer ses ailes à Ø 4 aux cotes de l’image.",
+            "Retourner le U sur sa longueur et le poser à l’envers sur l’établi, ouverture vers le haut, comme sur l’image : son bord gauche reste à gauche, son aile avant (celle de la lumière) passe derrière, et le « bas du U » des cotes est en haut.",
+            "Percer chaque aile à Ø 4 aux cotes de l’image : 6 trous, tous les 151,2 mm. Dans l’aile avant, un trou s’en écarte un peu : il laisse la place à la patte d’un capteur.",
             "Serrer un patin contre chaque aile, au ras du bord. Par chaque trou, percer le patin à Ø 2 sur 10 mm, pas plus, puis visser de l’extérieur, sans écraser le plastique.",
             "Le vantail doit glisser entre les deux patins sans forcer : vérifier avec une chute de tôle."
           ],
@@ -491,7 +492,7 @@
           ],
           "quincaillerie": [
             {
-              "designation": "Patins PEHD vissés à travers les ailes du U (tous les 200 mm)",
+              "designation": "Patins PEHD vissés à travers les ailes du U",
               "reference": "VIS-TOLE-3,5x13",
               "article": "Vis autotaraudeuse inox A4 3,5×13",
               "quantite": 12,
@@ -895,12 +896,12 @@
           "numero": 2,
           "image": "notice-350x450-06-2.svg",
           "consignes": [
-            "Le riveter sur le U tous les 200 mm : percer à Ø 4,9 à travers le plat et le U."
+            "Le riveter sur le U tous les 161,2 mm : percer à Ø 4,9 à travers le plat et le U."
           ],
           "pieces": [],
           "quincaillerie": [
             {
-              "designation": "Rivets du couvre-joint sur le U (tous les 200 mm)",
+              "designation": "Rivets du couvre-joint sur le U",
               "reference": "RIVET-ALU-4,8x10",
               "article": "Rivet aveugle aluminium Ø 4,8 × 10",
               "quantite": 6,
@@ -1343,7 +1344,7 @@
           "numero": 1,
           "image": "notice-350x450-11-1.svg",
           "consignes": [
-            "Sur l’établi, percer la boîte et son couvercle selon la planche 4/6 (foret étagé), ébavurer.",
+            "Sur l’établi, percer la boîte et son couvercle selon la planche 4/6 (foret étagé), ébavurer. Le couvercle, livré avec elle, est dessiné à sa gauche.",
             "Le passage de l’arbre est une lumière, car l’arbre monte quand on débraye : percer deux trous Ø 9, l’un 4 mm au-dessus de l’autre, et limer ce qui reste entre eux.",
             "La boîte est vendue IP56 : elle ne laisse pas entrer l’eau. Pour qu’elle le reste, chaque trou percé sera refermé par sa pièce. « Passage de l’arbre » : joint à lèvre et mousse ; « Vis du support 1 », « Vis du support 2 », « Vis du support 3 », « Vis du support 4 » : cordon de mastic ; « Bouton local » : joint du bouton, IP67 ; « LED tricolore » : support étanche, IP67 ; « Axe du levier », « Presse-étoupe câble », « Presse-étoupe capteurs » : presse-étoupe, IP68.",
             "Ne percer aucun autre trou, pas même les trous de fixation amorcés dans le fond : ils restent bouchés."
@@ -1789,7 +1790,8 @@
           "consignes": [
             "Souder d’abord sa barrette sous chaque module, puis le module sur la carte, dans les trous du tableau. Le transistor se soude sur son adaptateur avant.",
             "Sur le DRV8871, retirer la résistance de limite de courant et souder R3 à sa place : elle borne la force du moteur. Y monter son bornier du moteur.",
-            "Mettre la pile CR1220 dans le DS3231. L’ESP32 attend la sous-étape 14.8."
+            "La pile CR1220 du DS3231 se loge sous lui : la mettre avant de le souder, puce dessus, et tenir son circuit à 3,5 mm de la carte, pour que la pile ne la touche pas.",
+            "L’ESP32 attend la sous-étape 14.8."
           ],
           "pieces": [
             {
@@ -1857,7 +1859,7 @@
             "Module DRV8871 : U2 de G7 à G10 (bornier du moteur vers le bord gauche ; ne pas monter celui de l’alimentation)",
             "Résistance 220 kΩ : R3 (soudée sur le DRV8871, à la place de sa résistance de limite)",
             "Module INA219 : U3 de K6 à P6 (barrette en bas ; ne pas monter son bornier)",
-            "Module DS3231 : U5 de T6 à AA6 (barrette en bas ; pile CR1220 posée)",
+            "Module DS3231 : U5 de T6 à AA6 (barrette en bas, puce dessus, pile CR1220 dessous ; circuit à 3,5 mm de la carte)",
             "Module RS-485 : U4 de Z23 à Z26 (barrette à gauche, VCC en haut)",
             "Abaisseur 5 V : U6 de K14 à K17 (SHDN en haut, VOUT en bas)",
             "Transistor de coupure : Q1 de B14 à B16 (les trois broches à gauche : S en haut, D, G en bas)"
@@ -2057,10 +2059,15 @@
           "image": "notice-350x450-14-10.svg",
           "consignes": [
             "Attention : une réserve chargée ne pique pas, mais un court-circuit fait fondre un outil. Retirer bagues et bracelets, garder la carte sur du bois, ne rien poser dessus.",
-            "Brancher le 12 V sur IN+ et IN− du chargeur, rien sur OUT. Le régler à 2,50 V et 0,50 A, puis couper sa sortie.",
+            "Le chargeur remplit la réserve. Vides, les supercondensateurs prendraient tout le courant que l’alimentation peut donner : il limite le courant, et cesse de charger à la bonne tension. Son écran, ses deux boutons et sa molette ne servent qu’à le régler, ici ; ensuite il travaille seul, couvercle fermé.",
+            "Brancher le 12 V sur IN+ et IN−, rien sur OUT. Appuyer sur U/I, le bouton du bas : un chiffre de la tension clignote. Tourner la molette le change, appuyer sur la molette passe au chiffre suivant. Régler 2,50 V.",
+            "Appuyer encore sur U/I : c’est le tour du courant. Régler 0,50 A de même, puis appuyer une dernière fois sur U/I pour sortir (il sort seul après 10 s sans geste). SW, le bouton du haut, ne change que l’affichage.",
+            "Hors réglage, appuyer sur la molette allume ou coupe la sortie : le voyant ON le dit. Ne pas la tourner alors, elle changerait la tension. Couper la sortie.",
             "Relier OUT+ à la patte + de la cellule 1 et OUT− à sa patte −, puis allumer la sortie. Attendre que le courant tombe presque à zéro (une dizaine de minutes), couper la sortie. Faire de même pour les cellules 2 à 6, une par une.",
             "Mesurer chaque cellule : 2,5 V, jamais plus de 2,7 V. Toute la réserve fait alors 15 V.",
-            "Régler enfin le chargeur à 15,0 V et 0,50 A, sortie allumée dès qu’il reçoit du courant (réglage « OPEN » sur ON), puis le débrancher. Couvrir la carte de la réserve."
+            "Débrancher la dernière cellule, rien sur OUT. Par les mêmes gestes, régler 15,00 V et 0,50 A.",
+            "Puis appuyer longuement sur U/I : l’écran montre OPEN OFF ou OPEN ON. Appuyer longuement sur la molette jusqu’à lire OPEN ON (la sortie s’allumera dès que le chargeur reçoit du courant), puis longuement sur U/I pour sortir.",
+            "Vérifier : couper puis remettre le 12 V. L’écran doit montrer 15,00 V et le voyant ON s’allumer seul. Débrancher le chargeur et couvrir la carte de la réserve."
           ],
           "pieces": [
             {
@@ -2363,12 +2370,12 @@
           "numero": 2,
           "image": "notice-350x450-17-2.svg",
           "consignes": [
-            "Le visser sur le couvre-joint tous les 150 mm et, par sa face avant, sur le montant côté rangement (2 vis)."
+            "Le visser sur le couvre-joint tous les 104,8 mm et, par sa face avant, sur le montant côté rangement (2 vis)."
           ],
           "pieces": [],
           "quincaillerie": [
             {
-              "designation": "Vis du capot sur le couvre-joint (tous les 150 mm) et sur le montant (2)",
+              "designation": "Vis du capot sur le couvre-joint et sur le montant (2)",
               "reference": "VIS-AUTOPERCEUSE-4,2x13",
               "article": "Vis autoperceuse inox A2 4,2×13",
               "quantite": 7,

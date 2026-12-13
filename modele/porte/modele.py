@@ -492,6 +492,13 @@ def construire(parametres: Parametres, position: str = "fermee", debrayage: floa
 
 
 def _miroir(piece: Piece, largeur: float) -> Piece:
-    forme = piece.forme.mirror(FreeCAD.Vector(largeur / 2, 0, 0), FreeCAD.Vector(1, 0, 0))
+    def retourner(forme):
+        return forme.mirror(FreeCAD.Vector(largeur / 2, 0, 0), FreeCAD.Vector(1, 0, 0))
+
+    teintes = []
+    for locale, teinte in piece.teintes:
+        element = locale.copy()
+        element.translate(piece.position)
+        teintes.append((retourner(element), teinte))
     return depuis_forme(piece.nom, piece.groupe, piece.designation, piece.materiau,
-                        piece.section, piece.longueur_mm, forme)
+                        piece.section, piece.longueur_mm, retourner(piece.forme), teintes)

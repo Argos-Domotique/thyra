@@ -25,7 +25,7 @@ seulement dans quel trou est chaque broche.
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import cached_property
 
 import FreeCAD
@@ -96,6 +96,7 @@ class Cylindre:
 
 
 Corps = Pave | Cylindre
+Detail = tuple[Corps, str]  # un élément visible et sa teinte (porte.export.TEINTES)
 
 
 def emprise(corps: Corps) -> Pave:
@@ -135,10 +136,18 @@ class Composant:
     etiquette: str = ""
     precision: str = ""  # ce qu’il faut savoir pour le poser dans le bon sens
     lieu: str = ""  # distingue les pièces d’une même référence (les deux supports de U1)
+    # Ce qu’on voit d’un module (circuit, puce, connecteurs) : sa forme dans le
+    # modèle. ``corps`` reste son enveloppe, celle de la fiche.
+    details: tuple[Detail, ...] = ()
 
     @property
     def nom(self) -> str:
         return f"{self.designation} {self.lieu or self.reference} 1"
+
+    @property
+    def volumes(self) -> tuple[Corps, ...]:
+        """Toute la place qu’il prend : son enveloppe et ses éléments."""
+        return self.corps + tuple(c for c, _ in self.details)
 
     @property
     def emprise(self) -> Pave:
@@ -223,6 +232,7 @@ S_CHARGEUR = ("https://ja-bots.com/wp-content/uploads/2025/03/ZK-4KX.pdf "
 # de l’épaisseur de leur plastique ; le DevKitC-1 est enfiché dans deux supports.
 BARRETTE = 2.5
 SUPPORT_H = 8.5
+LEVE_DS3231 = 3.5  # son porte-pile (3 mm : 7,2 moins le circuit et la puce) est sous lui
 BORNIER_H, BORNIER_PROFONDEUR, BORNIER_PAS = 13.5, 7.6, 5.08
 
 _P = Plaque("Carte principale", "Plaque à pastilles 120×80×1,6, pas 2,54", 120, 80, 42, 30,
@@ -275,15 +285,30 @@ def _bornier(plaque: Plaque, reference: str, numeros: tuple[str, ...], c: int, r
     return sortie
 
 
+def _element(x, y, dx, dy, h0, h) -> Pave:
+    """Un élément centré en x, y, de dx × dy, posé en h0 et haut de h."""
+    return Pave(x - dx / 2, x + dx / 2, y - dy / 2, y + dy / 2, h0, h0 + h)
+
+
 def _module(reference, designation, section, emprise_xy, broches, h_dessus, cotes, source,
-            precision="", en_plus=()) -> Composant:
-    """Un module du commerce : son circuit sur ses barrettes, et l’enveloppe de
-    ses composants au-dessus."""
+            precision="", en_plus=(), circuit="circuit bleu", elements=(), leve=BARRETTE) -> Composant:
+    """Un module du commerce : son circuit, levé de ``leve`` sur ses barrettes,
+    et l’enveloppe de ses composants au-dessus. ``elements`` : ce qui le fait
+    reconnaître, en (x, y, dx, dy, hauteur, teinte) depuis le coin bas gauche du
+    circuit, posé dessus ; leur place est relevée sur la photo du vendeur
+    (``source``), au millimètre près."""
     x0, x1, y0, y1 = emprise_xy
-    corps = (Pave(x0, x1, y0, y1, BARRETTE, BARRETTE + 1.6),
-             Pave(x0 + 2, x1 - 2, y0 + 2, y1 - 2, BARRETTE + 1.6, BARRETTE + 1.6 + h_dessus), *en_plus)
+    dessus = leve + 1.6
+    plaque = Pave(x0, x1, y0, y1, leve, dessus)
+    corps = (plaque, Pave(x0 + 2, x1 - 2, y0 + 2, y1 - 2, dessus, dessus + h_dessus), *en_plus)
+    trous = [p for _, p in broches if p.trou]
+    barrette = Pave(min(p.x for p in trous) - 1.27, max(p.x for p in trous) + 1.27,
+                    min(p.y for p in trous) - 1.27, max(p.y for p in trous) + 1.27, 0, leve)
+    details = ((plaque, circuit), (barrette, "barrette"),
+               *((_element(x0 + x, y0 + y, dx, dy, dessus, h), teinte)
+                 for x, y, dx, dy, h, teinte in elements))
     return Composant(reference, designation, section, MODULE, corps, tuple(broches), cotes, source,
-                     precision=precision)
+                     precision=precision, details=details)
 
 
 def _esp32() -> list[Composant]:
@@ -296,14 +321,27 @@ def _esp32() -> list[Composant]:
     y0, y1 = _P.xy(0, 17)[1] - 1.27, _P.xy(0, 26)[1] + 1.27
     ym = (y0 + y1) / 2
     h = SUPPORT_H + BARRETTE
+    dessus = h + 1.6
+    barrettes = tuple(Pave(x0 + 0.2, x0 + 55.9, *(_P.xy(0, r)[1] + d for d in (-1.2, 1.2)), SUPPORT_H, h)
+                      for r in rangs.values())
+    details = (
+        (Pave(x0, x0 + 62.74, y0, y1, h, dessus), "circuit noir"),
+        *((b, "barrette") for b in barrettes),
+        (Pave(x0 - 6, x0 + 19.5, ym - 9, ym + 9, dessus, dessus + 0.8), "circuit noir"),  # le module, son antenne
+        (Pave(x0 + 1, x0 + 18.5, ym - 8, ym + 8, dessus + 0.8, dessus + 3.1), "métal"),  # son blindage
+        *((_element(x0 + 59, ym + d, 7.4, 8.9, dessus, 3.1), "métal") for d in (-6, 6)),  # les deux USB-C
+        *((_element(x0 + 49, ym + d, 3.5, 3.5, dessus, 1.8), "métal") for d in (-5, 5)),  # BOOT et RESET
+        (_element(x0 + 42.5, ym, 5, 5, dessus, 1), "puce"),  # le convertisseur USB
+        (_element(x0 + 29, ym + 1, 3.5, 6.5, dessus, 1.7), "puce"),  # le régulateur
+        (_element(x0 + 35, ym - 5, 3.5, 3.5, dessus, 1.5), "connecteur blanc"),  # la LED RGB
+    )
     esp32 = Composant(
         "U1", "Module ESP32-S3", "ESP32-S3-DevKitC-1, 62,7×25,4", MODULE,
         (Pave(x0, x0 + 62.74, y0, y1, h, h + 1.6),
          Pave(x0 - 6, x0 + 19.5, ym - 9, ym + 9, h + 1.6, h + 4.7),
-         *(Pave(x0 + 0.2, x0 + 55.9, *(_P.xy(0, r)[1] + d for d in (-1.2, 1.2)), SUPPORT_H, h)
-           for r in rangs.values())),
+         *barrettes),
         tuple(broches), "62,7 × 25,4 ; antenne : 6 de plus", S_ESP32,
-        precision="antenne à gauche, au bord de la carte ; broche 3V3 en bas à gauche")
+        precision="antenne à gauche, au bord de la carte ; broche 3V3 en bas à gauche", details=details)
     supports = [Composant(
         "U1", "Support de l’ESP32", "Barrette femelle 24 contacts, coupée à 22", PLASTIQUE,
         (Pave(*(_P.xy(c, 0)[0] for c in (-0.5, 21.5)), _P.xy(0, r)[1] - 1.27, _P.xy(0, r)[1] + 1.27,
@@ -332,7 +370,10 @@ def _modules() -> list[Composant]:
                    ("3", ilim[0]), ("4", ilim[1])],
                   2, "24,1 × 20,3 ; bornier : 8,5 de haut", S_DRV,
                   "bornier du moteur vers le bord gauche ; ne pas monter celui de l’alimentation",
-                  (Pave(x1 - 23.8, x1 - 16.8, y0 + 1.9, y0 + 9.7, BARRETTE + 1.6, BARRETTE + 10.1),))
+                  (Pave(x1 - 23.8, x1 - 16.8, y0 + 1.9, y0 + 9.7, BARRETTE + 1.6, BARRETTE + 10.1),),
+                  elements=((3.83, 5.8, 7, 7.8, 8.5, "bornier vert"), (11.5, 6, 4, 5, 1.6, "puce")))
+    # Son condensateur, rond et debout (Ø et hauteur : estimation).
+    drv = replace(drv, details=(*drv.details, (Cylindre(x0 + 9.3, y0 + 15, BARRETTE + 1.6, 6.3, 6), "métal")))
     r3 = Composant("R3", "Résistance", "1/4 W, 220 kΩ", COMPOSANT,
                    (Cylindre(x0 + 14, y0 + 17, BARRETTE + 1.6 + 2, 2.3, 3.9, "y"),),
                    (("1", ilim[0]), ("2", ilim[1])), "Ø 2,3 × 6,5, pattes repliées", S_RESISTANCE,
@@ -342,13 +383,21 @@ def _modules() -> list[Composant]:
     x0, y0 = ina[0].x - 6.35, ina[0].y - 2.54
     ina219 = _module("U3", "Module INA219", "Mesure de courant Adafruit 904, 25,4×20,3",
                      (x0, x0 + 25.4, y0, y0 + 20.32), [(str(i + 1), p) for i, p in enumerate(ina)],
-                     3.4, "25,4 × 20,3 × 5", S_INA, "barrette en bas ; ne pas monter son bornier")
-    # DS3231 : barrette de 8 en bas.
+                     3.4, "25,4 × 20,3 × 5", S_INA, "barrette en bas ; ne pas monter son bornier",
+                     circuit="circuit noir",
+                     elements=((2.8, 10.2, 4.5, 6, 3, "connecteur blanc"), (22.6, 10.2, 4.5, 6, 3, "connecteur blanc"),
+                               (12.7, 9.5, 3, 3, 1.4, "puce"), (12.7, 14, 6.4, 3.2, 0.7, "céramique")))
+    # DS3231 : barrette de 8 en bas, puce dessus. Son porte-pile est dessous (photo
+    # du vendeur) : le module se tient plus haut que les autres, pour lui.
     ds = rang(19, 5, 8)
     x0, y0 = ds[0].x - 2.54, ds[0].y - 2.54
     ds3231 = _module("U5", "Module DS3231", "Horloge Adafruit 3013, 22,9×17,8",
                      (x0, x0 + 22.86, y0, y0 + 17.78), [(str(i + 1), p) for i, p in enumerate(ds)],
-                     5.6, "22,9 × 17,8 × 7,2", S_DS3231, "barrette en bas ; pile CR1220 posée")
+                     2.6, "22,9 × 17,8 × 7,2", S_DS3231, "barrette en bas, puce dessus, pile CR1220 dessous ; "
+                     f"circuit à {_f(LEVE_DS3231)} mm de la carte", leve=LEVE_DS3231,
+                     elements=((11.4, 10.2, 7.5, 10.3, 2.6, "puce"),))
+    pile = (Cylindre(x0 + 11.4, y0 + 10.5, LEVE_DS3231 - 3, 12.5, 3), "pile")
+    ds3231 = replace(ds3231, details=(*ds3231.details, pile))
     # RS-485 Joy-IT : barrette à gauche, VCC en haut ; A, B en bout, à droite.
     rs = rang(25, 25, 4, vertical=True, sens=-1)
     x0, ym = rs[0].x - 1.5, (rs[0].y + rs[3].y) / 2
@@ -356,18 +405,27 @@ def _modules() -> list[Composant]:
            ("6", Point(x0 + 44, ym, lieu="pastille B− du module"))]
     rs485 = _module("U4", "Module RS-485", "Joy-IT COM-TTL-RS485, 45×15", (x0, x0 + 45, ym - 7.5, ym + 7.5),
                     [(str(i + 1), p) for i, p in enumerate(rs)] + bus, 1.4, "45 × 15 × 3", S_RS485,
-                    "barrette à gauche, VCC en haut")
+                    "barrette à gauche, VCC en haut", circuit="circuit noir",
+                    elements=((9.5, 7.5, 4, 10, 1.4, "puce"), (20, 7.5, 5, 4, 1.4, "puce"),
+                              (32, 7.5, 5, 4, 1.4, "puce"), (26, 11.5, 3, 1.6, 0.8, "céramique"),
+                              *((44, 3.5 + 4 * i, 1.8, 2.4, 0.1, "métal") for i in range(3))))  # E, B−, A+
     # Abaisseur et transistor : broches à gauche, dans l’ordre du module.
     vout, gnd, vin, shdn = rang(10, 13, 4, vertical=True)
     x0, ym = vout.x - 1.27, (vout.y + shdn.y) / 2
     abaisseur = _module("U6", "Abaisseur 5 V", "Pololu D36V6F5, 12,7×10,2", (x0, x0 + 12.7, ym - 5.08, ym + 5.08),
                         [("1", shdn), ("2", vin), ("3", gnd), ("4", vout)], 1.4, "13 × 10 × 3", S_POLOLU,
-                        "SHDN en haut, VOUT en bas")
+                        "SHDN en haut, VOUT en bas", circuit="circuit vert",
+                        elements=((9.5, 6.6, 4.4, 4.4, 1.4, "puce"),  # la bobine
+                                  (4.6, 7.6, 1.6, 2.9, 1.1, "puce"), (5, 3, 2, 2.5, 1.2, "céramique"),
+                                  (8, 2.4, 2, 2.5, 1.2, "céramique"), (10.7, 2.4, 2, 2.5, 1.2, "céramique")))
     g, d, s = rang(1, 13, 3, vertical=True)
     x0 = g.x - 1.27
     transistor = _module("Q1", "Transistor de coupure", "IRLML6402 sur adaptateur SOT-23, 13,2×8,6",
                          (x0, x0 + 13.2, d.y - 4.3, d.y + 4.3), [("1", g), ("2", s), ("3", d)], 1.2,
-                         "13,2 × 8,6", S_SOT23, "les trois broches à gauche : S en haut, D, G en bas")
+                         "13,2 × 8,6", S_SOT23, "les trois broches à gauche : S en haut, D, G en bas",
+                         circuit="circuit vert",
+                         elements=((8.5, 4.3, 1.4, 3, 1.1, "puce"), (6.9, 3.35, 1, 0.5, 0.2, "métal"),
+                                   (6.9, 5.25, 1, 0.5, 0.2, "métal"), (10.1, 4.3, 1, 0.5, 0.2, "métal")))
     return [drv, r3, ina219, ds3231, rs485, abaisseur, transistor]
 
 
@@ -463,6 +521,19 @@ PLAQUES = (CARTE_PRINCIPALE, CARTE_RESERVE)
 CHARGEUR = (79, 43, 26)
 CHARGEUR_VIS = 4  # du bord au trou : estimation, à relever sur le module
 CHARGEUR_SECTION = "ZK-4KX, 79×43×26"
+# Ce qu’on en voit, l’écran vers le couvercle : la façade de la photo de sa
+# notice (S_CHARGEUR), mise à l’échelle de ses 79 × 43 ; épaisseurs estimées.
+# h part ici du dos du module.
+CHARGEUR_DETAILS: tuple[Detail, ...] = (
+    (Pave(0, 79, 0, 43, 0, 18), "gris"),
+    (Pave(5.5, 73.5, 5.5, 37.5, 18, 18.5), "circuit noir"),
+    (Pave(21, 54, 12, 28, 18.5, 19), "écran"),
+    (Cylindre(11.5, 27.5, 18.5, 6, 3), "bouton bleu"),  # SW, en haut
+    (Cylindre(11.5, 13.5, 18.5, 6, 3), "bouton bleu"),  # U/I, en bas
+    (Pave(24.5, 28.5, 33, 35, 18.5, 18.8), "voyant rouge"),  # CC : le courant est limité
+    (Pave(45.5, 49.5, 33, 35, 18.5, 18.8), "voyant vert"),  # ON : la sortie est allumée
+    (Cylindre(66, 19.5, 18.5, 14, 7.5), "métal"),  # la molette
+)
 
 # --- Le volume que demande l’électronique -------------------------------------------
 
@@ -667,22 +738,42 @@ def poses(plaque: Plaque, noms, modules: dict) -> list[Pose]:
     return sortie
 
 
+def formes_details(details, largeur: float, x0: float, y_face: float, z0: float, retourner: bool
+                   ) -> list[tuple[Part.Shape, str]]:
+    """Les éléments (corps, teinte) à leur place dans le modèle : coin bas
+    gauche en x0, z0 ; h = 0 en y_face."""
+    sortie = []
+    for corps, teinte in details:
+        solide = (corps.miroir(largeur) if retourner else corps).solide()
+        solide.translate(FreeCAD.Vector(x0, y_face, z0))
+        sortie.append((solide, teinte))
+    return sortie
+
+
+def reunir(solides: list[Part.Shape]) -> Part.Shape:
+    """Des volumes qui se touchent, en une seule forme."""
+    return solides[0] if len(solides) == 1 else solides[0].fuse(solides[1:]).removeSplitter()
+
+
 def formes_plaque(plaque: Plaque, x0: float, z0: float, y_platine: float, retourner: bool
-                  ) -> dict[str, Part.Shape]:
+                  ) -> dict[str, tuple[Part.Shape, list[tuple[Part.Shape, str]]]]:
     """Les volumes de la carte et de ses composants, à leur place dans le modèle
-    (coin bas gauche en x0, z0 ; la platine en y_platine). Le modèle se retourne
-    en miroir pour une porte rangée à gauche : la carte, elle, ne change pas de
-    sens, donc on la retourne d’avance (`retourner`)."""
+    (coin bas gauche en x0, z0 ; la platine en y_platine), chacun avec ses
+    éléments colorés s’il en a. Le modèle se retourne en miroir pour une porte
+    rangée à gauche : la carte, elle, ne change pas de sens, donc on la retourne
+    d’avance (`retourner`)."""
     y_face = y_platine - ENTRETOISE - EPAISSEUR_CARTE
 
-    def place(corps: list) -> Part.Shape:
-        solides = [(c.miroir(plaque.largeur) if retourner else c).solide() for c in corps]
-        forme = solides[0] if len(solides) == 1 else solides[0].fuse(solides[1:]).removeSplitter()
-        forme.translate(FreeCAD.Vector(x0, y_face, z0))
-        return forme
+    def place(corps) -> list[tuple[Part.Shape, str]]:
+        return formes_details(corps, plaque.largeur, x0, y_face, z0, retourner)
 
-    carte = place([Pave(0, plaque.largeur, 0, plaque.hauteur, -EPAISSEUR_CARTE, 0)])
+    (carte, _), = place([(Pave(0, plaque.largeur, 0, plaque.hauteur, -EPAISSEUR_CARTE, 0), "")])
     for x, y in plaque.vis:
         carte = carte.cut(Part.makeCylinder(TROU_VIS / 2, EPAISSEUR_CARTE + 2, FreeCAD.Vector(
             x0 + (plaque.largeur - x if retourner else x), y_face - 1, z0 + y), FreeCAD.Vector(0, 1, 0)))
-    return {plaque.nom: carte, **{c.nom: place(list(c.corps)) for c in plaque.composants}}
+    sortie = {plaque.nom: (carte, [])}
+    for c in plaque.composants:
+        elements = place(c.details)
+        volumes = elements or place([(corps, "") for corps in c.corps])
+        sortie[c.nom] = reunir([f for f, _ in volumes]), elements
+    return sortie
