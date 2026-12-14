@@ -40,3 +40,11 @@ TOLERANCE_BOUT_DE_COURSE_UM = 5000
 # Une course plus longue que ce pourcentage de sa durée normale s’arrête (règle
 # de la spec, pas un seuil à calibrer).
 DUREE_MAX_POURCENT = round(moteur.FACTEUR_DELAI_MAX * 100)
+
+# L’apprentissage se fait à cette part de la pleine allure : le vantail vient
+# buter sans élan sur ce qu’il ne connaît pas. La vitesse est supposée suivre la
+# tension du moteur ; la durée normale apprise en dépend.
+ALLURE_APPRENTISSAGE_POURCENT = 50
+# Un capteur qui n’est pas trouvé en ce temps ne le sera pas : la plus longue
+# course de toutes les portes, à cette allure, avec la marge de la spec.
+DUREE_MAX_APPRENTISSAGE_MS = round(moteur.DUREE_COURSE_MAX_S * 1000 * 100 / ALLURE_APPRENTISSAGE_POURCENT)

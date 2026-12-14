@@ -1,5 +1,6 @@
 #include "porte.h"
 
+#include "led.h"
 #include "seuils.h"
 
 namespace thyra {
@@ -12,18 +13,18 @@ using contrat::Reglage;
 
 namespace {
 
-constexpr uint16_t bit(Defaut defaut) {
-    return static_cast<uint16_t>(1u << (static_cast<uint16_t>(defaut) - 1));
-}
+constexpr uint16_t INTERDISENT_D_APPRENDRE = contrat::DEFAUTS_VERROUILLES | bit(Defaut::debrayee);
+constexpr uint16_t INTERDISENT_DE_BOUGER = INTERDISENT_D_APPRENDRE | bit(Defaut::a_apprendre);
 
-constexpr uint16_t INTERDISENT_DE_BOUGER = contrat::DEFAUTS_VERROUILLES | bit(Defaut::debrayee);
+constexpr uint8_t PLEINE_ALLURE_POURCENT = 100;
 
 constexpr uint8_t ESSAIS_MAX = 3;
 constexpr uint32_t PAUSE_ENTRE_ESSAIS_MS = 60'000;
 
 }  // namespace
 
-Porte::Porte(const Entrees& entrees, const Course& course) : entrees_(entrees), course_(course) {
+Porte::Porte(const Entrees& entrees, const Memoire& memoire)
+    : entrees_(entrees), memoire_(memoire), bouton_(entrees) {
     situer();
     constater();
     // Ce qu’on trouve à la mise sous tension n’est pas un événement.
@@ -39,8 +40,11 @@ Ordres Porte::avancer(const Entrees& entrees) {
     if (regler_horloge) entrees_.heure_utc = heure_ecrite;
 
     situer();
+    obeir(bouton_.avancer(entrees_));
     if (entrees_.debrayee) {
         arreter();
+    } else if (apprentissage_) {
+        apprendre();
     } else if (moteur_ != Moteur::arret) {
         surveiller();
     } else if (reprise_ == Reprise::attente &&
@@ -49,7 +53,56 @@ Ordres Porte::avancer(const Entrees& entrees) {
         lancer(Moteur::fermer);
     }
     constater();
-    return {moteur_, regler_horloge, heure_ecrite};
+    const Mouvement& mouvement = apprentissage_ ? apprentissage_->mouvement() : mouvement_;
+    const bool memoriser = a_memoriser_;
+    a_memoriser_ = false;
+    return {mouvement.rotation(), mouvement.allure_pourcent(), led_montree(etat_, defauts_, entrees_.temps_ms),
+            regler_horloge, heure_ecrite, memoriser};
+}
+
+void Porte::obeir(Geste geste) {
+    switch (geste) {
+        case Geste::aucun: break;
+        case Geste::appui_court: obeir_a_l_appui_court(); break;
+        case Geste::appui_long: verrouilles_ = 0; break;
+        case Geste::appui_de_10_s: oublier(); break;
+    }
+}
+
+void Porte::obeir_a_l_appui_court() {
+    if (apprentissage_ || moteur_ != Moteur::arret) return arreter();
+    if (!memoire_.course) {
+        if ((defauts_ & INTERDISENT_D_APPRENDRE) == 0) apprentissage_.emplace(entrees_);
+        return;
+    }
+    // Entre deux essais de fermeture, quelqu’un est là : la porte ferme sans attendre la minute.
+    arreter();
+    switch (etat_constate()) {
+        case Etat::ouverte: demarrer(Moteur::fermer); break;
+        case Etat::fermee: demarrer(Moteur::ouvrir); break;
+        default: demarrer(dernier_sens_ == Moteur::ouvrir ? Moteur::fermer : Moteur::ouvrir); break;
+    }
+}
+
+// Les réglages restent.
+void Porte::oublier() {
+    arreter();
+    memoire_.course.reset();
+    chemin_ferme_um_.reset();
+    a_memoriser_ = true;
+}
+
+void Porte::apprendre() {
+    switch (apprentissage_->avancer(entrees_)) {
+        case Apprentissage::Issue::en_cours: break;
+        case Apprentissage::Issue::obstacle: arreter_en_defaut(Defaut::obstacle); break;
+        case Apprentissage::Issue::capteur_introuvable: arreter_en_defaut(Defaut::bloquee); break;
+        case Apprentissage::Issue::reussi:
+            memoire_.course = apprentissage_->course();
+            a_memoriser_ = true;
+            arreter();
+            break;
+    }
 }
 
 bool Porte::commander(Commande commande) {
@@ -82,14 +135,21 @@ bool Porte::demarrer(Moteur sens) {
 }
 
 void Porte::lancer(Moteur sens) {
-    moteur_ = sens;
-    depart_ms_ = courant_normal_ms_ = fenetre_ms_ = entrees_.temps_ms;
-    fenetre_codeur_um_ = entrees_.codeur_um;
+    const Rotation ouverture = memoire_.course->ouverture;
+    moteur_ = dernier_sens_ = sens;
+    mouvement_ = Mouvement(entrees_, sens == Moteur::ouvrir ? ouverture : opposee(ouverture),
+                           PLEINE_ALLURE_POURCENT);
+}
+
+void Porte::immobiliser() {
+    moteur_ = Moteur::arret;
+    mouvement_ = Mouvement();
 }
 
 // Arrête la porte pour de bon : elle attend une commande.
 void Porte::arreter() {
-    moteur_ = Moteur::arret;
+    apprentissage_.reset();
+    immobiliser();
     reprise_ = Reprise::aucune;
     obstacles_ = 0;
 }
@@ -102,10 +162,15 @@ void Porte::arreter_en_defaut(Defaut defaut) {
 // Recale le codeur sur le capteur qui voit le vantail.
 void Porte::situer() {
     if (entrees_.debrayee) {
-        codeur_fermee_um_.reset();  // le vantail peut bouger sans le codeur
-    } else if (entrees_.capteur_fermee != entrees_.capteur_ouverte) {
-        codeur_fermee_um_ = entrees_.codeur_um - (entrees_.capteur_ouverte ? course_.longueur_um : 0);
+        chemin_ferme_um_.reset();  // le vantail peut bouger sans le codeur
+    } else if (memoire_.course && entrees_.capteur_fermee != entrees_.capteur_ouverte) {
+        chemin_ferme_um_ = chemin_um() - (entrees_.capteur_ouverte ? memoire_.course->longueur_um : 0);
     }
+}
+
+// Le codeur, compté croissant vers « ouverte ».
+int32_t Porte::chemin_um() const {
+    return memoire_.course->ouverture == Rotation::directe ? entrees_.codeur_um : -entrees_.codeur_um;
 }
 
 bool Porte::arrive() const {
@@ -114,33 +179,18 @@ bool Porte::arrive() const {
 
 // Le vantail est là où le capteur attendu devrait le voir. Faux si on ne sait pas où il est.
 bool Porte::au_bout() const {
-    if (!codeur_fermee_um_) return false;
-    const int32_t position_um = entrees_.codeur_um - *codeur_fermee_um_;
-    const int32_t reste_um = moteur_ == Moteur::ouvrir ? course_.longueur_um - position_um : position_um;
+    if (!chemin_ferme_um_) return false;
+    const int32_t position_um = chemin_um() - *chemin_ferme_um_;
+    const int32_t reste_um =
+        moteur_ == Moteur::ouvrir ? memoire_.course->longueur_um - position_um : position_um;
     return reste_um <= seuils::TOLERANCE_BOUT_DE_COURSE_UM;
-}
-
-// Le moteur force, ou le vantail n’avance presque plus.
-bool Porte::retenu() {
-    const uint64_t t = entrees_.temps_ms;
-    const bool demarre = t - depart_ms_ < seuils::DEMARRAGE_MS;
-    if (demarre || entrees_.courant_ma < seuils::COURANT_OBSTACLE_MA) courant_normal_ms_ = t;
-    if (t - courant_normal_ms_ >= seuils::PERSISTANCE_COURANT_MS) return true;
-
-    const uint64_t duree_ms = t - fenetre_ms_;
-    if (!demarre && duree_ms < seuils::FENETRE_VITESSE_MS) return false;
-    const int64_t chemin_um = int64_t{entrees_.codeur_um} - fenetre_codeur_um_;
-    const int64_t avance_um = moteur_ == Moteur::ouvrir ? chemin_um : -chemin_um;
-    fenetre_ms_ = t;
-    fenetre_codeur_um_ = entrees_.codeur_um;
-    return !demarre && avance_um * 1000 < seuils::VITESSE_OBSTACLE_UM_S * static_cast<int64_t>(duree_ms);
 }
 
 // Le moteur tourne : arrivé, trop long, retenu, ou rien à signaler.
 void Porte::surveiller() {
     if (arrive()) {
         if (reprise_ == Reprise::recul) {
-            moteur_ = Moteur::arret;
+            immobiliser();
             reprise_ = Reprise::attente;
             attente_depuis_ms_ = entrees_.temps_ms;
         } else {
@@ -148,9 +198,9 @@ void Porte::surveiller() {
         }
         return;
     }
-    const uint64_t duree_max_ms = uint64_t{course_.duree_ms} * seuils::DUREE_MAX_POURCENT / 100;
-    if (entrees_.temps_ms - depart_ms_ > duree_max_ms) return arreter_en_defaut(Defaut::bloquee);
-    if (!retenu()) return;
+    const uint64_t duree_max_ms = uint64_t{memoire_.course->duree_ms} * seuils::DUREE_MAX_POURCENT / 100;
+    if (mouvement_.duree_ms(entrees_) > duree_max_ms) return arreter_en_defaut(Defaut::bloquee);
+    if (!mouvement_.retenu(entrees_)) return;
     if (au_bout()) return arreter_en_defaut(Defaut::bloquee);
     if (moteur_ == Moteur::ouvrir || ++obstacles_ == ESSAIS_MAX) return arreter_en_defaut(Defaut::obstacle);
     reprise_ = Reprise::recul;
@@ -158,7 +208,8 @@ void Porte::surveiller() {
 }
 
 bool Porte::regler(const Ecriture* ecritures, size_t nombre) {
-    if (!reglages_.ecrire(ecritures, nombre)) return false;
+    if (!memoire_.reglages.ecrire(ecritures, nombre)) return false;
+    a_memoriser_ = true;
     for (size_t k = 0; k < nombre; ++k) {
         if (ecritures[k].reglage != Reglage::heure) continue;
         entrees_.heure_utc = static_cast<uint32_t>(ecritures[k].valeur);
@@ -179,7 +230,9 @@ Etat Porte::etat_constate() const {
 
 // Met à jour les défauts et l’état principal, et compte chaque changement.
 void Porte::constater() {
-    const uint16_t defauts = verrouilles_ | (entrees_.debrayee ? bit(Defaut::debrayee) : 0);
+    uint16_t defauts = verrouilles_;
+    if (entrees_.debrayee) defauts |= bit(Defaut::debrayee);
+    if (!memoire_.course) defauts |= bit(Defaut::a_apprendre);
     for (uint16_t code = 1; code <= 16; ++code) {
         const auto defaut = static_cast<Defaut>(code);
         if (((defauts ^ defauts_) & bit(defaut)) == 0) continue;
@@ -212,7 +265,7 @@ uint32_t Porte::lire(Lecture lecture) const {
 }
 
 int64_t Porte::lire(Reglage reglage) const {
-    return reglage == Reglage::heure ? entrees_.heure_utc : reglages_.lire(reglage);
+    return reglage == Reglage::heure ? entrees_.heure_utc : memoire_.reglages.lire(reglage);
 }
 
 }  // namespace thyra

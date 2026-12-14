@@ -7,6 +7,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "../decisions/led.h"
 #include "../decisions/modbus.h"
 #include "../decisions/porte.h"
 
@@ -19,7 +20,9 @@ constexpr uint16_t RESERVE_PLEINE_MV = 15000;
 
 struct Caracteristiques {
     uint8_t adresse;
-    bool ouverte;
+    double position_mm;  // du vantail, à la mise sous tension
+    bool rangee_a_droite;
+    bool neuve;  // à apprendre
     bool debrayee;
     uint32_t heure_utc;
     double course_mm;
@@ -31,9 +34,9 @@ struct Caracteristiques {
 class PorteSimulee {
 public:
     explicit PorteSimulee(const Caracteristiques& c)
-        : c_(c), position_mm_(c.ouverte ? c.course_mm : 0), butee_ouverte_mm_(c.course_mm),
+        : c_(c), position_mm_(c.position_mm), butee_ouverte_mm_(c.course_mm),
           vitesse_mm_s_(c.vitesse_mm_s), courant_ma_(c.courant_mouvement_ma), debrayee_(c.debrayee),
-          horloge_ms_(uint64_t{c.heure_utc} * 1000), porte_(entrees(), course()) {}
+          horloge_ms_(uint64_t{c.heure_utc} * 1000), memoire_(memoire_de_depart()), porte_(entrees(), memoire_) {}
 
     void avancer(uint64_t duree_ms) {
         while (duree_ms > 0) {
@@ -42,10 +45,18 @@ public:
             horloge_ms_ += pas;
             temps_ms_ += pas;
             deplacer(static_cast<double>(pas) / 1000);
-            const thyra::Ordres ordres = porte_.avancer(entrees());
-            moteur_ = ordres.moteur;
-            if (ordres.regler_horloge) horloge_ms_ = uint64_t{ordres.heure_utc} * 1000;
+            ordres_ = porte_.avancer(entrees());
+            if (ordres_.regler_horloge) horloge_ms_ = uint64_t{ordres_.heure_utc} * 1000;
+            if (ordres_.memoriser) memoire_ = porte_.memoire();
         }
+    }
+
+    // La carte redémarre : il ne lui reste que ce qu’elle avait demandé de garder.
+    void redemarrer() {
+        temps_ms_ = 0;
+        codeur_mm_ = 0;
+        ordres_ = {};
+        porte_ = thyra::Porte(entrees(), memoire_);
     }
 
     size_t echanger(const uint8_t* trame, size_t longueur, uint8_t (&reponse)[thyra::modbus::TRAME_MAX]) {
@@ -53,6 +64,8 @@ public:
     }
 
     void debrayer(bool debrayee) { debrayee_ = debrayee; }
+    void enfoncer(bool enfonce) { bouton_ = enfonce; }
+    thyra::Led led() const { return ordres_.led; }
     double position_mm() const { return position_mm_; }
 
     // L’obstacle retient le vantail du côté où il se trouve.
@@ -77,26 +90,39 @@ public:
 private:
     void deplacer(double duree_s) {
         retenu_ = false;
-        if (moteur_ == thyra::Moteur::arret) return;
-        const double avance = (moteur_ == thyra::Moteur::ouvrir ? 1 : -1) * vitesse_mm_s_ * duree_s;
+        if (ordres_.rotation == thyra::Rotation::arret) return;
+        const double vers_ouverte = ordres_.rotation == ouverture() ? 1 : -1;
+        const double codeur_par_mm = ouverture() == thyra::Rotation::directe ? 1 : -1;
+        const double avance = vers_ouverte * vitesse_mm_s_ * ordres_.allure_pourcent / 100 * duree_s;
         if (debrayee_) {
-            codeur_mm_ += avance;  // le pignon tourne à vide
+            codeur_mm_ += codeur_par_mm * avance;  // le pignon tourne à vide
             return;
         }
         const double avant = position_mm_;
         position_mm_ = std::clamp(avant + avance, butee_fermee_mm_, butee_ouverte_mm_);
-        codeur_mm_ += position_mm_ - avant;
+        codeur_mm_ += codeur_par_mm * (position_mm_ - avant);
         retenu_ = position_mm_ != avant + avance;
     }
 
     uint16_t courant_ma() const {
-        if (moteur_ == thyra::Moteur::arret) return 0;
+        if (ordres_.rotation == thyra::Rotation::arret) return 0;
         return retenu_ ? c_.courant_calage_ma : courant_ma_;
+    }
+
+    // Le pignon tourne à l’envers sur une porte rangée de l’autre côté.
+    thyra::Rotation ouverture() const {
+        return c_.rangee_a_droite ? thyra::Rotation::directe : thyra::Rotation::inverse;
+    }
+
+    thyra::Memoire memoire_de_depart() const {
+        thyra::Memoire memoire;
+        if (!c_.neuve) memoire.course = course();
+        return memoire;
     }
 
     thyra::Course course() const {
         const double entre_capteurs_mm = c_.course_mm - 2 * PORTEE_CAPTEUR_MM;
-        return {static_cast<int32_t>(entre_capteurs_mm * 1000),
+        return {ouverture(), static_cast<int32_t>(entre_capteurs_mm * 1000),
                 static_cast<uint32_t>(entre_capteurs_mm / c_.vitesse_mm_s * 1000)};
     }
 
@@ -107,6 +133,7 @@ private:
         e.capteur_ouverte = !ouverte_muet_ && position_mm_ >= c_.course_mm - PORTEE_CAPTEUR_MM;
         e.capteur_fermee = !fermee_muet_ && position_mm_ <= PORTEE_CAPTEUR_MM;
         e.debrayee = debrayee_;
+        e.bouton = bouton_;
         e.codeur_um = static_cast<int32_t>(codeur_mm_ * 1000);
         e.courant_ma = courant_ma();
         e.tension_reserve_mv = RESERVE_PLEINE_MV;
@@ -125,9 +152,11 @@ private:
     bool ouverte_muet_ = false;
     bool fermee_muet_ = false;
     bool debrayee_;
+    bool bouton_ = false;
     uint64_t temps_ms_ = 0;
     uint64_t horloge_ms_;
-    thyra::Moteur moteur_ = thyra::Moteur::arret;
+    thyra::Ordres ordres_{};
+    thyra::Memoire memoire_;  // la mémoire permanente de la carte
     thyra::Porte porte_;  // en dernier : elle se construit avec les entrées ci-dessus
 };
 
@@ -139,6 +168,8 @@ PorteSimulee* porte_creer(const Caracteristiques* c) { return new PorteSimulee(*
 void porte_detruire(PorteSimulee* porte) { delete porte; }
 void porte_avancer(PorteSimulee* porte, uint64_t duree_ms) { porte->avancer(duree_ms); }
 void porte_debrayer(PorteSimulee* porte, bool debrayee) { porte->debrayer(debrayee); }
+void porte_enfoncer_bouton(PorteSimulee* porte, bool enfonce) { porte->enfoncer(enfonce); }
+void porte_redemarrer(PorteSimulee* porte) { porte->redemarrer(); }
 void porte_poser_obstacle(PorteSimulee* porte, double ou_mm) { porte->poser_obstacle(ou_mm); }
 void porte_retirer_obstacle(PorteSimulee* porte) { porte->retirer_obstacle(); }
 void porte_changer_allure(PorteSimulee* porte, double vitesse_mm_s, uint16_t courant_ma) {
@@ -146,7 +177,13 @@ void porte_changer_allure(PorteSimulee* porte, double vitesse_mm_s, uint16_t cou
 }
 void porte_taire_capteur(PorteSimulee* porte, bool ouverte, bool muet) { porte->taire_capteur(ouverte, muet); }
 void porte_pousser(PorteSimulee* porte, double position_mm) { porte->pousser(position_mm); }
+uint8_t porte_led(const PorteSimulee* porte) { return static_cast<uint8_t>(porte->led()); }
 double porte_position_mm(const PorteSimulee* porte) { return porte->position_mm(); }
+
+// Les décisions seules, sans porte autour.
+uint8_t led_montree(uint16_t etat, uint16_t defauts, uint64_t temps_ms) {
+    return static_cast<uint8_t>(thyra::led_montree(static_cast<thyra::contrat::Etat>(etat), defauts, temps_ms));
+}
 
 // « reponse » a la place d’une trame entière (256 octets).
 size_t porte_echanger(PorteSimulee* porte, const uint8_t* trame, size_t longueur, uint8_t* reponse) {

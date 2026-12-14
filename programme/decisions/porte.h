@@ -6,40 +6,18 @@
 #include <cstdint>
 #include <optional>
 
+#include "apprentissage.h"
+#include "bouton.h"
 #include "contrat.h"
+#include "echanges.h"
+#include "mouvement.h"
 #include "reglages.h"
 
 namespace thyra {
 
-struct Entrees {
-    uint64_t temps_ms;   // depuis la mise sous tension ; ne recule jamais, contrairement à l’heure
-    uint32_t heure_utc;  // l’horloge de la porte, en secondes depuis 1970
-    bool capteur_ouverte;
-    bool capteur_fermee;
-    bool debrayee;  // le contact du levier
-    int32_t codeur_um;  // chemin du vantail d’après le codeur, croissant vers « ouverte », origine quelconque
-    uint16_t courant_ma;
-    uint16_t tension_reserve_mv;
-    uint8_t adresse;  // les micro-interrupteurs, valeur + 1
-};
-
-// Une course normale, d’un capteur à l’autre.
-struct Course {
-    int32_t longueur_um;
-    uint32_t duree_ms;
-};
-
-enum class Moteur : uint8_t { arret, ouvrir, fermer };
-
-struct Ordres {
-    Moteur moteur;
-    bool regler_horloge;  // écrire heure_utc dans l’horloge
-    uint32_t heure_utc;
-};
-
 class Porte {
 public:
-    Porte(const Entrees& entrees, const Course& course);
+    Porte(const Entrees& entrees, const Memoire& memoire);
 
     // À appeler sans cesse, avec des entrées fraîches.
     Ordres avancer(const Entrees& entrees);
@@ -53,23 +31,39 @@ public:
     uint32_t lire(contrat::Lecture lecture) const;
     int64_t lire(contrat::Reglage reglage) const;
 
+    // À garder quand Ordres::memoriser le demande, et à rendre au redémarrage.
+    const Memoire& memoire() const { return memoire_; }
+
 private:
+    enum class Moteur : uint8_t { arret, ouvrir, fermer };
+
+    void obeir(Geste geste);
+    void obeir_a_l_appui_court();
+    void oublier();
+    void apprendre();
     bool demarrer(Moteur sens);
     void lancer(Moteur sens);
+    void immobiliser();
     void arreter();
     void arreter_en_defaut(contrat::Defaut defaut);
     void situer();
     void surveiller();
+    int32_t chemin_um() const;
     bool arrive() const;
     bool au_bout() const;
-    bool retenu();
     void constater();
     contrat::Etat etat_constate() const;
 
     Entrees entrees_;
-    const Course course_;
-    Reglages reglages_;
+    Memoire memoire_;
+    bool a_memoriser_ = false;
+    Bouton bouton_;
+
+    std::optional<Apprentissage> apprentissage_;  // en cours ; le reste du mouvement est alors à l’arrêt
+
     Moteur moteur_ = Moteur::arret;
+    Mouvement mouvement_;
+    Moteur dernier_sens_ = Moteur::fermer;  // inconnu à la mise sous tension : l’appui court ouvrira
 
     // Une fermeture commandée va jusqu’à « fermée » en plusieurs essais s’il le faut.
     enum class Reprise : uint8_t { aucune, recul, attente };
@@ -77,15 +71,9 @@ private:
     uint8_t obstacles_ = 0;  // rencontrés par cette fermeture
     uint64_t attente_depuis_ms_ = 0;
 
-    // Le mouvement en cours, pour voir si quelque chose retient le vantail.
-    uint64_t depart_ms_ = 0;
-    uint64_t courant_normal_ms_ = 0;  // la dernière fois qu’il l’était
-    uint64_t fenetre_ms_ = 0;
-    int32_t fenetre_codeur_um_ = 0;
-
-    // Ce que dit le codeur quand la porte est fermée ; inconnu tant qu’aucun
+    // chemin_um() quand la porte est fermée ; inconnu tant qu’aucun
     // capteur n’a vu le vantail depuis la mise sous tension ou le débrayage.
-    std::optional<int32_t> codeur_fermee_um_;
+    std::optional<int32_t> chemin_ferme_um_;
 
     bool horloge_a_regler_ = false;
 

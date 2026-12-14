@@ -19,6 +19,7 @@ sys.path.append(str(DEPOT / "electronique"))
 import moteur  # noqa: E402
 
 TRAME_MAX = 256
+LEDS = ("eteinte", "verte", "rouge", "orange")  # l’énumération « Led » des décisions
 
 # Ce que la course ajoute à la largeur du passage, la même pour toutes les portes.
 COURSE_AU_DELA_DU_PASSAGE_MM = moteur.COURSE_MAX_MM - moteur.LARGEUR_MAX_MM
@@ -34,7 +35,9 @@ class _Caracteristiques(ctypes.Structure):
 
     _fields_ = [
         ("adresse", ctypes.c_uint8),
-        ("ouverte", ctypes.c_bool),
+        ("position_mm", ctypes.c_double),
+        ("rangee_a_droite", ctypes.c_bool),
+        ("neuve", ctypes.c_bool),
         ("debrayee", ctypes.c_bool),
         ("heure_utc", ctypes.c_uint32),
         ("course_mm", ctypes.c_double),
@@ -53,11 +56,15 @@ def _bibliotheque() -> ctypes.CDLL:
         ("porte_detruire", None, [porte]),
         ("porte_avancer", None, [porte, ctypes.c_uint64]),
         ("porte_debrayer", None, [porte, ctypes.c_bool]),
+        ("porte_enfoncer_bouton", None, [porte, ctypes.c_bool]),
+        ("porte_redemarrer", None, [porte]),
         ("porte_poser_obstacle", None, [porte, ctypes.c_double]),
         ("porte_retirer_obstacle", None, [porte]),
         ("porte_changer_allure", None, [porte, ctypes.c_double, ctypes.c_uint16]),
         ("porte_taire_capteur", None, [porte, ctypes.c_bool, ctypes.c_bool]),
         ("porte_pousser", None, [porte, ctypes.c_double]),
+        ("porte_led", ctypes.c_uint8, [porte]),
+        ("led_montree", ctypes.c_uint8, [ctypes.c_uint16, ctypes.c_uint16, ctypes.c_uint64]),
         ("porte_position_mm", ctypes.c_double, [porte]),
         ("porte_echanger", ctypes.c_size_t, [porte, ctypes.c_char_p, ctypes.c_size_t, ctypes.c_char_p]),
     ]:
@@ -66,17 +73,32 @@ def _bibliotheque() -> ctypes.CDLL:
     return b
 
 
+def led_montree(etat: int, defauts: int, temps_ms: int) -> str:
+    """Ce que les décisions montrent à la LED pour cet état et ces défauts (codes du contrat)."""
+    return LEDS[_bibliotheque().led_montree(etat, defauts, temps_ms)]
+
+
 class PorteSimulee:
-    """Une porte et son temps, qui n’avance que par ``avancer``. À fermer (``with``)."""
+    """Une porte et son temps, qui n’avance que par ``avancer``. À fermer (``with``).
+
+    Elle connaît déjà sa course, sauf ``neuve``. ``position_mm`` remplace
+    ``ouverte`` pour un vantail trouvé entre les deux.
+    """
 
     def __init__(self, *, adresse: int = 1, ouverte: bool = False, debrayee: bool = False,
-                 heure_utc: int = 1_800_000_000, course_mm: float = COURSE_350_MM):
+                 heure_utc: int = 1_800_000_000, course_mm: float = COURSE_350_MM,
+                 position_mm: float | None = None, rangement: str = "droite", neuve: bool = False):
         if not 1 <= adresse <= 16:
             raise ValueError(f"adresse {adresse} : attendue de 1 à 16")
+        if rangement not in ("gauche", "droite"):
+            raise ValueError(f"rangement {rangement} : attendu « gauche » ou « droite »")
+        if position_mm is None:
+            position_mm = course_mm if ouverte else 0
         self.course_mm = course_mm
         self._b = _bibliotheque()
         self._porte = self._b.porte_creer(_Caracteristiques(
-            adresse=adresse, ouverte=ouverte, debrayee=debrayee, heure_utc=heure_utc,
+            adresse=adresse, position_mm=position_mm, rangee_a_droite=rangement == "droite", neuve=neuve,
+            debrayee=debrayee, heure_utc=heure_utc,
             course_mm=course_mm, vitesse_mm_s=moteur.VITESSE_MM_S,
             courant_mouvement_ma=COURANT_MOUVEMENT_MA, courant_calage_ma=COURANT_CALAGE_MA))
 
@@ -96,6 +118,23 @@ class PorteSimulee:
         reponse = ctypes.create_string_buffer(TRAME_MAX)
         longueur = self._b.porte_echanger(self._porte, trame, len(trame), reponse)
         return reponse.raw[:longueur]
+
+    def enfoncer(self) -> None:
+        self._b.porte_enfoncer_bouton(self._porte, True)
+
+    def relacher(self) -> None:
+        self._b.porte_enfoncer_bouton(self._porte, False)
+
+    def appuyer(self, duree_s: float) -> None:
+        """Tient le bouton enfoncé ce temps-là, le relâche, et laisse la porte s’en apercevoir."""
+        self.enfoncer()
+        self.avancer(duree_s)
+        self.relacher()
+        self.avancer(0.05)
+
+    def redemarrer(self) -> None:
+        """Coupe et remet le courant de la carte : il ne lui reste que sa mémoire permanente."""
+        self._b.porte_redemarrer(self._porte)
 
     def debrayer(self) -> None:
         self._b.porte_debrayer(self._porte, True)
@@ -123,6 +162,11 @@ class PorteSimulee:
         if nom not in ("ouverte", "fermee"):
             raise ValueError(f"capteur {nom} : attendu « ouverte » ou « fermee »")
         self._b.porte_taire_capteur(self._porte, nom == "ouverte", muet)
+
+    @property
+    def led(self) -> str:
+        """Ce que montre la LED à cet instant ; « eteinte » aussi entre deux clignotements."""
+        return LEDS[self._b.porte_led(self._porte)]
 
     @property
     def position_mm(self) -> float:

@@ -4,7 +4,12 @@ Le programme de la carte. Il a deux parties ([ADR 0006](../docs/adr/0006-decisio
 
 | Dossier ou fichier | Rôle |
 | --- | --- |
-| `decisions/porte.*` | La porte : reçoit ce que les pilotes lisent (`Entrees`), rend ce qu’ils doivent faire (`Ordres`) ; commandes, état principal, défauts, compteur d’événements. |
+| `decisions/echanges.h` | Ce que la porte échange avec ses pilotes : ce qu’ils lisent (`Entrees`), ce qu’ils doivent faire (`Ordres`), ce qu’ils gardent après une coupure (`Memoire`). |
+| `decisions/porte.*` | La porte : commandes, gestes du bouton, état principal, défauts, compteur d’événements, LED. |
+| `decisions/mouvement.*` | Le moteur tourne : depuis quand, et est-ce que quelque chose retient le vantail. |
+| `decisions/apprentissage.*` | L’aller-retour lent qui apprend la course. |
+| `decisions/bouton.*` | Le geste fait sur le bouton : court, long ou de 10 s. |
+| `decisions/led.*` | La couleur de la LED, d’après l’état principal et les défauts. |
 | `decisions/reglages.*` | Les réglages : valeurs d’usine, bornes, choix qui exigent des coordonnées. Les mêmes refus pour tous les chemins. |
 | `decisions/modbus.*` | Les réponses Modbus RTU : fonctions 03, 04, 05, 06 et 16, exceptions. |
 | `seuils.py` | **Le seul endroit des seuils** d’obstacle et de blocage (courant, vitesse, durées), tirés de `electronique/moteur.py`. **Provisoires** : à calibrer à `essai-porte`. |
@@ -23,7 +28,37 @@ python3 programme/lancer.py --adresse 1
 
 La commande affiche le port à ouvrir dans le contrôleur, **sans parité** : un port virtuel ne la transmet pas, la vraie porte parle en 8E1. `--vitesse 10` fait passer le temps dix fois plus vite.
 
-Pas encore simulés : bouton, apprentissage, soleil, perte de contact et coupure de courant. La course est donnée d’avance. Obstacle, allure du vantail, capteur muet et débrayage se manipulent depuis Python (`simulee/porte.py`), pas encore depuis `lancer.py`.
+Pas encore simulés : soleil, perte de contact et coupure de courant. Bouton, LED, porte neuve, côté de rangement, redémarrage, obstacle, allure du vantail, capteur muet et débrayage se manipulent depuis Python (`simulee/porte.py`), pas encore depuis `lancer.py`, qui lance une porte fermée connaissant déjà sa course.
+
+## Bouton et LED
+
+| Geste | Ce que fait la porte |
+| --- | --- |
+| Court (moins de 2 s) | Fermée, ouvre. Ouverte, ferme, même entre deux essais de fermeture. En mouvement ou en apprentissage, s’arrête. Arrêtée au milieu, repart dans l’autre sens ; elle ouvre si elle vient de redémarrer. À apprendre, lance l’apprentissage. Débrayée ou en défaut verrouillé, rien. |
+| Long (2 à 10 s) | Acquitte les défauts verrouillés. |
+| 10 s | S’arrête et oublie sa course ; garde ses réglages et ses défauts verrouillés. Oublier le contrôleur viendra avec la perte de contact. |
+
+Court et long agissent quand on relâche, l’appui de 10 s dès qu’il atteint 10 s. Un bouton déjà enfoncé à la mise sous tension est ignoré jusqu’à ce qu’on le relâche.
+
+| LED | Quand |
+| --- | --- |
+| Rouge | Un défaut, sauf ceux de la ligne orange ; ou la porte est arrêtée entre ses capteurs. L’apprentissage se fait en rouge : « à apprendre » dure jusqu’à sa fin. |
+| Orange | Seulement « sur réserve », « contact perdu » ou « heure inconnue ». Rien ne les signale encore. |
+| Vert clignotant | En mouvement, sans défaut. |
+| Vert | Ouverte ou fermée, sans défaut. |
+
+## Apprentissage
+
+La porte part à demi-allure, dans un sens pris au hasard. Si elle bute sans quitter son capteur, elle tournait à l’envers et repart de l’autre côté. Partie du milieu, elle va d’abord au premier capteur qu’elle trouve. Elle fait ensuite un aller-retour, puis garde le sens qui ouvre, la longueur et la durée la plus lente des deux, ramenée à la pleine allure.
+
+| Ce qui l’arrête | Défaut, en plus de « à apprendre » |
+| --- | --- |
+| Le vantail est retenu loin d’un capteur | « obstacle ». Un capteur muet en bout de course donne le même défaut : la porte ne sait pas encore où est le bout. |
+| Aucun capteur trouvé dans la durée maximale de la plus longue course | « bloquée » |
+| Débrayage | « débrayée » |
+| Appui court ou « arrêter » | aucun |
+
+Après « obstacle » ou « bloquée », un appui long acquitte, puis un appui court recommence.
 
 ## Obstacle et blocage
 

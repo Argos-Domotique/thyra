@@ -152,6 +152,8 @@ inline constexpr int32_t VITESSE_OBSTACLE_UM_S = {seuils.VITESSE_OBSTACLE_UM_S};
 inline constexpr uint32_t FENETRE_VITESSE_MS = {seuils.FENETRE_VITESSE_MS};
 inline constexpr uint32_t DEMARRAGE_MS = {seuils.DEMARRAGE_MS};
 inline constexpr int32_t TOLERANCE_BOUT_DE_COURSE_UM = {seuils.TOLERANCE_BOUT_DE_COURSE_UM};
+inline constexpr uint8_t ALLURE_APPRENTISSAGE_POURCENT = {seuils.ALLURE_APPRENTISSAGE_POURCENT};
+inline constexpr uint32_t DUREE_MAX_APPRENTISSAGE_MS = {seuils.DUREE_MAX_APPRENTISSAGE_MS};
 
 // Part de la durée normale d’une course : une règle de la spec, pas un seuil à calibrer.
 inline constexpr uint32_t DUREE_MAX_POURCENT = {seuils.DUREE_MAX_POURCENT};
