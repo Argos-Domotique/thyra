@@ -188,6 +188,7 @@ size_t repondre(Porte& porte, const uint8_t* trame, size_t longueur, uint8_t (&r
     // Le CRC part octet de poids faible d’abord.
     if (trame[corps] != (attendu & 0xFF) || trame[corps + 1] != attendu >> 8) return 0;
     if (trame[0] != porte.lire(Lecture::adresse)) return 0;
+    porte.entendre_le_controleur();
 
     const Demande demande{trame[1], trame + 2, corps - 2};
     size_t donnees = 0;

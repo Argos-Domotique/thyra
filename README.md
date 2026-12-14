@@ -25,7 +25,7 @@ Le nom vient du grec ancien *θύρα*, « porte ».
 
 - **La conception** : le modèle 3D paramétrique de la porte, en deux préréglages (350 × 450 mm et 400 × 500 mm), ses plans A3, sa liste des pièces chiffrée, sa notice de montage, son schéma électronique et les fichiers pour commander ses cartes. Aucune porte n’a encore été construite : des valeurs restent à vérifier à l’essai.
 - **L’API** : le contrat qui dit comment commander la porte et lire son état, en Modbus RTU, par câble.
-- **Le programme de la carte**, en cours d’écriture dans [`programme/`](programme/README.md) : une porte simulée apprend sa course, s’ouvre, se ferme et réagit à un obstacle, au bouton ou en Modbus, sur un ordinateur. Rien ne tourne encore sur la carte.
+- **Le programme de la carte**, en cours d’écriture dans [`programme/`](programme/README.md) : une porte simulée apprend sa course, s’ouvre, se ferme et réagit à un obstacle, au bouton ou en Modbus, et suit le soleil quand elle est sans contrôleur, sur un ordinateur. Rien ne tourne encore sur la carte.
 - **La feuille de route** : ce qui arrive, version par version, dans [`docs/dev/feuille-de-route/feuille-de-route-dev.md`](docs/dev/feuille-de-route/feuille-de-route-dev.md).
 
 ## Ce que la porte doit garantir

@@ -5,11 +5,12 @@ Le programme de la carte. Il a deux parties ([ADR 0006](../docs/adr/0006-decisio
 | Dossier ou fichier | Rôle |
 | --- | --- |
 | `decisions/echanges.h` | Ce que la porte échange avec ses pilotes : ce qu’ils lisent (`Entrees`), ce qu’ils doivent faire (`Ordres`), ce qu’ils gardent après une coupure (`Memoire`). |
-| `decisions/porte.*` | La porte : commandes, gestes du bouton, état principal, défauts, compteur d’événements, LED. |
+| `decisions/porte.*` | La porte : commandes, gestes du bouton, réflexes sans contact, état principal, défauts, compteur d’événements, LED. |
 | `decisions/mouvement.*` | Le moteur tourne : depuis quand, et est-ce que quelque chose retient le vantail. |
 | `decisions/apprentissage.*` | L’aller-retour lent qui apprend la course. |
 | `decisions/bouton.*` | Le geste fait sur le bouton : court, long ou de 10 s. |
 | `decisions/led.*` | La couleur de la LED, d’après l’état principal et les défauts. |
+| `decisions/soleil.*` | Fait-il nuit ? Le crépuscule civil et le lever du jour, calculés dans la porte. |
 | `decisions/reglages.*` | Les réglages : valeurs d’usine, bornes, choix qui exigent des coordonnées. Les mêmes refus pour tous les chemins. |
 | `decisions/modbus.*` | Les réponses Modbus RTU : fonctions 03, 04, 05, 06 et 16, exceptions. |
 | `seuils.py` | **Le seul endroit des seuils** d’obstacle et de blocage (courant, vitesse, durées), tirés de `electronique/moteur.py`. **Provisoires** : à calibrer à `essai-porte`. |
@@ -28,7 +29,7 @@ python3 programme/lancer.py --adresse 1
 
 La commande affiche le port à ouvrir dans le contrôleur, **sans parité** : un port virtuel ne la transmet pas, la vraie porte parle en 8E1. `--vitesse 10` fait passer le temps dix fois plus vite.
 
-Pas encore simulés : soleil, perte de contact et coupure de courant. Bouton, LED, porte neuve, côté de rangement, redémarrage, obstacle, allure du vantail, capteur muet et débrayage se manipulent depuis Python (`simulee/porte.py`), pas encore depuis `lancer.py`, qui lance une porte fermée connaissant déjà sa course.
+Pas encore simulée : la coupure de courant. Bouton, LED, porte neuve, côté de rangement, redémarrage, réglages sans contrôleur, heure perdue, obstacle, allure du vantail, capteur muet et débrayage se manipulent depuis Python (`simulee/porte.py`), pas encore depuis `lancer.py`, qui lance une porte fermée connaissant déjà sa course.
 
 ## Bouton et LED
 
@@ -36,14 +37,14 @@ Pas encore simulés : soleil, perte de contact et coupure de courant. Bouton, LE
 | --- | --- |
 | Court (moins de 2 s) | Fermée, ouvre. Ouverte, ferme, même entre deux essais de fermeture. En mouvement ou en apprentissage, s’arrête. Arrêtée au milieu, repart dans l’autre sens ; elle ouvre si elle vient de redémarrer. À apprendre, lance l’apprentissage. Débrayée ou en défaut verrouillé, rien. |
 | Long (2 à 10 s) | Acquitte les défauts verrouillés. |
-| 10 s | S’arrête et oublie sa course ; garde ses réglages et ses défauts verrouillés. Oublier le contrôleur viendra avec la perte de contact. |
+| 10 s | S’arrête, oublie sa course et son contrôleur ; garde ses réglages et ses défauts verrouillés. |
 
 Court et long agissent quand on relâche, l’appui de 10 s dès qu’il atteint 10 s. Un bouton déjà enfoncé à la mise sous tension est ignoré jusqu’à ce qu’on le relâche.
 
 | LED | Quand |
 | --- | --- |
 | Rouge | Un défaut, sauf ceux de la ligne orange ; ou la porte est arrêtée entre ses capteurs. L’apprentissage se fait en rouge : « à apprendre » dure jusqu’à sa fin. |
-| Orange | Seulement « sur réserve », « contact perdu » ou « heure inconnue ». Rien ne les signale encore. |
+| Orange | Seulement « sur réserve », « contact perdu » ou « heure inconnue ». Rien ne signale encore « sur réserve ». |
 | Vert clignotant | En mouvement, sans défaut. |
 | Vert | Ouverte ou fermée, sans défaut. |
 
@@ -75,6 +76,30 @@ La porte se croit retenue quand le courant dépasse son seuil, ou quand le codeu
 Pendant les essais, « fermer » est accepté sans rien changer ; « ouvrir » et « arrêter » y mettent fin. Aucun défaut n’est signalé avant le troisième essai manqué.
 
 Après une mise sous tension ou un débrayage, la porte ne sait pas où est son vantail tant qu’un capteur ne l’a pas vu. D’ici là, un capteur muet passe pour un obstacle.
+
+## Sans contact
+
+La porte est sans contact quand aucune trame valide ne lui a été adressée depuis le délai réglé (« contact perdu »), ou quand aucun contrôleur ne lui a jamais parlé (porte autonome, sans alarme). Une trame valide a un CRC juste et son adresse, même si la porte refuse ce qu’elle demande. Après une mise sous tension, un contrôleur connu a tout le délai pour se manifester.
+
+Elle n’agit alors qu’à un changement, et une seule fois : ce qu’on fait ensuite au bouton reste.
+
+| Réglage | Quand la porte agit |
+| --- | --- |
+| Fermer « au crépuscule » | Quand la nuit tombe ; tout de suite si elle se retrouve sans contact, ou est mise sous tension, la nuit. |
+| Fermer « tout de suite » | Quand elle se retrouve sans contact ou est mise sous tension. Ouverte ensuite au bouton ou au lever, elle ne se referme pas seule. |
+| « Ouvrir au lever » | Quand le jour se lève alors qu’elle est déjà sans contact. Jamais en plein jour, ni parce qu’on change l’heure ou un réglage. |
+
+Si la porte est débrayée, à apprendre ou en défaut verrouillé à ce moment-là, elle agit dès que possible : elle ferme tant qu’il fait nuit, elle ouvre tant qu’il fait jour. Un appui court qui la met en marche annule ce qui restait à faire.
+
+La **nuit** va du crépuscule civil (soleil à 6° sous l’horizon) au lever du lendemain, décalages compris. Près des pôles, le soleil ne descend ou ne monte pas toujours assez :
+
+| Ce jour-là | Ce que prend la porte |
+| --- | --- |
+| Pas de crépuscule civil | L’instant où le soleil est le plus bas. |
+| Pas de lever | L’instant où le soleil est le plus haut. |
+| Le soleil ne se couche pas, ou les décalages dévorent la nuit | Pas de nuit : elle reste ouverte. |
+
+**Heure inconnue** : l’horloge dit qu’elle s’est arrêtée. C’est un défaut si un réglage utilise le soleil : fermer au crépuscule, ouvrir au lever, ou « à la tombée de la nuit » en coupure pour une porte qui a ses coordonnées. Sans contact, la porte réglée pour le crépuscule fait comme s’il faisait nuit. Un défaut apparu sans l’heure n’a pas de date.
 
 ## Refus Modbus
 

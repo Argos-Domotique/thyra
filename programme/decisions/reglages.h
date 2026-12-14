@@ -25,8 +25,13 @@ public:
     // lié au soleil n’a pas ses deux coordonnées.
     bool ecrire(const Ecriture* ecritures, size_t nombre);
 
+    // Un choix fait dépendre la porte du soleil, donc de l’heure. Sans
+    // coordonnées, « à la tombée de la nuit » n’en dépend pas.
+    bool au_soleil() const;
+
 private:
-    bool coherents() const;
+    bool situes() const;  // les deux coordonnées sont écrites
+    bool exigent_des_coordonnees() const;
 
     std::array<int64_t, contrat::NOMBRE_REGLAGES> valeurs_;
 };

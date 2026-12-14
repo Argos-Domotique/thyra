@@ -16,6 +16,7 @@
 - **Porte autonome** — une porte à laquelle aucun contrôleur n’a jamais parlé : elle obéit au bouton et, si on l’a réglée pour, suit le soleil.
 - **Perte de contact** — aucune trame valide adressée à la porte depuis un délai réglable, alors qu’un contrôleur lui a déjà parlé. Une porte autonome n’est jamais en perte de contact.
 - **Sans contact** — l’état d’une porte en perte de contact ou autonome : ses réglages de perte de contact s’appliquent.
+- **Nuit** — pour la porte, du crépuscule civil (soleil à 6° sous l’horizon) au lever du jour suivant, décalages réglés compris.
 - **Apprentissage** — l’aller-retour lent, lancé au bouton, par lequel la porte retient le sens, la longueur et la durée normale de sa course.
 - **Programme** — ce qui tourne sur l’ESP32-S3 de la porte, le même pour toutes les portes.
 - **Porte simulée** — une porte sur ordinateur, qui fait tourner les décisions du programme, se manipule sur une page locale et répond en Modbus comme la vraie.

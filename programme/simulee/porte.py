@@ -6,6 +6,7 @@ seuls la mécanique et les composants sont imités (``porte_simulee.cpp``).
 
 from __future__ import annotations
 
+import csv
 import ctypes
 import sys
 from functools import cache
@@ -17,6 +18,8 @@ DEPOT = Path(__file__).resolve().parents[2]
 sys.path.append(str(DEPOT / "electronique"))
 
 import moteur  # noqa: E402
+
+REGISTRES = DEPOT / "docs-site" / "static" / "api" / "registres-modbus.csv"
 
 TRAME_MAX = 256
 LEDS = ("eteinte", "verte", "rouge", "orange")  # l’énumération « Led » des décisions
@@ -56,6 +59,10 @@ def _bibliotheque() -> ctypes.CDLL:
         ("porte_detruire", None, [porte]),
         ("porte_avancer", None, [porte, ctypes.c_uint64]),
         ("porte_debrayer", None, [porte, ctypes.c_bool]),
+        ("porte_perdre_l_heure", None, [porte]),
+        ("porte_lire", ctypes.c_bool, [porte, ctypes.c_uint16, ctypes.POINTER(ctypes.c_int64)]),
+        ("porte_regler", ctypes.c_bool, [porte, ctypes.POINTER(ctypes.c_uint16),
+                                         ctypes.POINTER(ctypes.c_int64), ctypes.c_size_t]),
         ("porte_enfoncer_bouton", None, [porte, ctypes.c_bool]),
         ("porte_redemarrer", None, [porte]),
         ("porte_poser_obstacle", None, [porte, ctypes.c_double]),
@@ -71,6 +78,13 @@ def _bibliotheque() -> ctypes.CDLL:
         fonction = getattr(b, nom)
         fonction.restype, fonction.argtypes = resultat, arguments
     return b
+
+
+@cache
+def _registres() -> dict[str, int]:
+    """Le registre de chaque lecture et de chaque réglage du contrat."""
+    with open(REGISTRES, encoding="utf-8") as f:
+        return {l["nom"]: int(l["adresse"]) for l in csv.DictReader(f, delimiter=";") if l["table"] != "bobine"}
 
 
 def led_montree(etat: int, defauts: int, temps_ms: int) -> str:
@@ -118,6 +132,27 @@ class PorteSimulee:
         reponse = ctypes.create_string_buffer(TRAME_MAX)
         longueur = self._b.porte_echanger(self._porte, trame, len(trame), reponse)
         return reponse.raw[:longueur]
+
+    def lire(self, nom: str) -> int:
+        """Une lecture ou un réglage du contrat, sans passer par Modbus : aucun contrôleur ne parle."""
+        valeur = ctypes.c_int64()
+        if not self._b.porte_lire(self._porte, _registres()[nom], ctypes.byref(valeur)):
+            raise ValueError(f"{nom} : la porte ne le connaît pas")
+        return valeur.value
+
+    def regler(self, **reglages: int) -> None:
+        """Écrit ensemble des réglages du contrat, sans passer par Modbus ; ``ValueError`` si la porte les refuse.
+
+        Les valeurs sont telles que Modbus les porte (latitude en millionièmes de degré).
+        """
+        nombre = len(reglages)
+        registres = (ctypes.c_uint16 * nombre)(*(_registres()[nom] for nom in reglages))
+        if not self._b.porte_regler(self._porte, registres, (ctypes.c_int64 * nombre)(*reglages.values()), nombre):
+            raise ValueError(f"réglages refusés : {reglages}")
+
+    def perdre_l_heure(self) -> None:
+        """La pile de l’horloge est vide : l’heure est fausse, et la porte le sait, jusqu’à ce qu’on l’écrive."""
+        self._b.porte_perdre_l_heure(self._porte)
 
     def enfoncer(self) -> None:
         self._b.porte_enfoncer_bouton(self._porte, True)

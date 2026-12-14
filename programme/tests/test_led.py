@@ -69,8 +69,8 @@ def test_rouge_arretee_entre_les_capteurs(porte, controleur):
     assert voir(porte) == ("rouge", False)
 
 
-# « Sur réserve », « contact perdu » et « heure inconnue » n’ont pas encore de
-# cause que la porte simulée sache imiter : on donne leurs défauts à la LED.
+# La porte simulée ne sait pas encore imiter « sur réserve », ni réunir tous les
+# défauts : on les donne à la LED.
 
 ALARME = 3
 DEFAUTS = {"bloquee": 1, "obstacle": 2, "debrayee": 3, "sur_reserve": 4, "contact_perdu": 5,

@@ -12,6 +12,7 @@
 #include "echanges.h"
 #include "mouvement.h"
 #include "reglages.h"
+#include "soleil.h"
 
 namespace thyra {
 
@@ -21,6 +22,9 @@ public:
 
     // À appeler sans cesse, avec des entrées fraîches.
     Ordres avancer(const Entrees& entrees);
+
+    // Une trame valide, adressée à la porte, vient d’arriver d’un contrôleur.
+    void entendre_le_controleur();
 
     // Faux si un défaut interdit la commande.
     bool commander(contrat::Commande commande);
@@ -51,8 +55,11 @@ private:
     int32_t chemin_um() const;
     bool arrive() const;
     bool au_bout() const;
+    bool contact_perdu() const;
+    void agir_sans_contact();
     void constater();
     contrat::Etat etat_constate() const;
+    contrat::Etat etat_au_repos() const;
 
     Entrees entrees_;
     Memoire memoire_;
@@ -74,6 +81,15 @@ private:
     // chemin_um() quand la porte est fermée ; inconnu tant qu’aucun
     // capteur n’a vu le vantail depuis la mise sous tension ou le débrayage.
     std::optional<int32_t> chemin_ferme_um_;
+
+    uint64_t derniere_trame_ms_;  // ou la mise sous tension : le contrôleur a le délai pour se manifester
+
+    // Sans contact, la porte n’agit qu’aux changements, et une fois : elle ne
+    // défait pas ce qu’une main a fait entre-temps.
+    Soleil soleil_;
+    std::optional<bool> nuit_;  // inconnu si la porte n’a pas à le savoir, ou vient d’être réglée
+    bool raison_de_fermer_ = false;
+    Moteur a_faire_ = Moteur::arret;  // décidé, mais un défaut l’empêche encore
 
     bool horloge_a_regler_ = false;
 

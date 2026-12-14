@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <cstddef>
 #include <cstdint>
+#include <iterator>
 
 #include "../decisions/led.h"
 #include "../decisions/modbus.h"
@@ -17,6 +18,8 @@ constexpr uint32_t PAS_MS = 10;
 // Un capteur voit l’aimant un peu avant la butée.
 constexpr double PORTEE_CAPTEUR_MM = 1;
 constexpr uint16_t RESERVE_PLEINE_MV = 15000;
+// L’horloge repart de là quand sa pile l’a lâchée : le 1er janvier 2000.
+constexpr uint64_t HORLOGE_A_ZERO_MS = uint64_t{946'684'800} * 1000;
 
 struct Caracteristiques {
     uint8_t adresse;
@@ -46,7 +49,10 @@ public:
             temps_ms_ += pas;
             deplacer(static_cast<double>(pas) / 1000);
             ordres_ = porte_.avancer(entrees());
-            if (ordres_.regler_horloge) horloge_ms_ = uint64_t{ordres_.heure_utc} * 1000;
+            if (ordres_.regler_horloge) {
+                horloge_ms_ = uint64_t{ordres_.heure_utc} * 1000;
+                heure_connue_ = true;
+            }
             if (ordres_.memoriser) memoire_ = porte_.memoire();
         }
     }
@@ -63,6 +69,15 @@ public:
         return thyra::modbus::repondre(porte_, trame, longueur, reponse);
     }
 
+    // Par un autre chemin que Modbus : aucun contrôleur n’a parlé.
+    bool regler(const thyra::Ecriture* ecritures, size_t nombre) { return porte_.regler(ecritures, nombre); }
+    uint32_t lire(thyra::contrat::Lecture lecture) const { return porte_.lire(lecture); }
+    int64_t lire(thyra::contrat::Reglage reglage) const { return porte_.lire(reglage); }
+
+    void perdre_l_heure() {
+        horloge_ms_ = HORLOGE_A_ZERO_MS;
+        heure_connue_ = false;
+    }
     void debrayer(bool debrayee) { debrayee_ = debrayee; }
     void enfoncer(bool enfonce) { bouton_ = enfonce; }
     thyra::Led led() const { return ordres_.led; }
@@ -130,6 +145,7 @@ private:
         thyra::Entrees e{};
         e.temps_ms = temps_ms_;
         e.heure_utc = static_cast<uint32_t>(horloge_ms_ / 1000);
+        e.heure_connue = heure_connue_;
         e.capteur_ouverte = !ouverte_muet_ && position_mm_ >= c_.course_mm - PORTEE_CAPTEUR_MM;
         e.capteur_fermee = !fermee_muet_ && position_mm_ <= PORTEE_CAPTEUR_MM;
         e.debrayee = debrayee_;
@@ -155,6 +171,7 @@ private:
     bool bouton_ = false;
     uint64_t temps_ms_ = 0;
     uint64_t horloge_ms_;
+    bool heure_connue_ = true;
     thyra::Ordres ordres_{};
     thyra::Memoire memoire_;  // la mémoire permanente de la carte
     thyra::Porte porte_;  // en dernier : elle se construit avec les entrées ci-dessus
@@ -168,6 +185,7 @@ PorteSimulee* porte_creer(const Caracteristiques* c) { return new PorteSimulee(*
 void porte_detruire(PorteSimulee* porte) { delete porte; }
 void porte_avancer(PorteSimulee* porte, uint64_t duree_ms) { porte->avancer(duree_ms); }
 void porte_debrayer(PorteSimulee* porte, bool debrayee) { porte->debrayer(debrayee); }
+void porte_perdre_l_heure(PorteSimulee* porte) { porte->perdre_l_heure(); }
 void porte_enfoncer_bouton(PorteSimulee* porte, bool enfonce) { porte->enfoncer(enfonce); }
 void porte_redemarrer(PorteSimulee* porte) { porte->redemarrer(); }
 void porte_poser_obstacle(PorteSimulee* porte, double ou_mm) { porte->poser_obstacle(ou_mm); }
@@ -179,6 +197,33 @@ void porte_taire_capteur(PorteSimulee* porte, bool ouverte, bool muet) { porte->
 void porte_pousser(PorteSimulee* porte, double position_mm) { porte->pousser(position_mm); }
 uint8_t porte_led(const PorteSimulee* porte) { return static_cast<uint8_t>(porte->led()); }
 double porte_position_mm(const PorteSimulee* porte) { return porte->position_mm(); }
+
+// Lectures et réglages par leur registre. Faux : registre inconnu, ou écriture refusée.
+bool porte_lire(const PorteSimulee* porte, uint16_t registre, int64_t* valeur) {
+    for (size_t k = 0; k < std::size(thyra::contrat::REGISTRES_LECTURES); ++k) {
+        if (thyra::contrat::REGISTRES_LECTURES[k].adresse != registre) continue;
+        *valeur = porte->lire(static_cast<thyra::contrat::Lecture>(k));
+        return true;
+    }
+    for (size_t k = 0; k < std::size(thyra::contrat::REGLAGES); ++k) {
+        if (thyra::contrat::REGLAGES[k].registre.adresse != registre) continue;
+        *valeur = porte->lire(static_cast<thyra::contrat::Reglage>(k));
+        return true;
+    }
+    return false;
+}
+bool porte_regler(PorteSimulee* porte, const uint16_t* registres, const int64_t* valeurs, size_t nombre) {
+    thyra::Ecriture ecritures[thyra::contrat::NOMBRE_REGLAGES];
+    if (nombre > std::size(ecritures)) return false;
+    for (size_t n = 0; n < nombre; ++n) {
+        size_t k = 0;
+        while (k < std::size(thyra::contrat::REGLAGES) &&
+               thyra::contrat::REGLAGES[k].registre.adresse != registres[n]) ++k;
+        if (k == std::size(thyra::contrat::REGLAGES)) return false;
+        ecritures[n] = {static_cast<thyra::contrat::Reglage>(k), valeurs[n]};
+    }
+    return porte->regler(ecritures, nombre);
+}
 
 // Les décisions seules, sans porte autour.
 uint8_t led_montree(uint16_t etat, uint16_t defauts, uint64_t temps_ms) {

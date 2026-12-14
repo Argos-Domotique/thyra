@@ -27,6 +27,7 @@ constexpr Rotation opposee(Rotation rotation) {
 struct Entrees {
     uint64_t temps_ms;   // depuis la mise sous tension ; ne recule jamais, contrairement à l’heure
     uint32_t heure_utc;  // l’horloge de la porte, en secondes depuis 1970
+    bool heure_connue;   // faux si l’horloge s’est arrêtée depuis qu’on l’a réglée
     bool capteur_ouverte;
     bool capteur_fermee;
     bool debrayee;  // le contact du levier
@@ -48,6 +49,7 @@ struct Course {
 struct Memoire {
     Reglages reglages;
     std::optional<Course> course;  // absente tant que la porte est à apprendre
+    bool controleur_connu = false;  // un contrôleur a déjà parlé à la porte
 };
 
 // Ce que montre la LED en ce moment ; un clignotement passe par « eteinte ».
@@ -57,7 +59,7 @@ struct Ordres {
     Rotation rotation;
     uint8_t allure_pourcent;  // part de la pleine allure
     Led led;
-    bool regler_horloge;      // écrire heure_utc dans l’horloge
+    bool regler_horloge;      // écrire heure_utc dans l’horloge : l’heure est de nouveau connue
     uint32_t heure_utc;
     bool memoriser;  // garder Porte::memoire(), qui a changé
 };

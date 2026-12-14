@@ -9,6 +9,7 @@ using contrat::Commande;
 using contrat::Defaut;
 using contrat::Etat;
 using contrat::Lecture;
+using contrat::PerteContactFermer;
 using contrat::Reglage;
 
 namespace {
@@ -24,7 +25,7 @@ constexpr uint32_t PAUSE_ENTRE_ESSAIS_MS = 60'000;
 }  // namespace
 
 Porte::Porte(const Entrees& entrees, const Memoire& memoire)
-    : entrees_(entrees), memoire_(memoire), bouton_(entrees) {
+    : entrees_(entrees), memoire_(memoire), bouton_(entrees), derniere_trame_ms_(entrees.temps_ms) {
     situer();
     constater();
     // Ce qu’on trouve à la mise sous tension n’est pas un événement.
@@ -37,7 +38,10 @@ Ordres Porte::avancer(const Entrees& entrees) {
     horloge_a_regler_ = false;
     entrees_ = entrees;
     // L’horloge n’a pas encore reçu l’heure écrite : celle qu’elle donne est périmée.
-    if (regler_horloge) entrees_.heure_utc = heure_ecrite;
+    if (regler_horloge) {
+        entrees_.heure_utc = heure_ecrite;
+        entrees_.heure_connue = true;
+    }
 
     situer();
     obeir(bouton_.avancer(entrees_));
@@ -52,6 +56,7 @@ Ordres Porte::avancer(const Entrees& entrees) {
         reprise_ = Reprise::aucune;
         lancer(Moteur::fermer);
     }
+    agir_sans_contact();
     constater();
     const Mouvement& mouvement = apprentissage_ ? apprentissage_->mouvement() : mouvement_;
     const bool memoriser = a_memoriser_;
@@ -72,12 +77,14 @@ void Porte::obeir(Geste geste) {
 void Porte::obeir_a_l_appui_court() {
     if (apprentissage_ || moteur_ != Moteur::arret) return arreter();
     if (!memoire_.course) {
-        if ((defauts_ & INTERDISENT_D_APPRENDRE) == 0) apprentissage_.emplace(entrees_);
+        if ((defauts_ & INTERDISENT_D_APPRENDRE) != 0) return;
+        apprentissage_.emplace(entrees_);
+        a_faire_ = Moteur::arret;
         return;
     }
     // Entre deux essais de fermeture, quelqu’un est là : la porte ferme sans attendre la minute.
     arreter();
-    switch (etat_constate()) {
+    switch (etat_au_repos()) {  // pas l’état principal : « contact perdu » en fait une alarme
         case Etat::ouverte: demarrer(Moteur::fermer); break;
         case Etat::fermee: demarrer(Moteur::ouvrir); break;
         default: demarrer(dernier_sens_ == Moteur::ouvrir ? Moteur::fermer : Moteur::ouvrir); break;
@@ -88,6 +95,7 @@ void Porte::obeir_a_l_appui_court() {
 void Porte::oublier() {
     arreter();
     memoire_.course.reset();
+    memoire_.controleur_connu = false;
     chemin_ferme_um_.reset();
     a_memoriser_ = true;
 }
@@ -105,6 +113,15 @@ void Porte::apprendre() {
     }
 }
 
+void Porte::entendre_le_controleur() {
+    derniere_trame_ms_ = entrees_.temps_ms;
+    if (!memoire_.controleur_connu) {
+        memoire_.controleur_connu = true;
+        a_memoriser_ = true;
+    }
+    constater();
+}
+
 bool Porte::commander(Commande commande) {
     bool acceptee = true;
     switch (commande) {
@@ -119,6 +136,7 @@ bool Porte::commander(Commande commande) {
 
 bool Porte::demarrer(Moteur sens) {
     if ((defauts_ & INTERDISENT_DE_BOUGER) != 0) return false;
+    a_faire_ = Moteur::arret;
     // Répéter « fermer » ne relance ni les essais ni leur minute d’attente.
     const bool ferme_deja = moteur_ == Moteur::fermer || reprise_ != Reprise::aucune;
     if (sens == Moteur::fermer && ferme_deja) return true;
@@ -207,20 +225,63 @@ void Porte::surveiller() {
     lancer(Moteur::ouvrir);
 }
 
+bool Porte::contact_perdu() const {
+    const auto delai_ms = static_cast<uint64_t>(memoire_.reglages.lire(Reglage::delai_perte_contact)) * 60'000;
+    return memoire_.controleur_connu && entrees_.temps_ms - derniere_trame_ms_ >= delai_ms;
+}
+
+// Contact perdu, ou porte autonome : la porte ferme et ouvre seule si on l’a réglée pour.
+void Porte::agir_sans_contact() {
+    const Reglages& reglages = memoire_.reglages;
+    const bool sans_contact = !memoire_.controleur_connu || contact_perdu();
+    const auto fermer = static_cast<PerteContactFermer>(reglages.lire(Reglage::perte_contact_fermer));
+    const bool au_crepuscule = sans_contact && fermer == PerteContactFermer::crepuscule;
+    const bool au_lever = sans_contact && reglages.lire(Reglage::perte_contact_ouvrir_au_lever) != 0;
+
+    const bool etait_nuit = nuit_.value_or(false);
+    nuit_.reset();
+    if ((au_crepuscule || au_lever) && entrees_.heure_connue) {
+        nuit_ = soleil_.fait_nuit(entrees_.heure_utc, reglages);
+    }
+
+    const bool avait_raison_de_fermer = raison_de_fermer_;
+    // Sans l’heure, la porte réglée pour le crépuscule fait comme s’il faisait nuit.
+    raison_de_fermer_ = (sans_contact && fermer == PerteContactFermer::tout_de_suite) ||
+                        (au_crepuscule && nuit_.value_or(true));
+    const bool jour = au_lever && !nuit_.value_or(true);
+
+    if (raison_de_fermer_ && !avait_raison_de_fermer) a_faire_ = Moteur::fermer;
+    if (jour && etait_nuit) a_faire_ = Moteur::ouvrir;
+
+    // Ce qu’un défaut a empêché reste à faire tant que sa raison dure.
+    if (a_faire_ == Moteur::fermer && !raison_de_fermer_) a_faire_ = Moteur::arret;
+    if (a_faire_ == Moteur::ouvrir && !jour) a_faire_ = Moteur::arret;
+    if (a_faire_ != Moteur::arret) demarrer(a_faire_);
+}
+
 bool Porte::regler(const Ecriture* ecritures, size_t nombre) {
     if (!memoire_.reglages.ecrire(ecritures, nombre)) return false;
     a_memoriser_ = true;
     for (size_t k = 0; k < nombre; ++k) {
         if (ecritures[k].reglage != Reglage::heure) continue;
         entrees_.heure_utc = static_cast<uint32_t>(ecritures[k].valeur);
+        entrees_.heure_connue = true;
         horloge_a_regler_ = true;
     }
+    // Passer de la nuit au jour en réglant la porte n’est pas un lever.
+    soleil_ = Soleil();
+    nuit_.reset();
+    constater();
     return true;
 }
 
 Etat Porte::etat_constate() const {
     if (defauts_ != 0) return Etat::alarme;
     if (moteur_ != Moteur::arret) return Etat::en_mouvement;
+    return etat_au_repos();
+}
+
+Etat Porte::etat_au_repos() const {
     // Deux capteurs qui voient le vantail à la fois se contredisent : on n’en croit aucun.
     if (entrees_.capteur_fermee != entrees_.capteur_ouverte) {
         return entrees_.capteur_fermee ? Etat::fermee : Etat::ouverte;
@@ -232,14 +293,16 @@ Etat Porte::etat_constate() const {
 void Porte::constater() {
     uint16_t defauts = verrouilles_;
     if (entrees_.debrayee) defauts |= bit(Defaut::debrayee);
+    if (contact_perdu()) defauts |= bit(Defaut::contact_perdu);
     if (!memoire_.course) defauts |= bit(Defaut::a_apprendre);
+    if (!entrees_.heure_connue && memoire_.reglages.au_soleil()) defauts |= bit(Defaut::heure_inconnue);
     for (uint16_t code = 1; code <= 16; ++code) {
         const auto defaut = static_cast<Defaut>(code);
         if (((defauts ^ defauts_) & bit(defaut)) == 0) continue;
         ++compteur_evenements_;
         if ((defauts & bit(defaut)) == 0) continue;
         dernier_defaut_ = defaut;
-        date_dernier_defaut_ = entrees_.heure_utc;
+        date_dernier_defaut_ = entrees_.heure_connue ? entrees_.heure_utc : contrat::HORODATAGE_ABSENT;
     }
     defauts_ = defauts;
 
