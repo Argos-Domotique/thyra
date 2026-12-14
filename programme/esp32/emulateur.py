@@ -45,14 +45,15 @@ def _idf(commande: list[str], options: str = "") -> list[str]:
 class Emulateur:
     """Une carte : sa mémoire flash, et son programme quand elle est allumée. À fermer (``with``)."""
 
-    def __init__(self):
+    def __init__(self, vierge: bool = False):
         self._nom = f"thyra-emulateur-{os.getpid()}-{time.monotonic_ns()}"
         self._flash = CONSTRUIT / f"{self._nom}.bin"
         self._flash.write_bytes(b"\xff" * TAILLE_FLASH)
         self._console = self._flash.with_suffix(".console")
         self._qemu = None
         self._bus = None
-        self.installer()
+        if not vierge:
+            self.installer()
 
     def __enter__(self) -> Emulateur:
         return self
@@ -78,6 +79,10 @@ class Emulateur:
         for debut, fichier in fichiers.items():
             self._ecrire(int(debut, 16), (CONSTRUIT / fichier).read_bytes())
 
+    def lire(self, debut: int, taille: int) -> bytes:
+        """Ce qu’il y a dans la mémoire flash, carte éteinte."""
+        return self._flash.read_bytes()[debut:debut + taille]
+
     def garder(self, memoire: bytes) -> None:
         """Met ces octets en mémoire permanente, comme si la carte les avait gardés."""
         source, image = self._flash.with_suffix(".csv"), self._flash.with_suffix(".nvs.bin")
@@ -95,24 +100,50 @@ class Emulateur:
     def allumer(self) -> None:
         """Démarre la carte et attend que la porte tourne."""
         self._console.write_text("")
+        self._lancer("-serial", f"file:construit/{self._console.name}",
+                     "-serial", f"tcp:0.0.0.0:{_PORT_BUS},server=on,wait=off",
+                     "-gdb", f"tcp:127.0.0.1:{_PORT_GDB}")
+        self.attendre("la porte tourne", 90)
+        self._bus = socket.create_connection(("127.0.0.1", self._port_publie()), timeout=5)
+
+    def attendre_une_installation(self) -> int:
+        """Démarre la puce prête à recevoir un programme, comme le fait le câble USB, et
+        rend le port TCP de son port série."""
+        # « wait=on » : elle ne démarre qu’une fois écoutée, donc son premier mot n’est pas perdu.
+        self._lancer("-global", "driver=esp32s3.gpio,property=strap_mode,value=0x07",
+                     "-serial", f"tcp:0.0.0.0:{_PORT_BUS},server=on,wait=on")
+        pret, vu, fin = b"wait uart0 download", b"", time.monotonic() + 90
+        while pret not in vu:
+            assert self._qemu.poll() is None, "l’émulateur s’est arrêté"
+            assert time.monotonic() < fin, f"la puce n’attend pas de programme : {vu!r}"
+            try:
+                with socket.create_connection(("127.0.0.1", self._port_publie()), timeout=5) as serie:
+                    while pret not in vu and (morceau := serie.recv(256)):
+                        vu += morceau
+            except (OSError, ValueError, subprocess.CalledProcessError):
+                pass  # Docker ou QEMU n’écoute pas encore
+            time.sleep(0.2)
+        return self._port_publie()
+
+    def _lancer(self, *options: str) -> None:
         self._qemu = subprocess.Popen(
             _idf(["qemu-system-xtensa", "-nographic", "-monitor", "none", "-machine", "esp32s3",
-                  "-drive", f"file=construit/{self._flash.name},if=mtd,format=raw",
-                  "-serial", f"file:construit/{self._console.name}", "-serial", f"tcp:0.0.0.0:{_PORT_BUS},server=on,wait=off",
-                  "-gdb", f"tcp:127.0.0.1:{_PORT_GDB}"],
+                  "-drive", f"file=construit/{self._flash.name},if=mtd,format=raw", *options],
                  f"--name {self._nom} --publish 127.0.0.1::{_PORT_BUS}"),
             stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL)
-        self.attendre("la porte tourne", 90)
+
+    def _port_publie(self) -> int:
         port = subprocess.run(["docker", "port", self._nom, str(_PORT_BUS)],
-                              check=True, capture_output=True, text=True).stdout.split(":")[-1]
-        self._bus = socket.create_connection(("127.0.0.1", int(port)), timeout=5)
+                              check=True, capture_output=True, text=True).stdout
+        return int(port.split(":")[-1])
 
     def eteindre(self) -> None:
         if self._qemu is None:
             return
         if self._bus:
             self._bus.close()
-        subprocess.run(["docker", "kill", self._nom], capture_output=True)
+        # « stop », pas « kill » : QEMU finit d’écrire la mémoire flash.
+        subprocess.run(["docker", "stop", self._nom], capture_output=True)
         self._qemu.wait(30)
         self._qemu = self._bus = None
 

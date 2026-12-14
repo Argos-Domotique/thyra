@@ -1,0 +1,52 @@
+---
+sidebar_position: 9
+title: Installer et régler le programme
+---
+
+import InstallerProgramme from '@site/src/components/InstallerProgramme';
+
+# Installer et régler le programme
+
+Le programme s’installe sur l’ESP32 de la porte par un câble USB, depuis cette page. Le plus simple est de le faire avant de l’enficher, à l’étape 14 de [la notice](./monter-la-porte).
+
+:::warning Jamais essayé sur une vraie porte
+
+Ce programme n’a jamais été essayé sur une vraie porte, ni sur une vraie carte : seulement sur ordinateur. Ne pas lui confier d’animaux. Au premier essai, rester à côté, la main sur le levier de débrayage.
+
+:::
+
+## Préparer la carte
+
+S’il est déjà enfiché, **couper le 12 V** puis **sortir l’ESP32 de ses deux supports** : seul sur la table, il ne peut pas faire bouger la porte. La réserve reste chargée ; ne rien toucher d’autre sur la carte.
+
+Relier l’ESP32 à l’ordinateur par un câble USB-C qui transporte les données, sur sa prise marquée **UART**.
+
+## Installer, ou mettre à jour
+
+Cliquer sur « Installer », puis choisir le port de la carte dans la fenêtre du navigateur. L’écriture prend moins d’une minute.
+
+<InstallerProgramme />
+
+Une **mise à jour** se fait de la même façon. La porte garde ses réglages et son apprentissage : ils sont rangés à part dans l’ESP32, et l’installation n’y touche pas.
+
+Ensuite, débrancher le câble et enficher l’ESP32 dans ses supports, antenne au bord gauche, puis remettre le 12 V.
+
+<details>
+<summary>Aucun port dans la fenêtre</summary>
+
+- Le câble ne sert peut-être qu’à charger : en essayer un autre.
+- Le câble est peut-être sur l’autre prise de l’ESP32 : prendre celle marquée **UART**.
+- Sous Windows ou un ancien macOS, il manque peut-être le pilote de la puce USB de la carte : [CP210x, chez Silicon Labs](https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers).
+
+</details>
+
+<details>
+<summary>L’installation s’est arrêtée en route</summary>
+
+Recommencer suffit : une installation interrompue n’abîme pas la carte, et ne touche pas aux réglages.
+
+</details>
+
+## Régler la porte
+
+Le réglage par USB n’est pas encore prêt. D’ici là, un contrôleur écrit les réglages par [le contrat d’API](./contrat-api#les-réglages).

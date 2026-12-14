@@ -1,0 +1,71 @@
+name: Livrer le programme
+
+# À chaque Release publiée (pré-release comprise) : compile le programme de la
+# carte au tag, le joint à la Release, met l’avertissement en tête de ses notes,
+# puis relance la publication du site, qui sert le programme de la dernière
+# Release (docs-site/scripts/recuperer-programme.mjs).
+#
+# Un échec se rejoue à la main sur la même Release : « Run workflow », avec son tag.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag de la Release (v0.1.0)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: livrer-programme-${{ github.event.release.tag_name || inputs.tag }}
+
+jobs:
+  livrer:
+    name: livrer
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write # joindre à la Release, compléter ses notes
+      actions: write # relancer Deploy docs
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: refs/tags/${{ github.event.release.tag_name || inputs.tag }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Compiler le programme de l’ESP32-S3
+        run: programme/esp32/compiler.sh
+
+      - name: Préparer les fichiers
+        run: python programme/esp32/livrer.py "$TAG"
+
+      # Le manifeste en dernier : sa présence dit au site que tout est là.
+      - name: Les joindre à la Release
+        working-directory: programme/esp32/construit/livraison
+        run: |
+          gh release upload "$TAG" --clobber ./*.bin
+          gh release upload "$TAG" --clobber thyra-programme.json
+
+      - name: Mettre l’avertissement en tête des notes
+        run: |
+          gh release view "$TAG" --json body --jq .body > "$RUNNER_TEMP/notes.md"
+          python programme/esp32/avertir.py < "$RUNNER_TEMP/notes.md" > "$RUNNER_TEMP/notes-averties.md"
+          gh release edit "$TAG" --notes-file "$RUNNER_TEMP/notes-averties.md"
+
+      # Deploy docs part aussi à la publication, mais avant que le programme soit joint.
+      - name: Republier le site
+        run: |
+          if [ "$(gh release view "$TAG" --json isPrerelease --jq .isPrerelease)" = false ]; then
+            gh workflow run deploy-docs.yml --ref main
+          fi

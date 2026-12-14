@@ -343,6 +343,13 @@ Spec : [`specs/firmware-porte.md`](specs/firmware-porte.md). ADR : [0005](adr/00
   - **L’appui qui réveille est rejoué** à son heure : la carte met ≈ 250 ms (estimation) à redémarrer, et un appui bref serait perdu, un appui de 2,1 s pris pour un court.
   - **Une lecture manquée de l’horloge est tolérée une seconde** : sans l’heure, la porte fait comme s’il faisait nuit et fermerait en plein jour sur un simple parasite.
   - **Pas d’alarme, pas de sommeil** : si l’horloge refuse l’alarme demandée, la carte reste éveillée plutôt que de manquer le crépuscule.
+- **Installer depuis le site** (ticket #51) : publier une Release compile le programme, l’y joint et republie le site (`.github/workflows/livrer-programme.yml`). Choix :
+  - **`esptool-js`, l’outil d’Espressif, plutôt qu’ESP Web Tools** : celui-ci efface par défaut toute la carte quand il ne reconnaît pas le programme, donc les réglages et l’apprentissage, et il parle anglais.
+  - **Trois images séparées, jamais une seule** : la mémoire permanente est entre elles, une image réunie l’effacerait. `programme/esp32/livrer.py` refuse de livrer une image qui la toucherait.
+  - **La page est essayée pour de vrai, sans carte** : le même code JavaScript écrit dans la puce émulée, et la mémoire permanente y est comparée octet pour octet.
+  - **L’ESP32 sort de ses supports** pour être installé ou mis à jour : le moteur ne peut pas bouger, et le 5 V de l’USB ne rencontre pas celui de la réserve. Le ticket #52 règle la porte carte en place : à trancher là.
+  - Une Release compte pour le site **dès que son programme y est joint** ; d’ici là il garde la précédente. Les pré-releases n’y comptent jamais. GitHub injoignable arrête la publication, plutôt que de retirer le programme du site.
+  - L’avertissement « jamais essayé » est mis en tête des notes **par la CI**, pas à la main. À retirer à `essai-porte`, avec celui de la page.
 - **Contrat 1.1, Modbus seul** (ticket #43) : l’OpenAPI, son générateur et le contrôle entre transports sont retirés ; un élément sans place dans la table Modbus fait toujours échouer la génération. Défauts « à apprendre » (6) et « heure inconnue » (7) ajoutés, non verrouillés. Choix :
   - Les adresses, formats et codes publiés en 1.0 sont **recopiés à la main dans un test** (`api/tests/test_adresses_publiees.py`) : ils ne se régénèrent pas, donc un changement du contrat ne peut pas les déplacer sans le voir.
   - La liste `evenements` du contrat est retirée avec le flux HTTP qu’elle nommait ; ce qui compte comme un événement reste dit par le compteur.

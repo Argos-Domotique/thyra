@@ -11,6 +11,15 @@ Pour `essai-porte`. Le programme est compilé, et démarré dans l’émulateur 
 - [ ] **3,3 V des périphériques** : présent quand GPIO1 est bas.
 - [ ] **LED** : vert, rouge, et un orange qui se distingue des deux (part de vert dans `main/led.cpp`).
 
+## Installation par USB
+
+La page du site a écrit le programme dans la puce émulée, sans toucher à la mémoire permanente. Ni le câble, ni la puce USB de la carte, ni ses boutons n’ont été vus.
+
+- [ ] **Depuis la page**, ESP32 seul sur la table, prise « UART » : Chrome et Edge, sous Windows, macOS et Linux. Le port apparaît, l’écriture va au bout, la carte redémarre seule.
+- [ ] **Sans appuyer sur BOOT** : le câble met seul la carte en attente. Sinon le dire sur la page dès le début.
+- [ ] **Câble arraché** en pleine écriture : recommencer suffit, réglages et apprentissage sont toujours là.
+- [ ] **ESP32 enfiché**, 12 V coupé mais réserve chargée : le 5 V de la carte et celui de l’USB se rencontrent. Tant que ce n’est pas vérifié, la page demande de sortir l’ESP32 de ses supports.
+
 ## Moteur et codeur
 
 - [ ] **Sens** : en rotation « directe », le codeur croît. Sinon la porte se dit retenue dès le départ, dans les deux sens : échanger les voies A et B, ou les deux fils du moteur.

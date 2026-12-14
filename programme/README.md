@@ -190,13 +190,30 @@ L’image prend environ 13 Go, une fois. Le résultat est dans `programme/esp32/
 | `main/permanente.*` | La mémoire permanente, dans sa partition (`partitions.csv`) : réécrire le programme ne la touche pas. |
 | `main/conversions.h` | Les calculs des pilotes, essayés sur l’ordinateur. |
 | `main/broches.h`, `main/montage.h` | **Générés**. Ne pas retoucher ; la CI refuse un écart. |
-| `emulateur.py` | La carte dans l’émulateur d’Espressif, pour `tests/test_emulateur.py`. |
+| `emulateur.py` | La carte dans l’émulateur d’Espressif, pour `tests/test_emulateur.py` et `tests/test_installation.py`. |
+| `livrer.py` | Prépare les fichiers joints à la Release. Refuse une image qui toucherait à la mémoire permanente. |
+| `avertir.py` | L’avertissement « jamais essayé », en tête des notes de chaque Release. |
 | `A-VERIFIER.md` | **Ce qui reste à vérifier sur une vraie carte.** |
 
 Ni Wi-Fi ni Bluetooth : ils ne sont pas compilés. Sans réponse de l’INA219, la porte ne peut pas forcer sans le savoir : elle s’arrête dès qu’elle bouge, en « obstacle ».
 **L’horloge** compte de 2000 à 2099 : une heure hors de là n’y est pas écrite. Muette, ou arrêtée depuis qu’on l’a réglée, elle rend l’heure inconnue. Une lecture manquée ne compte pas avant une seconde.
 
 **En s’endormant**, la carte met l’alarme, éteint l’INA219, coupe le codeur et le RS-485, puis passe en sommeil profond. Si l’alarme demandée ne peut pas être mise, elle ne dort pas. **Le réveil** est un redémarrage d’environ un quart de seconde (estimation) : la porte, elle, reprend où elle en était, et un appui déjà relâché compte quand même. Après une vraie extinction, il ne reste que la mémoire permanente.
+
+## Livrer et installer
+
+Publier une Release suffit : `.github/workflows/livrer-programme.yml` compile le programme au tag, le joint à la Release, met l’avertissement en tête de ses notes et republie le site. Un échec se rejoue depuis l’onglet Actions, avec le tag.
+
+| Fichier joint | Écrit à |
+| --- | --- |
+| `thyra-amorce.bin` | `0x0` |
+| `thyra-partitions.bin` | `0x8000` |
+| `thyra-porte.bin` | `0x20000` |
+| `thyra-programme.json` | Nulle part : il dit la version, les adresses et les empreintes des trois autres. |
+
+Entre `0x9000` et `0x19000` se trouve la mémoire permanente : **ne jamais réunir ces fichiers en un seul**, ni effacer toute la carte, la porte oublierait ses réglages et sa course.
+
+Le site sert le programme de la dernière Release qui en a un, hors pré-releases (`docs-site/scripts/recuperer-programme.mjs`, lancé avant chaque build). Sa page « Installer et régler le programme » l’écrit par USB, avec `esptool-js`, l’outil d’Espressif (`docs-site/src/components/ecrireProgramme.mjs`).
 
 ## Régénérer
 
@@ -218,3 +235,5 @@ programme/.venv/bin/python -m pip install pyyaml pytest 'pymodbus>=3.11,<4' pyse
 Puis `/t`, ou `cd programme && .venv/bin/python -m pytest`. La CI (`.github/workflows/programme.yml`) les lance sur chaque PR.
 
 `tests/test_emulateur.py` démarre le programme de la carte dans l’émulateur : Docker, et `programme/esp32/compiler.sh` relancé après chaque changement, sinon ces essais sont sautés. La CI compile, puis les exige.
+
+`tests/test_installation.py` installe le programme dans la puce émulée avec le code même de la page du site. Il lui faut en plus Node et `npm ci` dans `docs-site/`.

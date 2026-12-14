@@ -1,0 +1,27 @@
+.cadre {
+  margin: 1rem 0 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--thyra-bordure);
+  border-radius: var(--ifm-global-radius);
+}
+
+.cadre p {
+  margin: 0.75rem 0 0;
+}
+
+.version {
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.9rem;
+}
+
+.echec {
+  padding-left: 0.75rem;
+  border-left: 4px solid var(--thyra-rouge);
+}
+
+.avancement {
+  width: 100%;
+  height: 0.75rem;
+  margin-top: 0.75rem;
+  accent-color: var(--ifm-color-primary);
+}
