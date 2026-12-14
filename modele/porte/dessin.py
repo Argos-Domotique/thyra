@@ -36,7 +36,6 @@ TRAIT_CADRE = 0.5
 
 # Le papier : A3 paysage, cadre à 10 mm (15 à gauche pour la reliure), et le
 # cartouche en bas à droite.
-PAPIER = (420.0, 297.0)
 CADRE = (15.0, 10.0, 410.0, 287.0)  # x0, y0, x1, y1
 CARTOUCHE = (230.0, 10.0, 410.0, 52.0)
 

@@ -18,14 +18,14 @@ L’électronique du boîtier : des modules du commerce sur deux cartes à pasti
 - **Tout passe par la réserve** : le 12 V charge les supercondensateurs, la carte et le moteur tirent dessus.
 - **Le câble ne voit jamais le moteur** : le courant pris au 12 V reste borné par le chargeur.
 - **Une coupure ne change rien** : la carte continue sur la réserve.
-- **Sur réserve, la carte dort** et se réveille au crépuscule, au retour du 12 V ou sur le bouton.
+- **Sur réserve, la carte dort** et se réveille au crépuscule, au retour du 12 V ou sur le bouton. Endormie, elle ne répond ni sur le bus ni en Wi-Fi.
 - Au premier branchement, compter **8 minutes** de charge avant le premier mouvement.
 
 <details>
 <summary>Le détail du circuit</summary>
 
-- Le 12 V traverse un fusible réarmable (F1) et une diode contre l’inversion (D1), puis le chargeur (U7) charge les supercondensateurs (U8) à 15 V, 0,5 A au plus. L’abaisseur (U6) fait le 5 V de la DevKitC-1, dont le régulateur donne le 3,3 V.
-- La carte voit la coupure par le diviseur R1–R2 (12 V → ≈ 2,1 V sur GPIO2).
+- Le 12 V traverse un fusible réarmable (F1) et une diode contre l’inversion (D1), puis le chargeur (U7) charge les supercondensateurs (U8) à 15 V, 0,5 A au plus ; il est réglé à 15,7 V, car la diode D3, qui empêche la réserve de s’y vider, garde ≈ 0,7 V. L’abaisseur (U6) fait le 5 V de la DevKitC-1, dont le régulateur donne le 3,3 V.
+- La carte voit la coupure par le diviseur R1–R2 (12 V → ≈ 2,8 V sur GPIO2, assez pour la réveiller à son retour).
 - La réserve monte à 15 V : le DRV8871 pilote le moteur en MLI à 12 V moyens, d’après la tension que mesure l’INA219.
 - En veille, l’ESP32-S3 est en sommeil profond et Q1 coupe le 3,3 V du codeur et du RS-485 ; réveil par l’alarme du DS3231 (GPIO10), le 12 V (GPIO2) ou le bouton (GPIO7).
 

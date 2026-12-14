@@ -181,7 +181,7 @@ COMPOSANTS: tuple[Composant, ...] = (
               _broches(("IN+", "+12V", "droite"), ("IN−", "0V_BORNIER", "droite"),
                        ("OUT+", "V_CHARGE", "droite"), ("OUT−", "GND", "droite"))),
     Composant("U7", "Chargeur ZK-4KX", "Chargeur des supercondensateurs : abaisseur-élévateur à "
-              "courant et tension constants, 15 V, recharge limitée à 0,5 A", "module",
+              "courant et tension constants, réglé à 15,7 V (15 V à la réserve, après D3), recharge limitée à 0,5 A", "module",
               "Alimentation",
               _broches(("IN+", "+12V"), ("IN−", "0V_BORNIER"), ("OUT+", "V_CHARGE", "droite"),
                        ("OUT−", "GND", "droite")),
@@ -214,8 +214,9 @@ COMPOSANTS: tuple[Composant, ...] = (
               module=True,
               consommation=Consommation(RAIL_RESERVE, 0.1, 0.1, 0.1,
                                         "courant de repos ; rendement ≈ 85 %")),
-    # Détection de coupure du 12 V : diviseur filtré, 12 V → ≈ 2,1 V.
-    _dipole("R1", "47k", "Détection de coupure du 12 V : diviseur, haut", "R", "Alimentation",
+    # Détection de coupure du 12 V : diviseur filtré, 12 V → ≈ 2,8 V : au-dessus
+    # des 2,48 V (0,75 × 3,3 V) que l’ESP32-S3 demande pour se réveiller à coup sûr.
+    _dipole("R1", "33k", "Détection de coupure du 12 V : diviseur, haut", "R", "Alimentation",
             "+12V", "PRESENCE_12V"),
     _dipole("R2", "10k", "Détection de coupure du 12 V : diviseur, bas", "R", "Alimentation",
             "PRESENCE_12V", "GND"),

@@ -952,9 +952,9 @@ def test_le_chargeur_dit_a_quoi_sert_son_ecran_et_quels_boutons_presser(nom):
     consignes = _sous_etape(nom, "droite", 14, 10)["consignes"]
     texte = " ".join(consignes)
     for mot in ("limite le courant", "ne servent qu’à le régler", "U/I", "la molette", "2,50 V", "0,50 A",
-                "15,00 V", "OPEN ON", "rien sur OUT"):
+                "15,70 V", "OPEN ON", "rien sur OUT"):
         assert mot in texte, mot
     # Les gestes avant la première cellule, la sortie automatique après la dernière.
     ordre = [next(i for i, c in enumerate(consignes) if mot in c) for mot in
-             ("ne servent qu’à le régler", "2,50 V", "cellules 2 à 6", "15,00 V", "OPEN ON")]
+             ("ne servent qu’à le régler", "2,50 V", "cellules 2 à 6", "15,70 V", "OPEN ON")]
     assert ordre == sorted(ordre)

@@ -27,7 +27,6 @@ DUREE_COURSE_MAX_S = FACTEUR_DELAI_MAX * COURSE_MAX_MM / VITESSE_MM_S
 COURANT_A_VIDE_A = 0.08
 COURANT_CALAGE_A = 1.0
 COUPLE_CALAGE_NM = 20 * 0.0980665  # 20 kg·cm
-COURANT_MOUVEMENT_A = 0.15  # vantail de ≈ 2 kg sur patins PEHD
 
 # Plafond matériel de la force au bord du vantail, au calage (spec).
 FORCE_PLAFOND_N = 50

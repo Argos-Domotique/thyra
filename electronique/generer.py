@@ -1,10 +1,10 @@
-"""Régénère les projets KiCad et leurs listes depuis ``carte.py`` et ``commandee.py``.
+"""Régénère les projets KiCad et leurs listes depuis ``carte.py``, ``commandee.py`` et ``nue.py``.
 
     python3 electronique/generer.py
 
 Écrit ``electronique/thyra.kicad_sch``, ``electronique/thyra.kicad_pro`` et
 ``docs-site/static/electronique/modules.json`` pour les cartes à pastilles ; pour les
-circuits imprimés, ``electronique/commandee/`` et, dans
+circuits imprimés, ``electronique/commandee/``, ``electronique/nue/`` et, dans
 ``docs-site/static/electronique/fabrication/``, les listes du fabricant. Les exports du
 schéma et les Gerbers viennent ensuite de ``kicad-cli`` (``exporter.py``,
 ``fabrication.py``).

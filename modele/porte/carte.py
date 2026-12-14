@@ -480,7 +480,7 @@ def _petites_pieces() -> list[Composant]:
     bas = (("R7", "100 kΩ"), ("R8", "10 kΩ"), ("R10", "10 kΩ"), ("R12", "10 kΩ"), ("R14", "10 kΩ"),
            ("R15", "330 Ω"), ("R16", "330 Ω"), ("R9", "100 kΩ"), ("R4", "10 kΩ"), ("R5", "10 kΩ"),
            ("R11", "100 kΩ"))
-    haut = (("R6", "100 kΩ"), ("R1", "47 kΩ"), ("R2", "10 kΩ"), ("R13", "100 kΩ"), ("R17", "330 Ω"))
+    haut = (("R6", "100 kΩ"), ("R1", "33 kΩ"), ("R2", "10 kΩ"), ("R13", "100 kΩ"), ("R17", "330 Ω"))
     return ([_resistance(_P, r, v, (2 * i, 18), (2 * i, 21)) for i, (r, v) in enumerate(bas)]
             + [_resistance(_P, r, v, (2 * i, 22), (2 * i, 25)) for i, (r, v) in enumerate(haut)]
             + [_c100n(r, 2 * i, 22) for i, r in enumerate(("C1", "C3", "C4", "C5", "C6"), len(haut))])

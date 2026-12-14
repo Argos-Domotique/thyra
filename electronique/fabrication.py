@@ -120,15 +120,22 @@ def _bornes(circuit: Circuit) -> dict:
     return sortie
 
 
+def _circuit_seul(c: Circuit) -> dict:
+    """Le circuit lui-même, équipé ou nu."""
+    return {
+        "nom": c.nom, "titre": c.titre, "remplace": c.remplace,
+        "largeur_mm": c.largeur, "hauteur_mm": c.hauteur, "epaisseur_mm": pcb.EPAISSEUR, "couches": 2,
+        "trous_de_vis": [{"x": x, "y": y, "diametre_mm": 3.2} for x, y in c.vis],
+        "bornes": _bornes(c),
+    }
+
+
 def description() -> dict:
     """Ce que dit ``fabrication.json``."""
     circuits = []
     for c in CIRCUITS:
         circuits.append({
-            "nom": c.nom, "titre": c.titre, "remplace": c.remplace,
-            "largeur_mm": c.largeur, "hauteur_mm": c.hauteur, "epaisseur_mm": pcb.EPAISSEUR, "couches": 2,
-            "trous_de_vis": [{"x": x, "y": y, "diametre_mm": 3.2} for x, y in c.vis],
-            "bornes": _bornes(c),
+            **_circuit_seul(c),
             "soudures": soudures(c),
             "composants": [{
                 "reference": p.reference, "valeur": p.composant.valeur, "role": p.composant.role,
@@ -157,10 +164,7 @@ def description() -> dict:
         "circuits": circuits,
         # À commander sans composants : le propriétaire y soude ses modules.
         "circuits_nus": [{
-            "nom": c.nom, "titre": c.titre, "remplace": c.remplace,
-            "largeur_mm": c.largeur, "hauteur_mm": c.hauteur, "epaisseur_mm": pcb.EPAISSEUR, "couches": 2,
-            "trous_de_vis": [{"x": x, "y": y, "diametre_mm": 3.2} for x, y in c.vis],
-            "bornes": _bornes(c),
+            **_circuit_seul(c),
             "composants": [{
                 "reference": p.reference, "valeur": p.composant.valeur, "face": "dessous" if p.dessous else "dessus",
                 "emprise": [round(v, 2) for v in pcb.emprise(p)],

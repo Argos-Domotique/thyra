@@ -5930,7 +5930,7 @@ q
 Q
 q 0 0 0 rg BT /F2 9.07 Tf 1 0 0 1 41.59 238.68 Tm (4.) Tj ET Q
 q
-0 0 0 rg BT 1 0 0 1 53.86 238.68 Tm /F1 9.07 Tf (Résistance 47 kohm : R1 C23 et C26) Tj ET
+0 0 0 rg BT 1 0 0 1 53.86 238.68 Tm /F1 9.07 Tf (Résistance 33 kohm : R1 C23 et C26) Tj ET
 Q
 q 0 0 0 rg BT /F2 9.07 Tf 1 0 0 1 41.59 226.49 Tm (5.) Tj ET Q
 q
@@ -5968,7 +5968,7 @@ q
 Q
 q 0 0 0 rg BT /F2 9.07 Tf 1 0 0 1 64.59 111.12 Tm (1 ×) Tj ET Q
 q
-0 0 0 rg BT 1 0 0 1 82.2 111.12 Tm /F1 9.07 Tf (Résistance \(1/4 W, 47 kohm\) · repère RESISTANCE-47K) Tj ET
+0 0 0 rg BT 1 0 0 1 82.2 111.12 Tm /F1 9.07 Tf (Résistance \(1/4 W, 33 kohm\) · repère RESISTANCE-33K) Tj ET
 Q
 q 0 0 0 rg BT /F2 9.07 Tf 1 0 0 1 64.59 98.93 Tm (5 ×) Tj ET Q
 q
@@ -19777,7 +19777,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 102 0 R >>
 endobj
 102 0 obj
-<< /Length 40727 >>
+<< /Length 40851 >>
 stream
 0 g 0 G 1 J 1 j
 q 0.85 0.28 0.06 rg BT /F2 18.43 Tf 1 0 0 1 34.02 789.45 Tm (14) Tj ET Q
@@ -19853,38 +19853,41 @@ q
 Q
 q 0 0 0 rg BT /F2 9.07 Tf 1 0 0 1 38.75 262.2 Tm (8.) Tj ET Q
 q
-0 0 0 rg BT 1 0 0 1 51.02 262.2 Tm /F1 9.07 Tf (Débrancher la dernière cellule, rien sur OUT. Par les mêmes gestes, régler 15,00 V et 0,50 A.) Tj ET
-Q
-q 0 0 0 rg BT /F2 9.07 Tf 1 0 0 1 38.75 250.02 Tm (9.) Tj ET Q
-q
-0 0 0 rg BT 1 0 0 1 51.02 250.02 Tm /F1 9.07 Tf (Puis appuyer longuement sur U/I : l’écran montre OPEN OFF ou OPEN ON. Appuyer longuement sur la molette jusqu’à lire) Tj ET
+0 0 0 rg BT 1 0 0 1 51.02 262.2 Tm /F1 9.07 Tf (Débrancher la dernière cellule, rien sur OUT. Par les mêmes gestes, régler 15,70 V et 0,50 A : la diode D3 de la carte en garde) Tj ET
 Q
 q
-0 0 0 rg BT 1 0 0 1 51.02 237.83 Tm /F1 9.07 Tf (OPEN ON \(la sortie s’allumera dès que le chargeur reçoit du courant\), puis longuement sur U/I pour sortir.) Tj ET
+0 0 0 rg BT 1 0 0 1 51.02 250.02 Tm /F1 9.07 Tf (0,7, la réserve reçoit 15 V.) Tj ET
 Q
-q 0 0 0 rg BT /F2 9.07 Tf 1 0 0 1 33.41 225.64 Tm (10.) Tj ET Q
+q 0 0 0 rg BT /F2 9.07 Tf 1 0 0 1 38.75 237.83 Tm (9.) Tj ET Q
 q
-0 0 0 rg BT 1 0 0 1 51.02 225.64 Tm /F1 9.07 Tf (Vérifier : couper puis remettre le 12 V. L’écran doit montrer 15,00 V et le voyant ON s’allumer seul. Débrancher le chargeur et) Tj ET
-Q
-q
-0 0 0 rg BT 1 0 0 1 51.02 213.45 Tm /F1 9.07 Tf (couvrir la carte de la réserve.) Tj ET
+0 0 0 rg BT 1 0 0 1 51.02 237.83 Tm /F1 9.07 Tf (Puis appuyer longuement sur U/I : l’écran montre OPEN OFF ou OPEN ON. Appuyer longuement sur la molette jusqu’à lire) Tj ET
 Q
 q
-0 0 0 rg BT 1 0 0 1 34.02 195.59 Tm /F2 9.07 Tf (Cotes de pose, en mm ) Tj /F1 9.07 Tf (\(gauche et droite vus du côté protégé ; chaque cote part d’un bord ou d’un repère visible\)) Tj ET
+0 0 0 rg BT 1 0 0 1 51.02 225.64 Tm /F1 9.07 Tf (OPEN ON \(la sortie s’allumera dès que le chargeur reçoit du courant\), puis longuement sur U/I pour sortir.) Tj ET
+Q
+q 0 0 0 rg BT /F2 9.07 Tf 1 0 0 1 33.41 213.45 Tm (10.) Tj ET Q
+q
+0 0 0 rg BT 1 0 0 1 51.02 213.45 Tm /F1 9.07 Tf (Vérifier : couper puis remettre le 12 V. L’écran doit montrer 15,70 V et le voyant ON s’allumer seul. Débrancher le chargeur et) Tj ET
 Q
 q
-0.44 0.28 0.91 RG 0.6 w 46.63 186.39 m 46.63 189.45 44.16 191.92 41.1 191.92 c 38.05 191.92 35.57 189.45 35.57 186.39 c 35.57 183.34 38.05 180.87 41.1 180.87 c 44.16 180.87 46.63 183.34 46.63 186.39 c h S
-Q
-q 0.44 0.28 0.91 rg BT /F2 7.37 Tf 1 0 0 1 38.93 183.7 Tm (1) Tj ET Q
-q
-0 0 0 rg BT 1 0 0 1 53.86 183.4 Tm /F2 9.07 Tf (Chargeur : ) Tj /F1 9.07 Tf (79 mm de gauche à droite, 26 mm d’avant en arrière, 43 mm de haut) Tj ET
+0 0 0 rg BT 1 0 0 1 51.02 201.26 Tm /F1 9.07 Tf (couvrir la carte de la réserve.) Tj ET
 Q
 q
-0 0 0 rg BT 1 0 0 1 34.02 165.54 Tm /F2 9.07 Tf (Pièces) Tj ET
+0 0 0 rg BT 1 0 0 1 34.02 183.4 Tm /F2 9.07 Tf (Cotes de pose, en mm ) Tj /F1 9.07 Tf (\(gauche et droite vus du côté protégé ; chaque cote part d’un bord ou d’un repère visible\)) Tj ET
 Q
-q 0 0 0 rg BT /F2 9.07 Tf 1 0 0 1 64.59 153.35 Tm (1 ×) Tj ET Q
 q
-0 0 0 rg BT 1 0 0 1 82.2 153.35 Tm /F1 9.07 Tf (Chargeur \(ZK-4KX, 79×43×26\) · repère CHARGEUR-ZK4KX) Tj ET
+0.44 0.28 0.91 RG 0.6 w 46.63 174.21 m 46.63 177.26 44.16 179.73 41.1 179.73 c 38.05 179.73 35.57 177.26 35.57 174.21 c 35.57 171.15 38.05 168.68 41.1 168.68 c 44.16 168.68 46.63 171.15 46.63 174.21 c h S
+Q
+q 0.44 0.28 0.91 rg BT /F2 7.37 Tf 1 0 0 1 38.93 171.51 Tm (1) Tj ET Q
+q
+0 0 0 rg BT 1 0 0 1 53.86 171.21 Tm /F2 9.07 Tf (Chargeur : ) Tj /F1 9.07 Tf (79 mm de gauche à droite, 26 mm d’avant en arrière, 43 mm de haut) Tj ET
+Q
+q
+0 0 0 rg BT 1 0 0 1 34.02 153.35 Tm /F2 9.07 Tf (Pièces) Tj ET
+Q
+q 0 0 0 rg BT /F2 9.07 Tf 1 0 0 1 64.59 141.17 Tm (1 ×) Tj ET Q
+q
+0 0 0 rg BT 1 0 0 1 82.2 141.17 Tm /F1 9.07 Tf (Chargeur \(ZK-4KX, 79×43×26\) · repère CHARGEUR-ZK4KX) Tj ET
 Q
 0.57 w 0.75 G [] 0 d 34.02 45.35 m 561.26 45.35 l S
 q 0.29 0.31 0.34 rg BT /F1 7.37 Tf 1 0 0 1 34.02 34.02 Tm (Thyra · notice de montage · porte 350 × 450) Tj ET Q
@@ -20799,7 +20802,7 @@ q
 Q
 q 0 0 0 rg BT /F2 9.07 Tf 1 0 0 1 41.59 238.68 Tm (4.) Tj ET Q
 q
-0 0 0 rg BT 1 0 0 1 53.86 238.68 Tm /F1 9.07 Tf (Résistance 47 kohm : R1) Tj ET
+0 0 0 rg BT 1 0 0 1 53.86 238.68 Tm /F1 9.07 Tf (Résistance 33 kohm : R1) Tj ET
 Q
 q 0 0 0 rg BT /F2 9.07 Tf 1 0 0 1 41.59 226.49 Tm (5.) Tj ET Q
 q
@@ -20837,7 +20840,7 @@ q
 Q
 q 0 0 0 rg BT /F2 9.07 Tf 1 0 0 1 64.59 111.12 Tm (1 ×) Tj ET Q
 q
-0 0 0 rg BT 1 0 0 1 82.2 111.12 Tm /F1 9.07 Tf (Résistance \(1/4 W, 47 kohm\) · repère RESISTANCE-47K) Tj ET
+0 0 0 rg BT 1 0 0 1 82.2 111.12 Tm /F1 9.07 Tf (Résistance \(1/4 W, 33 kohm\) · repère RESISTANCE-33K) Tj ET
 Q
 q 0 0 0 rg BT /F2 9.07 Tf 1 0 0 1 64.59 98.93 Tm (5 ×) Tj ET Q
 q
@@ -22329,7 +22332,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 120 0 R >>
 endobj
 120 0 obj
-<< /Length 40757 >>
+<< /Length 40881 >>
 stream
 0 g 0 G 1 J 1 j
 q 0.85 0.28 0.06 rg BT /F2 18.43 Tf 1 0 0 1 34.02 789.45 Tm (14) Tj ET Q
@@ -22405,38 +22408,41 @@ q
 Q
 q 0 0 0 rg BT /F2 9.07 Tf 1 0 0 1 38.75 262.2 Tm (8.) Tj ET Q
 q
-0 0 0 rg BT 1 0 0 1 51.02 262.2 Tm /F1 9.07 Tf (Débrancher la dernière cellule, rien sur OUT. Par les mêmes gestes, régler 15,00 V et 0,50 A.) Tj ET
-Q
-q 0 0 0 rg BT /F2 9.07 Tf 1 0 0 1 38.75 250.02 Tm (9.) Tj ET Q
-q
-0 0 0 rg BT 1 0 0 1 51.02 250.02 Tm /F1 9.07 Tf (Puis appuyer longuement sur U/I : l’écran montre OPEN OFF ou OPEN ON. Appuyer longuement sur la molette jusqu’à lire) Tj ET
+0 0 0 rg BT 1 0 0 1 51.02 262.2 Tm /F1 9.07 Tf (Débrancher la dernière cellule, rien sur OUT. Par les mêmes gestes, régler 15,70 V et 0,50 A : la diode D3 de la carte en garde) Tj ET
 Q
 q
-0 0 0 rg BT 1 0 0 1 51.02 237.83 Tm /F1 9.07 Tf (OPEN ON \(la sortie s’allumera dès que le chargeur reçoit du courant\), puis longuement sur U/I pour sortir.) Tj ET
+0 0 0 rg BT 1 0 0 1 51.02 250.02 Tm /F1 9.07 Tf (0,7, la réserve reçoit 15 V.) Tj ET
 Q
-q 0 0 0 rg BT /F2 9.07 Tf 1 0 0 1 33.41 225.64 Tm (10.) Tj ET Q
+q 0 0 0 rg BT /F2 9.07 Tf 1 0 0 1 38.75 237.83 Tm (9.) Tj ET Q
 q
-0 0 0 rg BT 1 0 0 1 51.02 225.64 Tm /F1 9.07 Tf (Vérifier : couper puis remettre le 12 V. L’écran doit montrer 15,00 V et le voyant ON s’allumer seul. Débrancher le chargeur et) Tj ET
-Q
-q
-0 0 0 rg BT 1 0 0 1 51.02 213.45 Tm /F1 9.07 Tf (couvrir la carte de la réserve.) Tj ET
+0 0 0 rg BT 1 0 0 1 51.02 237.83 Tm /F1 9.07 Tf (Puis appuyer longuement sur U/I : l’écran montre OPEN OFF ou OPEN ON. Appuyer longuement sur la molette jusqu’à lire) Tj ET
 Q
 q
-0 0 0 rg BT 1 0 0 1 34.02 195.59 Tm /F2 9.07 Tf (Cotes de pose, en mm ) Tj /F1 9.07 Tf (\(gauche et droite vus du côté protégé ; chaque cote part d’un bord ou d’un repère visible\)) Tj ET
+0 0 0 rg BT 1 0 0 1 51.02 225.64 Tm /F1 9.07 Tf (OPEN ON \(la sortie s’allumera dès que le chargeur reçoit du courant\), puis longuement sur U/I pour sortir.) Tj ET
+Q
+q 0 0 0 rg BT /F2 9.07 Tf 1 0 0 1 33.41 213.45 Tm (10.) Tj ET Q
+q
+0 0 0 rg BT 1 0 0 1 51.02 213.45 Tm /F1 9.07 Tf (Vérifier : couper puis remettre le 12 V. L’écran doit montrer 15,70 V et le voyant ON s’allumer seul. Débrancher le chargeur et) Tj ET
 Q
 q
-0.44 0.28 0.91 RG 0.6 w 46.63 186.39 m 46.63 189.45 44.16 191.92 41.1 191.92 c 38.05 191.92 35.57 189.45 35.57 186.39 c 35.57 183.34 38.05 180.87 41.1 180.87 c 44.16 180.87 46.63 183.34 46.63 186.39 c h S
-Q
-q 0.44 0.28 0.91 rg BT /F2 7.37 Tf 1 0 0 1 38.93 183.7 Tm (1) Tj ET Q
-q
-0 0 0 rg BT 1 0 0 1 53.86 183.4 Tm /F2 9.07 Tf (Chargeur : ) Tj /F1 9.07 Tf (79 mm de gauche à droite, 26 mm d’avant en arrière, 43 mm de haut) Tj ET
+0 0 0 rg BT 1 0 0 1 51.02 201.26 Tm /F1 9.07 Tf (couvrir la carte de la réserve.) Tj ET
 Q
 q
-0 0 0 rg BT 1 0 0 1 34.02 165.54 Tm /F2 9.07 Tf (Pièces) Tj ET
+0 0 0 rg BT 1 0 0 1 34.02 183.4 Tm /F2 9.07 Tf (Cotes de pose, en mm ) Tj /F1 9.07 Tf (\(gauche et droite vus du côté protégé ; chaque cote part d’un bord ou d’un repère visible\)) Tj ET
 Q
-q 0 0 0 rg BT /F2 9.07 Tf 1 0 0 1 64.59 153.35 Tm (1 ×) Tj ET Q
 q
-0 0 0 rg BT 1 0 0 1 82.2 153.35 Tm /F1 9.07 Tf (Chargeur \(ZK-4KX, 79×43×26\) · repère CHARGEUR-ZK4KX) Tj ET
+0.44 0.28 0.91 RG 0.6 w 46.63 174.21 m 46.63 177.26 44.16 179.73 41.1 179.73 c 38.05 179.73 35.57 177.26 35.57 174.21 c 35.57 171.15 38.05 168.68 41.1 168.68 c 44.16 168.68 46.63 171.15 46.63 174.21 c h S
+Q
+q 0.44 0.28 0.91 rg BT /F2 7.37 Tf 1 0 0 1 38.93 171.51 Tm (1) Tj ET Q
+q
+0 0 0 rg BT 1 0 0 1 53.86 171.21 Tm /F2 9.07 Tf (Chargeur : ) Tj /F1 9.07 Tf (79 mm de gauche à droite, 26 mm d’avant en arrière, 43 mm de haut) Tj ET
+Q
+q
+0 0 0 rg BT 1 0 0 1 34.02 153.35 Tm /F2 9.07 Tf (Pièces) Tj ET
+Q
+q 0 0 0 rg BT /F2 9.07 Tf 1 0 0 1 64.59 141.17 Tm (1 ×) Tj ET Q
+q
+0 0 0 rg BT 1 0 0 1 82.2 141.17 Tm /F1 9.07 Tf (Chargeur \(ZK-4KX, 79×43×26\) · repère CHARGEUR-ZK4KX) Tj ET
 Q
 0.57 w 0.75 G [] 0 d 34.02 45.35 m 561.26 45.35 l S
 q 0.29 0.31 0.34 rg BT /F1 7.37 Tf 1 0 0 1 34.02 34.02 Tm (Thyra · notice de montage · porte 350 × 450) Tj ET Q
@@ -24563,7 +24569,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 138 0 R >>
 endobj
 138 0 obj
-<< /Length 39097 >>
+<< /Length 39515 >>
 stream
 0 g 0 G 1 J 1 j
 q 0.85 0.28 0.06 rg BT /F2 18.43 Tf 1 0 0 1 34.02 789.45 Tm (14) Tj ET Q
@@ -24611,6 +24617,13 @@ Q
 q 0 0 0 rg BT /F2 9.07 Tf 1 0 0 1 38.75 335.34 Tm (6.) Tj ET Q
 q
 0 0 0 rg BT 1 0 0 1 51.02 335.34 Tm /F1 9.07 Tf (À la fin, J8 mesure 15 V et chaque cellule entre 2,3 et 2,8 V. Couper le 12 V, retirer les fils de J8 et couvrir la carte.) Tj ET
+Q
+q 0 0 0 rg BT /F2 9.07 Tf 1 0 0 1 38.75 323.15 Tm (7.) Tj ET Q
+q
+0 0 0 rg BT 1 0 0 1 51.02 323.15 Tm /F1 9.07 Tf (Rien sur OUT, remettre le 12 V et régler le chargeur à 15,70 V, par les mêmes gestes : il sera branché sur la carte principale,) Tj ET
+Q
+q
+0 0 0 rg BT 1 0 0 1 51.02 310.96 Tm /F1 9.07 Tf (dont la diode D3 garde 0,7 V. Couper puis remettre le 12 V : l’écran doit montrer 15,70 V. Couper le 12 V.) Tj ET
 Q
 0.57 w 0.75 G [] 0 d 34.02 45.35 m 561.26 45.35 l S
 q 0.29 0.31 0.34 rg BT /F1 7.37 Tf 1 0 0 1 34.02 34.02 Tm (Thyra · notice de montage · porte 350 × 450) Tj ET Q
@@ -26831,7 +26844,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 180 0 R >>
 endobj
 180 0 obj
-<< /Length 20181 >>
+<< /Length 20196 >>
 stream
 0 g 0 G 1 J 1 j
 q 0.85 0.28 0.06 rg BT /F2 18.43 Tf 1 0 0 1 34.02 789.45 Tm (20) Tj ET Q
@@ -26860,10 +26873,10 @@ q
 Q
 q 0 0 0 rg BT /F2 9.07 Tf 1 0 0 1 38.75 396.28 Tm (2.) Tj ET Q
 q
-0 0 0 rg BT 1 0 0 1 51.02 396.28 Tm /F1 9.07 Tf (Brancher le 12 V. Après quelques minutes, la réserve doit mesurer 15 V et chaque cellule moins de 2,7 V \(2,8 V sur une carte) Tj ET
+0 0 0 rg BT 1 0 0 1 51.02 396.28 Tm /F1 9.07 Tf (Brancher le 12 V. Après quelques minutes, la réserve doit mesurer 15 V, à 0,2 V près, et chaque cellule moins de 2,7 V \(2,8 V) Tj ET
 Q
 q
-0 0 0 rg BT 1 0 0 1 51.02 384.09 Tm /F1 9.07 Tf (commandée toute faite\).) Tj ET
+0 0 0 rg BT 1 0 0 1 51.02 384.09 Tm /F1 9.07 Tf (sur une carte commandée toute faite\).) Tj ET
 Q
 q
 0 0 0 rg BT 1 0 0 1 34.02 366.24 Tm /F2 9.07 Tf (Cotes de pose, en mm ) Tj /F1 9.07 Tf (\(gauche et droite vus du côté protégé ; chaque cote part d’un bord ou d’un repère visible\)) Tj ET
@@ -27112,92 +27125,92 @@ xref
 0003481969 00000 n 
 0003658998 00000 n 
 0003659144 00000 n 
-0003699925 00000 n 
-0003700071 00000 n 
-0003757300 00000 n 
-0003757446 00000 n 
-0003822690 00000 n 
-0003822836 00000 n 
-0003886568 00000 n 
-0003886714 00000 n 
-0003925591 00000 n 
-0003925737 00000 n 
-0003984611 00000 n 
-0003984757 00000 n 
-0004055048 00000 n 
-0004055194 00000 n 
-0004131641 00000 n 
-0004131787 00000 n 
-0004177085 00000 n 
-0004177231 00000 n 
-0004218042 00000 n 
-0004218188 00000 n 
-0004275447 00000 n 
-0004275593 00000 n 
-0004340853 00000 n 
-0004340999 00000 n 
-0004404747 00000 n 
-0004404893 00000 n 
-0004461460 00000 n 
-0004461606 00000 n 
-0004495206 00000 n 
-0004495352 00000 n 
-0004552848 00000 n 
-0004552994 00000 n 
-0004620972 00000 n 
-0004621118 00000 n 
-0004674748 00000 n 
-0004674894 00000 n 
-0004714045 00000 n 
-0004714191 00000 n 
-0004773214 00000 n 
-0004773360 00000 n 
-0004840441 00000 n 
-0004840587 00000 n 
-0004906107 00000 n 
-0004906253 00000 n 
-0004947486 00000 n 
-0004947632 00000 n 
-0004987027 00000 n 
-0004987173 00000 n 
-0005017625 00000 n 
-0005017771 00000 n 
-0005074908 00000 n 
-0005075054 00000 n 
-0005111368 00000 n 
-0005111514 00000 n 
-0005150623 00000 n 
-0005150769 00000 n 
-0005189269 00000 n 
-0005189415 00000 n 
-0005226774 00000 n 
-0005226920 00000 n 
-0005272577 00000 n 
-0005272723 00000 n 
-0005336944 00000 n 
-0005337090 00000 n 
-0005338333 00000 n 
-0005338479 00000 n 
-0005396557 00000 n 
-0005396703 00000 n 
-0005469305 00000 n 
-0005469451 00000 n 
-0005518868 00000 n 
-0005519014 00000 n 
-0005565655 00000 n 
-0005565801 00000 n 
-0005619793 00000 n 
-0005619939 00000 n 
-0005665857 00000 n 
-0005666003 00000 n 
-0005686238 00000 n 
-0005686384 00000 n 
-0005705964 00000 n 
-0005706110 00000 n 
-0005761446 00000 n 
-0005761592 00000 n 
+0003700049 00000 n 
+0003700195 00000 n 
+0003757424 00000 n 
+0003757570 00000 n 
+0003822814 00000 n 
+0003822960 00000 n 
+0003886692 00000 n 
+0003886838 00000 n 
+0003925715 00000 n 
+0003925861 00000 n 
+0003984735 00000 n 
+0003984881 00000 n 
+0004055172 00000 n 
+0004055318 00000 n 
+0004131765 00000 n 
+0004131911 00000 n 
+0004177209 00000 n 
+0004177355 00000 n 
+0004218290 00000 n 
+0004218436 00000 n 
+0004275695 00000 n 
+0004275841 00000 n 
+0004341101 00000 n 
+0004341247 00000 n 
+0004404995 00000 n 
+0004405141 00000 n 
+0004461708 00000 n 
+0004461854 00000 n 
+0004495454 00000 n 
+0004495600 00000 n 
+0004553096 00000 n 
+0004553242 00000 n 
+0004621220 00000 n 
+0004621366 00000 n 
+0004674996 00000 n 
+0004675142 00000 n 
+0004714711 00000 n 
+0004714857 00000 n 
+0004773880 00000 n 
+0004774026 00000 n 
+0004841107 00000 n 
+0004841253 00000 n 
+0004906773 00000 n 
+0004906919 00000 n 
+0004948152 00000 n 
+0004948298 00000 n 
+0004987693 00000 n 
+0004987839 00000 n 
+0005018291 00000 n 
+0005018437 00000 n 
+0005075574 00000 n 
+0005075720 00000 n 
+0005112034 00000 n 
+0005112180 00000 n 
+0005151289 00000 n 
+0005151435 00000 n 
+0005189935 00000 n 
+0005190081 00000 n 
+0005227440 00000 n 
+0005227586 00000 n 
+0005273243 00000 n 
+0005273389 00000 n 
+0005337610 00000 n 
+0005337756 00000 n 
+0005338999 00000 n 
+0005339145 00000 n 
+0005397223 00000 n 
+0005397369 00000 n 
+0005469971 00000 n 
+0005470117 00000 n 
+0005519534 00000 n 
+0005519680 00000 n 
+0005566321 00000 n 
+0005566467 00000 n 
+0005620459 00000 n 
+0005620605 00000 n 
+0005666523 00000 n 
+0005666669 00000 n 
+0005686919 00000 n 
+0005687065 00000 n 
+0005706645 00000 n 
+0005706791 00000 n 
+0005762127 00000 n 
+0005762273 00000 n 
 trailer
 << /Size 187 /Root 1 0 R >>
 startxref
-5783656
+5784337
 %%EOF

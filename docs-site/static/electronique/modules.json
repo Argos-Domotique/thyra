@@ -5,7 +5,7 @@
     {
       "reference": "U7",
       "module": "Chargeur ZK-4KX",
-      "role": "Chargeur des supercondensateurs : abaisseur-élévateur à courant et tension constants, 15 V, recharge limitée à 0,5 A",
+      "role": "Chargeur des supercondensateurs : abaisseur-élévateur à courant et tension constants, réglé à 15,7 V (15 V à la réserve, après D3), recharge limitée à 0,5 A",
       "consommation_annoncee": {
         "rail": "12 V",
         "repos_mA": 20,
@@ -144,7 +144,7 @@
     {
       "reference": "U7",
       "valeur": "Chargeur ZK-4KX",
-      "role": "Chargeur des supercondensateurs : abaisseur-élévateur à courant et tension constants, 15 V, recharge limitée à 0,5 A"
+      "role": "Chargeur des supercondensateurs : abaisseur-élévateur à courant et tension constants, réglé à 15,7 V (15 V à la réserve, après D3), recharge limitée à 0,5 A"
     },
     {
       "reference": "D3",
@@ -203,7 +203,7 @@
     },
     {
       "reference": "R1",
-      "valeur": "47k",
+      "valeur": "33k",
       "role": "Détection de coupure du 12 V : diviseur, haut"
     },
     {

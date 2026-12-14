@@ -501,11 +501,12 @@ ETAPES: list[Etape] = [
            "Attendre que le courant tombe presque à zéro (une dizaine de minutes), couper la sortie. "
            "Faire de même pour les cellules 2 à 6, une par une.",
            "Mesurer chaque cellule : 2,5 V, jamais plus de 2,7 V. Toute la réserve fait alors 15 V.",
-           "Débrancher la dernière cellule, rien sur OUT. Par les mêmes gestes, régler 15,00 V et 0,50 A.",
+           "Débrancher la dernière cellule, rien sur OUT. Par les mêmes gestes, régler 15,70 V et 0,50 A : "
+           "la diode D3 de la carte en garde 0,7, la réserve reçoit 15 V.",
            "Puis appuyer longuement sur U/I : l’écran montre OPEN OFF ou OPEN ON. Appuyer longuement sur la "
            "molette jusqu’à lire OPEN ON (la sortie s’allumera dès que le chargeur reçoit du courant), puis "
            "longuement sur U/I pour sortir.",
-           "Vérifier : couper puis remettre le 12 V. L’écran doit montrer 15,00 V et le voyant ON s’allumer "
+           "Vérifier : couper puis remettre le 12 V. L’écran doit montrer 15,70 V et le voyant ON s’allumer "
            "seul. Débrancher le chargeur et couvrir la carte de la réserve."),
           pieces=("Chargeur",), montre=("Supercondensateur",), ensemble=RESERVE),
         S(("Visser quatre entretoises par carte et quatre pour le chargeur, au-dessus du moteur, vis par "
@@ -639,7 +640,7 @@ ETAPES: list[Etape] = [
         S(("Fermer le couvercle : le bout de l’axe entre dans son trou de la platine, qui le guide. Bouger "
            "doucement le levier jusqu’à ce que le téton tombe dans la lumière du berceau, puis visser le "
            "couvercle.",
-           "Brancher le 12 V. Après quelques minutes, la réserve doit mesurer 15 V et chaque cellule moins "
+           "Brancher le 12 V. Après quelques minutes, la réserve doit mesurer 15 V, à 0,2 V près, et chaque cellule moins "
            "de 2,7 V (2,8 V sur une carte commandée toute faite)."),
           reunit=(COUVERCLE,)),
         S(("Débrayage : lever la poignée du levier jusqu’en butée et la tenir. Le berceau pivote et lève "
@@ -719,7 +720,10 @@ def _commandees() -> tuple[SousEtape, ...]:
            "l’une dépasse 2,8 V, couper le 12 V aussitôt et ne pas se servir de la carte.",
            "Les résistances sous la carte chauffent quand une cellule se vide : ne pas les toucher.",
            "À la fin, J8 mesure 15 V et chaque cellule entre 2,3 et 2,8 V. Couper le 12 V, retirer les fils de J8 "
-           "et couvrir la carte."),
+           "et couvrir la carte.",
+           "Rien sur OUT, remettre le 12 V et régler le chargeur à 15,70 V, par les mêmes gestes : il sera branché "
+           "sur la carte principale, dont la diode D3 garde 0,7 V. Couper puis remettre le 12 V : l’écran doit "
+           "montrer 15,70 V. Couper le 12 V."),
           montre=("Carte de la réserve", "Chargeur"), ensemble=RESERVE),
         entretoises,
         replace(vissage, liaisons=("chargeur", "moteur commandée"), consignes=(

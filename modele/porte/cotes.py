@@ -29,7 +29,6 @@ lignes, mot pour mot, forment le tableau des positions de pose des plans A3
 
 from __future__ import annotations
 
-import math
 from dataclasses import dataclass, replace
 
 from porte.dessin import mm
@@ -410,7 +409,3 @@ def cordon(article: str, collees: list[Piece], longueur_mm: float) -> Cote:
     texte = f"{mm(longueur_mm)} mm, le long {le_long}, de son {BORDS[axe][0]} à son {BORDS[axe][1]}"
     return Cote(capitale(article), texte, ((_avec(c, axe, a0), _avec(c, axe, a1)),), c,
                 (round(longueur_mm, 1),), tuple(p.nom for p in collees))
-
-
-def distance_points(a: Point, b: Point) -> float:
-    return math.dist(a, b)

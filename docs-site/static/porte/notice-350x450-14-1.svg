@@ -1581,7 +1581,7 @@
 <text x="32" y="745.5" text-anchor="end" font-weight="700">3</text>
 <text x="45" y="745.5">Résistance 330 Ω : R15 K19 et K22 ; R16 M19 et M22 ; R17 I23 et I26</text>
 <text x="32" y="764.5" text-anchor="end" font-weight="700">4</text>
-<text x="45" y="764.5">Résistance 47 kΩ : R1 C23 et C26</text>
+<text x="45" y="764.5">Résistance 33 kΩ : R1 C23 et C26</text>
 <text x="32" y="783.5" text-anchor="end" font-weight="700">5</text>
 <text x="45" y="783.5">Condensateur 100 nF : C1 K23 et K25 ; C3 M23 et M25 ; C4 O23 et O25 ; C5 Q23 et Q25 ; C6 S23 et S25</text>
 <text x="32" y="802.5" text-anchor="end" font-weight="700">6</text>

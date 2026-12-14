@@ -26,6 +26,11 @@ CELLULES = 6
 CAPACITE_CELLULE_F = 100
 CAPACITE_BANC_F = CAPACITE_CELLULE_F / CELLULES
 TENSION_CHARGE_V = 15.0
+# Le chargeur se règle plus haut : D3 le sépare de la réserve et garde ≈ 0,7 V
+# en fin de charge, quand il ne fournit plus que la carte. Réglé à 15 V, il
+# laisserait la réserve à ≈ 14,3 V, sous la marge de 2.
+CHUTE_DIODE_FIN_DE_CHARGE_V = 0.7
+TENSION_REGLEE_V = TENSION_CHARGE_V + CHUTE_DIODE_FIN_DE_CHARGE_V
 TENSION_MIN_V = 7.0
 TENSION_MOYENNE_V = (TENSION_CHARGE_V + TENSION_MIN_V) / 2
 MARGE_RESERVE = 2
@@ -34,7 +39,7 @@ DUREE_VEILLE_S = 24 * 3600
 # Conversions (annonces des vendeurs).
 RENDEMENT_ABAISSEUR = 0.85
 RENDEMENT_CHARGEUR = 0.88
-CHUTE_DIODE_V = 0.8  # D3, entre le chargeur et la réserve
+CHUTE_DIODE_V = 0.8  # D3, entre le chargeur et la réserve, en pleine charge
 COURANT_RECHARGE_A = 0.5
 TENSION_ENTREE_V = 12.0
 TENSION_MOTEUR_V = 12.0  # MLI : le moteur voit 12 V moyens quelle que soit la réserve

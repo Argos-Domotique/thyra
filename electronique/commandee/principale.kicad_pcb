@@ -2092,7 +2092,7 @@
 				)
 			)
 		)
-		(property "Value" "47k"
+		(property "Value" "33k"
 			(at 0 1.43 180)
 			(layer "F.Fab")
 			(effects

@@ -4095,7 +4095,7 @@
 				)
 			)
 		)
-		(property "Value" "47k"
+		(property "Value" "33k"
 			(at 0 1.5 90)
 			(layer "F.Fab")
 			(effects
@@ -6151,7 +6151,7 @@
 			)
 		)
 	)
-	(gr_text "47k"
+	(gr_text "33k"
 		(at 63.66 67.14 90)
 		(layer "F.SilkS")
 		(uuid "7711522d-169c-59c9-a3dc-a6603691dc1d")

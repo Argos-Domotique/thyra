@@ -90,6 +90,25 @@ export function chargerGlbUneFois(url: string): Promise<GLTF> {
   return promesse;
 }
 
+/** Les extras glTF d’un nœud (userData de three.js). */
+export type Donnees = Record<string, unknown>;
+
+/** Une copie (géométrie et matériaux partagés), orientée comme posée, du
+ *  premier maillage que `garder` choisit sur ses extras ; null s’il n’y en a
+ *  pas. Le fichier chargé reste intact pour la vue suivante. */
+export function copierNoeud(gltf: GLTF, garder: (donnees: Donnees) => boolean): Object3D | null {
+  gltf.scene.updateMatrixWorld(true);
+  const trouves: Object3D[] = [];
+  gltf.scene.traverse((n) => {
+    if ((n as {isMesh?: boolean}).isMesh && garder(n.userData ?? {})) trouves.push(n);
+  });
+  const noeud = trouves[0];
+  if (!noeud) return null;
+  const copie = noeud.clone();
+  noeud.matrixWorld.decompose(copie.position, copie.quaternion, copie.scale);
+  return copie;
+}
+
 /** Vise le centre de l’objet et recule la caméra de `recul` fois sa taille
  *  dans la direction donnée (depuis le centre). Rend le centre et la taille
  *  (diagonale de la boîte englobante). */

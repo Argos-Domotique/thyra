@@ -2,11 +2,13 @@ import pytest
 
 from bilan import (
     CAPACITE_BANC_F,
+    CHUTE_DIODE_FIN_DE_CHARGE_V,
     DUREE_COURSE_MAX_S,
     FORCE_PLAFOND_N,
     MARGE_RESERVE,
     TENSION_CHARGE_V,
     TENSION_MIN_V,
+    TENSION_REGLEE_V,
     bilan_12v,
     e24_precedente,
     force_au_calage,
@@ -38,6 +40,15 @@ def test_la_reserve_couvre_une_fermeture_et_24_h_de_veille_avec_une_marge_de_2()
     assert MARGE_RESERVE == 2
     assert r.energie_besoin_J == pytest.approx(2 * (fermeture + veille))
     assert r.energie_utile_J >= r.energie_besoin_J
+
+
+def test_le_chargeur_est_regle_plus_haut_que_la_reserve_de_la_chute_de_sa_diode():
+    assert TENSION_REGLEE_V - CHUTE_DIODE_FIN_DE_CHARGE_V == pytest.approx(TENSION_CHARGE_V)
+    # Même si la diode ne gardait rien, aucune cellule équilibrée ne passerait 2,7 V.
+    assert TENSION_REGLEE_V / 6 <= 2.7
+    # Réglé à 15 V, la réserve perdrait sa marge.
+    sans_correction = 0.5 * CAPACITE_BANC_F * ((15 - CHUTE_DIODE_FIN_DE_CHARGE_V) ** 2 - TENSION_MIN_V ** 2)
+    assert sans_correction < reserve().energie_besoin_J
 
 
 def test_la_course_la_plus_longue_compte_1_5_fois_la_duree_normale():

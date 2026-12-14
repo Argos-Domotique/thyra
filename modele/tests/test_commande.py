@@ -19,7 +19,7 @@ from porte.prix import table_versionnee
 # Ce que la carte commandée porte déjà : rien de tout cela ne s’achète plus.
 REMPLACES = {"CARTE-PASTILLES-80x120", "CARTE-PASTILLES-9x5", "SUPPORT-1x24", "DRV8871", "INA219", "RS485-3V3",
              "DS3231", "ABAISSEUR-5V", "MOSFET-P", "ADAPTATEUR-SOT23", "RESISTANCE-330", "RESISTANCE-10K",
-             "RESISTANCE-47K", "RESISTANCE-100K", "RESISTANCE-220K", "CONDENSATEUR-100N", "CONDENSATEUR-100U",
+             "RESISTANCE-33K", "RESISTANCE-100K", "RESISTANCE-220K", "CONDENSATEUR-100N", "CONDENSATEUR-100U",
              "FUSIBLE-PTC", "DIODE-1N5822", "DIODE-1N4007", "DIP-4", "SUPERCONDENSATEUR", "BORNIER-2"}
 AJOUTES = {commande.CIRCUIT_PRINCIPALE, commande.CIRCUIT_RESERVE, commande.DOUANE, commande.REFERENCE_PORT}
 # Le circuit nu ne remplace que les deux plaques.

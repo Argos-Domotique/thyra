@@ -167,6 +167,48 @@ def _chunk(type_: bytes, contenu: bytes, bourrage: bytes) -> bytes:
     return struct.pack("<I4s", len(contenu), type_) + contenu
 
 
+class Tampon:
+    """Les données binaires d’un .glb : chaque liste de sommets, normales ou
+    couleurs y prend une vue et un accesseur, puis le fichier s’écrit."""
+
+    def __init__(self) -> None:
+        self.donnees = bytearray()
+        self.vues: list[dict] = []
+        self.accesseurs: list[dict] = []
+
+    def ajouter(self, valeurs: array, avec_bornes: bool = False) -> int:
+        """Le numéro de l’accesseur ; glTF veut les bornes des positions."""
+        self.donnees.extend(b"\x00" * (-len(self.donnees) % 4))
+        octets = valeurs.tobytes()
+        self.vues.append({"buffer": 0, "byteOffset": len(self.donnees), "byteLength": len(octets),
+                          "target": 34962})
+        self.donnees.extend(octets)
+        accesseur = {"bufferView": len(self.vues) - 1, "componentType": 5126,
+                     "count": len(valeurs) // 3, "type": "VEC3"}
+        if avec_bornes:
+            accesseur["min"] = [min(valeurs[i::3]) for i in range(3)]
+            accesseur["max"] = [max(valeurs[i::3]) for i in range(3)]
+        self.accesseurs.append(accesseur)
+        return len(self.accesseurs) - 1
+
+    def glb(self, scene: dict, noeuds: list[dict], maillages: list[dict], materiaux: list[dict]) -> bytes:
+        document = {
+            "asset": {"version": "2.0", "generator": "thyra/modele"},
+            "scene": 0,
+            "scenes": [scene],
+            "nodes": noeuds,
+            "meshes": maillages,
+            "materials": materiaux,
+            "accessors": self.accesseurs,
+            "bufferViews": self.vues,
+            "buffers": [{"byteLength": len(self.donnees)}],
+        }
+        texte = json.dumps(document, ensure_ascii=False, separators=(",", ":"))
+        chunks = (_chunk(b"JSON", texte.encode("utf-8"), b" ")
+                  + _chunk(b"BIN\x00", bytes(self.donnees), b"\x00"))
+        return struct.pack("<4sII", b"glTF", 2, 12 + len(chunks)) + chunks
+
+
 def glb(modele: Modele, prereglage: str) -> bytes:
     """Le modèle en glTF 2.0 binaire : un nœud par groupe, un nœud enfant par
     pièce (ses données dans ses extras ; `suit_le_vantail` pour celles qui
@@ -175,24 +217,10 @@ def glb(modele: Modele, prereglage: str) -> bytes:
     les trous de fixation (l’interface de montage) et le plan d’appui du cadre
     contre le mur (`appui_mur_y_mm`, dans le repère du modèle : le mur est
     au-delà, percé du passage). L’accueil du site en tire son animation."""
-    donnees = bytearray()
-    vues, accesseurs, maillages, noeuds, racines = [], [], [], [], []
+    tampon = Tampon()
+    maillages, noeuds, racines = [], [], []
     noms = list(dict.fromkeys(p.materiau for g in modele.groupes() for p in modele.groupe(g)))
     materiaux = [_materiau(nom) for nom in noms]
-
-    def ajouter(valeurs: array, avec_bornes: bool) -> int:
-        donnees.extend(b"\x00" * (-len(donnees) % 4))
-        octets = valeurs.tobytes()
-        vues.append({"buffer": 0, "byteOffset": len(donnees), "byteLength": len(octets),
-                     "target": 34962})
-        donnees.extend(octets)
-        accesseur = {"bufferView": len(vues) - 1, "componentType": 5126,
-                     "count": len(valeurs) // 3, "type": "VEC3"}
-        if avec_bornes:
-            accesseur["min"] = [min(valeurs[i::3]) for i in range(3)]
-            accesseur["max"] = [max(valeurs[i::3]) for i in range(3)]
-        accesseurs.append(accesseur)
-        return len(accesseurs) - 1
 
     for groupe in modele.groupes():
         enfants = []
@@ -201,9 +229,9 @@ def glb(modele: Modele, prereglage: str) -> bytes:
                 positions, normales, couleurs = _colorier(piece)
             else:
                 (positions, normales), couleurs = _triangles(piece.locale), None
-            attributs = {"POSITION": ajouter(positions, True), "NORMAL": ajouter(normales, False)}
+            attributs = {"POSITION": tampon.ajouter(positions, avec_bornes=True), "NORMAL": tampon.ajouter(normales)}
             if couleurs is not None:
-                attributs["COLOR_0"] = ajouter(couleurs, False)
+                attributs["COLOR_0"] = tampon.ajouter(couleurs)
             maillages.append({"name": piece.designation, "primitives": [{
                 "attributes": attributs, "material": noms.index(piece.materiau)}]})
             extras = _extras(piece)
@@ -217,27 +245,14 @@ def glb(modele: Modele, prereglage: str) -> bytes:
         racines.append(len(noeuds) - 1)
 
     p = modele.parametres
-    document = {
-        "asset": {"version": "2.0", "generator": "thyra/modele"},
-        "scene": 0,
-        "scenes": [{"name": f"Porte {prereglage}", "nodes": racines, "extras": {
-            "prereglage": prereglage,
-            "passage_mm": {"largeur": p.largeur, "hauteur": p.hauteur},
-            "cote_rangement": p.cote_rangement,
-            "course_mm": round(modele.course, 1) + 0.0,
-            "longueur_cadre_mm": modele.longueur_cadre,
-            "appui_mur_y_mm": MONTANT_Y,
-            "trous_fixation": [{"x_mm": t.x_mm, "z_mm": t.z_mm, "diametre_mm": t.diametre_mm}
-                               for t in modele.trous_fixation],
-        }}],
-        "nodes": noeuds,
-        "meshes": maillages,
-        "materials": materiaux,
-        "accessors": accesseurs,
-        "bufferViews": vues,
-        "buffers": [{"byteLength": len(donnees)}],
-    }
-    texte = json.dumps(document, ensure_ascii=False, separators=(",", ":"))
-    chunks = (_chunk(b"JSON", texte.encode("utf-8"), b" ")
-              + _chunk(b"BIN\x00", bytes(donnees), b"\x00"))
-    return struct.pack("<4sII", b"glTF", 2, 12 + len(chunks)) + chunks
+    scene = {"name": f"Porte {prereglage}", "nodes": racines, "extras": {
+        "prereglage": prereglage,
+        "passage_mm": {"largeur": p.largeur, "hauteur": p.hauteur},
+        "cote_rangement": p.cote_rangement,
+        "course_mm": round(modele.course, 1) + 0.0,
+        "longueur_cadre_mm": modele.longueur_cadre,
+        "appui_mur_y_mm": MONTANT_Y,
+        "trous_fixation": [{"x_mm": t.x_mm, "z_mm": t.z_mm, "diametre_mm": t.diametre_mm}
+                           for t in modele.trous_fixation],
+    }}
+    return tampon.glb(scene, noeuds, maillages, materiaux)

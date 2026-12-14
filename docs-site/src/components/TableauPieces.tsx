@@ -1,6 +1,7 @@
 import {useState, type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
-import Apercu3D, {type Donnees} from './Apercu3D';
+import Apercu3D from './Apercu3D';
+import type {Donnees} from './scene3D';
 import {useCsv, type Ligne} from './csv';
 import styles from './tableauPieces.module.css';
 import stylesApercu from './apercu3D.module.css';

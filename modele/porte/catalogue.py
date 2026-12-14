@@ -24,7 +24,6 @@ from __future__ import annotations
 
 import json
 import math
-import struct
 from array import array
 from dataclasses import dataclass
 from typing import Callable
@@ -32,7 +31,7 @@ from typing import Callable
 import FreeCAD
 import Part
 
-from porte.export import Rendu, _chunk, _triangles
+from porte.export import Rendu, Tampon, _triangles
 from porte.prix import Article
 
 V = FreeCAD.Vector
@@ -81,10 +80,6 @@ class Fiche:
 
     def forme(self) -> Part.Shape:
         return self.construire()
-
-
-def _mm(x: float) -> str:
-    return f"{x:g}".replace(".", ",")
 
 
 # --- Formes de base (mm, axe z) ---------------------------------------------
@@ -464,31 +459,18 @@ def glb(prix: dict[str, Article]) -> bytes:
     """Le catalogue en glTF 2.0 binaire : un nœud par référence, nommé par
     elle, côte à côte le long de x, posé sur y = 0 ; sa fiche dans ses
     extras ; un matériau par rendu."""
-    donnees = bytearray()
-    vues, accesseurs, maillages, noeuds = [], [], [], []
+    tampon = Tampon()
+    maillages, noeuds = [], []
     rendus = list(RENDUS)
     x = 0.0
-
-    def ajouter(valeurs: array, avec_bornes: bool) -> int:
-        donnees.extend(b"\x00" * (-len(donnees) % 4))
-        vues.append({"buffer": 0, "byteOffset": len(donnees),
-                     "byteLength": len(valeurs) * 4, "target": 34962})
-        donnees.extend(valeurs.tobytes())
-        accesseur = {"bufferView": len(vues) - 1, "componentType": 5126,
-                     "count": len(valeurs) // 3, "type": "VEC3"}
-        if avec_bornes:
-            accesseur["min"] = [min(valeurs[i::3]) for i in range(3)]
-            accesseur["max"] = [max(valeurs[i::3]) for i in range(3)]
-        accesseurs.append(accesseur)
-        return len(accesseurs) - 1
 
     for reference in _references():
         fiche = cotes(reference)
         forme = fiche.forme()
         positions, normales = _triangles(forme, TOLERANCE_MAILLAGE, DECIMALES, ANGLE_MAILLAGE)
         maillages.append({"name": reference, "primitives": [{
-            "attributes": {"POSITION": ajouter(positions, True),
-                           "NORMAL": ajouter(normales, False)},
+            "attributes": {"POSITION": tampon.ajouter(positions, avec_bornes=True),
+                           "NORMAL": tampon.ajouter(normales)},
             "material": rendus.index(fiche.rendu)}]})
         b = forme.BoundBox
         noeuds.append({
@@ -504,18 +486,5 @@ def glb(prix: dict[str, Article]) -> bytes:
     materiaux = [{"name": nom, "pbrMetallicRoughness": {
         "baseColorFactor": [*r.couleur, 1.0], "metallicFactor": r.metal,
         "roughnessFactor": r.rugosite}} for nom, r in RENDUS.items()]
-    document = {
-        "asset": {"version": "2.0", "generator": "thyra/modele"},
-        "scene": 0,
-        "scenes": [{"name": "Catalogue de quincaillerie", "nodes": list(range(len(noeuds)))}],
-        "nodes": noeuds,
-        "meshes": maillages,
-        "materials": materiaux,
-        "accessors": accesseurs,
-        "bufferViews": vues,
-        "buffers": [{"byteLength": len(donnees)}],
-    }
-    texte = json.dumps(document, ensure_ascii=False, separators=(",", ":"))
-    chunks = (_chunk(b"JSON", texte.encode("utf-8"), b" ")
-              + _chunk(b"BIN\x00", bytes(donnees), b"\x00"))
-    return struct.pack("<4sII", b"glTF", 2, 12 + len(chunks)) + chunks
+    scene = {"name": "Catalogue de quincaillerie", "nodes": list(range(len(noeuds)))}
+    return tampon.glb(scene, noeuds, maillages, materiaux)

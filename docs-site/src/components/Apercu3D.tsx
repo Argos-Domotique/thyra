@@ -1,13 +1,9 @@
 import {useEffect, useRef, useState, type ReactNode} from 'react';
 import BrowserOnly from '@docusaurus/BrowserOnly';
 import useBaseUrl from '@docusaurus/useBaseUrl';
-import type {Object3D} from 'three';
 
-import {cadrer, chargerGlbUneFois as charger, ouvrirScene} from './scene3D';
+import {cadrer, chargerGlbUneFois as charger, copierNoeud, ouvrirScene, type Donnees} from './scene3D';
 import styles from './apercu3D.module.css';
-
-/** Les extras glTF d’un nœud (userData de three.js). */
-export type Donnees = Record<string, unknown>;
 
 type Props = {
   /** Chemin du .glb sous static/, ex. « /porte/porte-350x450.glb ». */
@@ -51,20 +47,11 @@ function Vue({url, garder}: {url: string; garder: Props['garder']}): ReactNode {
       try {
         const gltf = await charger(url);
         if (abandon) return;
-        gltf.scene.updateMatrixWorld(true);
-        const trouves: Object3D[] = [];
-        gltf.scene.traverse((n) => {
-          if ((n as {isMesh?: boolean}).isMesh && garder(n.userData ?? {})) trouves.push(n);
-        });
-        const noeud = trouves[0];
-        if (!noeud) {
+        const copie = copierNoeud(gltf, garder);
+        if (!copie) {
           setEtat('Rien à montrer dans la vue 3D.');
           return;
         }
-        // Une copie (géométrie et matériaux partagés), orientée comme posée : le
-        // fichier chargé reste intact pour l’aperçu suivant.
-        const copie = noeud.clone();
-        noeud.matrixWorld.decompose(copie.position, copie.quaternion, copie.scale);
         scene.add(copie);
         cadrer(vue, copie, [0.55, 0.4, 0.75], 1.4);
         controles.autoRotate = true;

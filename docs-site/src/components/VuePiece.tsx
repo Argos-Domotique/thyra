@@ -18,11 +18,8 @@ import BrowserOnly from '@docusaurus/BrowserOnly';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import type {Texture, WebGLRenderer} from 'three';
 
-import {chargerGlbUneFois} from './scene3D';
+import {chargerGlbUneFois, copierNoeud, type Donnees} from './scene3D';
 import styles from './vuePiece.module.css';
-
-/** Les extras glTF d’un nœud (userData de three.js). */
-export type Donnees = Record<string, unknown>;
 
 type RenduPartage = {
   THREE: typeof import('three');
@@ -88,13 +85,8 @@ function Vue({url, garder, titre}: Omit<Props, 'src'> & {url: string}): ReactNod
         const {OrbitControls} = await import('three/examples/jsm/controls/OrbitControls.js');
         if (abandon) return;
 
-        gltf.scene.updateMatrixWorld(true);
-        const trouves: import('three').Object3D[] = [];
-        gltf.scene.traverse((n) => {
-          if ((n as {isMesh?: boolean}).isMesh && garder(n.userData ?? {})) trouves.push(n);
-        });
-        const noeud = trouves[0];
-        if (!noeud) {
+        const copie = copierNoeud(gltf, garder);
+        if (!copie) {
           setEtat('Pas de vue 3D pour cette pièce.');
           return;
         }
@@ -106,9 +98,6 @@ function Vue({url, garder, titre}: Omit<Props, 'src'> & {url: string}): ReactNod
         const soleil = new THREE.DirectionalLight(0xfff4e0, 1.6);
         soleil.position.set(1, 2, 1.5);
         scene.add(soleil);
-        // Une copie (géométrie et matériaux partagés), orientée comme posée.
-        const copie = noeud.clone();
-        noeud.matrixWorld.decompose(copie.position, copie.quaternion, copie.scale);
         scene.add(copie);
 
         // Recul calé sur la sphère qui l’entoure : la pièce reste entière dans

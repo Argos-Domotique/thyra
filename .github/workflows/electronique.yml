@@ -61,3 +61,18 @@ jobs:
             echo "::error::L’ERC ou le DRC a trouvé une violation, ou les Gerbers ne correspondent plus à electronique/commandee/ ou nue/ : lance « python3 electronique/fabrication.py » et commite docs-site/static/electronique/fabrication/."
             exit 1
           fi
+
+      # Pour committer sans KiCad en local : les exports et les Gerbers réécrits
+      # depuis les projets de ce commit.
+      - name: Régénérer les exports et les fichiers du fabricant
+        if: failure()
+        run: |
+          python electronique/exporter.py --docker
+          python electronique/fabrication.py --docker
+
+      - name: Garder les fichiers régénérés
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: electronique-regeneree
+          path: docs-site/static/electronique

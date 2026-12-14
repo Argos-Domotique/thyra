@@ -18,7 +18,7 @@ MOUSSE-EPDM-30x3;Bande de mousse EPDM adhésive 30 × 3 mm, rouleau de 10 m;m;10
 BOUTON-ETANCHE-16;Bouton-poussoir IP67 BP16W, perçage Ø 16, momentané (lumineux);u;1;pièce;7,20;2026-12-11;Go Tronic;https://www.gotronic.fr/art-bouton-poussoir-ip67-bp16w-29355.htm
 LED-RGB-8;LED RGB 5 mm diffusante RGB5-DIF;u;1;pièce;0,65;2026-12-11;Go Tronic;https://www.gotronic.fr/art-led-rgb-5-mm-rgb5-dif-2099.htm
 PRESSE-ETOUPE-M16;Presse-étoupe M16 nylon IP68 et contre-écrou, Hammond 1427NCG;u;1;pièce;2,54;2026-12-11;RS Components;https://fr.rs-online.com/web/p/presse-etoupes/2565610
-JGY-370-10;Motoréducteur JGY-370 12 V à vis sans fin, autobloquant, 10 tr/min (codeur à confirmer);u;1;pièce;19,98;2026-12-11;ManoMano;https://www.manomano.fr/p/jgy-370-worm-gear-reducer-motor-m8-screw-low-speed-motor-self-locking-motor-motor-shaft-length-33mm-can-be-sold-with-1010210153211-dc12v-10rpm-235052501
+JGY-370-10;Motoréducteur JGY-370 12 V à vis sans fin, autobloquant, 10 tr/min (avant d’acheter, faire confirmer au vendeur le codeur à six fils et l’arbre Ø 6 en D);u;1;pièce;19,98;2026-12-11;ManoMano;https://www.manomano.fr/p/jgy-370-worm-gear-reducer-motor-m8-screw-low-speed-motor-self-locking-motor-motor-shaft-length-33mm-can-be-sold-with-1010210153211-dc12v-10rpm-235052501
 INOX-ROND-8;Rond inox 304L Ø 8, barre de 1 m;m;1;barre de 1 m;9,00;2026-12-11;DMY Tôlerie;https://www.dmytolerie.fr/barre-rond-inox-1-metre/2890-barre-fer-rond-plein-en-inox-304-l-d-8-mm-longueur-1-metre-decoupe-sur-mesure-offerte.html
 PIGNON-M1-Z20;Pignon acier module 1, 20 dents, alésage 8, largeur 16 (RS 521-6244);u;1;pièce;18,28;2026-12-11;RS Components;https://fr.rs-online.com/web/p/engrenages-droits/5216244
 CARTE-PASTILLES-80x120;Carte d’essai époxy FR4 80 × 120 mm, pastilles et trous métallisés au pas de 2,54 (EE80120);u;1;pièce;3,80;2026-12-12;Go Tronic;https://www.gotronic.fr/art-carte-d-essai-ee80120-21096.htm
@@ -40,7 +40,7 @@ SUPERCONDENSATEUR;Supercondensateur BIGCAP 100 F 2,8 V, Ø 22,4 × 45,5 (BRP002R
 CHARGEUR-ZK4KX;Convertisseur abaisseur-élévateur ZK-4KX à courant et tension constants, afficheur;u;1;pièce;19,14;2026-12-12;Ampul;https://ampul.eu/fr/convertisseurs-de-tension/6832-dc-dc-converter-zk-4kx-buck-boost-with-lcd-cc-cv-5-30v-to-05-30v-0-4a-50w
 RESISTANCE-330;Résistances 330 Ω, 1/4 W;u;10;lot de 10;0,20;2026-12-12;Go Tronic;https://www.gotronic.fr/art-10-resistances-1-4w-330-8486-2570.htm
 RESISTANCE-10K;Résistances 10 kΩ, 1/4 W;u;10;lot de 10;0,20;2026-12-12;Go Tronic;https://www.gotronic.fr/art-10-resistances-1-4w-10k-8486-19.htm
-RESISTANCE-47K;Résistances 47 kΩ, 1/4 W;u;10;lot de 10;0,20;2026-12-12;Go Tronic;https://www.gotronic.fr/art-10-resistances-1-4w-47k-8486-2588.htm
+RESISTANCE-33K;Résistances 33 kΩ, 1/4 W;u;10;lot de 10;0,20;2026-12-14;Go Tronic;https://www.gotronic.fr/art-10-resistances-1-4w-33k-8486-127.htm
 RESISTANCE-100K;Résistances 100 kΩ, 1/4 W;u;10;lot de 10;0,20;2026-12-12;Go Tronic;https://www.gotronic.fr/art-10-resistances-1-4w-100k-8486-20.htm
 RESISTANCE-220K;Résistances 220 kΩ, 1/4 W;u;10;lot de 10;0,20;2026-12-12;Go Tronic;https://www.gotronic.fr/art-10-resistances-1-4w-220k-8486-2595.htm
 CONDENSATEUR-100N;Condensateur céramique multicouche 100 nF, pas 5,08;u;1;pièce;0,25;2026-12-12;Go Tronic;https://www.gotronic.fr/art-condensateur-multicouches-100-nf-3222.htm
@@ -74,12 +74,17 @@ COLLE-EPOXY;Colle époxy bi-composant Araldite, seringue 24 ml;m;2;seringue 24 m
 SCIE-METAUX;Scie à métaux avec lame acier carbone 300 mm;u;1;pièce;2,50;2026-12-11;Brico Dépôt;https://www.bricodepot.fr/p/3663602820161/scie-a-metaux-avec-lame-acier-carbone-300-mm
 PERCEUSE-VISSEUSE;Perceuse-visseuse sans fil 18 V, 2 batteries 2 Ah et chargeur;u;1;pièce;59,90;2026-12-11;Brico Dépôt;https://www.bricodepot.fr/p/5059340253565/perceuse-visseuse-sans-fil-18-v-2-batteries-2-ah-li-ion-1-chargeur
 FORETS-HSS;Coffret de 10 forets métal HSS cobalt 1 à 10 mm;u;1;coffret;19,90;2026-12-11;Brico Dépôt;https://www.bricodepot.fr/p/5063022838827/coffret-de-10-forets-metal-hss-m35-cobalt-1-a-10-mm
+FORET-3,2;Foret HSS Ø 3,2 mm;u;1;pièce;1,00;2026-12-14;e-Coupant;https://www.e-coupant.com/gamme-atelier-hss/947-foret-hss-o-32-mm.html
+FORET-3,5;Foret HSS Ø 3,5 mm;u;1;pièce;1,10;2026-12-14;e-Coupant;https://www.e-coupant.com/gamme-atelier-hss/950-foret-hss-o-35-mm.html
+FORET-4,5;Foret HSS Ø 4,5 mm;u;1;pièce;1,10;2026-12-14;e-Coupant;https://www.e-coupant.com/foret-diametre-45-mm-hss-c2x41472709
+FORET-4,9;Foret HSS Ø 4,9 mm;u;1;pièce;1,40;2026-12-14;e-Coupant;https://www.e-coupant.com/gamme-atelier-hss/964-foret-hss-o-49-mm.html
 FORET-ETAGE;Foret conique étagé HSS 4 à 20 mm;u;1;pièce;14,50;2026-12-11;Brico Dépôt;https://www.bricodepot.fr/p/3663602807100/foret-conique-etage-4-20-x-185-mm-dra80278
 FORET-BETON-10;Foret béton carbure Ø 10 × 150;u;1;pièce;4,99;2026-12-11;Brico Dépôt;https://www.bricodepot.fr/p/5059340878324/foret-beton-pointe-carbure-de-tungstene-10-x-150-mm
 PINCE-RIVETS;Pince à riveter, rivets 2,4 à 4,8 mm;u;1;pièce;9,90;2026-12-11;Brico Dépôt;https://www.bricodepot.fr/p/5059340087344/pince-a-riveter-pour-rivets-2-4-4-8-mm
 PISTOLET-MASTIC;Pistolet squelette pour cartouche 310 ml;u;1;pièce;3,89;2026-12-11;Brico Dépôt;https://www.bricodepot.fr/p/3663602820918/pistolet-squelette-pour-cartouche-310-ml
 LIME-EBAVUREUR;Ébavureur 135 mm, lame orientable;u;1;pièce;16,10;2026-12-11;Leroy Merlin;https://www.leroymerlin.fr/produits/ebavureur-135-mm-84940925.html
 CLES-MIXTES;Jeu de 8 clés mixtes;u;1;jeu;3,90;2026-12-11;Brico Dépôt;https://www.bricodepot.fr/p/3663602814207/jeu-de-8-cles-mixtes-tete-desaxee-plaquee-chrome
+CLES-SIX-PANS;Jeu de 7 clés six pans 8PK022, dont 2, 2,5 et 3 mm;u;1;jeu;4,20;2026-12-14;Go Tronic;https://www.gotronic.fr/art-jeu-de-7-cles-8pk022-36432.htm
 GRAISSE-SILICONE;Graisse silicone pour joints, tube de 10 ml;u;1;tube;2,40;2026-12-12;Équipement Aquarium;https://equipement-aquarium.com/filtres-externes/114-graisse-a-joint.html
 TOURNEVIS;Jeu de 8 tournevis plats et cruciformes;u;1;jeu;9,99;2026-12-11;Brico Dépôt;https://www.bricodepot.fr/p/3663602818823/jeu-de-8-tournevis-plats-et-phillips
 METRE-RUBAN;Mètre ruban 5 m;u;1;pièce;2,70;2026-12-11;Brico Dépôt;https://www.bricodepot.fr/p/3663602816447/metre-ruban-simple-5-m-x-19-mm-ms48

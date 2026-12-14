@@ -781,7 +781,7 @@
         },
         {
           "reference": "R1",
-          "valeur": "47k",
+          "valeur": "33k",
           "role": "Détection de coupure du 12 V : diviseur, haut",
           "face": "dessus",
           "emprise": [
@@ -791,7 +791,7 @@
             19.33
           ],
           "hauteur_mm": 0.55,
-          "article": "C25819"
+          "article": "C4216"
         },
         {
           "reference": "R2",
@@ -1388,12 +1388,12 @@
           ]
         },
         {
-          "code": "C25819",
-          "modele": "0603WAF4702T5E",
+          "code": "C4216",
+          "modele": "0603WAF3302T5E",
           "boitier": "0603",
-          "stock": 3980979,
+          "stock": 2166242,
           "de_base": true,
-          "lien": "https://jlcpcb.com/partdetail/C25819",
+          "lien": "https://jlcpcb.com/partdetail/C4216",
           "a_acheter_avant": false,
           "traversant": false,
           "references": [
@@ -2826,7 +2826,7 @@
         },
         {
           "reference": "R1",
-          "valeur": "47k",
+          "valeur": "33k",
           "face": "dessus",
           "emprise": [
             11.31,

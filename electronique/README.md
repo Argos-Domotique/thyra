@@ -33,7 +33,7 @@ Ne retouche pas un fichier KiCad à la main : change la source et régénère (l
 | `fabrication.py` | Les fichiers du fabricant, dans `docs-site/static/electronique/fabrication/` : Gerbers et perçages (`.zip`) des quatre circuits, composants et positions (`.csv`) des deux à assembler, `fabrication.json`. `--verifier` lance l’ERC et le DRC, puis compare l’archive commitée. |
 | `commandee/`, `nue/` | Généré : les deux projets KiCad de chaque famille, plus les pistes du routeur. |
 
-Le sens de pose des puces (`ROTATIONS`) vient d’une table de la communauté : à contrôler dans l’aperçu du fabricant avant de payer.
+Le sens de pose des puces (`ROTATIONS`) a été lu dans l’aperçu du fabricant avec nos fichiers, le 13 décembre 2026 (une table de la communauté en retournait plusieurs) : à contrôler encore dans cet aperçu avant de payer.
 
 ## Régénérer
 
@@ -44,7 +44,7 @@ python3 electronique/exporter.py
 python3 electronique/fabrication.py
 ```
 
-`exporter.py` et `fabrication.py` prennent `kicad-cli` s’il est installé, sinon l’image Docker `kicad/kicad` (`IMAGE_KICAD`, même version que la CI) ; `--docker` force l’image. Commite tout ce qu’ils écrivent. La CI (`.github/workflows/electronique.yml`) relance les tests et les trois scripts (pas le routeur), et échoue si un fichier ne correspond plus.
+`exporter.py` et `fabrication.py` prennent `kicad-cli` s’il est installé, sinon l’image Docker `kicad/kicad` (`IMAGE_KICAD`, même version que la CI) ; `--docker` force l’image. Commite tout ce qu’ils écrivent. La CI (`.github/workflows/electronique.yml`) relance les tests et les trois scripts (pas le routeur), et échoue si un fichier ne correspond plus ; elle garde alors les exports et les fichiers du fabricant régénérés dans l’artefact `electronique-regeneree`, à committer quand KiCad ne tourne pas en local.
 
 Ouvrir un projet dans KiCad (10 ou plus) pour le lire est possible (touche B : remplir les plans de masse) ; une modification faite là serait écrasée à la régénération.
 

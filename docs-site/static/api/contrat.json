@@ -75,7 +75,7 @@
         "code": 4,
         "titre": "Sur réserve",
         "verrouille": false,
-        "description": "Le 12 V est coupé ; la porte vit sur ses supercondensateurs."
+        "description": "Le 12 V est coupé ; la porte vit sur ses supercondensateurs. Elle dort alors entre ses réveils, bus et Wi-Fi coupés : elle ne répond ni en Modbus ni en HTTP. Un contrôleur voit donc d’abord des interrogations sans réponse, et lit ce défaut seulement quand elle est réveillée."
       },
       {
         "nom": "contact_perdu",

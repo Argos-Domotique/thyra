@@ -45,7 +45,7 @@ class Article:
 ARTICLES: dict[str, Article] = {
     "10k": Article("C25804", "0603WAF1002T5E", "0603", 45719877, True),
     "100k": Article("C25803", "0603WAF1003T5E", "0603", 18261676, True),
-    "47k": Article("C25819", "0603WAF4702T5E", "0603", 3980979, True),
+    "33k": Article("C4216", "0603WAF3302T5E", "0603", 2166242, True),  # relevé le 14 décembre 2026
     "330": Article("C23138", "0603WAF3300T5E", "0603", 2186963, True),
     "4k7": Article("C23162", "0603WAF4701T5E", "0603", 18603190, True),
     "19k1": Article("C22897", "0603WAF1912T5E", "0603", 199617),

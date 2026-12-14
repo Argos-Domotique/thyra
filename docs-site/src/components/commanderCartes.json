@@ -513,10 +513,11 @@
           "verifie": true,
           "image": "apercu",
           "alt": "L’aperçu 3D de la carte principale équipée ; la puce U5, le condensateur C2 et « NEXT » entourés",
-          "texte": "Une puce posée à l’envers grille. Agrandir avec la loupe + et contrôler, une à une, les puces U2 à U5, puis C2.",
-          "gestes": ["U5, une puce : les deux écrans suivants montrent son bon sens et son mauvais sens.", "C2, le condensateur rond : voir le quatrième écran.", "Tout est bon ? Cliquer **NEXT**."],
+          "texte": "Une puce posée à l’envers grille. Agrandir avec la loupe + et contrôler, une à une, les puces U2 à U6, Q1 et D4, puis C2, D1 et D3.",
+          "gestes": ["U5, une puce : les deux écrans suivants montrent son bon sens et son mauvais sens. Les autres se lisent de même, même les petites (U6, Q1, D4).", "C2, le condensateur rond : voir le quatrième écran. Sur D1 et D3, les diodes, le − violet est du côté fermé du cadre blanc.", "Tout est bon ? Cliquer **NEXT**."],
           "notes": [
-            "L’aperçu reste sur « Processing files… » ? Recharger la page : rien n’est perdu."
+            "L’aperçu reste sur « Processing files… » ? Recharger la page : rien n’est perdu.",
+            "R1 a changé depuis les captures : la liste montre maintenant C4216 (33 kΩ)."
           ],
           "mots": [
             ["Top / Bottom", "dessus / dessous"],

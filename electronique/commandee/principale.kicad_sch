@@ -11978,7 +11978,7 @@
 				)
 			)
 		)
-		(property "Value" "47k"
+		(property "Value" "33k"
 			(at 83.82 82.042 0)
 			(effects
 				(font
@@ -12893,7 +12893,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Chargeur des supercondensateurs : abaisseur-élévateur à courant et tension constants, 15 V, recharge limitée à 0,5 A"
+		(property "Description" "Chargeur des supercondensateurs : abaisseur-élévateur à courant et tension constants, réglé à 15,7 V (15 V à la réserve, après D3), recharge limitée à 0,5 A"
 			(at 83.82 170.18 0)
 			(effects
 				(font

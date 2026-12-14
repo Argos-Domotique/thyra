@@ -177,7 +177,7 @@
 <text x="32" y="745.5" text-anchor="end" font-weight="700">3</text>
 <text x="45" y="745.5">Résistance 330 Ω : R15 ; R16 ; R17</text>
 <text x="32" y="764.5" text-anchor="end" font-weight="700">4</text>
-<text x="45" y="764.5">Résistance 47 kΩ : R1</text>
+<text x="45" y="764.5">Résistance 33 kΩ : R1</text>
 <text x="32" y="783.5" text-anchor="end" font-weight="700">5</text>
 <text x="45" y="783.5">Condensateur 100 nF : C1 ; C3 ; C4 ; C5 ; C6</text>
 <text x="32" y="802.5" text-anchor="end" font-weight="700">6</text>
