@@ -4,8 +4,8 @@ Le programme de la carte. Il a deux parties ([ADR 0006](../docs/adr/0006-decisio
 
 | Dossier ou fichier | Rôle |
 | --- | --- |
-| `decisions/echanges.h` | Ce que la porte échange avec ses pilotes : ce qu’ils lisent (`Entrees`), ce qu’ils doivent faire (`Ordres`), ce qu’ils gardent après une coupure (`Memoire`). |
-| `decisions/porte.*` | La porte : commandes, gestes du bouton, réflexes sans contact, état principal, défauts, compteur d’événements, LED. |
+| `decisions/echanges.h` | Ce que la porte échange avec ses pilotes : ce qu’ils lisent (`Entrees`), ce qu’ils doivent faire (`Ordres`, sommeil compris), ce qu’ils gardent après une coupure (`Memoire`). |
+| `decisions/porte.*` | La porte : commandes, gestes du bouton, réflexes sans contact et en coupure, sommeil, état principal, défauts, compteur d’événements, LED. |
 | `decisions/mouvement.*` | Le moteur tourne : depuis quand, et est-ce que quelque chose retient le vantail. |
 | `decisions/apprentissage.*` | L’aller-retour lent qui apprend la course. |
 | `decisions/bouton.*` | Le geste fait sur le bouton : court, long ou de 10 s. |
@@ -29,7 +29,7 @@ python3 programme/lancer.py --adresse 1
 
 La commande affiche le port à ouvrir dans le contrôleur, **sans parité** : un port virtuel ne la transmet pas, la vraie porte parle en 8E1. `--vitesse 10` fait passer le temps dix fois plus vite.
 
-Pas encore simulée : la coupure de courant. Bouton, LED, porte neuve, côté de rangement, redémarrage, réglages sans contrôleur, heure perdue, obstacle, allure du vantail, capteur muet et débrayage se manipulent depuis Python (`simulee/porte.py`), pas encore depuis `lancer.py`, qui lance une porte fermée connaissant déjà sa course.
+Bouton, LED, porte neuve, côté de rangement, coupure de courant, redémarrage, réglages sans contrôleur, heure perdue, obstacle, allure du vantail, capteur muet et débrayage se manipulent depuis Python (`simulee/porte.py`), pas encore depuis `lancer.py`, qui lance une porte fermée connaissant déjà sa course.
 
 ## Bouton et LED
 
@@ -44,7 +44,7 @@ Court et long agissent quand on relâche, l’appui de 10 s dès qu’il atteint
 | LED | Quand |
 | --- | --- |
 | Rouge | Un défaut, sauf ceux de la ligne orange ; ou la porte est arrêtée entre ses capteurs. L’apprentissage se fait en rouge : « à apprendre » dure jusqu’à sa fin. |
-| Orange | Seulement « sur réserve », « contact perdu » ou « heure inconnue ». Rien ne signale encore « sur réserve ». |
+| Orange | Seulement « sur réserve », « contact perdu » ou « heure inconnue ». Endormie sur sa réserve, la porte éteint sa LED. |
 | Vert clignotant | En mouvement, sans défaut. |
 | Vert | Ouverte ou fermée, sans défaut. |
 
@@ -77,6 +77,8 @@ Pendant les essais, « fermer » est accepté sans rien changer ; « ouvrir » e
 
 Après une mise sous tension ou un débrayage, la porte ne sait pas où est son vantail tant qu’un capteur ne l’a pas vu. D’ici là, un capteur muet passe pour un obstacle.
 
+Les mêmes règles valent sur réserve.
+
 ## Sans contact
 
 La porte est sans contact quand aucune trame valide ne lui a été adressée depuis le délai réglé (« contact perdu »), ou quand aucun contrôleur ne lui a jamais parlé (porte autonome, sans alarme). Une trame valide a un CRC juste et son adresse, même si la porte refuse ce qu’elle demande. Après une mise sous tension, un contrôleur connu a tout le délai pour se manifester.
@@ -89,7 +91,7 @@ Elle n’agit alors qu’à un changement, et une seule fois : ce qu’on fait e
 | Fermer « tout de suite » | Quand elle se retrouve sans contact ou est mise sous tension. Ouverte ensuite au bouton ou au lever, elle ne se referme pas seule. |
 | « Ouvrir au lever » | Quand le jour se lève alors qu’elle est déjà sans contact. Jamais en plein jour, ni parce qu’on change l’heure ou un réglage. |
 
-Si la porte est débrayée, à apprendre ou en défaut verrouillé à ce moment-là, elle agit dès que possible : elle ferme tant qu’il fait nuit, elle ouvre tant qu’il fait jour. Un appui court qui la met en marche annule ce qui restait à faire.
+Si la porte est débrayée, à apprendre ou en défaut verrouillé à ce moment-là, elle agit dès que possible : elle ferme tant qu’il fait nuit, elle ouvre tant qu’il fait jour. Elle attend aussi la fin d’un appui en cours. Un appui court qui la met en marche annule ce qui restait à faire.
 
 La **nuit** va du crépuscule civil (soleil à 6° sous l’horizon) au lever du lendemain, décalages compris. Près des pôles, le soleil ne descend ou ne monte pas toujours assez :
 
@@ -100,6 +102,30 @@ La **nuit** va du crépuscule civil (soleil à 6° sous l’horizon) au lever du
 | Le soleil ne se couche pas, ou les décalages dévorent la nuit | Pas de nuit : elle reste ouverte. |
 
 **Heure inconnue** : l’horloge dit qu’elle s’est arrêtée. C’est un défaut si un réglage utilise le soleil : fermer au crépuscule, ouvrir au lever, ou « à la tombée de la nuit » en coupure pour une porte qui a ses coordonnées. Sans contact, la porte réglée pour le crépuscule fait comme s’il faisait nuit. Un défaut apparu sans l’heure n’a pas de date.
+
+## Coupure de courant
+
+Pendant la coupure, seul le réglage « en coupure » compte ; ceux de la perte de contact reprennent au retour du 12 V.
+
+| En coupure | Ce que fait la porte |
+| --- | --- |
+| « À la tombée de la nuit » (usine) | Ferme quand la nuit tombe. Tout de suite si la coupure vient de nuit, sans coordonnées ou l’heure inconnue. |
+| « Tout de suite » | Ferme au début de la coupure. |
+| « Rester » | Rien. |
+
+Elle agit une seule fois : rouverte au bouton, elle reste ouverte jusqu’au crépuscule suivant, ou jusqu’au bout de la coupure avec « tout de suite ».
+
+**Sommeil** : sur réserve, la porte dort après 10 s sans rien à faire. Les réveils :
+
+| Réveil | Quand |
+| --- | --- |
+| Crépuscule | Seulement avec « à la tombée de la nuit », l’heure et les coordonnées connues. Sous le soleil de minuit, un jour plus tard au plus, pour recalculer. |
+| 12 V revenu | Toujours. |
+| Bouton | Quand on l’enfonce ou le relâche. L’appui qui la réveille compte comme les autres. |
+
+Endormie, elle ne répond pas en Modbus et sa LED est éteinte. Elle garde ses défauts et son compteur. Le levier ne la réveille pas : si elle était débrayée au crépuscule, la rembrayer ne suffit pas, il faut un appui court pour fermer.
+
+**Au retour du courant**, une porte fermée le reste, sauf si tout ceci est vrai : c’est elle qui avait décidé de fermer, il fait jour, « ouvrir au lever » est réglé, et elle est sans contact. Elle ouvre alors. Un contrôleur connu a d’abord tout le délai de perte de contact pour se manifester ; s’il parle, la porte lui laisse la décision. La porte s’en souvient même si sa réserve s’est vidée. Une commande « fermer », ou un vantail bougé à la main sous ses yeux, fait qu’elle n’est plus fermée « d’elle-même ».
 
 ## Refus Modbus
 

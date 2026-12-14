@@ -65,6 +65,9 @@ def _bibliotheque() -> ctypes.CDLL:
                                          ctypes.POINTER(ctypes.c_int64), ctypes.c_size_t]),
         ("porte_enfoncer_bouton", None, [porte, ctypes.c_bool]),
         ("porte_redemarrer", None, [porte]),
+        ("porte_alimenter", None, [porte, ctypes.c_bool]),
+        ("porte_endormie", ctypes.c_bool, [porte]),
+        ("porte_reveil_utc", ctypes.c_bool, [porte, ctypes.POINTER(ctypes.c_uint32)]),
         ("porte_poser_obstacle", None, [porte, ctypes.c_double]),
         ("porte_retirer_obstacle", None, [porte]),
         ("porte_changer_allure", None, [porte, ctypes.c_double, ctypes.c_uint16]),
@@ -134,14 +137,19 @@ class PorteSimulee:
         return reponse.raw[:longueur]
 
     def lire(self, nom: str) -> int:
-        """Une lecture ou un réglage du contrat, sans passer par Modbus : aucun contrôleur ne parle."""
+        """Une lecture ou un réglage du contrat, sans passer par Modbus : aucun contrôleur ne parle.
+
+        Endormie, la porte rend ce qu’elle savait en s’endormant, l’heure comprise.
+        """
         valeur = ctypes.c_int64()
         if not self._b.porte_lire(self._porte, _registres()[nom], ctypes.byref(valeur)):
             raise ValueError(f"{nom} : la porte ne le connaît pas")
         return valeur.value
 
     def regler(self, **reglages: int) -> None:
-        """Écrit ensemble des réglages du contrat, sans passer par Modbus ; ``ValueError`` si la porte les refuse.
+        """Écrit ensemble des réglages du contrat, sans passer par Modbus.
+
+        ``ValueError`` si la porte les refuse, ou si elle dort.
 
         Les valeurs sont telles que Modbus les porte (latitude en millionièmes de degré).
         """
@@ -168,8 +176,26 @@ class PorteSimulee:
         self.avancer(0.05)
 
     def redemarrer(self) -> None:
-        """Coupe et remet le courant de la carte : il ne lui reste que sa mémoire permanente."""
+        """Éteint et rallume la carte, réserve comprise : il ne lui reste que sa mémoire permanente."""
         self._b.porte_redemarrer(self._porte)
+
+    def couper(self) -> None:
+        """Coupe le 12 V : la porte vit sur sa réserve, qui ne s’épuise pas ici."""
+        self._b.porte_alimenter(self._porte, False)
+
+    def retablir(self) -> None:
+        """Remet le 12 V."""
+        self._b.porte_alimenter(self._porte, True)
+
+    @property
+    def endormie(self) -> bool:
+        return self._b.porte_endormie(self._porte)
+
+    @property
+    def reveil_utc(self) -> int | None:
+        """L’heure à laquelle la porte endormie a demandé à être réveillée, si elle en a demandé une."""
+        heure = ctypes.c_uint32()
+        return heure.value if self._b.porte_reveil_utc(self._porte, ctypes.byref(heure)) else None
 
     def debrayer(self) -> None:
         self._b.porte_debrayer(self._porte, True)

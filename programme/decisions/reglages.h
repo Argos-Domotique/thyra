@@ -29,8 +29,9 @@ public:
     // coordonnées, « à la tombée de la nuit » n’en dépend pas.
     bool au_soleil() const;
 
-private:
     bool situes() const;  // les deux coordonnées sont écrites
+
+private:
     bool exigent_des_coordonnees() const;
 
     std::array<int64_t, contrat::NOMBRE_REGLAGES> valeurs_;

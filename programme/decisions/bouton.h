@@ -19,6 +19,9 @@ public:
     // 10 s dès qu’il les atteint.
     Geste avancer(const Entrees& entrees);
 
+    // Un geste est commencé, et on ne sait pas encore lequel.
+    bool geste_en_cours() const { return lu_ != enfonce_ || (enfonce_ && !geste_rendu_); }
+
 private:
     bool lu_;
     uint64_t lu_depuis_ms_;

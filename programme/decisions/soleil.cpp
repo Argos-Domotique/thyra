@@ -85,12 +85,16 @@ Soleil::Nuit Soleil::nuit_du(int64_t jour, const Reglages& reglages) {
                 static_cast<double>(reglages.lire(Reglage::decalage_lever)) * 60};
 }
 
+// De minuit à minuit au soleil.
+int64_t Soleil::jour_du_lieu(uint32_t heure_utc, const Reglages& reglages) {
+    const double heure_locale_s = heure_utc + degres(reglages, Reglage::longitude) * SECONDES_PAR_DEGRE;
+    return static_cast<int64_t>(std::floor(heure_locale_s / JOUR_S));
+}
+
 bool Soleil::fait_nuit(uint32_t heure_utc, const Reglages& reglages) {
     const double heure_s = heure_utc;
-    // Le jour du lieu, de minuit à minuit au soleil : seules la nuit qui y finit
-    // et celle qui y commence peuvent être en cours.
-    const double heure_locale_s = heure_s + degres(reglages, Reglage::longitude) * SECONDES_PAR_DEGRE;
-    const auto jour = static_cast<int64_t>(std::floor(heure_locale_s / JOUR_S));
+    // Seules la nuit qui finit ce jour-là et celle qui y commence peuvent être en cours.
+    const int64_t jour = jour_du_lieu(heure_utc, reglages);
     if (jour_ != jour) {
         jour_ = jour;
         precedente_ = nuit_du(jour - 1, reglages);
@@ -98,6 +102,17 @@ bool Soleil::fait_nuit(uint32_t heure_utc, const Reglages& reglages) {
     }
     const auto en_cours = [heure_s](const Nuit& nuit) { return nuit.debut_s <= heure_s && heure_s < nuit.fin_s; };
     return en_cours(precedente_) || en_cours(prochaine_);
+}
+
+uint32_t Soleil::prochain_crepuscule(uint32_t heure_utc, const Reglages& reglages) {
+    const int64_t jour = jour_du_lieu(heure_utc, reglages);
+    // Dès la veille : un décalage peut pousser son crépuscule après minuit.
+    for (int64_t k = jour - 1; k <= jour + 1; ++k) {
+        const Nuit nuit = nuit_du(k, reglages);
+        // À la seconde d’après, la nuit est tombée pour fait_nuit aussi.
+        if (nuit.debut_s > heure_utc && nuit.debut_s < nuit.fin_s) return static_cast<uint32_t>(std::ceil(nuit.debut_s));
+    }
+    return heure_utc + static_cast<uint32_t>(JOUR_S);
 }
 
 }  // namespace thyra

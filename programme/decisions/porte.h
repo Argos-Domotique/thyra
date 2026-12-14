@@ -45,7 +45,8 @@ private:
     void obeir_a_l_appui_court();
     void oublier();
     void apprendre();
-    bool demarrer(Moteur sens);
+    enum class Auteur : uint8_t { quelqu_un, la_porte };  // quelqu’un : le bouton ou le contrôleur
+    bool demarrer(Moteur sens, Auteur auteur = Auteur::quelqu_un);
     void lancer(Moteur sens);
     void immobiliser();
     void arreter();
@@ -56,7 +57,11 @@ private:
     bool arrive() const;
     bool au_bout() const;
     bool contact_perdu() const;
-    void agir_sans_contact();
+    void suivre_l_alimentation();
+    void agir_seule();
+    void garder_fermee_seule(bool seule);
+    bool occupee() const;
+    void dormir_ou_veiller();
     void constater();
     contrat::Etat etat_constate() const;
     contrat::Etat etat_au_repos() const;
@@ -82,14 +87,22 @@ private:
     // capteur n’a vu le vantail depuis la mise sous tension ou le débrayage.
     std::optional<int32_t> chemin_ferme_um_;
 
-    uint64_t derniere_trame_ms_;  // ou la mise sous tension : le contrôleur a le délai pour se manifester
+    uint64_t derniere_trame_ms_;  // ou le retour du courant : le contrôleur a le délai pour se manifester
 
-    // Sans contact, la porte n’agit qu’aux changements, et une fois : elle ne
-    // défait pas ce qu’une main a fait entre-temps.
+    // Sans contact ou en coupure, la porte n’agit qu’aux changements, et une
+    // fois : elle ne défait pas ce qu’une main a fait entre-temps.
+    enum class Raison : uint8_t { aucune, nuit, tout_de_suite };
     Soleil soleil_;
     std::optional<bool> nuit_;  // inconnu si la porte n’a pas à le savoir, ou vient d’être réglée
-    bool raison_de_fermer_ = false;
-    Moteur a_faire_ = Moteur::arret;  // décidé, mais un défaut l’empêche encore
+    Raison raison_de_fermer_ = Raison::aucune;
+    Moteur a_faire_ = Moteur::arret;  // décidé, mais un défaut ou un appui en cours l’empêche encore
+    bool ferme_seule_ = false;  // la fermeture en cours est une décision de la porte
+
+    bool sur_reserve_ = false;
+    bool courant_revenu_ = true;  // et la porte n’a pas encore regardé si une ouverture a été manquée
+    bool dort_ = false;
+    uint64_t derniere_activite_ms_;
+    std::optional<uint32_t> crepuscule_utc_;  // celui qui réveillera la porte
 
     bool horloge_a_regler_ = false;
 

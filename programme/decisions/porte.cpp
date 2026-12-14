@@ -7,6 +7,7 @@ namespace thyra {
 
 using contrat::Commande;
 using contrat::Defaut;
+using contrat::EnCoupure;
 using contrat::Etat;
 using contrat::Lecture;
 using contrat::PerteContactFermer;
@@ -22,10 +23,15 @@ constexpr uint8_t PLEINE_ALLURE_POURCENT = 100;
 constexpr uint8_t ESSAIS_MAX = 3;
 constexpr uint32_t PAUSE_ENTRE_ESSAIS_MS = 60'000;
 
+// Sur réserve, le temps de voir la LED, et pour un contrôleur de lire l’état (il
+// interroge au moins toutes les 5 s), avant que la porte ne dorme.
+constexpr uint32_t VEILLE_MS = 10'000;
+
 }  // namespace
 
 Porte::Porte(const Entrees& entrees, const Memoire& memoire)
-    : entrees_(entrees), memoire_(memoire), bouton_(entrees), derniere_trame_ms_(entrees.temps_ms) {
+    : entrees_(entrees), memoire_(memoire), bouton_(entrees), derniere_trame_ms_(entrees.temps_ms),
+      derniere_activite_ms_(entrees.temps_ms) {
     situer();
     constater();
     // Ce qu’on trouve à la mise sous tension n’est pas un événement.
@@ -56,13 +62,16 @@ Ordres Porte::avancer(const Entrees& entrees) {
         reprise_ = Reprise::aucune;
         lancer(Moteur::fermer);
     }
-    agir_sans_contact();
+    suivre_l_alimentation();
+    agir_seule();
     constater();
+    dormir_ou_veiller();
     const Mouvement& mouvement = apprentissage_ ? apprentissage_->mouvement() : mouvement_;
     const bool memoriser = a_memoriser_;
     a_memoriser_ = false;
-    return {mouvement.rotation(), mouvement.allure_pourcent(), led_montree(etat_, defauts_, entrees_.temps_ms),
-            regler_horloge, heure_ecrite, memoriser};
+    const Led led = dort_ ? Led::eteinte : led_montree(etat_, defauts_, entrees_.temps_ms);
+    return {mouvement.rotation(), mouvement.allure_pourcent(), led, regler_horloge, heure_ecrite, memoriser,
+            dort_, dort_ ? crepuscule_utc_ : std::nullopt};
 }
 
 void Porte::obeir(Geste geste) {
@@ -115,6 +124,7 @@ void Porte::apprendre() {
 
 void Porte::entendre_le_controleur() {
     derniere_trame_ms_ = entrees_.temps_ms;
+    courant_revenu_ = false;  // une ouverture manquée est désormais son affaire
     if (!memoire_.controleur_connu) {
         memoire_.controleur_connu = true;
         a_memoriser_ = true;
@@ -134,9 +144,14 @@ bool Porte::commander(Commande commande) {
     return acceptee;
 }
 
-bool Porte::demarrer(Moteur sens) {
+bool Porte::demarrer(Moteur sens, Auteur auteur) {
     if ((defauts_ & INTERDISENT_DE_BOUGER) != 0) return false;
     a_faire_ = Moteur::arret;
+    // Une commande « fermer » fait sienne une fermeture décidée par la porte ; jamais l’inverse.
+    if (auteur == Auteur::quelqu_un) {
+        ferme_seule_ = false;
+        garder_fermee_seule(false);
+    }
     // Répéter « fermer » ne relance ni les essais ni leur minute d’attente.
     const bool ferme_deja = moteur_ == Moteur::fermer || reprise_ != Reprise::aucune;
     if (sens == Moteur::fermer && ferme_deja) return true;
@@ -148,7 +163,10 @@ bool Porte::demarrer(Moteur sens) {
     }
     arreter();
     const bool deja_la = sens == Moteur::ouvrir ? entrees_.capteur_ouverte : entrees_.capteur_fermee;
-    if (!deja_la) lancer(sens);
+    if (!deja_la) {
+        ferme_seule_ = auteur == Auteur::la_porte;
+        lancer(sens);
+    }
     return true;
 }
 
@@ -179,6 +197,7 @@ void Porte::arreter_en_defaut(Defaut defaut) {
 
 // Recale le codeur sur le capteur qui voit le vantail.
 void Porte::situer() {
+    if (!entrees_.capteur_fermee) garder_fermee_seule(false);  // rouverte, au besoin à la main
     if (entrees_.debrayee) {
         chemin_ferme_um_.reset();  // le vantail peut bouger sans le codeur
     } else if (memoire_.course && entrees_.capteur_fermee != entrees_.capteur_ouverte) {
@@ -212,6 +231,7 @@ void Porte::surveiller() {
             reprise_ = Reprise::attente;
             attente_depuis_ms_ = entrees_.temps_ms;
         } else {
+            if (moteur_ == Moteur::fermer) garder_fermee_seule(ferme_seule_);
             arreter();
         }
         return;
@@ -226,37 +246,89 @@ void Porte::surveiller() {
 }
 
 bool Porte::contact_perdu() const {
+    if (!entrees_.presence_12v) return false;  // endormie, la porte n’entend personne
     const auto delai_ms = static_cast<uint64_t>(memoire_.reglages.lire(Reglage::delai_perte_contact)) * 60'000;
     return memoire_.controleur_connu && entrees_.temps_ms - derniere_trame_ms_ >= delai_ms;
 }
 
-// Contact perdu, ou porte autonome : la porte ferme et ouvre seule si on l’a réglée pour.
-void Porte::agir_sans_contact() {
+void Porte::suivre_l_alimentation() {
+    if (sur_reserve_ != entrees_.presence_12v) return;
+    sur_reserve_ = !entrees_.presence_12v;
+    derniere_activite_ms_ = entrees_.temps_ms;
+    nuit_.reset();  // un jour levé pendant la coupure n’est pas un lever
+    if (sur_reserve_) {
+        raison_de_fermer_ = Raison::aucune;  // la coupure en est une neuve
+    } else {
+        derniere_trame_ms_ = entrees_.temps_ms;
+        courant_revenu_ = true;
+    }
+}
+
+// En coupure, contact perdu ou porte autonome : la porte ferme et ouvre seule si on l’a réglée pour.
+void Porte::agir_seule() {
     const Reglages& reglages = memoire_.reglages;
-    const bool sans_contact = !memoire_.controleur_connu || contact_perdu();
+    const bool sans_contact = !sur_reserve_ && (!memoire_.controleur_connu || contact_perdu());
     const auto fermer = static_cast<PerteContactFermer>(reglages.lire(Reglage::perte_contact_fermer));
-    const bool au_crepuscule = sans_contact && fermer == PerteContactFermer::crepuscule;
+    const auto en_coupure = static_cast<EnCoupure>(reglages.lire(Reglage::en_coupure));
+
+    const bool tout_de_suite = (sans_contact && fermer == PerteContactFermer::tout_de_suite) ||
+                               (sur_reserve_ && en_coupure == EnCoupure::fermer_tout_de_suite);
+    const bool a_la_nuit = (sans_contact && fermer == PerteContactFermer::crepuscule) ||
+                           (sur_reserve_ && en_coupure == EnCoupure::fermer_a_la_tombee_de_la_nuit);
     const bool au_lever = sans_contact && reglages.lire(Reglage::perte_contact_ouvrir_au_lever) != 0;
 
     const bool etait_nuit = nuit_.value_or(false);
     nuit_.reset();
-    if ((au_crepuscule || au_lever) && entrees_.heure_connue) {
+    if ((a_la_nuit || au_lever) && entrees_.heure_connue && reglages.situes()) {
         nuit_ = soleil_.fait_nuit(entrees_.heure_utc, reglages);
     }
 
-    const bool avait_raison_de_fermer = raison_de_fermer_;
-    // Sans l’heure, la porte réglée pour le crépuscule fait comme s’il faisait nuit.
-    raison_de_fermer_ = (sans_contact && fermer == PerteContactFermer::tout_de_suite) ||
-                        (au_crepuscule && nuit_.value_or(true));
+    Raison avant = raison_de_fermer_;
+    // La porte a pu dormir d’une nuit à l’autre : ce crépuscule est un changement.
+    if (crepuscule_utc_ && entrees_.heure_utc >= *crepuscule_utc_) avant = Raison::aucune;
+    crepuscule_utc_.reset();
+
+    // Sans l’heure ou sans coordonnées, la porte fait comme s’il faisait nuit.
+    raison_de_fermer_ = Raison::aucune;
+    if (a_la_nuit && nuit_.value_or(true)) raison_de_fermer_ = Raison::nuit;
+    if (tout_de_suite) raison_de_fermer_ = Raison::tout_de_suite;
     const bool jour = au_lever && !nuit_.value_or(true);
 
-    if (raison_de_fermer_ && !avait_raison_de_fermer) a_faire_ = Moteur::fermer;
+    if (raison_de_fermer_ != Raison::aucune && raison_de_fermer_ != avant) a_faire_ = Moteur::fermer;
     if (jour && etait_nuit) a_faire_ = Moteur::ouvrir;
+    if (sans_contact && courant_revenu_) {
+        courant_revenu_ = false;
+        if (jour && memoire_.fermee_seule) a_faire_ = Moteur::ouvrir;  // l’ouverture manquée
+    }
 
-    // Ce qu’un défaut a empêché reste à faire tant que sa raison dure.
-    if (a_faire_ == Moteur::fermer && !raison_de_fermer_) a_faire_ = Moteur::arret;
+    // Ce qui a été empêché reste à faire tant que sa raison dure.
+    if (a_faire_ == Moteur::fermer && raison_de_fermer_ == Raison::aucune) a_faire_ = Moteur::arret;
     if (a_faire_ == Moteur::ouvrir && !jour) a_faire_ = Moteur::arret;
-    if (a_faire_ != Moteur::arret) demarrer(a_faire_);
+    // L’appui en cours dira peut-être autre chose, et ne doit pas arrêter ce qu’il a réveillé.
+    if (a_faire_ != Moteur::arret && !bouton_.geste_en_cours()) demarrer(a_faire_, Auteur::la_porte);
+}
+
+bool Porte::occupee() const {
+    return moteur_ != Moteur::arret || apprentissage_ || reprise_ != Reprise::aucune || bouton_.geste_en_cours();
+}
+
+// Sur réserve, la porte dort dès qu’elle n’a plus rien à faire.
+void Porte::dormir_ou_veiller() {
+    // Rappelée après un ordre de dormir, elle vient d’être réveillée.
+    if (dort_ || occupee()) derniere_activite_ms_ = entrees_.temps_ms;
+    dort_ = sur_reserve_ && entrees_.temps_ms - derniere_activite_ms_ >= VEILLE_MS;
+    const Reglages& reglages = memoire_.reglages;
+    const bool a_la_nuit = static_cast<EnCoupure>(reglages.lire(Reglage::en_coupure)) ==
+                           EnCoupure::fermer_a_la_tombee_de_la_nuit;
+    if (dort_ && a_la_nuit && entrees_.heure_connue && reglages.situes()) {
+        crepuscule_utc_ = Soleil::prochain_crepuscule(entrees_.heure_utc, reglages);
+    }
+}
+
+void Porte::garder_fermee_seule(bool seule) {
+    if (memoire_.fermee_seule == seule) return;
+    memoire_.fermee_seule = seule;
+    a_memoriser_ = true;
 }
 
 bool Porte::regler(const Ecriture* ecritures, size_t nombre) {
@@ -293,6 +365,7 @@ Etat Porte::etat_au_repos() const {
 void Porte::constater() {
     uint16_t defauts = verrouilles_;
     if (entrees_.debrayee) defauts |= bit(Defaut::debrayee);
+    if (!entrees_.presence_12v) defauts |= bit(Defaut::sur_reserve);
     if (contact_perdu()) defauts |= bit(Defaut::contact_perdu);
     if (!memoire_.course) defauts |= bit(Defaut::a_apprendre);
     if (!entrees_.heure_connue && memoire_.reglages.au_soleil()) defauts |= bit(Defaut::heure_inconnue);

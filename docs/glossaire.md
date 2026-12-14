@@ -17,6 +17,9 @@
 - **Perte de contact** — aucune trame valide adressée à la porte depuis un délai réglable, alors qu’un contrôleur lui a déjà parlé. Une porte autonome n’est jamais en perte de contact.
 - **Sans contact** — l’état d’une porte en perte de contact ou autonome : ses réglages de perte de contact s’appliquent.
 - **Nuit** — pour la porte, du crépuscule civil (soleil à 6° sous l’horizon) au lever du jour suivant, décalages réglés compris.
+- **Coupure** — le 12 V manque : la porte est « sur réserve », et seul son réglage « en coupure » compte.
+- **Endormie** — l’état d’une porte sur réserve qui n’a rien à faire : elle ne répond plus et sa LED est éteinte, jusqu’au crépuscule, au retour du 12 V ou à un appui sur le bouton.
+- **Fermée d’elle-même** — fermée par une décision de la porte (coupure, soleil, perte de contact), pas par le bouton, le contrôleur ou la main ; elle seule rattrape une ouverture manquée.
 - **Apprentissage** — l’aller-retour lent, lancé au bouton, par lequel la porte retient le sens, la longueur et la durée normale de sa course.
 - **Programme** — ce qui tourne sur l’ESP32-S3 de la porte, le même pour toutes les portes.
 - **Porte simulée** — une porte sur ordinateur, qui fait tourner les décisions du programme, se manipule sur une page locale et répond en Modbus comme la vraie.

@@ -70,14 +70,14 @@
         "code": 4,
         "titre": "Sur réserve",
         "verrouille": false,
-        "description": "Le 12 V est coupé ; la porte vit sur ses supercondensateurs. Elle dort alors entre ses réveils, bus coupé : elle ne répond pas. Un contrôleur voit donc d’abord des interrogations sans réponse, et lit ce défaut seulement quand elle est réveillée."
+        "description": "Le 12 V est coupé ; la porte vit sur ses supercondensateurs. Elle dort alors, bus coupé : elle ne répond pas. Un contrôleur ne lit donc ce défaut que quand elle est éveillée : au moins 10 s au début de la coupure et à chaque réveil, et tant qu’elle agit."
       },
       {
         "nom": "contact_perdu",
         "code": 5,
         "titre": "Contact perdu",
         "verrouille": false,
-        "description": "Un contrôleur a déjà parlé à la porte, et aucune trame valide ne lui a été adressée depuis le délai de perte de contact. La porte se souvient du contrôleur après une coupure ; un appui de 10 s sur le bouton le lui fait oublier. Une porte sans contrôleur n’a jamais ce défaut."
+        "description": "Un contrôleur a déjà parlé à la porte, et aucune trame valide ne lui a été adressée depuis le délai de perte de contact. La porte se souvient du contrôleur après une coupure ; un appui de 10 s sur le bouton le lui fait oublier. Une porte sans contrôleur n’a jamais ce défaut. Pendant une coupure, il n’est pas signalé, et le délai repart au retour du courant."
       },
       {
         "nom": "a_apprendre",

@@ -7,6 +7,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <iterator>
+#include <optional>
 
 #include "../decisions/led.h"
 #include "../decisions/modbus.h"
@@ -48,12 +49,14 @@ public:
             horloge_ms_ += pas;
             temps_ms_ += pas;
             deplacer(static_cast<double>(pas) / 1000);
+            if (endormie() && !reveillee()) continue;
             ordres_ = porte_.avancer(entrees());
             if (ordres_.regler_horloge) {
                 horloge_ms_ = uint64_t{ordres_.heure_utc} * 1000;
                 heure_connue_ = true;
             }
             if (ordres_.memoriser) memoire_ = porte_.memoire();
+            bouton_au_coucher_ = bouton_;
         }
     }
 
@@ -65,12 +68,20 @@ public:
         porte_ = thyra::Porte(entrees(), memoire_);
     }
 
+    void alimenter(bool presence_12v) { presence_12v_ = presence_12v; }
+    bool endormie() const { return ordres_.dormir; }
+    std::optional<uint32_t> reveil_utc() const { return ordres_.reveil_utc; }
+
+    // Endormie, la carte a coupé son bus et n’écoute personne.
     size_t echanger(const uint8_t* trame, size_t longueur, uint8_t (&reponse)[thyra::modbus::TRAME_MAX]) {
+        if (endormie()) return 0;
         return thyra::modbus::repondre(porte_, trame, longueur, reponse);
     }
 
     // Par un autre chemin que Modbus : aucun contrôleur n’a parlé.
-    bool regler(const thyra::Ecriture* ecritures, size_t nombre) { return porte_.regler(ecritures, nombre); }
+    bool regler(const thyra::Ecriture* ecritures, size_t nombre) {
+        return !endormie() && porte_.regler(ecritures, nombre);
+    }
     uint32_t lire(thyra::contrat::Lecture lecture) const { return porte_.lire(lecture); }
     int64_t lire(thyra::contrat::Reglage reglage) const { return porte_.lire(reglage); }
 
@@ -103,6 +114,12 @@ public:
     }
 
 private:
+    // Le 12 V, le bouton ou l’alarme de l’horloge ; une horloge arrêtée ne sonne pas.
+    bool reveillee() const {
+        const bool alarme = heure_connue_ && ordres_.reveil_utc && horloge_ms_ / 1000 >= *ordres_.reveil_utc;
+        return presence_12v_ || bouton_ != bouton_au_coucher_ || alarme;
+    }
+
     void deplacer(double duree_s) {
         retenu_ = false;
         if (ordres_.rotation == thyra::Rotation::arret) return;
@@ -146,6 +163,7 @@ private:
         e.temps_ms = temps_ms_;
         e.heure_utc = static_cast<uint32_t>(horloge_ms_ / 1000);
         e.heure_connue = heure_connue_;
+        e.presence_12v = presence_12v_;
         e.capteur_ouverte = !ouverte_muet_ && position_mm_ >= c_.course_mm - PORTEE_CAPTEUR_MM;
         e.capteur_fermee = !fermee_muet_ && position_mm_ <= PORTEE_CAPTEUR_MM;
         e.debrayee = debrayee_;
@@ -169,6 +187,8 @@ private:
     bool fermee_muet_ = false;
     bool debrayee_;
     bool bouton_ = false;
+    bool bouton_au_coucher_ = false;
+    bool presence_12v_ = true;
     uint64_t temps_ms_ = 0;
     uint64_t horloge_ms_;
     bool heure_connue_ = true;
@@ -188,6 +208,14 @@ void porte_debrayer(PorteSimulee* porte, bool debrayee) { porte->debrayer(debray
 void porte_perdre_l_heure(PorteSimulee* porte) { porte->perdre_l_heure(); }
 void porte_enfoncer_bouton(PorteSimulee* porte, bool enfonce) { porte->enfoncer(enfonce); }
 void porte_redemarrer(PorteSimulee* porte) { porte->redemarrer(); }
+void porte_alimenter(PorteSimulee* porte, bool presence_12v) { porte->alimenter(presence_12v); }
+bool porte_endormie(const PorteSimulee* porte) { return porte->endormie(); }
+// Faux si la porte n’a demandé aucune heure de réveil.
+bool porte_reveil_utc(const PorteSimulee* porte, uint32_t* heure_utc) {
+    const std::optional<uint32_t> reveil = porte->reveil_utc();
+    if (reveil) *heure_utc = *reveil;
+    return reveil.has_value();
+}
 void porte_poser_obstacle(PorteSimulee* porte, double ou_mm) { porte->poser_obstacle(ou_mm); }
 void porte_retirer_obstacle(PorteSimulee* porte) { porte->retirer_obstacle(); }
 void porte_changer_allure(PorteSimulee* porte, double vitesse_mm_s, uint16_t courant_ma) {
