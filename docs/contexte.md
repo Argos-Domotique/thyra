@@ -356,6 +356,11 @@ Spec : [`specs/firmware-porte.md`](specs/firmware-porte.md). ADR : [0005](adr/00
   - **Tous les réglages s’écrivent ensemble** : la porte les prend tous ou aucun. Elle répond seulement « valeur refusée » ; la page en déduit la raison depuis le contrat.
   - **ESP32 enfiché et 12 V présent**, contrairement à l’installation : l’horloge est sur la carte, et sans 12 V la porte dort. Le schéma de la DevKitC-1 v1.1 a une diode (D1) entre la prise UART et le 5 V. USB branché après le 12 V et retiré avant, pour ne pas alimenter la réserve par l’USB. À vérifier à `essai-porte`.
   - **La position** ne passe que par le port série. Un essai la cherche, dans un vrai navigateur, dans toutes les requêtes et tous les stockages ; il se lance sur un ordinateur où le site est construit, pas en CI.
+- **Page « Utiliser la porte »** (ticket #53) : écrite pour le propriétaire, sans rien de plus que le programme. Choix :
+  - Ses tableaux sont **essayés** (`programme/tests/test_page_utilisation.py`) : durées des appuis jouées sur la porte simulée, couleur de chaque défaut, choix et valeurs d’usine du contrat. Changer l’un d’eux sans changer la page fait échouer la suite.
+  - Chaque choix y a son **risque** : aucun n’est sans défaut, celui d’usine compris (une porte sans contrôleur ni réglage reste ouverte la nuit).
+  - **La notice fait apprendre la course avant l’engrènement** : neuve, la porte refuse toute commande. Le texte est dans `modele/porte/notice.py`, donc aussi dans le PDF.
+  - Son avertissement « jamais essayé » est à retirer à `essai-porte`, avec celui de la page d’installation.
 - **Contrat 1.1, Modbus seul** (ticket #43) : l’OpenAPI, son générateur et le contrôle entre transports sont retirés ; un élément sans place dans la table Modbus fait toujours échouer la génération. Défauts « à apprendre » (6) et « heure inconnue » (7) ajoutés, non verrouillés. Choix :
   - Les adresses, formats et codes publiés en 1.0 sont **recopiés à la main dans un test** (`api/tests/test_adresses_publiees.py`) : ils ne se régénèrent pas, donc un changement du contrat ne peut pas les déplacer sans le voir.
   - La liste `evenements` du contrat est retirée avec le flux HTTP qu’elle nommait ; ce qui compte comme un événement reste dit par le compteur.

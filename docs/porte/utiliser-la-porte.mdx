@@ -1,0 +1,156 @@
+---
+sidebar_position: 10
+title: Utiliser la porte
+---
+
+# Utiliser la porte
+
+La porte obéit à son bouton, et au [contrôleur](./contrat-api) s’il y en a un. Seule, elle ne fait que ce qu’on a réglé.
+
+:::warning Jamais essayé sur une vraie porte
+
+Son programme n’a tourné que sur ordinateur. Ne pas lui confier d’animaux.
+
+:::
+
+## Première mise en route
+
+1. [Installer le programme](./installer-le-programme) dans l’ESP32, avant de l’enficher.
+
+2. [Monter la porte](./monter-la-porte), jusqu’aux réglages du premier essai.
+
+3. **Apprendre** : la LED est rouge, la porte ne connaît pas sa course. Dégager le passage, puis faire un appui court. Après un aller-retour lent, la LED passe au vert.
+
+4. [Régler](./installer-le-programme#régler-la-porte) l’heure, la position et ce qu’elle fait seule. **Sans contrôleur ni réglage, elle reste ouverte la nuit.**
+
+## Le bouton
+
+| Appui | Ce que fait la porte |
+| --- | --- |
+| **Court** (moins de 2 s) | Fermée, ouvre. Ouverte, ferme. En mouvement, s’arrête. Arrêtée au milieu, repart dans l’autre sens. Neuve, apprend sa course. |
+| **Long** (2 à 10 s) | Efface les défauts « bloquée » et « obstacle ». |
+| **Tenu** (10 s) | Oublie sa course et son contrôleur, garde ses réglages. Pour un moteur changé, ou un contrôleur retiré pour de bon. |
+
+Court et long agissent quand on relâche.
+
+<details>
+<summary>L’appui court ne fait rien</summary>
+
+La porte est débrayée, ou attend un appui long : la LED est rouge, voir [les défauts](#les-défauts). LED éteinte, la porte n’a ni courant ni réserve, ou son programme n’est pas installé.
+
+</details>
+
+## La LED
+
+| LED | Ce qu’elle dit |
+| --- | --- |
+| **Verte** | Ouverte ou fermée, tout va bien. |
+| **Verte, clignotante** | En mouvement. |
+| **Rouge** | Un défaut à régler, l’apprentissage en cours, ou la porte arrêtée au milieu. |
+| **Orange** | Le courant, le contrôleur ou l’heure manque. Le bouton marche. |
+| **Éteinte** | Endormie pendant une coupure : un appui la réveille. |
+
+Le rouge l’emporte sur l’orange, et les deux sur le vert, même en mouvement.
+
+## Les défauts
+
+Pour savoir lequel, cliquer sur « Lire la porte » dans [la page de réglage](./installer-le-programme#régler-la-porte).
+
+<details>
+<summary>La LED est rouge</summary>
+
+| LED rouge | Cause | Que faire |
+| --- | --- | --- |
+| **À apprendre** | La porte est neuve, ou un appui de 10 s lui a fait oublier sa course. | Dégager le passage, puis appui court. La LED reste rouge jusqu’à la fin de l’aller-retour. |
+| **Obstacle** | Quelque chose a retenu le vantail : en ouverture, pendant l’apprentissage, ou trois fois de suite en fermeture. Un capteur muet peut donner le même défaut. | Dégager le passage et les glissières. Appui long, puis appui court. Si rien ne gêne, vérifier les capteurs, à la dernière étape de [la notice](./monter-la-porte). Si elle s’arrête dès qu’elle part, vérifier sur la carte la mesure du courant (INA219). |
+| **Bloquée** | Le vantail est au bout et son capteur ne le voit pas, ou la course a duré plus de 1,5 fois sa durée normale. | Vérifier l’aimant et le capteur, puis que le vantail glisse sans frotter. Appui long, puis appui court. |
+| **Débrayée** | Le levier est levé, ou il n’est pas redescendu à fond. | Lâcher le levier. S’il reste en l’air, pousser le vantail de quelques millimètres. La porte ne reprend pas le mouvement interrompu : appui court. |
+| **Aucun défaut** | La porte est arrêtée entre ses deux capteurs : on l’a arrêtée, ou elle a redémarré en route. | Appui court. |
+
+Un défaut effacé dont la cause demeure revient au mouvement suivant.
+
+</details>
+
+<details>
+<summary>La LED est orange</summary>
+
+| LED orange | Cause | Que faire |
+| --- | --- | --- |
+| **Sur réserve** | Le 12 V est coupé. | Remettre le courant. D’ici là, la porte suit son réglage « en coupure ». |
+| **Contact perdu** | Le contrôleur s’est tu plus longtemps que le délai réglé. | Vérifier le contrôleur et son câble : le défaut disparaît dès qu’il reparle. S’il est retiré pour de bon, appui de 10 s, puis refaire l’apprentissage. |
+| **Heure inconnue** | L’horloge s’est arrêtée, souvent parce que sa pile est vide, et un réglage utilise le soleil. | Changer la pile CR1220, puis remettre [à l’heure](./installer-le-programme#régler-la-porte). |
+
+</details>
+
+## Ce que la porte fait seule
+
+- **Sur un obstacle** en fermeture, elle recule et réessaie une minute après l’ouverture. Au troisième échec, elle s’arrête contre lui.
+- **Au bouton, on garde la main** : rouverte la nuit, elle reste ouverte jusqu’au crépuscule suivant.
+
+<details>
+<summary>Sans contrôleur, ou quand il se tait</summary>
+
+Une porte **autonome** n’a jamais eu de contrôleur : elle suit ces deux réglages, sans alarme. Une porte dont le contrôleur s’est tu les suit aussi, LED orange.
+
+| Fermer | Ce que fait la porte | Le risque |
+| --- | --- | --- |
+| **Jamais** (usine) | Reste comme elle est. | Ouverte toute la nuit si personne ne la ferme. |
+| **Au crépuscule** | Ferme chaque soir. Ferme tout de suite si le contact se perd, ou si on la met sous tension, la nuit. | Un animal en retard reste dehors. |
+| **Tout de suite** | Ferme dès que le contact se perd, ou à la mise sous tension. | Des animaux enfermés dehors en plein jour. Rouverte ensuite, elle ne se referme pas le soir. |
+
+| Ouvrir au lever | Ce que fait la porte | Le risque |
+| --- | --- | --- |
+| **Non** (usine) | Fermée, elle attend le bouton ou le contrôleur. | Les animaux restent enfermés si personne ne vient. |
+| **Oui** | Ouvre chaque matin. Si le contact se perd en plein jour, elle attend le lever suivant. | Sans « au crépuscule », rien ne la referme le soir. |
+
+Elle agit une fois à chaque changement, sans défaire ensuite ce qu’on a fait au bouton. Seule exception : si sa carte redémarre la nuit (réserve vidée, câble USB branché), une porte réglée « au crépuscule » se referme. Débrayée, en défaut ou à apprendre, elle agit dès qu’elle le peut, tant qu’il fait encore nuit pour fermer, ou jour pour ouvrir.
+
+</details>
+
+<details>
+<summary>Pendant une coupure de courant</summary>
+
+Seul ce réglage compte alors, pas ceux du dessus. La porte bouge sur sa réserve.
+
+| En coupure | Ce que fait la porte | Le risque |
+| --- | --- | --- |
+| **Fermer à la tombée de la nuit** (usine) | Ferme au crépuscule. Ferme tout de suite s’il fait déjà nuit, ou si elle ne connaît pas l’heure ou sa position. | Sans position réglée, elle ferme à la première coupure, même en plein jour. |
+| **Fermer tout de suite** | Ferme dès que le courant manque. | Des animaux enfermés dehors, même pour une coupure brève. |
+| **Rester** | Rien. | Ouverte toute la nuit si la coupure dure. |
+
+- **Elle dort** après 10 s sans rien à faire : LED éteinte, sans réponse au contrôleur. Le crépuscule, le retour du courant ou un appui la réveille.
+- **Le levier ne la réveille pas.** Si elle était débrayée au crépuscule, la rembrayer ne suffit pas : faire un appui court.
+- **Au retour du courant**, fermée, elle le reste. Elle ouvre seulement s’il fait jour, si « ouvrir au lever » est réglé, si elle avait fermé d’elle-même et si aucun contrôleur ne lui parle.
+- **Réserve vide**, elle ne bouge plus : lever le levier et pousser le vantail à la main.
+
+</details>
+
+<details>
+<summary>Quand elle ne connaît plus l’heure</summary>
+
+Elle fait comme s’il faisait nuit. Réglée pour fermer au crépuscule, elle **ferme tout de suite, même en plein jour**, si aucun contrôleur ne lui parle, ou en coupure. Elle n’ouvre plus d’elle-même.
+
+Le risque choisi : enfermer un animal dehors, plutôt que laisser la porte ouverte toute la nuit. Le bouton marche toujours, et un contrôleur qui parle commande normalement.
+
+</details>
+
+## L’heure du crépuscule
+
+La porte la calcule chaque jour, sans Internet, d’après sa position et son horloge.
+
+<details>
+<summary>Quand exactement, et quels réglages la changent</summary>
+
+Le **crépuscule civil** est l’instant où le soleil passe à 6° sous l’horizon : en France, environ une demi-heure après son coucher. Réglée à l’usine, la porte ferme 30 minutes plus tard, quand il fait vraiment nuit. Le **lever** est celui du soleil.
+
+| Réglage | Usine | Ce qu’il change |
+| --- | --- | --- |
+| **Latitude et longitude** | aucune | Les heures du crépuscule et du lever. Sans elles, la porte refuse « au crépuscule » et « ouvrir au lever ». |
+| **Heure** | aucune | Tout le reste en dépend. Le changement d’heure d’été ne la dérègle pas. |
+| **Décalage du crépuscule** | 30 min | Ferme plus tard ; négatif, plus tôt. Vaut aussi en coupure. |
+| **Décalage du lever** | 0 min | Ouvre plus tard ; négatif, plus tôt. |
+| **Délai de perte de contact** | 10 min | Le silence du contrôleur avant que la porte se débrouille seule. |
+
+Pour laisser rentrer les retardataires, augmenter le décalage du crépuscule. Les bornes sont dans [le contrat d’API](./contrat-api#les-réglages).
+
+</details>

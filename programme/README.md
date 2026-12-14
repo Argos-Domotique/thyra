@@ -63,6 +63,8 @@ L’allure du vantail, le redémarrage de la carte et le vantail poussé à la m
 
 ## Bouton et LED
 
+Pour le propriétaire, la page du site [Utiliser la porte](../docs/porte/utiliser-la-porte.mdx) dit la même chose, et `tests/test_page_utilisation.py` la compare au programme : changer l’un oblige à changer l’autre.
+
 | Geste | Ce que fait la porte |
 | --- | --- |
 | Court (moins de 2 s) | Fermée, ouvre. Ouverte, ferme, même entre deux essais de fermeture. En mouvement ou en apprentissage, s’arrête. Arrêtée au milieu, repart dans l’autre sens ; elle ouvre si elle vient de redémarrer. À apprendre, lance l’apprentissage. Débrayée ou en défaut verrouillé, rien. |

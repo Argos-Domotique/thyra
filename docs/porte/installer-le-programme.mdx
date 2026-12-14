@@ -28,7 +28,7 @@ Cliquer sur « Installer », puis choisir le port de la carte dans la fenêtre d
 
 <InstallerProgramme />
 
-Une **mise à jour** se fait de la même façon. La porte garde ses réglages et son apprentissage : ils sont rangés à part dans l’ESP32, et l’installation n’y touche pas.
+Une **mise à jour** se fait de la même façon : la porte garde ses réglages et son apprentissage.
 
 Ensuite, débrancher le câble et enficher l’ESP32 dans ses supports, antenne au bord gauche, puis remettre le 12 V.
 
@@ -50,14 +50,13 @@ Recommencer suffit : une installation interrompue n’abîme pas la carte, et ne
 
 ## Régler la porte
 
-Pour une porte sans contrôleur : lire son état, la mettre à l’heure et écrire ses réglages. Un contrôleur peut écrire les mêmes par [le contrat d’API](./contrat-api#les-réglages).
+Lire son état, la mettre à l’heure et écrire ses réglages. Quels choix faire, et leur risque : [Utiliser la porte](./utiliser-la-porte#ce-que-la-porte-fait-seule).
 
-Ici, l’ESP32 est **dans ses supports** et la porte a son **12 V** : son horloge est sur la carte, et sans 12 V la porte s’endort.
+Ici, l’ESP32 est **dans ses supports** et la porte a son **12 V**.
 
-1. Ouvrir le boîtier. Laisser le 12 V : **brancher l’USB seulement quand il est là**.
-2. Relier l’ordinateur à la prise **UART** de l’ESP32.
-3. Cliquer sur « Lire la porte », puis choisir son port.
-4. À la fin, retirer le câble USB **avant** de couper le 12 V.
+1. Ouvrir le boîtier. **Brancher l’USB seulement quand le 12 V est là**, sur la prise **UART** de l’ESP32.
+2. Cliquer sur « Lire la porte », puis choisir son port.
+3. À la fin, retirer le câble USB **avant** de couper le 12 V.
 
 :::caution La porte peut bouger
 
@@ -67,6 +66,13 @@ Garder les mains loin du vantail. Selon les réglages et l’heure, elle peut se
 
 <ReglerPorte />
 
-**La position ne quitte pas l’ordinateur**, sauf pour aller dans la porte. Le site ne l’envoie nulle part et ne la garde pas. Au centième de degré près, elle suffit pour le crépuscule.
+**La position ne quitte pas l’ordinateur**, sauf pour aller dans la porte.
 
-Régler la porte ici ne compte pas comme un contrôleur : elle reste autonome, sans alarme « contact perdu ».
+<details>
+<summary>La position, et le contrôleur</summary>
+
+- Le site n’envoie la position nulle part et ne la garde pas. Au centième de degré près, elle suffit pour le crépuscule.
+- Régler la porte ici ne compte pas comme un contrôleur : elle reste autonome, sans alarme « contact perdu ».
+- Un contrôleur peut écrire les mêmes réglages par [le contrat d’API](./contrat-api#les-réglages).
+
+</details>
