@@ -1,0 +1,286 @@
+{
+  "fabricant": "JLCPCB",
+  "releve_le": "2026-12-13",
+  "euro_en_dollars": 1.082,
+  "prix_des_cartes_a_la_main_releves_le": "2026-12-11",
+  "non_connus": [
+    {
+      "quoi": "Accord du fabricant pour souder les supercondensateurs",
+      "note": "il les vend, mais ne laisse les choisir qu’une fois achetés"
+    },
+    {
+      "quoi": "Port d’un colis plus lourd que 1,80 kg",
+      "note": "relevé jusqu’à ce poids seulement, avec DHL Express (DDP) ; trois portes pèsent sans doute un peu plus"
+    },
+    {
+      "quoi": "Frais du transporteur pour avancer la TVA et la douane",
+      "note": "pour deux cartes de chaque, le site ajoutait 8,27 $ à DHL Express (DDP) et rien à FedEx Express (DDP) ; à relire au paiement"
+    },
+    {
+      "quoi": "Droit de douane si la marchandise dépasse 150 €",
+      "note": "le forfait ne s’applique plus ; pour 196 $ de cartes, le site n’ajoutait que 4,34 $ de frais européens"
+    }
+  ],
+  "comparaison": [
+    {
+      "portes": 1,
+      "cartes_eur": {
+        "main": 105.92,
+        "nue": 151.05,
+        "commandee": 309.7
+      },
+      "total_eur": {
+        "350 × 450": {
+          "main": 783.69,
+          "nue": 828.82,
+          "commandee": 987.47
+        },
+        "400 × 500": {
+          "main": 790.54,
+          "nue": 835.67,
+          "commandee": 994.32
+        }
+      },
+      "devis": {
+        "nue": {
+          "cartes": 5,
+          "postes": [
+            {
+              "circuit": "nue-principale",
+              "poste": "5 circuits nus",
+              "eur": 8.04,
+              "nature": "relevé"
+            },
+            {
+              "circuit": "nue-reserve",
+              "poste": "5 circuits nus",
+              "eur": 3.7,
+              "nature": "relevé"
+            }
+          ],
+          "marchandise_eur": 11.74,
+          "tva_eur": 2.35,
+          "douane_eur": 11.2,
+          "port_eur": 25.04
+        },
+        "commandee": {
+          "cartes": 2,
+          "postes": [
+            {
+              "circuit": "principale",
+              "poste": "5 circuits nus",
+              "eur": 8.04,
+              "nature": "relevé"
+            },
+            {
+              "circuit": "principale",
+              "poste": "Mise en route et pochoir",
+              "eur": 9.05,
+              "nature": "relevé"
+            },
+            {
+              "circuit": "principale",
+              "poste": "Chargement de 13 articles « Extended »",
+              "eur": 37.13,
+              "nature": "relevé"
+            },
+            {
+              "circuit": "principale",
+              "poste": "Soudure sous azote",
+              "eur": 0.79,
+              "nature": "relevé"
+            },
+            {
+              "circuit": "principale",
+              "poste": "Soudure",
+              "eur": 6.18,
+              "nature": "relevé"
+            },
+            {
+              "circuit": "principale",
+              "poste": "Composants de 2 cartes",
+              "eur": 25.51,
+              "nature": "relevé"
+            },
+            {
+              "circuit": "reserve",
+              "poste": "5 circuits nus",
+              "eur": 3.7,
+              "nature": "relevé"
+            },
+            {
+              "circuit": "reserve",
+              "poste": "Mise en route et pochoirs, assemblage « Standard »",
+              "eur": 55.24,
+              "nature": "relevé"
+            },
+            {
+              "circuit": "reserve",
+              "poste": "Chargement de 4 articles",
+              "eur": 5.73,
+              "nature": "relevé"
+            },
+            {
+              "circuit": "reserve",
+              "poste": "Gabarit, emballage et retrait des bandes de bord",
+              "eur": 17.89,
+              "nature": "relevé"
+            },
+            {
+              "circuit": "reserve",
+              "poste": "Soudure",
+              "eur": 3.98,
+              "nature": "relevé"
+            },
+            {
+              "circuit": "reserve",
+              "poste": "Composants de 2 cartes",
+              "eur": 7.79,
+              "nature": "relevé"
+            },
+            {
+              "circuit": "reserve",
+              "poste": "12 supercondensateurs, achetés d’avance",
+              "eur": 46.22,
+              "nature": "relevé"
+            }
+          ],
+          "marchandise_eur": 227.25,
+          "tva_eur": 45.45,
+          "douane_eur": null,
+          "port_eur": 37.0
+        }
+      }
+    },
+    {
+      "portes": 3,
+      "cartes_eur": {
+        "main": 316.16,
+        "nue": 350.89,
+        "commandee": 359.5
+      },
+      "total_eur": {
+        "350 × 450": {
+          "main": 1864.21,
+          "nue": 1898.94,
+          "commandee": 1907.55
+        },
+        "400 × 500": {
+          "main": 1887.89,
+          "nue": 1922.62,
+          "commandee": 1931.23
+        }
+      },
+      "devis": {
+        "nue": {
+          "cartes": 5,
+          "postes": [
+            {
+              "circuit": "nue-principale",
+              "poste": "5 circuits nus",
+              "eur": 8.04,
+              "nature": "relevé"
+            },
+            {
+              "circuit": "nue-reserve",
+              "poste": "5 circuits nus",
+              "eur": 3.7,
+              "nature": "relevé"
+            }
+          ],
+          "marchandise_eur": 11.74,
+          "tva_eur": 2.35,
+          "douane_eur": 11.2,
+          "port_eur": 25.04
+        },
+        "commandee": {
+          "cartes": 3,
+          "postes": [
+            {
+              "circuit": "principale",
+              "poste": "5 circuits nus",
+              "eur": 8.04,
+              "nature": "relevé"
+            },
+            {
+              "circuit": "principale",
+              "poste": "Mise en route et pochoir",
+              "eur": 9.05,
+              "nature": "relevé"
+            },
+            {
+              "circuit": "principale",
+              "poste": "Chargement de 13 articles « Extended »",
+              "eur": 37.13,
+              "nature": "relevé"
+            },
+            {
+              "circuit": "principale",
+              "poste": "Soudure sous azote",
+              "eur": 0.79,
+              "nature": "relevé"
+            },
+            {
+              "circuit": "principale",
+              "poste": "Soudure",
+              "eur": 7.6,
+              "nature": "relevé"
+            },
+            {
+              "circuit": "principale",
+              "poste": "Composants de 3 cartes",
+              "eur": 38.26,
+              "nature": "relevé"
+            },
+            {
+              "circuit": "reserve",
+              "poste": "5 circuits nus",
+              "eur": 3.7,
+              "nature": "relevé"
+            },
+            {
+              "circuit": "reserve",
+              "poste": "Mise en route et pochoirs, assemblage « Standard »",
+              "eur": 55.24,
+              "nature": "relevé"
+            },
+            {
+              "circuit": "reserve",
+              "poste": "Chargement de 4 articles",
+              "eur": 5.73,
+              "nature": "relevé"
+            },
+            {
+              "circuit": "reserve",
+              "poste": "Gabarit, emballage et retrait des bandes de bord",
+              "eur": 17.89,
+              "nature": "relevé"
+            },
+            {
+              "circuit": "reserve",
+              "poste": "Soudure",
+              "eur": 4.3,
+              "nature": "relevé"
+            },
+            {
+              "circuit": "reserve",
+              "poste": "Composants de 3 cartes",
+              "eur": 11.69,
+              "nature": "relevé"
+            },
+            {
+              "circuit": "reserve",
+              "poste": "18 supercondensateurs, achetés d’avance",
+              "eur": 69.33,
+              "nature": "relevé"
+            }
+          ],
+          "marchandise_eur": 268.75,
+          "tva_eur": 53.75,
+          "douane_eur": null,
+          "port_eur": 37.0
+        }
+      }
+    }
+  ]
+}

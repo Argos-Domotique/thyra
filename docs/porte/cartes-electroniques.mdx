@@ -1,0 +1,88 @@
+---
+sidebar_position: 7
+title: Cartes électroniques
+---
+
+import {ComparerCartes, DevisCartes, FichiersCartes} from '@site/src/components/CartesElectroniques';
+import CommanderPasAPas from '@site/src/components/CommanderPasAPas';
+
+# Cartes électroniques
+
+La porte a deux cartes. Trois façons de les avoir, pour le même résultat :
+
+- les **câbler à la main**, sur des plaques à pastilles ;
+- commander les **circuits nus** et y souder soi-même les pièces ;
+- les **commander toutes faites** : rien à souder dessus.
+
+Les deux dernières se commandent chez un fabricant, JLCPCB.
+
+:::warning Jamais essayés
+
+Ni les circuits nus, ni les cartes toutes faites n’ont encore été commandés. En équiper une seule porte, faire tous les contrôles de la notice, puis seulement les suivantes.
+
+:::
+
+## Comparer
+
+<ComparerCartes />
+
+## Commander les circuits nus
+
+Une porte demande deux circuits différents. Le fabricant en fait **cinq de chaque au minimum : vous en recevrez dix**. Une porte en utilise un de chaque ; les autres restent pour d’autres portes, ou de secours.
+
+<FichiersCartes facon="nue" />
+
+1. Ouvrir [la page du devis](https://cart.jlcpcb.com/quote) (**Instant Quote**) et déposer le premier fichier, sans l’ouvrir ni le renommer.
+
+2. Contrôler ces réglages, ne pas toucher aux autres :
+
+   | Réglage | Que mettre |
+   | --- | --- |
+   | **Dimensions** (longueur et largeur) | Rien : le site les lit. 120 × 80 mm, ou 90 × 50 mm pour la réserve |
+   | **Layers** (couches) | 2 |
+   | **PCB Qty** (quantité) | 5 |
+   | **PCB Thickness** (épaisseur) | 1.6mm |
+   | **Surface Finish** (finition) | HASL(with lead) : contient du plomb, se laver les mains |
+
+3. Laisser **PCB Assembly** éteint et mettre au panier. Recommencer avec l’autre fichier.
+
+4. Au paiement, prendre un envoi **DDP** : TVA et douane se paient tout de suite.
+
+Les pièces à souder s’achètent à part : voir [la liste d’achat](./liste-des-pieces).
+
+<details>
+<summary>Le devis des circuits nus</summary>
+
+<DevisCartes facon="nue" />
+
+</details>
+
+## Commander les cartes toutes faites
+
+Trois fichiers par carte, deux cartes équipées de chaque au minimum.
+
+<FichiersCartes facon="commandee" />
+
+### Pas à pas
+
+Dix étapes, du compte à créer au colis reçu. Aucune connaissance n’est nécessaire : chaque mot anglais est expliqué. Les captures montrent le vrai site, où cliquer est entouré. Il peut avoir changé depuis.
+
+<CommanderPasAPas />
+
+<details>
+<summary>Si le fabricant refuse les supercondensateurs</summary>
+
+Sa fiche dit qu’il sait les souder, mais il ne le confirme qu’une fois les pièces achetées. S’il refuse, ou s’il n’en a plus, commander la carte de la réserve sans eux (lignes SC1 à SC6 non posées), et en acheter six du même modèle chez un vendeur.
+
+Les souder soi-même, avant l’étape 14 : du côté sans puces, la patte + dans la pastille carrée, près du « + » ; la bande imprimée marque la patte −. Douze soudures, sans toucher du fer les petites pièces voisines.
+
+</details>
+
+<details>
+<summary>Le devis des cartes toutes faites</summary>
+
+<DevisCartes facon="commandee" />
+
+</details>
+
+Ensuite : [le reste à acheter](./liste-des-pieces), puis l’étape 14 de [la notice](./monter-la-porte).

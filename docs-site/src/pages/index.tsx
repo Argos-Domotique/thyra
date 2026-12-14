@@ -1,58 +1,38 @@
 import type {ReactNode} from 'react';
 import Link from '@docusaurus/Link';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
 
-import BugsConnusAccueil from '../components/BugsConnusAccueil';
-import ChangelogListe from '../components/ChangelogListe';
-import FeuilleDeRouteAccueil from '../components/FeuilleDeRouteAccueil';
+import {AnimationPorte, VuePorte} from '../components/PorteAccueil';
 import styles from './accueil.module.css';
 
+const MODELE = '/porte/porte-350x450.glb';
+
 export default function Home(): ReactNode {
-  const {siteConfig} = useDocusaurusContext();
   return (
-    <Layout title="Documentation" description={siteConfig.tagline}>
-      <main className={`container margin-vert--xl ${styles.page}`}>
-        <div className={styles.colonnes}>
-          <div className={styles.colonneGauche}>
-            <Heading as="h1">{siteConfig.title}</Heading>
-            <p>{siteConfig.tagline}</p>
-            <p className={styles.actions}>
-              <Link className="button button--primary button--lg" to="/docs/features/">
-                Features
-              </Link>
-              <Link className="button button--secondary button--lg" to="/docs/glossaire">
-                Glossaire
-              </Link>
+    <Layout
+      title="Accueil"
+      description="Thyra, une porte automatique coulissante à construire soi-même : plans, liste d’achat, notice et API.">
+      <main className={`container margin-vert--lg ${styles.page}`}>
+        <section className={styles.entete}>
+          <AnimationPorte src={MODELE} />
+          <div className={styles.titre}>
+            <Heading as="h1">Thyra</Heading>
+            <p className={styles.chapeau}>
+              Une porte automatique coulissante pour petits animaux, à construire soi-même : elle
+              s’ouvre, se ferme, et ne force jamais.
             </p>
-
-            <Heading as="h2" className={styles.sousTitre}>
-              Dernières versions
-            </Heading>
-            <ChangelogListe limite={3} />
-            <p className="margin-top--md">
-              <Link to="/docs/changelog/">Tout le changelog →</Link>
-            </p>
-
-            {/* data-readme : repères des captures README (capturer-*.mjs). */}
-            <section data-readme="bugs">
-              <Heading as="h2" className={styles.sousTitre}>
-                Bugs connus
-              </Heading>
-              <BugsConnusAccueil />
-              <p className="margin-top--md" data-readme="bugs-lien-sommaire">
-                <Link to="/docs/bugs/">Tous les bugs →</Link>
-              </p>
-            </section>
           </div>
+        </section>
 
-          <aside className={styles.colonneDroite}>
-            <Heading as="h2">Feuille de route</Heading>
-            <p className={styles.intro}>Prochaines versions prévues.</p>
-            <FeuilleDeRouteAccueil />
-          </aside>
-        </div>
+        <section className={styles.bloc}>
+          <Heading as="h2">Faites-la tourner</Heading>
+          <VuePorte src={MODELE} />
+          <p className={styles.note}>
+            Le préréglage 350 × 450, porte fermée. Les deux tailles et les groupes à masquer sont
+            sur la page <Link to="/docs/porte/vue-3d">Vue 3D</Link>.
+          </p>
+        </section>
       </main>
     </Layout>
   );

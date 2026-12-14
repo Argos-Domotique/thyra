@@ -1,0 +1,953 @@
+{
+  "captures_du": "2026-12-13",
+  "releve": {
+    "date": "2026-12-13",
+    "paiements": [
+      {
+        "transporteur": "FedEx Express (DDP)",
+        "marchandise_usd": 195.76,
+        "port_usd": 33.18,
+        "tva_usd": 46.66,
+        "frais_europeens_usd": 4.34,
+        "avance_usd": 0,
+        "total_usd": 279.94
+      },
+      {
+        "transporteur": "DHL Express (DDP)",
+        "marchandise_usd": 195.76,
+        "port_usd": 31.3,
+        "tva_usd": 46.28,
+        "frais_europeens_usd": 4.34,
+        "avance_usd": 8.27,
+        "total_usd": 285.95
+      }
+    ]
+  },
+  "etapes": [
+    {
+      "titre": "Avant de commencer",
+      "ecrans": [
+        {
+          "titre": "Les fichiers et le budget",
+          "sur_le_site": false,
+          "verifie": true,
+          "bloc": "budget",
+          "texte": "Télécharger les six fichiers du tableau ci-dessus, dans un même dossier. Ne pas les ouvrir avec un tableur, ne pas les renommer, ne pas décompresser les deux fichiers zip.",
+          "notes": [
+            "Le fichier **Gerber** (zip) est le dessin du circuit : le cuivre, les trous, les inscriptions.",
+            "Le fichier **BOM** est la liste des composants à souder.",
+            "Le fichier **CPL** dit où poser chaque composant, et dans quel sens.",
+            "Prévoir une carte bancaire ou un compte PayPal, et une heure au calme. Rien n’est payé avant l’étape 8, sauf les supercondensateurs de l’étape 3."
+          ],
+          "mots": [
+            ["Gerber", "format de fichier d’un circuit imprimé"],
+            ["BOM (Bill of Materials)", "liste des composants"],
+            ["CPL (Component Placement List)", "liste des emplacements"]
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Créer le compte, l’adresse et la devise",
+      "ecrans": [
+        {
+          "titre": "Demander un nouveau compte",
+          "sur_le_site": true,
+          "verifie": true,
+          "image": "compte",
+          "alt": "La page de connexion de JLCPCB, le bouton « Need new account? Sign up now » entouré",
+          "texte": "Ouvrir [jlcpcb.com](https://jlcpcb.com/) et cliquer **Sign In**, en haut à droite. Compte déjà créé ? Se connecter et passer à l’écran 3.",
+          "gestes": [
+            "Cliquer **Need new account? Sign up now**."
+          ],
+          "mots": [
+            ["Sign In", "se connecter"],
+            ["Need new account? Sign up now", "pas encore de compte ? s’inscrire"],
+            ["Username or Email", "nom d’utilisateur ou e-mail"],
+            ["Password", "mot de passe"],
+            ["Remember me", "rester connecté"],
+            ["Forgot password?", "mot de passe oublié"],
+            ["Sign in with Google, Sign in with Apple", "se connecter avec un compte Google ou Apple"]
+          ]
+        },
+        {
+          "titre": "Remplir l’inscription",
+          "sur_le_site": true,
+          "verifie": true,
+          "image": "inscription",
+          "alt": "Le formulaire d’inscription vide, « Personal » coché, les quatre champs et le bouton « Sign Up » entourés",
+          "gestes": [
+            "Cocher **Personal**.",
+            "Remplir **Username**, **Email**, **Password**, et choisir France dans **Country**.",
+            "Cocher **I agree to JLCPCB’s Terms of Use and Privacy Policy**. Laisser l’autre case vide : c’est la publicité.",
+            "Cliquer **Sign Up**."
+          ],
+          "notes": [
+            "Nous n’avons pas créé de compte pour ce tutoriel : le site peut demander ensuite de confirmer l’adresse e-mail."
+          ],
+          "mots": [
+            ["Create Your Account", "créer votre compte"],
+            ["Company / Personal", "entreprise / particulier"],
+            ["Username", "nom d’utilisateur, au choix"],
+            ["Email, Password", "e-mail, mot de passe"],
+            ["Country", "pays"],
+            ["I agree to JLCPCB’s Terms of Use and Privacy Policy", "j’accepte les conditions d’utilisation"],
+            ["Subscribe to our newsletter", "recevoir la publicité"],
+            ["Sign Up", "s’inscrire"],
+            ["or continue with", "ou passer par un compte Google ou Apple"],
+            ["Already have an account? Sign In", "déjà un compte ? se connecter"]
+          ]
+        },
+        {
+          "titre": "Choisir le pays, la langue et la devise",
+          "sur_le_site": true,
+          "verifie": true,
+          "image": "devise",
+          "alt": "Le menu du drapeau : France, English, USD, et le bouton « Save »",
+          "texte": "Le site existe en français, mais garder l’anglais : les mots sont alors ceux de ces captures.",
+          "gestes": [
+            "Cliquer le drapeau, en haut à droite.",
+            "**Country / Region** : choisir France. Le site change alors la langue et la devise tout seul.",
+            "**Language** : remettre English.",
+            "**Currency** : remettre **USD $**, pour comparer avec ces captures. L’euro est aussi possible.",
+            "Cliquer **Save**."
+          ],
+          "mots": [
+            ["Country / Region", "pays"],
+            ["Language", "langue"],
+            ["Currency", "devise"],
+            ["USD $", "dollars américains"],
+            ["Payments can be made in USD", "le paiement se fera en dollars"],
+            ["Save", "enregistrer"],
+            ["Coupons, Download APP", "bons d’achat, application : inutiles ici"]
+          ]
+        },
+        {
+          "titre": "Remplir l’adresse de livraison",
+          "sur_le_site": true,
+          "verifie": true,
+          "image": "adresse",
+          "alt": "Le formulaire d’adresse vide, avec « Individual Customer », « France », « Residential address » et « Save » entourés",
+          "texte": "Ce formulaire s’ouvre au premier paiement (étape 8). La TVA et le port exact ne s’affichent qu’une fois l’adresse enregistrée.",
+          "gestes": [
+            "Cocher **Individual Customer**.",
+            "Choisir France, puis remplir les champs marqués d’une étoile, sans accents.",
+            "**Address Type** : choisir **Residential address**.",
+            "Cliquer **Save**. Le bloc se replie et montre l’adresse : la relire."
+          ],
+          "mots": [
+            ["Shipping Address", "adresse de livraison"],
+            ["Please provide an English address", "écrire l’adresse en lettres latines"],
+            ["Company / Individual Customer", "entreprise / particulier"],
+            ["First Name, Last Name", "prénom, nom"],
+            ["State", "région ou département"],
+            ["City, Postal Code", "ville, code postal"],
+            ["Street Address", "numéro et rue"],
+            ["Building/House No", "bâtiment, étage (facultatif)"],
+            ["Address Type", "type d’adresse"],
+            ["Residential address", "adresse d’habitation"],
+            ["Cell/Mobile number", "téléphone, pour le livreur"],
+            ["Save", "enregistrer"],
+            ["Autofill your current location", "remplir d’après la position : inutile"],
+            ["Back to Cart", "retour au panier"],
+            ["Merchandise Total, Discount, Grand Total", "total des cartes, réduction, total à payer"],
+            ["Apply coupons in the payment section", "les bons d’achat s’utilisent au paiement"],
+            ["Continue", "continuer"]
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Faire acheter les supercondensateurs",
+      "ecrans": [
+        {
+          "titre": "Ouvrir la fiche de la pièce",
+          "sur_le_site": true,
+          "verifie": true,
+          "image": "supercondensateur",
+          "alt": "La fiche du supercondensateur CXP-3R0107R-TW-S1, la quantité 12 et le bouton « Add to My Part Lib for Assembly » entourés",
+          "texte": "Le fabricant n’a cette pièce qu’en vente à part : il faut l’acheter d’abord, puis la lui faire poser. Ouvrir [sa fiche](https://jlcpcb.com/partdetail/C2891382), une fois connecté.",
+          "gestes": ["Écrire 12 : six par carte, pour deux cartes. Pour trois portes, 18.", "Cliquer **Add to My Part Lib for Assembly**."],
+          "notes": ["Vérifier que **In Stock** dépasse la quantité voulue.", "Ces pièces restent chez le fabricant, pour ses assemblages : il ne les envoie pas, et l’achat payé ne s’annule plus.", "Pour ne pas prendre ce risque : sauter cette étape, commander la réserve sans eux (étape 7), et les souder soi-même."],
+          "mots": [
+            ["In Stock", "en stock"],
+            ["Minimum, Full Reel", "quantité minimale, bobine entière"],
+            ["Add to My Part Lib for Assembly", "ajouter à mes pièces, pour l’assemblage"],
+            ["Available Order Qty", "quantité qu’on peut commander"],
+            ["Qty, Unit Price", "quantité, prix à l’unité"],
+            ["Extended", "pièce hors du choix courant, à charger exprès"],
+            ["Manufacturer, MFR.Part #", "fabricant de la pièce, sa référence"],
+            ["JLCPCB Part #", "référence chez JLCPCB"],
+            ["Package, Description", "boîtier, description"],
+            ["Datasheet", "fiche technique"],
+            ["Assembly Type: Wave Soldering", "façon de souder : à la vague"],
+            ["PCBA Type: Economic and Standard", "posable dans les deux types d’assemblage"],
+            ["The purchased components are stored in your JLCPCB parts library", "les pièces achetées restent en réserve chez JLCPCB"],
+            ["Source", "d’où vient la pièce"],
+            ["EasyEDA Libraries, PCB Footprint or Symbol", "dessins de la pièce pour un logiciel"],
+            ["ECCN, MSL Level", "codes d’exportation et d’humidité : sans effet ici"],
+            ["Images are for reference only", "photos indicatives"],
+            ["Save $30.00", "bon d’achat proposé par le site"]
+          ]
+        },
+        {
+          "titre": "Payer ces pièces et attendre",
+          "sur_le_site": true,
+          "verifie": false,
+          "texte": "Nous n’avons pas acheté ces pièces : leur panier, leur paiement et leur délai n’ont pas pu être vus.",
+          "gestes": ["Dans **My Account**, ouvrir **Parts Manager**, puis **Parts Cart** : les 12 pièces doivent y être. Payer avec **Secure Checkout**.", "Attendre de les voir sous **My Parts Lib** avant de commander la carte de la réserve."],
+          "notes": [
+            "Le site ne donne pas de délai avant l’achat. La pièce est en stock chez lui : l’attente devrait être courte, sans garantie."
+          ],
+          "mots": [
+            ["My Account", "mon compte"],
+            ["Parts Manager", "gestion des pièces"],
+            ["Parts Cart", "panier des pièces, distinct de celui des cartes"],
+            ["Secure Checkout", "passer au paiement"],
+            ["My Parts Lib", "mes pièces en réserve chez le fabricant"]
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Carte principale : le circuit",
+      "ecrans": [
+        {
+          "titre": "Déposer le fichier Gerber",
+          "sur_le_site": true,
+          "verifie": true,
+          "image": "deposer",
+          "alt": "La page « Online PCB Quote », le bouton « Add gerber file » entouré",
+          "texte": "Cliquer **Order Now**, en haut de la page, ou ouvrir [la page du devis](https://cart.jlcpcb.com/quote).",
+          "gestes": [
+            "Cliquer **Add gerber file** et choisir `thyra-principale-gerbers.zip`. Attendre le dessin de la carte."
+          ],
+          "mots": [
+            ["Order Now", "commander"],
+            ["Online PCB Quote", "devis en ligne d’un circuit imprimé"],
+            ["Add gerber file", "ajouter le fichier Gerber"],
+            ["Only accept zip or rar, Max 100 MB", "fichier zip ou rar, 100 Mo au plus"],
+            ["All uploads are secure and confidential", "les fichiers envoyés restent privés"],
+            ["Instructions For Ordering, Upload History", "aide, fichiers déjà envoyés"],
+            ["View example", "voir un exemple"]
+          ]
+        },
+        {
+          "titre": "Vérifier la carte lue par le site",
+          "sur_le_site": true,
+          "verifie": true,
+          "image": "reglages-1",
+          "alt": "Les deux faces de la carte principale, la taille détectée, 2 couches et la quantité 5 entourées",
+          "gestes": ["Lire la ligne grise : **Detected 2 layer board of 80×120mm**. Autre taille ? Ce n’est pas le bon fichier.", "**Layers** : 2.", "**PCB Qty** : 5, le minimum. Deux seulement seront équipées."],
+          "reglages": [
+            ["Base Material", "Ne pas toucher (FR-4)", "matière de la plaque"],
+            ["Layers", "2", "couches de cuivre"],
+            ["Dimensions", "Ne pas toucher (120 * 80 mm)", "taille, lue dans le fichier"],
+            ["PCB Qty", "5", "nombre de circuits nus"],
+            ["Product Type", "Ne pas toucher (Industrial/Consumer electronics)", "usage : appareil courant"]
+          ],
+          "mots": [
+            ["Detected 2 layer board of 80×120mm", "carte de 2 couches, 80 × 120 mm reconnue"],
+            ["Re-Upload, Gerber Viewer", "renvoyer le fichier, le regarder de près"],
+            ["High Precision PCB", "circuits à couches nombreuses : inutile ici"],
+            ["Flex, Aluminum, Copper Core, Rogers, PTFE Teflon, HDI", "autres matières, pour d’autres usages"],
+            ["Aerospace, Medical", "aéronautique, médical"],
+            ["More", "autres choix"]
+          ]
+        },
+        {
+          "titre": "Régler l’épaisseur et la finition",
+          "sur_le_site": true,
+          "verifie": true,
+          "image": "reglages-2",
+          "alt": "Le bloc « PCB Specifications », l’épaisseur 1.6mm et la finition HASL(with lead) entourées",
+          "gestes": ["**PCB Thickness** : 1.6mm.", "**Surface Finish** : choisir **HASL(with lead)**. Le site propose **OSP** d’office : c’est le seul réglage à changer ici."],
+          "reglages": [
+            ["Different Design", "Ne pas toucher (1)", "nombre de dessins différents dans le fichier"],
+            ["Delivery Format", "Ne pas toucher (Single PCB)", "cartes livrées une à une"],
+            ["PCB Thickness", "1.6mm", "épaisseur de la plaque"],
+            ["PCB Color", "Ne pas toucher (Green)", "couleur du vernis"],
+            ["Silkscreen", "Ne pas toucher (White)", "couleur des inscriptions"],
+            ["Material Type", "Ne pas toucher (FR4 TG135)", "qualité de la plaque"],
+            ["Surface Finish", "HASL(with lead)", "métal posé sur les pastilles : ici de l’étain, avec plomb"]
+          ],
+          "notes": [
+            "Cet étain contient du plomb : se laver les mains après avoir touché la carte."
+          ],
+          "mots": [
+            ["PCB Specifications", "caractéristiques du circuit"],
+            ["OSP", "simple vernis protecteur"],
+            ["LeadFree HASL, ENIG", "étain sans plomb, dorure : plus chers"],
+            ["Panel by Customer, Panel by JLCPCB", "cartes livrées en planche"],
+            ["Purple, Red, Yellow, Blue, White, Black", "violet, rouge, jaune, bleu, blanc, noir"],
+            ["KB6164, KB6165F, Nan Ya NP-140F", "plaques d’autres marques"],
+            ["New", "nouveau"]
+          ]
+        },
+        {
+          "titre": "Laisser les options techniques",
+          "sur_le_site": true,
+          "verifie": true,
+          "image": "reglages-3",
+          "alt": "Le bloc « High-spec Options », tous les réglages laissés tels quels",
+          "texte": "Rien à changer ici. Comparer seulement chaque ligne au tableau.",
+          "reglages": [
+            ["Outer Copper Weight", "Ne pas toucher (1 oz)", "épaisseur du cuivre"],
+            ["Via Covering", "Ne pas toucher (Tented)", "petits trous recouverts de vernis"],
+            ["Via Plating Method", "Ne pas toucher (Not Specified)", "façon de cuivrer les trous"],
+            ["Min via hole size/diameter", "Ne pas toucher (0.3mm/(0.4/0.45mm))", "taille des plus petits trous"],
+            ["Board Outline Tolerance", "Ne pas toucher (±0.2mm(Regular))", "précision de la découpe"],
+            ["Confirm Production file", "Ne pas toucher (No)", "relire soi-même le fichier de fabrication"],
+            ["Mark on PCB", "Ne pas toucher (Remove Mark)", "aucun numéro imprimé sur la carte"],
+            ["Electrical Test", "Ne pas toucher (Flying Probe Fully Test)", "chaque circuit testé"],
+            ["Gold Fingers", "Ne pas toucher (No)", "contacts dorés au bord"],
+            ["Castellated Holes", "Ne pas toucher (No)", "demi-trous au bord"],
+            ["Edge Plating", "Ne pas toucher (No)", "cuivre sur la tranche"],
+            ["Blind Slots", "Ne pas toucher (No)", "fentes qui ne traversent pas"],
+            ["UL Marking", "Ne pas toucher (No)", "marque de norme américaine"],
+            ["Humidity Indicator Card", "Ne pas toucher (No)", "témoin d’humidité dans le colis"]
+          ],
+          "mots": [
+            ["High-spec Options", "options techniques"],
+            ["Untented, Plugged, Epoxy / Copper paste Filled & Capped", "trous laissés nus, bouchés, ou remplis"],
+            ["Conductive Adhesive, Horizontal Electroless Copper Plating", "deux façons de cuivrer les trous"],
+            ["Precision", "découpe plus précise"],
+            ["2D barcode (Serial Number)", "code à barres imprimé"],
+            ["Any Position, Specify Position", "marque placée n’importe où, ou à un endroit choisi"],
+            ["PCB Remark", "message au fabricant : écran suivant"],
+            ["Yes / No", "oui / non"]
+          ]
+        },
+        {
+          "titre": "Laisser les options avancées",
+          "sur_le_site": true,
+          "verifie": true,
+          "image": "reglages-4",
+          "alt": "Le bloc « Advanced Options » du circuit, ouvert, tous les réglages laissés tels quels",
+          "texte": "Ce bloc est fermé : inutile de l’ouvrir. Voici ce qu’il contient.",
+          "reglages": [
+            ["4-Wire Kelvin Test", "Ne pas toucher (No)", "mesure fine des trous"],
+            ["Paper between PCBs", "Ne pas toucher (No)", "papier entre les cartes"],
+            ["Appearance Quality", "Ne pas toucher (IPC Class 2 Standard)", "soin de l’aspect"],
+            ["Silkscreen Technology", "Ne pas toucher (Ink-jet Printing Silkscreen)", "façon d’imprimer les inscriptions"],
+            ["Package Box", "Ne pas toucher (With JLCPCB logo)", "boîte du colis"],
+            ["Inspection Report", "Ne pas toucher (No)", "rapport de contrôle"],
+            ["PCB Remark", "Ne pas toucher (vide)", "message au fabricant"]
+          ],
+          "mots": [
+            ["Advanced Options", "options avancées"],
+            ["Superb Quality", "aspect plus soigné"],
+            ["High-precision, High-definition, EasyEDA multi-color", "inscriptions plus fines, ou en couleurs"],
+            ["Blank box", "boîte sans marque"],
+            ["Final Inspection, Electrical Test, ROHS Test Report", "rapports : contrôle final, test électrique, substances"],
+            ["Yes / No", "oui / non"]
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Carte principale : l’assemblage",
+      "ecrans": [
+        {
+          "titre": "Demander l’assemblage",
+          "sur_le_site": true,
+          "verifie": true,
+          "image": "assemblage",
+          "alt": "Le bloc « PCB Assembly » allumé : Economic, Top Side, quantité 2 et le bouton « NEXT » entourés",
+          "texte": "Plus bas sur la même page. Bouton gris ? Revoir **Surface Finish** à l’étape 4.",
+          "gestes": [
+            "Allumer **PCB Assembly**.",
+            "**PCBA Type** : Economic.",
+            "**Assembly Side** : Top Side, la face du dessus.",
+            "**PCBA Qty** : 2. Pour trois portes, 3.",
+            "Cliquer **NEXT**."
+          ],
+          "reglages": [
+            ["Stencil", "Ne pas toucher (éteint)", "pochoir pour souder soi-même"],
+            ["PCBA Type", "Economic", "type d’assemblage, le moins cher"],
+            ["Assembly Side", "Top Side", "face à équiper"],
+            ["PCBA Qty", "2", "cartes à équiper"],
+            ["Tooling holes", "Ne pas toucher (Added by JLCPCB)", "trous pour les machines"],
+            ["Confirm Parts Placement", "Ne pas toucher (No)", "attendre notre accord sur la pose, payant"],
+            ["Stencil Storage", "Ne pas toucher (No)", "garder le pochoir"],
+            ["Fixture Storage", "Ne pas toucher (No)", "garder le gabarit"],
+            ["Parts Selection", "Ne pas toucher (By Customer (Self-Service))", "composants choisis par notre liste"],
+            ["PCB Build Time", "Ne pas toucher (24 hours, PCBA Only)", "délai de fabrication, gratuit avec l’assemblage"],
+            ["Web Price / Desktop Price", "Ne pas toucher (Web Price)", "prix sur le site, ou dans leur logiciel"]
+          ],
+          "mots": [
+            ["PCB Assembly, PCBA", "assemblage : composants soudés sur la carte"],
+            ["Surface Finish", "finition des pastilles, réglée à l’étape 4"],
+            ["Top Side, Bottom Side, Both Sides", "dessus, dessous, les deux faces"],
+            ["Charge Details, Calculated Price", "détail et total du prix"],
+            ["Engineering fee", "frais de préparation"],
+            ["I agree to the Terms and Conditions", "j’accepte les conditions : déjà coché"],
+            ["Shipping Estimate, Weight", "port estimé, poids"],
+            ["NEXT", "suite"],
+            ["Assemble top side, Assemble bottom side", "équiper le dessus, équiper le dessous"],
+            ["What’s the difference?", "comparer les deux types"],
+            ["Added by Customer", "ajoutés par nous"],
+            ["By JLCPCB (Manual Match)", "choisis par le fabricant"],
+            ["Assembly cost starting from $0 with coupon", "publicité pour un bon d’achat"],
+            ["Via Covering, Board", "vernis des trous, plaque : lignes du prix"],
+            ["Components, Extended components fee, SMT Assembly, Hand-soldering labor fee, Manual Assembly", "lignes du prix, expliquées à l’étape 6"],
+            ["Additional charges may apply for special cases", "suppléments possibles dans des cas particuliers"],
+            ["business days", "jours ouvrés"],
+            ["Advanced Options", "options avancées : écran suivant"]
+          ]
+        },
+        {
+          "titre": "Laisser les options d’assemblage",
+          "sur_le_site": true,
+          "verifie": true,
+          "image": "assemblage-options",
+          "alt": "Les « Advanced Options » de l’assemblage, ouvertes, tous les réglages laissés tels quels",
+          "texte": "Ce bloc est fermé : inutile de l’ouvrir pour cette carte, qui n’a pas de bandes de bord à retirer.",
+          "reglages": [
+            ["Bake Components", "Ne pas toucher (No)", "sécher les composants au four"],
+            ["Photo Confirmation", "Ne pas toucher (No)", "recevoir une photo"],
+            ["Board Cleaning", "Ne pas toucher (No)", "nettoyage en plus"],
+            ["Conformal Coating", "Ne pas toucher (No)", "vernis de protection"],
+            ["Packaging", "Ne pas toucher (Antistatic bubble film)", "emballage à bulles antistatique"],
+            ["Special stencil", "Ne pas toucher (No)", "pochoir spécial"],
+            ["Depanel boards & edge rail before delivery", "Ne pas toucher (No)", "retirer les bandes de bord : il n’y en a pas ici"],
+            ["Solder Paste", "Ne pas toucher (High temp.)", "pâte à souder courante"],
+            ["Flying Probe Test", "Ne pas toucher (No)", "test électrique en plus"],
+            ["Nitrogen reflow soldering", "Ne pas toucher (Yes (for Economic))", "soudure sous azote, imposée ici"],
+            ["Function test", "Ne pas toucher (No)", "essai de la carte"],
+            ["Assembly remark", "Ne pas toucher (No)", "message à l’atelier"]
+          ],
+          "mots": [
+            ["Advanced Options", "options avancées"],
+            ["I agree to the Terms and Conditions", "j’accepte les conditions : déjà coché"],
+            ["Yes / No", "oui / non"]
+          ]
+        },
+        {
+          "titre": "Confirmer la carte",
+          "sur_le_site": true,
+          "verifie": true,
+          "image": "assistant-pcb",
+          "alt": "Le premier onglet de l’assemblage montre la carte principale, le bouton « NEXT » entouré",
+          "texte": "Une nouvelle page s’ouvre, en quatre onglets. Le travail s’y enregistre tout seul.",
+          "gestes": [
+            "Vérifier à droite : Economic, Top Side, 2. Cliquer **NEXT**."
+          ],
+          "mots": [
+            ["Bill of Materials", "liste des composants"],
+            ["Component Placements", "emplacement des composants"],
+            ["Quote & Order", "prix et commande"],
+            ["Change PCB specifications", "revenir aux réglages du circuit"],
+            ["Automatically saved", "enregistré tout seul"],
+            ["NEXT", "suite"],
+            ["PCBA Type, Assembly Side, PCBA Qty", "type, face et quantité choisis avant"],
+            ["Top, Bottom", "dessus, dessous"]
+          ]
+        },
+        {
+          "titre": "Choisir les deux listes",
+          "sur_le_site": true,
+          "verifie": true,
+          "image": "listes-vides",
+          "alt": "L’onglet « Bill of Materials », les boutons « Add BOM File » et « Add CPL File » entourés",
+          "gestes": ["Cliquer **Add BOM File** et choisir `thyra-principale-composants.csv`.", "Cliquer **Add CPL File** et choisir `thyra-principale-positions.csv`."],
+          "mots": [
+            ["Add BOM File", "ajouter la liste des composants"],
+            ["Add CPL File", "ajouter la liste des emplacements"],
+            ["Pick&Place File", "autre nom de la liste des emplacements"],
+            ["View Sample", "voir un exemple"],
+            ["Only accept XLS, XLSX, CSV", "fichiers tableur seulement"],
+            ["Not sure where to start? Check our SMT FAQs page", "aide du site"],
+            ["Process BOM & CPL", "lire les deux listes : écran suivant"],
+            ["Bill of Materials", "liste des composants"]
+          ]
+        },
+        {
+          "titre": "Envoyer les deux listes",
+          "sur_le_site": true,
+          "verifie": true,
+          "image": "listes",
+          "alt": "Les deux fichiers déposés, le bouton « Process BOM & CPL » entouré",
+          "gestes": ["À gauche : le fichier **composants**.", "À droite : le fichier **positions**.", "Cliquer **Process BOM & CPL**."],
+          "mots": [
+            ["Process BOM & CPL", "lire les deux listes"],
+            ["composants, positions", "la fin du nom de nos fichiers"],
+            ["View Sample BOM, View Sample CPL", "voir un exemple de chaque liste"],
+            ["Bill of Materials", "liste des composants"]
+          ]
+        },
+        {
+          "titre": "Vérifier les composants trouvés",
+          "sur_le_site": true,
+          "verifie": true,
+          "image": "composants",
+          "alt": "La liste des composants, « Total 29 parts detected, 29 Parts confirmed » entouré",
+          "gestes": [
+            "Lire **29 parts detected** et **29 Parts confirmed** : les deux nombres doivent être égaux. Cliquer ensuite **NEXT**, en bas de la page."
+          ],
+          "notes": [
+            "Ligne en rouge, ou nombre différent ? Aller à l’étape 9, ne rien remplacer au hasard."
+          ],
+          "mots": [
+            ["29 parts detected, 29 Parts confirmed", "29 articles lus, 29 trouvés en stock"],
+            ["Uploaded BOM Data, Review Matched Parts", "notre liste, les articles trouvés"],
+            ["Top Designator", "repère sur la carte, face du dessus"],
+            ["Comment, Footprint", "référence, forme du composant"],
+            ["Matched Part Detail", "article trouvé"],
+            ["Qty, Source, Total Cost", "quantité, d’où il vient, prix"],
+            ["Lib Type: Basic / Extended", "pièce courante / pièce à charger exprès, payante"],
+            ["Select", "à poser si la case est cochée"],
+            ["NEXT", "suite"],
+            ["Top Side", "face du dessus"],
+            ["Complete File, Upload BOM/CPL", "télécharger la liste, en envoyer une autre"]
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Contrôler l’aperçu et mettre au panier",
+      "ecrans": [
+        {
+          "titre": "Regarder la carte équipée",
+          "sur_le_site": true,
+          "verifie": true,
+          "image": "apercu",
+          "alt": "L’aperçu 3D de la carte principale équipée ; la puce U5, le condensateur C2 et « NEXT » entourés",
+          "texte": "Une puce posée à l’envers grille. Agrandir avec la loupe + et contrôler, une à une, les puces U2 à U6, Q1 et D4, puis C2, D1 et D3.",
+          "gestes": ["U5, une puce : les deux écrans suivants montrent son bon sens et son mauvais sens. Les autres se lisent de même, même les petites (U6, Q1, D4).", "C2, le condensateur rond : voir le quatrième écran. Sur D1 et D3, les diodes, le − violet est du côté fermé du cadre blanc.", "Tout est bon ? Cliquer **NEXT**."],
+          "notes": [
+            "L’aperçu reste sur « Processing files… » ? Recharger la page : rien n’est perdu.",
+            "R1 a changé depuis les captures : la liste montre maintenant C4216 (33 kΩ)."
+          ],
+          "mots": [
+            ["Top / Bottom", "dessus / dessous"],
+            ["Select all top parts", "sélectionner tout : ne pas cocher"],
+            ["Simplify Model", "dessin simplifié"],
+            ["Processing files…", "lecture des fichiers"],
+            ["The preview for reference only", "aperçu indicatif : le fabricant recontrôle après la commande"],
+            ["NEXT", "suite"],
+            ["JLCPCB Part #, Comment, Footprint", "référence chez JLCPCB, nom, forme"],
+            ["Component Placements", "emplacement des composants"]
+          ]
+        },
+        {
+          "titre": "Une puce bien tournée",
+          "sur_le_site": true,
+          "verifie": true,
+          "image": "puce-bonne",
+          "alt": "La puce U5 agrandie : le point violet est à côté du triangle blanc imprimé",
+          "texte": "**Bon sens** : le point violet de la puce est juste à côté du petit triangle blanc imprimé sur la carte. Tous deux marquent la patte 1.",
+          "mots": [
+            ["Bon sens", "point violet et triangle blanc ensemble"]
+          ]
+        },
+        {
+          "titre": "Une puce mal tournée",
+          "sur_le_site": true,
+          "verifie": true,
+          "image": "puce-mauvaise",
+          "alt": "La même puce tournée d’un demi-tour : le point violet est à l’opposé du triangle blanc",
+          "texte": "**Mauvais sens**, fait exprès pour la capture : le point violet est à l’opposé du triangle blanc.",
+          "notes": [
+            "Si une puce apparaît ainsi, ne pas commander : s’arrêter là et nous le signaler."
+          ],
+          "mots": [
+            ["Mauvais sens", "point violet loin du triangle blanc"]
+          ]
+        },
+        {
+          "titre": "Le condensateur C2",
+          "sur_le_site": true,
+          "verifie": true,
+          "image": "condensateur",
+          "alt": "Le condensateur C2 agrandi : son signe plus violet est du côté du plus blanc imprimé",
+          "gestes": ["Le + violet, dessiné par le site.", "Le + blanc, imprimé sur la carte : il doit être du même côté."],
+          "mots": [
+            ["C2", "repère du condensateur sur la carte"]
+          ]
+        },
+        {
+          "titre": "Vérifier le prix et mettre au panier",
+          "sur_le_site": true,
+          "verifie": true,
+          "image": "total-principale",
+          "alt": "Le détail du prix de la carte principale : total 94,01 dollars, « Product Description » et « SAVE TO CART » entourés",
+          "gestes": ["**Total Price** : 94,01 $ le jour des captures. Quelques dollars d’écart sont normaux.", "**Product Description** : choisir **Sensor\\Controller\\Precision Instrument**, puis **Circuit Control - HS Code 853890**. C’est pour la douane.", "Cliquer **SAVE TO CART**."],
+          "mots": [
+            ["Total Price", "total, hors port et taxes"],
+            ["Product Description", "nature de l’objet"],
+            ["Sensor\\Controller\\Precision Instrument", "capteur, commande, instrument"],
+            ["Circuit Control - HS Code 853890", "commande électrique, code douanier"],
+            ["Setup Fee, Stencil", "mise en route, pochoir"],
+            ["Components, Extended components fee", "composants, chargement des pièces peu courantes"],
+            ["SMT Assembly, Manual Assembly", "pose par machine, pose à la main"],
+            ["Hand-soldering labor fee", "main-d’œuvre de la soudure à la main"],
+            ["Nitrogen reflow soldering", "soudure sous azote"],
+            ["Build Time", "délai de fabrication"],
+            ["Remark", "message : laisser vide"],
+            ["SAVE TO CART", "mettre au panier"],
+            ["Charge Details, PCB Price, Economic PCBA Price", "détail du prix : circuit, puis assemblage"],
+            ["Engineering fee, Via Covering, Board", "préparation, vernis des trous, plaque"],
+            ["Panel, Large Size", "planche, grande taille : gratuits ici"],
+            ["Assembly", "assemblage"],
+            ["Weight", "poids"],
+            ["By placing your order, you agree to the Terms and Conditions", "commander vaut accord avec les conditions"]
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Carte de la réserve : ce qui change",
+      "ecrans": [
+        {
+          "titre": "Les mêmes gestes, trois réglages différents",
+          "sur_le_site": true,
+          "verifie": true,
+          "image": "assemblage-reserve",
+          "alt": "L’assemblage de la réserve : Standard, Both Sides et la quantité 2 entourés",
+          "texte": "Refaire l’étape 4 avec `thyra-reserve-gerbers.zip` : le site doit lire 50 × 90 mm. Mêmes réglages, **HASL(with lead)** compris. Puis allumer **PCB Assembly**.",
+          "gestes": ["**PCBA Type** : Standard. Cette carte a des pièces sur ses deux faces, le site l’impose.", "**Assembly Side** : Both Sides.", "**PCBA Qty** : écrire 2 dans la case vide. Pour trois portes, 3."],
+          "reglages": [
+            ["PCBA Type", "Standard", "type d’assemblage, imposé pour deux faces"],
+            ["Assembly Side", "Both Sides", "les deux faces"],
+            ["PCBA Qty", "2", "cartes à équiper"],
+            ["Edge Rails/Fiducials", "Ne pas toucher (Added by JLCPCB)", "deux bandes de 5 mm ajoutées au bord, pour les machines"],
+            ["Confirm Parts Placement", "Ne pas toucher (No)", "attendre notre accord sur la pose, payant"],
+            ["Stencil Storage", "Ne pas toucher (No)", "garder le pochoir"],
+            ["Fixture Storage", "Ne pas toucher (No)", "garder le gabarit"],
+            ["Parts Selection", "Ne pas toucher (By Customer (Self-Service))", "composants choisis par notre liste"]
+          ],
+          "mots": [
+            ["PCB Assembly", "assemblage"],
+            ["HASL(with lead)", "étain avec plomb, choisi à l’étape 4"],
+            ["Qty from 2 to 5", "de 2 à 5 cartes"],
+            ["The board size is modified to be 90mm*70mm", "la carte passe à 90 × 70 mm, à cause des bandes de bord"],
+            ["Select Depaneling Service to remove edge rails", "demander le retrait des bandes : écran suivant"],
+            ["Top Side, Bottom Side", "dessus, dessous"],
+            ["Added by Customer, By JLCPCB (Manual Match)", "ajoutées par nous, choisis par le fabricant"],
+            ["What’s the difference?, Learn More", "en savoir plus"],
+            ["Avoid manual work", "s’épargner le travail à la main"]
+          ]
+        },
+        {
+          "titre": "Faire retirer les bandes de bord",
+          "sur_le_site": true,
+          "verifie": true,
+          "image": "bandes-reserve",
+          "alt": "Les « Advanced Options » de la réserve, « Depanel boards & edge rail before delivery » sur Yes et « NEXT » entourés",
+          "texte": "Ouvrir cette fois **Advanced Options**. Sans ce réglage, les cartes arrivent avec leurs bandes et n’entrent pas dans la boîte.",
+          "gestes": ["**Depanel boards & edge rail before delivery** : Yes.", "Cliquer **NEXT**."],
+          "reglages": [
+            ["Bake Components", "Ne pas toucher (No)", "sécher les composants au four"],
+            ["Photo Confirmation", "Ne pas toucher (No)", "recevoir une photo"],
+            ["Board Cleaning", "Ne pas toucher (No)", "nettoyage en plus"],
+            ["Conformal Coating", "Ne pas toucher (No)", "vernis de protection"],
+            ["Packaging", "Ne pas toucher (Antistatic bubble film)", "emballage à bulles antistatique"],
+            ["Special stencil", "Ne pas toucher (No)", "pochoir spécial"],
+            ["Depanel boards & edge rail before delivery", "Yes", "retirer les bandes de bord avant l’envoi"],
+            ["Solder Paste", "Ne pas toucher (High temp.)", "pâte à souder courante"],
+            ["Flying Probe Test", "Ne pas toucher (No)", "test électrique en plus"],
+            ["Nitrogen reflow soldering", "Ne pas toucher (No)", "soudure sous azote"],
+            ["Function test", "Ne pas toucher (No)", "essai de la carte"],
+            ["Assembly remark", "Ne pas toucher (No)", "message à l’atelier"],
+            ["PCB Build Time", "Ne pas toucher (24 hours, PCBA Only)", "délai de fabrication"]
+          ],
+          "mots": [
+            ["Advanced Options", "options avancées"],
+            ["NEXT", "suite"],
+            ["Calculated Price", "prix calculé, sans l’assemblage"],
+            ["Web Price, Desktop Price", "prix du site, prix de leur logiciel"],
+            ["Shipping Estimate", "port estimé"],
+            ["I agree to the Terms and Conditions", "j’accepte les conditions : déjà coché"],
+            ["Yes / No", "oui / non"]
+          ]
+        },
+        {
+          "titre": "Trouver les supercondensateurs",
+          "sur_le_site": true,
+          "verifie": true,
+          "image": "composants-reserve",
+          "alt": "La liste des composants de la réserve : la ligne SC1 à SC6 est sans pièce, « No Part Selected » et « Search » entourés",
+          "texte": "Déposer les deux fichiers de la réserve, comme à l’étape 5. Le site lit 6 articles et en trouve 5 : c’est normal.",
+          "gestes": ["La ligne SC1 à SC6 affiche **No Part Selected** : ce sont les supercondensateurs.", "Cliquer **Search** sur cette ligne. Ils n’ont pas été achetés ? Cliquer **NEXT** et passer deux écrans."],
+          "mots": [
+            ["No Part Selected", "aucune pièce choisie"],
+            ["Search", "chercher"],
+            ["Unmatched components", "composants non trouvés"],
+            ["parts not selected", "articles sans pièce choisie"],
+            ["Bottom Designator", "repère sur la face du dessous"],
+            ["Pre-order", "commander la pièce d’avance"],
+            ["NEXT", "suite"],
+            ["Both Sides, Top Designator", "deux faces, repère sur la face du dessus"],
+            ["Comment, Footprint, Matched Part Detail", "référence, forme, article trouvé"],
+            ["Qty, Source, Lib Type, Total Cost, Select", "quantité, origine, genre de pièce, prix, à poser"],
+            ["Uploaded BOM Data, Review Matched Parts", "notre liste, les articles trouvés"],
+            ["Complete File, Upload BOM/CPL, Add Part", "télécharger la liste, en envoyer une autre, ajouter une pièce"],
+            ["Please carefully check the packages of selected parts", "vérifier la forme des pièces choisies"]
+          ]
+        },
+        {
+          "titre": "Prendre les pièces achetées",
+          "sur_le_site": true,
+          "verifie": false,
+          "image": "mon-stock",
+          "alt": "La fenêtre « Search Parts », l’onglet « My Inventory » entouré, encore vide",
+          "texte": "Notre compte n’a pas ces pièces : la liste est vide sur la capture. Le choix lui-même n’a pas été vu.",
+          "gestes": [
+            "Ouvrir **My Inventory** : les 12 pièces achetées à l’étape 3 doivent y être. Les choisir."
+          ],
+          "notes": [
+            "La liste est vide ? L’achat n’est pas encore arrivé : attendre, le projet reste enregistré."
+          ],
+          "mots": [
+            ["My Inventory", "mes pièces en réserve"],
+            ["Search Parts", "chercher une pièce"],
+            ["Public inventory", "catalogue du fabricant : il ne les propose pas"],
+            ["My Lists", "mes listes"],
+            ["You have no inventory", "aucune pièce en réserve"],
+            ["Part, Operate", "pièce, action"],
+            ["JLCPCB Parts, Global Sourcing Parts, Consigned Parts", "pièces du fabricant, achetées ailleurs par lui, envoyées par nous"],
+            ["Click here to create inventory", "cliquer ici pour acheter des pièces"],
+            ["Top Designator, Comment, Footprint, Qty", "repère, référence, forme, quantité"]
+          ]
+        },
+        {
+          "titre": "Ou commander sans les supercondensateurs",
+          "sur_le_site": true,
+          "verifie": true,
+          "image": "sans-pieces",
+          "alt": "La fenêtre « Project has unselected parts », les boutons « Do not place » et « Select parts » entourés",
+          "texte": "Cette fenêtre s’ouvre après **NEXT**, s’il manque une pièce.",
+          "gestes": ["**Do not place** : recevoir la carte sans eux, et les souder soi-même.", "**Select parts** : revenir les choisir."],
+          "mots": [
+            ["Project has unselected parts", "il reste des pièces non choisies"],
+            ["Do not place", "ne pas les poser"],
+            ["Select parts", "choisir les pièces"],
+            ["NEXT", "suite"],
+            ["If you don’t want to place those parts, just go ahead", "pour ne pas les poser, continuer"]
+          ]
+        },
+        {
+          "titre": "Contrôler l’aperçu, dessus et dessous",
+          "sur_le_site": true,
+          "verifie": true,
+          "image": "apercu-reserve",
+          "alt": "L’aperçu de la face du dessous de la réserve ; le bouton « Bottom », une puce et « NEXT » entourés",
+          "gestes": ["Cliquer **Bottom** : les puces sont dessous.", "Contrôler les douze petites puces : le point violet à côté du triangle blanc, comme à l’étape 6.", "Cliquer **NEXT**."],
+          "notes": [
+            "Avec les supercondensateurs, cliquer aussi **Top** : la patte + de chacun doit tomber sur la pastille carrée. Non vu : nous ne les avions pas."
+          ],
+          "mots": [
+            ["Top, Bottom", "dessus, dessous"],
+            ["NEXT", "suite"],
+            ["Select all top parts, Select all bottom parts", "tout sélectionner : ne pas cocher"],
+            ["Simplify Model", "dessin simplifié"],
+            ["Bottom Designator, JLCPCB Part #, Comment, Footprint", "repère dessous, référence chez JLCPCB, nom, forme"],
+            ["The preview for reference only", "aperçu indicatif : le fabricant recontrôle après la commande"]
+          ]
+        },
+        {
+          "titre": "Vérifier le prix et mettre au panier",
+          "sur_le_site": true,
+          "verifie": true,
+          "image": "total-reserve",
+          "alt": "Le détail du prix de la carte de la réserve : total 101,75 dollars, « Product Description » et « SAVE TO CART » entourés",
+          "gestes": ["**Total Price** : 101,75 $ le jour des captures, sans les supercondensateurs.", "**Product Description** : le même choix que pour la carte principale.", "Cliquer **SAVE TO CART**."],
+          "mots": [
+            ["Total Price", "total, hors port et taxes"],
+            ["Product Description", "nature de l’objet, pour la douane"],
+            ["Special Offer", "prix réduit du petit circuit"],
+            ["Feeders Loading fee", "chargement des composants"],
+            ["PCB assembly fixture", "gabarit pour tenir la carte"],
+            ["Packaging fee", "emballage"],
+            ["Depanel boards & edge rail before delivery", "retrait des bandes de bord"],
+            ["SAVE TO CART", "mettre au panier"],
+            ["Charge Details, PCB Price, Standard PCBA Price", "détail du prix : circuit, puis assemblage"],
+            ["Setup Fee, Stencil, Components", "mise en route, pochoirs, composants"],
+            ["SMT Assembly, Manual Assembly, Hand-soldering labor fee", "pose par machine, pose à la main, main-d’œuvre"],
+            ["Via Covering, Panel, Large Size", "vernis des trous, planche, grande taille : gratuits ici"],
+            ["Build Time, Assembly", "délai de fabrication, d’assemblage"],
+            ["Weight, Remark", "poids, message : laisser vide"]
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Panier et paiement",
+      "ecrans": [
+        {
+          "titre": "Relire le panier",
+          "sur_le_site": true,
+          "verifie": true,
+          "image": "panier",
+          "alt": "Le panier avec les deux cartes, la case qui sélectionne tout et le bouton « Secure Checkout » entourés",
+          "texte": "Ouvrir le panier, en haut à droite. Il doit montrer quatre lignes : cinq circuits nus et deux cartes équipées, pour chaque carte.",
+          "gestes": ["Cocher la case du haut, pour tout prendre en un seul envoi.", "Cliquer **Secure Checkout**. Rien n’est encore payé."],
+          "notes": [
+            "Le port affiché ici est une estimation. Le bon d’achat (**Coupons**) dépend du compte : ne pas compter dessus."
+          ],
+          "mots": [
+            ["Shopping cart", "panier"],
+            ["Merchandise Total", "total des cartes"],
+            ["Shipping Estimated", "port estimé"],
+            ["Coupons", "bons d’achat"],
+            ["Subtotal", "sous-total, sans la TVA"],
+            ["Est. shipping date", "date d’envoi prévue"],
+            ["Order won’t be shipped until all items are ready", "tout part ensemble"],
+            ["Order on JLCONE Desktop", "publicité pour leur logiciel"],
+            ["Secure Checkout", "passer au paiement"],
+            ["Add new item", "ajouter un article"],
+            ["Item, Qty, Build Time, Price", "article, quantité, délai, prix"],
+            ["PCB prototype, Standard PCBA, Economic PCBA", "circuit nu, cartes assemblées, et leur numéro, masqué ici"],
+            ["Assemble Both Sides, Assemble top side", "deux faces équipées, dessus équipé"],
+            ["Customer #", "référence à soi, facultative"],
+            ["Product Details, Edit Order", "détails, modifier"],
+            ["Weight", "poids"],
+            ["Payment method may vary by country", "les moyens de paiement dépendent du pays"]
+          ]
+        },
+        {
+          "titre": "Choisir le transporteur",
+          "sur_le_site": true,
+          "verifie": true,
+          "image": "douane",
+          "bloc": "comparaison",
+          "alt": "Le choix du transporteur, « FedEx Express (DDP) », le total de 279,94 dollars et « Continue » entourés",
+          "texte": "Remplir d’abord l’adresse (étape 2, écran 4). Prendre un envoi **DDP** : TVA et frais européens sont payés tout de suite. Avec un envoi **CPT**, le livreur les réclame, avec ses propres frais.",
+          "gestes": ["Choisir **FedEx Express (DDP)** : le moins cher des deux **DDP** le jour des captures.", "Lire **Grand Total** et le comparer au tableau ci-dessous.", "Très différent ? S’arrêter et lire l’étape 9. Sinon, cliquer **Continue**."],
+          "mots": [
+            ["Shipping Method", "transporteur"],
+            ["DDP, FedEx Express (DDP)", "TVA et douane payées d’avance, par JLCPCB"],
+            ["CPT", "TVA et douane payées à la livraison"],
+            ["FCA, Use My own Freight Account", "transporteur à soi : pour les entreprises"],
+            ["business days", "jours ouvrés"],
+            ["Merchandise Total, Shipping Estimate", "total des cartes, port"],
+            ["Customs duties & taxes", "TVA et frais de douane"],
+            ["Duty & Tax Disbursement Fee", "frais du transporteur qui avance les taxes"],
+            ["Union Handling Fee / UHF", "frais européens de traitement"],
+            ["IOSS", "régime de TVA des petits colis"],
+            ["Grand Total", "total à payer"],
+            ["Continue", "continuer"],
+            ["Global Standard Direct Line", "envoi lent, sans douane payée d’avance"],
+            ["Discount", "réduction"],
+            ["Apply coupons in the payment section", "les bons d’achat s’utilisent au paiement"],
+            ["Back to Cart", "retour au panier"]
+          ]
+        },
+        {
+          "titre": "Choisir quand payer",
+          "sur_le_site": true,
+          "verifie": true,
+          "image": "paiement",
+          "alt": "Le bloc « Submit Order », « Review Before Payment » et le bouton « Submit Order » entourés",
+          "gestes": ["Cocher **Review Before Payment** : le fabricant relit les fichiers d’abord, et on ne paie qu’ensuite.", "Cliquer **Submit Order** : la commande part. Nous nous sommes arrêtés juste avant."],
+          "notes": [
+            "La suite, dont la page où l’on entre sa carte bancaire, n’a pas été vue."
+          ],
+          "mots": [
+            ["Pay Directly (recommended)", "payer tout de suite, remboursé si les fichiers sont refusés"],
+            ["Review Before Payment", "relecture avant paiement : de 10 minutes à 4 heures, en semaine"],
+            ["Submit Order", "envoyer la commande"],
+            ["Discount, Apply coupons in the payment section", "réduction : bons d’achat au moment de payer"],
+            ["Change", "modifier"],
+            ["Shipping Method", "transporteur choisi"],
+            ["Merchandise Total, Shipping Estimate", "total des cartes, port"],
+            ["Customs duties & taxes, Grand Total", "TVA et frais de douane, total à payer"],
+            ["business days", "jours ouvrés"]
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "En cas de problème",
+      "ecrans": [
+        {
+          "titre": "Avant d’avoir commandé",
+          "sur_le_site": false,
+          "verifie": true,
+          "notes": [
+            "**L’aperçu ne s’ouvre pas** : il est resté bloqué une fois pour chaque carte. Recharger la page, puis **NEXT**.",
+            "**Le bouton des supercondensateurs ne fait rien** : cela nous est arrivé. Recharger la fiche, se reconnecter, réessayer. Sinon, les laisser de côté et commander la réserve sans eux.",
+            "**PCB Assembly est grisé** : remettre **Surface Finish** sur **HASL(with lead)**.",
+            "**Le site lit une autre taille** : ce n’est pas le bon fichier zip. Le télécharger de nouveau, sans l’ouvrir."
+          ],
+          "mots": [
+            ["L’aperçu ne s’ouvre pas", "message « Processing files… » sans fin"],
+            ["Le bouton des supercondensateurs ne fait rien", "« Add to My Part Lib for Assembly », étape 3"],
+            ["PCB Assembly est grisé", "l’assemblage ne s’allume pas"],
+            ["Le site lit une autre taille", "ligne « Detected… » de l’étape 4"],
+            ["NEXT", "suite"],
+            ["Surface Finish, HASL(with lead)", "finition des pastilles, étain avec plomb"]
+          ]
+        },
+        {
+          "titre": "Pièce manquante, refus, prix différent",
+          "sur_le_site": false,
+          "verifie": false,
+          "texte": "Ces cas ne nous sont pas arrivés : ce sont des conseils de prudence.",
+          "notes": [
+            "**Pièce en rupture** : ne pas en prendre une autre qui lui ressemble. Attendre quelques jours, ou nous le signaler : la liste des composants doit changer.",
+            "**Fichier refusé** : ne pas le corriger soi-même. Garder le message du fabricant et nous l’envoyer.",
+            "**Message du fabricant** : une question sur le sens d’une puce se règle avec l’aperçu de l’étape 6. Dans le doute, répondre de suspendre la commande.",
+            "**Prix très différent** : plus de 30 € d’écart avec le tableau de l’étape 8. Vérifier les quantités (5 et 2), les types Economic et Standard, puis le transporteur. Ne pas payer avant d’avoir compris."
+          ],
+          "mots": [
+            ["Pièce en rupture", "« parts not selected », ou stock à zéro"],
+            ["Fichier refusé", "commande rejetée à la relecture"],
+            ["Message du fabricant", "par e-mail, et sous « Messages » dans le compte"],
+            ["Prix très différent", "« Grand Total » loin du devis"]
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Après la commande",
+      "ecrans": [
+        {
+          "titre": "Suivre la commande",
+          "sur_le_site": true,
+          "verifie": false,
+          "image": "commandes",
+          "alt": "Le compte, « Order History », les onglets de suivi et « Messages » entourés ; aucune commande",
+          "texte": "Nous n’avons rien commandé : la page est vide sur la capture.",
+          "gestes": ["Dans **My Account**, ouvrir **Order History**.", "Suivre la commande : **In Production**, puis **Shipped**, avec le numéro de suivi du transporteur.", "Lire **Messages** chaque jour : une question sans réponse peut arrêter la fabrication."],
+          "notes": [
+            "D’après le site, le contrôle final de la pose (**DFM Analysis**) s’affiche ici 4 à 6 heures après la commande. Y revérifier le sens des puces."
+          ],
+          "mots": [
+            ["My Account", "mon compte"],
+            ["Order History", "historique des commandes"],
+            ["All Orders", "toutes les commandes"],
+            ["In Production", "en fabrication"],
+            ["Shipped", "envoyée"],
+            ["Review", "avis"],
+            ["Messages", "messages du fabricant"],
+            ["DFM Analysis", "contrôle avant fabrication"],
+            ["No orders found", "aucune commande"],
+            ["Product Details, Price, All Status, Operation", "article, prix, état, action"],
+            ["Order Type, Date, Order #, Gerber file name", "filtres : type, date, numéro, nom du fichier"],
+            ["PCB/PCBA/Stencil", "circuits, cartes assemblées, pochoirs"],
+            ["Flex Heater, 3D, CNC/Sheet Metal, JLCMC, PCB Layout, PCBA (Parts Selection)", "autres services, inutiles ici"],
+            ["Projects, Parts Manager, Payments", "projets, pièces, paiements"],
+            ["Add-On Services, Setting", "autres services, réglages du compte"],
+            ["Order Now", "commander"]
+          ]
+        },
+        {
+          "titre": "Contrôler le colis, puis monter",
+          "sur_le_site": false,
+          "verifie": false,
+          "texte": "À faire avant de brancher quoi que ce soit.",
+          "notes": [
+            "Compter : cinq cartes principales et cinq cartes de la réserve, dont deux équipées de chaque.",
+            "Regarder chaque carte équipée : aucune pièce de travers, tombée ou manquante.",
+            "Vérifier le sens des puces, comme à l’étape 6 : le repère gravé sur la puce du côté du triangle blanc.",
+            "Vérifier que les bandes de bord de la réserve sont retirées : 90 × 50 mm.",
+            "Un défaut ? Le photographier tout de suite et l’envoyer au fabricant, sans brancher la carte.",
+            "Tout est bon : reprendre à l’étape 14 de [la notice](/docs/porte/monter-la-porte). En équiper une seule porte d’abord."
+          ]
+        }
+      ]
+    }
+  ]
+}

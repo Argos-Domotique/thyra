@@ -44,6 +44,7 @@ Proposition de la recherche : DRV8871 avec limite abaissée (plafond matériel) 
 ## Position et blocage
 
 - Capteurs reed : Littelfuse 59140-010, étanche, IP67, 4,39 € ([Farnell](https://ie.farnell.com/littelfuse/59140-010/proximity-sensor-spst-no-0-5a/dp/4209284)) ; 59145-010 IP67, 9–13,5 mm de détection ([Bürklin](https://www.buerklin.com/en/p/littelfuse/proximity-switches-reed-switches/59145-010/29G300)). Contact d’alarme ABUS MK1010W 13,19 € ([RS](https://befr.rs-online.com/web/p/products/1365753)).
+  - *Retenu au ticket #29* : le 59140-010, à 3,74 € TTC chez [Reichelt](https://www.reichelt.com/fr/fr/shop/produit/capteur_reed_serie_59140_1_contact_no_10_w-260413) (relevé du 12 décembre 2026), avec son aimant 57140-000, 2,33 € TTC chez [DigiKey](https://www.digikey.fr/fr/products/detail/littelfuse-inc/57140-000/43978). Fiche « 59140 Series », révision du 20 septembre 2023 ([copie chez un distributeur](https://static.mercateo.com/45/46120173547f4560a0f07fe7c8fbf31a/pdf/59140010en.pdf)) : boîtier 23 × 14 × 6 mm, bride de 3 mm, deux trous 3,2 × 3,81 à 14 mm d’entraxe, vis M3 avec rondelle, inox ou laiton, 1 N·m ; fils de 300 ± 10 mm ; détection garantie à 6,8 mm avec le 57140, relâchement à 19 mm au plus (sensibilité S).
 - Aimant **sur le vantail**, capteurs sur le cadre (ouvert, fermé) : on détecte le vantail, pas la bobine.
 - Blocage = capteur cible non atteint dans ≈ 1,5 fois la durée normale, ou anomalie de courant. Sur blocage : arrêt, retour à une position connue, défaut verrouillé, alerte ; **jamais de nouvel essai en boucle**.
 - Fils longs : résistances de rappel externes 4,7 kΩ, filtrage RC, paires torsadées.
@@ -58,6 +59,7 @@ Proposition de la recherche : DRV8871 avec limite abaissée (plafond matériel) 
 
 ## Boîtier sans impression 3D
 
+- **Boîte retenue (ticket #34)** : Gewiss GW 44 208, IP56, 240 × 190 × 90 mm dedans, 16,10 € le 12 décembre 2026 chez [Blanc Habitat](https://www.blanc-habitat.com/boites-etanches/317999-boite-ip56-paroi-lisse-240x190x90-gewiss-gw44208) ; cotes : [fiche](https://www.gewiss.com/ww/en/products/product.1000002.1000088.GW44208) et [modèle STEP](https://www.gewiss.com/content/dam/gwdam/FILE/ZXF/gw44_lc_240-190-90.stp) du fabricant.
 - Gewiss GW44206, IP56, 150 × 110 × 70 mm, ≈ 15 € ([fiche](https://www.elettronew.com/en/external-junction-boxes/gewiss-junction-box-smooth-wall-ip56-150x110x70-mm-gw44206-31771.html)) : le JGY-370 y tient, arbre vers le bas par un joint à lèvre.
 - Legrand Plexo 105 × 105 × 55, IP55, 13,85 € ([Legrand](https://www.legrand.fr/pro/catalogue/boite-de-derivation-carree-plexo-dimensions-105x105x55mm-gris-ral7035)) ; suffisant sous toit.
 - Presse-étoupes M16/M20 IP68 ≈ 1–3 € (non vérifié). Supports et bobines imprimés en PETG ou ASA possibles, non nécessaires.

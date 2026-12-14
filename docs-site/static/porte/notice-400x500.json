@@ -1,0 +1,3559 @@
+{
+  "format": 2,
+  "prereglage": "400 × 500",
+  "passage_mm": {
+    "largeur": 400,
+    "hauteur": 500
+  },
+  "cote_rangement": "droite",
+  "avant_le_montage": {
+    "ouverture": {
+      "image": "notice-400x500-mur.svg",
+      "largeur_mm": 400,
+      "hauteur_mm": 500,
+      "mur_plein_mm": {
+        "gauche": 72,
+        "droite": 544,
+        "dessous": 30,
+        "dessus": 59
+      },
+      "retrait_montant_mm": 32,
+      "trous_fixation": [
+        {
+          "x_mm": -52,
+          "z_mm": 10
+        },
+        {
+          "x_mm": -52,
+          "z_mm": 255
+        },
+        {
+          "x_mm": -52,
+          "z_mm": 500
+        },
+        {
+          "x_mm": 924,
+          "z_mm": 10
+        },
+        {
+          "x_mm": 924,
+          "z_mm": 255
+        },
+        {
+          "x_mm": 924,
+          "z_mm": 500
+        }
+      ]
+    },
+    "debit": [
+      {
+        "designation": "Montant",
+        "section": "Tube 40×80×2, 3 trous Ø 7",
+        "materiau": "Aluminium 6060, profilé",
+        "quantite": 2,
+        "longueur_mm": 570,
+        "dimensions_mm": [
+          570
+        ],
+        "reference": "ALU-TR-40x80x2"
+      },
+      {
+        "designation": "U du haut",
+        "section": "U 40×40×3",
+        "materiau": "Aluminium 6060, profilé",
+        "quantite": 1,
+        "longueur_mm": 936,
+        "dimensions_mm": [
+          936
+        ],
+        "reference": "ALU-U-40x40x3"
+      },
+      {
+        "designation": "Couvre-joint",
+        "section": "Plat 30×3",
+        "materiau": "Aluminium 6060, profilé",
+        "quantite": 1,
+        "longueur_mm": 936,
+        "dimensions_mm": [
+          936
+        ],
+        "reference": "ALU-PLAT-30x3"
+      },
+      {
+        "designation": "Patin PEHD",
+        "section": "Plat 15×15",
+        "materiau": "PEHD",
+        "quantite": 2,
+        "longueur_mm": 936,
+        "dimensions_mm": [
+          936
+        ],
+        "reference": "PEHD-PLAQUE-15"
+      },
+      {
+        "designation": "Cornière de la fente basse",
+        "section": "Cornière 30×30×3",
+        "materiau": "Aluminium 6060, profilé",
+        "quantite": 2,
+        "longueur_mm": 936,
+        "dimensions_mm": [
+          936
+        ],
+        "reference": "ALU-CORNIERE-30x30x3"
+      },
+      {
+        "designation": "Vantail",
+        "section": "Tôle aluminium 3 mm, angles R 6",
+        "materiau": "Aluminium 5754, tôle",
+        "quantite": 1,
+        "longueur_mm": 472,
+        "dimensions_mm": [
+          540,
+          472
+        ],
+        "reference": "ALU-TOLE-3"
+      },
+      {
+        "designation": "Crémaillère",
+        "section": "Crémaillère module 1, 10×10, 150 dents",
+        "materiau": "Polyacétal (POM)",
+        "quantite": 1,
+        "longueur_mm": 472,
+        "dimensions_mm": [
+          472
+        ],
+        "reference": "CREMAILLERE-M1-POM"
+      },
+      {
+        "designation": "Boudin EPDM",
+        "section": "Boudin Ø 12",
+        "materiau": "EPDM",
+        "quantite": 1,
+        "longueur_mm": 500,
+        "dimensions_mm": [
+          500
+        ],
+        "reference": "EPDM-BOUDIN-12"
+      },
+      {
+        "designation": "Capot",
+        "section": "Tôle aluminium 1,5 mm pliée",
+        "materiau": "Aluminium 5754, tôle",
+        "quantite": 1,
+        "longueur_mm": 511,
+        "dimensions_mm": [
+          511,
+          670
+        ],
+        "reference": "ALU-TOLE-1,5"
+      },
+      {
+        "designation": "Cloison arrière",
+        "section": "Tôle aluminium 1,5 mm découpée",
+        "materiau": "Aluminium 5754, tôle",
+        "quantite": 1,
+        "longueur_mm": 570,
+        "dimensions_mm": [
+          570,
+          36
+        ],
+        "reference": "ALU-TOLE-1,5"
+      },
+      {
+        "designation": "Support du boîtier",
+        "section": "Équerre pliée 60×60, tôle 3 mm",
+        "materiau": "Aluminium 5754, tôle",
+        "quantite": 1,
+        "longueur_mm": 80,
+        "dimensions_mm": [
+          80,
+          120
+        ],
+        "reference": "ALU-TOLE-3"
+      },
+      {
+        "designation": "Mousse du joint",
+        "section": "Mousse EPDM adhésive 30×3, serrée à 2 mm, lumière 10×14",
+        "materiau": "Mousse EPDM adhésive",
+        "quantite": 1,
+        "longueur_mm": 30,
+        "dimensions_mm": [
+          30
+        ],
+        "reference": "MOUSSE-EPDM-30x3"
+      },
+      {
+        "designation": "Patte du ressort",
+        "section": "Patte 48×45,5 pliée à 19,8, tôle aluminium 1,5 mm",
+        "materiau": "Aluminium 5754, tôle",
+        "quantite": 1,
+        "longueur_mm": 65,
+        "dimensions_mm": [
+          48,
+          66
+        ],
+        "reference": "ALU-TOLE-1,5"
+      },
+      {
+        "designation": "Axe du levier",
+        "section": "Rond Ø 8",
+        "materiau": "Acier inoxydable",
+        "quantite": 1,
+        "longueur_mm": 92,
+        "dimensions_mm": [
+          92
+        ],
+        "reference": "INOX-ROND-8"
+      },
+      {
+        "designation": "Manivelle",
+        "section": "Tôle 3 mm, téton à 18 mm de l’axe",
+        "materiau": "Aluminium 5754, tôle",
+        "quantite": 1,
+        "longueur_mm": 38,
+        "dimensions_mm": [
+          38,
+          28
+        ],
+        "reference": "ALU-TOLE-3"
+      },
+      {
+        "designation": "Levier de débrayage",
+        "section": "Tôle 3 mm, bouts ronds",
+        "materiau": "Aluminium 5754, tôle",
+        "quantite": 1,
+        "longueur_mm": 101,
+        "dimensions_mm": [
+          101,
+          26
+        ],
+        "reference": "ALU-TOLE-3"
+      },
+      {
+        "designation": "Platine moteur",
+        "section": "Platine adaptatrice, tôle 3 mm",
+        "materiau": "Aluminium 5754, tôle",
+        "quantite": 1,
+        "longueur_mm": 226,
+        "dimensions_mm": [
+          226,
+          172
+        ],
+        "reference": "ALU-TOLE-3"
+      },
+      {
+        "designation": "Berceau du moteur",
+        "section": "Berceau, tôle 3 mm",
+        "materiau": "Aluminium 5754, tôle",
+        "quantite": 1,
+        "longueur_mm": 141,
+        "dimensions_mm": [
+          141,
+          32
+        ],
+        "reference": "ALU-TOLE-3"
+      },
+      {
+        "designation": "Arbre",
+        "section": "Rond Ø 8, coupé dans la même barre que l’axe du levier",
+        "materiau": "Acier inoxydable",
+        "quantite": 1,
+        "longueur_mm": 71,
+        "dimensions_mm": [
+          71
+        ],
+        "reference": "INOX-ROND-8"
+      },
+      {
+        "designation": "Patte du capteur",
+        "section": "Patte 28×43, tôle aluminium 1,5 mm, 2 trous Ø 3,5 et 2 trous Ø 4,9",
+        "materiau": "Aluminium 5754, tôle",
+        "quantite": 2,
+        "longueur_mm": 43,
+        "dimensions_mm": [
+          43,
+          28
+        ],
+        "reference": "ALU-TOLE-1,5"
+      },
+      {
+        "designation": "Équerre",
+        "section": "Cornière 30×30×3",
+        "materiau": "Aluminium 6060, profilé",
+        "quantite": 8,
+        "longueur_mm": 30,
+        "dimensions_mm": [
+          30
+        ],
+        "reference": "ALU-CORNIERE-30x30x3"
+      }
+    ],
+    "trous_fixation": {
+      "nombre": 6,
+      "diametre_mm": 7
+    },
+    "percages_boitier": [
+      {
+        "nom": "Passage de l’arbre",
+        "face": "fond",
+        "diametre_mm": 9,
+        "course_mm": 4,
+        "etancheite": "joint à lèvre et mousse"
+      },
+      {
+        "nom": "Vis du support 1",
+        "face": "fond",
+        "diametre_mm": 4.5,
+        "course_mm": 0,
+        "etancheite": "cordon de mastic"
+      },
+      {
+        "nom": "Vis du support 2",
+        "face": "fond",
+        "diametre_mm": 4.5,
+        "course_mm": 0,
+        "etancheite": "cordon de mastic"
+      },
+      {
+        "nom": "Vis du support 3",
+        "face": "fond",
+        "diametre_mm": 4.5,
+        "course_mm": 0,
+        "etancheite": "cordon de mastic"
+      },
+      {
+        "nom": "Vis du support 4",
+        "face": "fond",
+        "diametre_mm": 4.5,
+        "course_mm": 0,
+        "etancheite": "cordon de mastic"
+      },
+      {
+        "nom": "Bouton local",
+        "face": "couvercle",
+        "diametre_mm": 16,
+        "course_mm": 0,
+        "etancheite": "joint du bouton, IP67"
+      },
+      {
+        "nom": "LED tricolore",
+        "face": "couvercle",
+        "diametre_mm": 8,
+        "course_mm": 0,
+        "etancheite": "support étanche, IP67"
+      },
+      {
+        "nom": "Axe du levier",
+        "face": "couvercle",
+        "diametre_mm": 16.5,
+        "course_mm": 0,
+        "etancheite": "presse-étoupe, IP68"
+      },
+      {
+        "nom": "Presse-étoupe câble",
+        "face": "dessous",
+        "diametre_mm": 16.5,
+        "course_mm": 0,
+        "etancheite": "presse-étoupe, IP68"
+      },
+      {
+        "nom": "Presse-étoupe capteurs",
+        "face": "dessous",
+        "diametre_mm": 16.5,
+        "course_mm": 0,
+        "etancheite": "presse-étoupe, IP68"
+      }
+    ],
+    "pliages": [
+      {
+        "piece": "Capot",
+        "section": "Tôle aluminium 1,5 mm pliée",
+        "longueur_mm": 511,
+        "ailes_mm": [
+          588,
+          82
+        ],
+        "angle_deg": 90
+      },
+      {
+        "piece": "Support du boîtier",
+        "section": "Équerre pliée 60×60, tôle 3 mm",
+        "longueur_mm": 80,
+        "ailes_mm": [
+          60,
+          60
+        ],
+        "angle_deg": 90
+      },
+      {
+        "piece": "Patte du ressort",
+        "section": "Patte 48×45,5 pliée à 19,8, tôle aluminium 1,5 mm",
+        "longueur_mm": 48,
+        "ailes_mm": [
+          46,
+          20
+        ],
+        "angle_deg": 90
+      }
+    ]
+  },
+  "etapes": [
+    {
+      "numero": 1,
+      "titre": "La porte finie, sur le mur percé",
+      "reprend": [],
+      "sous_etapes": [
+        {
+          "numero": 1,
+          "image": "notice-400x500-01-1.svg",
+          "consignes": [
+            "Voici la porte finie, fixée sur le mur déjà percé, vue du côté protégé : le cadre, le vantail qui coulisse dans son guidage, le capot sur la zone de rangement et le boîtier au-dessus.",
+            "Chaque image cote ce qu’elle pose, en mm, depuis un bord ou un repère visible : les numéros renvoient au tableau sous l’image (gauche et droite vus du côté protégé). Toutes ces cotes sont aussi sur la planche 5/6."
+          ],
+          "pieces": [],
+          "quincaillerie": [],
+          "cotes": [
+            "Passage : 400 mm de large, 500 mm de haut, du seuil au dessous du U"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 2,
+          "image": "notice-400x500-01-2.svg",
+          "consignes": [
+            "On assemble d’abord la porte sur l’établi (étapes 2 à 9), puis on la fixe à ce mur, à l’étape 10.",
+            "Le boîtier se monte ensuite, morceau par morceau, sur la porte fixée au mur. Préparer l’ouverture du mur avant de commencer (voir « L’ouverture du mur », en tête de la notice). Les réglages du premier essai se font à la dernière étape, l’étape 20."
+          ],
+          "pieces": [],
+          "quincaillerie": [],
+          "cotes": [
+            "Ouverture du mur : 400 mm de large, 500 mm de haut",
+            "Mur plein autour : 72 mm à gauche, 544 mm à droite, 30 mm dessous, 59 mm dessus"
+          ],
+          "poses": [],
+          "liaisons": []
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "titre": "Découper le U et y visser les patins",
+      "reprend": [],
+      "sous_etapes": [
+        {
+          "numero": 1,
+          "image": "notice-400x500-02-1.svg",
+          "consignes": [
+            "Avant de commencer, couper les profilés à la scie à métaux, d’équerre, et les ébavurer (débit sur la planche 3/6) ; les tôles s’achètent découpées.",
+            "Le U du haut est le rail de la porte : il guide et porte le haut du vantail.",
+            "Y tracer la lumière, dans l’arête haute et avant, aux cotes de l’image. Le pignon du moteur et son arbre y passent pour atteindre la crémaillère, dans le U : sans elle, le moteur ne peut pas entraîner le vantail.",
+            "La découper : percer à Ø 5 des trous qui se touchent le long du fond, dans l’âme et dans l’aile ; scier les deux côtés à la scie à métaux ; casser la languette et ébavurer."
+          ],
+          "pieces": [
+            {
+              "designation": "U du haut",
+              "section": "U 40×40×3",
+              "quantite": 1,
+              "references": [
+                "ALU-U-40x40x3"
+              ]
+            }
+          ],
+          "quincaillerie": [],
+          "cotes": [
+            "U : 936 mm de gauche à droite, 40 mm d’avant en arrière, 40 mm de haut",
+            "Place de la lumière : de 455 mm du bord gauche du U à 453 mm de son bord droit",
+            "Lumière dans l’âme (le dessus) : 28 mm de large, 27 mm de profondeur depuis la face avant",
+            "Lumière dans l’aile avant : même largeur, 15 mm de haut depuis le dessus"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 2,
+          "image": "notice-400x500-02-2.svg",
+          "consignes": [
+            "Les patins sont deux bandes de plastique (PEHD) : le vantail glisse entre elles sans toucher l’aluminium du U. Aucune colle ne tient sur ce plastique : ils se vissent.",
+            "Retourner le U sur sa longueur et le poser à l’envers sur l’établi, ouverture vers le haut, comme sur l’image : son bord gauche reste à gauche, son aile avant (celle de la lumière) passe derrière, et le « bas du U » des cotes est en haut.",
+            "Percer chaque aile à Ø 4 aux cotes de l’image : 6 trous, tous les 171,2 mm. Dans l’aile avant, un trou s’en écarte un peu : il laisse la place à la patte d’un capteur.",
+            "Serrer un patin contre chaque aile, au ras du bord. Par chaque trou, percer le patin à Ø 2 sur 10 mm, pas plus, puis visser de l’extérieur, sans écraser le plastique.",
+            "Le vantail doit glisser entre les deux patins sans forcer : vérifier avec une chute de tôle."
+          ],
+          "pieces": [
+            {
+              "designation": "Patin PEHD",
+              "section": "Plat 15×15",
+              "quantite": 2,
+              "references": [
+                "PEHD-PLAQUE-15"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Patins PEHD vissés à travers les ailes du U",
+              "reference": "VIS-TOLE-3,5x13",
+              "article": "Vis autotaraudeuse inox A4 3,5×13",
+              "quantite": 12,
+              "mesure": "u"
+            }
+          ],
+          "cotes": [
+            "Patin avant : bord gauche au ras du bord gauche du U ; bas au ras du bas du U",
+            "Patin arrière : bord gauche au ras du bord gauche du U ; bas au ras du bas du U",
+            "6 × VIS-TOLE-3,5x13 : dans le U et le patin avant, à 40, 211,2, 382,4, 553,6, 724,8 et 890 mm du bord gauche du U ; à 6 mm du bas du U",
+            "6 × VIS-TOLE-3,5x13 : dans le U et le patin arrière, la première à 40 mm du bord gauche du U, puis tous les 171,2 mm, la dernière à 40 mm du bord droit du U ; à 6 mm du bas du U"
+          ],
+          "poses": [],
+          "liaisons": []
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "titre": "Équiper le vantail",
+      "reprend": [],
+      "sous_etapes": [
+        {
+          "numero": 1,
+          "image": "notice-400x500-03-1.svg",
+          "consignes": [
+            "Poser le vantail à plat sur l’établi, face protégée vers soi.",
+            "Dégraisser son chant haut et son bord de fermeture."
+          ],
+          "pieces": [
+            {
+              "designation": "Vantail",
+              "section": "Tôle aluminium 3 mm, angles R 6",
+              "quantite": 1,
+              "references": [
+                "ALU-TOLE-3"
+              ]
+            }
+          ],
+          "quincaillerie": [],
+          "cotes": [
+            "Vantail : 472 mm de gauche à droite, 3 mm d’avant en arrière, 540 mm de haut"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 2,
+          "image": "notice-400x500-03-2.svg",
+          "consignes": [
+            "Coller la crémaillère sur le chant haut à l’époxy, dents vers le haut, bout à bout avec le vantail. La tenir aux serre-joints le temps de la prise."
+          ],
+          "pieces": [
+            {
+              "designation": "Crémaillère",
+              "section": "Crémaillère module 1, 10×10, 150 dents",
+              "quantite": 1,
+              "references": [
+                "CREMAILLERE-M1-POM"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Crémaillère collée sur le chant haut du vantail",
+              "reference": "COLLE-EPOXY",
+              "article": "Colle époxy bi-composant Araldite, seringue 24 ml",
+              "quantite": 0.472,
+              "mesure": "m"
+            }
+          ],
+          "cotes": [
+            "Crémaillère : bord gauche au ras du bord gauche du vantail ; bord avant 3,5 mm devant le bord avant du vantail",
+            "Cordon de colle époxy : 472 mm, le long de la crémaillère, de son bord gauche à son bord droit"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 3,
+          "image": "notice-400x500-03-3.svg",
+          "consignes": [
+            "Coller le boudin EPDM sur le bord de fermeture, au mastic-colle."
+          ],
+          "pieces": [
+            {
+              "designation": "Boudin EPDM",
+              "section": "Boudin Ø 12",
+              "quantite": 1,
+              "references": [
+                "EPDM-BOUDIN-12"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Boudin EPDM collé sur le bord de fermeture",
+              "reference": "MASTIC-COLLE-MS",
+              "article": "Mastic-colle polymère intérieur-extérieur, cartouche 290 ml",
+              "quantite": 0.5,
+              "mesure": "m"
+            }
+          ],
+          "cotes": [
+            "Boudin : bord avant 4,5 mm devant le bord avant du vantail ; bas 20 mm au-dessus du bas du vantail",
+            "Cordon de mastic-colle : 500 mm, le long du boudin, de son bas à son haut"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 4,
+          "image": "notice-400x500-03-4.svg",
+          "consignes": [
+            "Coller l’aimant sur la face protégée du vantail, à son bord arrière, à l’époxy (position sur la planche 2/6) : dos plat contre le vantail, bride et trous en bas."
+          ],
+          "pieces": [
+            {
+              "designation": "Aimant",
+              "section": "Littelfuse 57140-000, aimant du 59140, 23×14×6",
+              "quantite": 1,
+              "references": [
+                "AIMANT-REED"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Aimant collé sur le vantail",
+              "reference": "COLLE-EPOXY",
+              "article": "Colle époxy bi-composant Araldite, seringue 24 ml",
+              "quantite": 0.023,
+              "mesure": "m"
+            }
+          ],
+          "cotes": [
+            "Aimant : milieu 15 mm à gauche du bord droit du vantail ; milieu 29 mm sous le haut du vantail",
+            "Cordon de colle époxy : 23 mm, le long de l’aimant, de son bord gauche à son bord droit"
+          ],
+          "poses": [],
+          "liaisons": []
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "titre": "Assembler le guidage sur le montant côté fermeture",
+      "reprend": [],
+      "sous_etapes": [
+        {
+          "numero": 1,
+          "image": "notice-400x500-04-1.svg",
+          "consignes": [
+            "Couper trois équerres de 30 mm dans la cornière 30 × 30 × 3 : une pour le U, à une aile de 20 mm, et deux pour les cornières de la fente basse (sous-étape suivante).",
+            "Présenter le montant côté fermeture debout, contre le bout du U, au ras du haut.",
+            "Poser l’équerre du U derrière le bout du U, aile de 20 mm contre le montant, au ras du haut. Percer à Ø 4,9 en place, à travers l’équerre, puis poser les rivets."
+          ],
+          "pieces": [
+            {
+              "designation": "Montant",
+              "section": "Tube 40×80×2, 3 trous Ø 7",
+              "quantite": 1,
+              "references": [
+                "ALU-TR-40x80x2"
+              ]
+            },
+            {
+              "designation": "Équerre",
+              "section": "Cornière 30×30×3, coupée à 30, une aile à 20",
+              "quantite": 1,
+              "references": [
+                "ALU-CORNIERE-30x30x3"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Équerres du U et des cornières sur les montants (30 mm de cornière à chaque bout)",
+              "reference": "ALU-CORNIERE-30x30x3",
+              "article": "Cornière aluminium 6060 30×30×3, coupe au cm",
+              "quantite": 0.09,
+              "mesure": "m"
+            },
+            {
+              "designation": "Rivets des équerres du U et des cornières (4 par équerre)",
+              "reference": "RIVET-ALU-4,8x10",
+              "article": "Rivet aveugle aluminium Ø 4,8 × 10",
+              "quantite": 4,
+              "mesure": "u"
+            }
+          ],
+          "cotes": [
+            "Montant côté fermeture : bord avant 20 mm devant le bord avant du U ; haut au ras du haut du U",
+            "Équerre du U côté fermeture : bord gauche au ras du bord gauche du U ; haut au ras du haut du U",
+            "2 × RIVET-ALU-4,8x10 : dans l’équerre du U côté fermeture et le U, à 13,5 mm du bord droit de l’équerre ; à 9 et 21 mm du bas de l’équerre",
+            "2 × RIVET-ALU-4,8x10 : dans l’équerre du U côté fermeture et le montant côté fermeture, à 8,5 mm du bord côté mur de l’équerre ; à 9 et 21 mm du bas de l’équerre",
+            "Équerres à couper : 3 × 30 mm de cornière 30 × 30 × 3 ; celles posées derrière le U gardent une aile de 20 mm"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 2,
+          "image": "notice-400x500-04-2.svg",
+          "consignes": [
+            "Poser les deux cornières de la fente basse, ailes debout face à face, à 2 mm du vantail de chaque côté.",
+            "Riveter de même une équerre sur l’aile couchée de chaque cornière et sur le montant."
+          ],
+          "pieces": [
+            {
+              "designation": "Cornière de la fente basse",
+              "section": "Cornière 30×30×3",
+              "quantite": 2,
+              "references": [
+                "ALU-CORNIERE-30x30x3"
+              ]
+            },
+            {
+              "designation": "Équerre",
+              "section": "Cornière 30×30×3, coupée à 30",
+              "quantite": 2,
+              "references": [
+                "ALU-CORNIERE-30x30x3"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Rivets des équerres du U et des cornières (4 par équerre)",
+              "reference": "RIVET-ALU-4,8x10",
+              "article": "Rivet aveugle aluminium Ø 4,8 × 10",
+              "quantite": 8,
+              "mesure": "u"
+            }
+          ],
+          "cotes": [
+            "Cornière avant : bord avant 6,5 mm derrière le bord avant du montant côté fermeture ; bas au ras du bas du montant côté fermeture",
+            "Cornière arrière : bord côté mur 6,5 mm devant le bord côté mur du montant côté fermeture ; bas au ras du bas du montant côté fermeture",
+            "Équerre de la cornière avant côté fermeture : bord gauche au ras du bord gauche de la cornière avant ; bord avant 3 mm devant le bord avant de la cornière avant ; bas 3 mm au-dessus du bas de la cornière avant",
+            "Équerre de la cornière arrière côté fermeture : bord gauche au ras du bord gauche de la cornière arrière ; bord avant 3 mm derrière le bord avant de la cornière arrière ; bas 3 mm au-dessus du bas de la cornière arrière",
+            "2 × RIVET-ALU-4,8x10 : dans l’équerre de la cornière avant côté fermeture et la cornière avant, à 13,5 mm du bord droit de l’équerre ; à 9 et 21 mm du bord avant de l’équerre",
+            "2 × RIVET-ALU-4,8x10 : dans l’équerre de la cornière avant côté fermeture et le montant côté fermeture, à 9 et 21 mm du bord avant de l’équerre ; à 13,5 mm du haut de l’équerre",
+            "2 × RIVET-ALU-4,8x10 : dans l’équerre de la cornière arrière côté fermeture et la cornière arrière, à 13,5 mm du bord droit de l’équerre ; à 9 et 21 mm du bord avant de l’équerre",
+            "2 × RIVET-ALU-4,8x10 : dans l’équerre de la cornière arrière côté fermeture et le montant côté fermeture, à 9 et 21 mm du bord avant de l’équerre ; à 13,5 mm du haut de l’équerre"
+          ],
+          "poses": [],
+          "liaisons": []
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "titre": "Glisser le vantail et fermer le cadre",
+      "reprend": [
+        3
+      ],
+      "sous_etapes": [
+        {
+          "numero": 1,
+          "image": "notice-400x500-05-1.svg",
+          "consignes": [
+            "Glisser le vantail équipé par le bout ouvert du guidage : en haut entre les patins, en bas dans la fente, crémaillère vers le haut, boudin du côté fermeture."
+          ],
+          "pieces": [],
+          "quincaillerie": [],
+          "cotes": [
+            "Vantail : bord gauche 12 mm à droite du bord gauche du U ; bord avant 18,5 mm derrière le bord avant du U ; haut 20 mm sous le haut du U"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 2,
+          "image": "notice-400x500-05-2.svg",
+          "consignes": [
+            "Poser le montant côté rangement contre le bout du U et le riveter comme le premier : l’équerre du U derrière le U, aile de 20 mm contre le montant."
+          ],
+          "pieces": [
+            {
+              "designation": "Montant",
+              "section": "Tube 40×80×2, 3 trous Ø 7",
+              "quantite": 1,
+              "references": [
+                "ALU-TR-40x80x2"
+              ]
+            },
+            {
+              "designation": "Équerre",
+              "section": "Cornière 30×30×3, coupée à 30, une aile à 20",
+              "quantite": 1,
+              "references": [
+                "ALU-CORNIERE-30x30x3"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Équerres du U et des cornières sur les montants (30 mm de cornière à chaque bout)",
+              "reference": "ALU-CORNIERE-30x30x3",
+              "article": "Cornière aluminium 6060 30×30×3, coupe au cm",
+              "quantite": 0.09,
+              "mesure": "m"
+            },
+            {
+              "designation": "Rivets des équerres du U et des cornières (4 par équerre)",
+              "reference": "RIVET-ALU-4,8x10",
+              "article": "Rivet aveugle aluminium Ø 4,8 × 10",
+              "quantite": 4,
+              "mesure": "u"
+            }
+          ],
+          "cotes": [
+            "Montant côté rangement : bord avant 20 mm devant le bord avant du U ; haut au ras du haut du U",
+            "Équerre du U côté rangement : bord droit au ras du bord droit du U ; haut au ras du haut du U",
+            "2 × RIVET-ALU-4,8x10 : dans l’équerre du U côté rangement et le U, à 13,5 mm du bord gauche de l’équerre ; à 9 et 21 mm du bas de l’équerre",
+            "2 × RIVET-ALU-4,8x10 : dans l’équerre du U côté rangement et le montant côté rangement, à 8,5 mm du bord côté mur de l’équerre ; à 9 et 21 mm du bas de l’équerre",
+            "Équerres à couper : 3 × 30 mm de cornière 30 × 30 × 3 ; celles posées derrière le U gardent une aile de 20 mm"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 3,
+          "image": "notice-400x500-05-3.svg",
+          "consignes": [
+            "Riveter de même une équerre sur l’aile couchée de chaque cornière et sur le montant."
+          ],
+          "pieces": [
+            {
+              "designation": "Équerre",
+              "section": "Cornière 30×30×3, coupée à 30",
+              "quantite": 2,
+              "references": [
+                "ALU-CORNIERE-30x30x3"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Rivets des équerres du U et des cornières (4 par équerre)",
+              "reference": "RIVET-ALU-4,8x10",
+              "article": "Rivet aveugle aluminium Ø 4,8 × 10",
+              "quantite": 8,
+              "mesure": "u"
+            }
+          ],
+          "cotes": [
+            "Équerre de la cornière avant côté rangement : bord droit au ras du bord droit de la cornière avant ; bord avant 3 mm devant le bord avant de la cornière avant ; bas 3 mm au-dessus du bas de la cornière avant",
+            "Équerre de la cornière arrière côté rangement : bord droit au ras du bord droit de la cornière arrière ; bord avant 3 mm derrière le bord avant de la cornière arrière ; bas 3 mm au-dessus du bas de la cornière arrière",
+            "2 × RIVET-ALU-4,8x10 : dans l’équerre de la cornière avant côté rangement et la cornière avant, à 13,5 mm du bord gauche de l’équerre ; à 9 et 21 mm du bord avant de l’équerre",
+            "2 × RIVET-ALU-4,8x10 : dans l’équerre de la cornière avant côté rangement et le montant côté rangement, à 9 et 21 mm du bord avant de l’équerre ; à 13,5 mm du haut de l’équerre",
+            "2 × RIVET-ALU-4,8x10 : dans l’équerre de la cornière arrière côté rangement et la cornière arrière, à 13,5 mm du bord gauche de l’équerre ; à 9 et 21 mm du bord avant de l’équerre",
+            "2 × RIVET-ALU-4,8x10 : dans l’équerre de la cornière arrière côté rangement et le montant côté rangement, à 9 et 21 mm du bord avant de l’équerre ; à 13,5 mm du haut de l’équerre"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 4,
+          "image": "notice-400x500-05-4.svg",
+          "consignes": [
+            "Faire courir le vantail à la main d’un bout à l’autre : il ne doit ni frotter ni coincer."
+          ],
+          "pieces": [],
+          "quincaillerie": [],
+          "cotes": [],
+          "poses": [],
+          "liaisons": []
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "titre": "Poser le couvre-joint",
+      "reprend": [],
+      "sous_etapes": [
+        {
+          "numero": 1,
+          "image": "notice-400x500-06-1.svg",
+          "consignes": [
+            "Poser le couvre-joint sur le dessus du U, contre le côté du mur, d’un montant à l’autre."
+          ],
+          "pieces": [
+            {
+              "designation": "Couvre-joint",
+              "section": "Plat 30×3",
+              "quantite": 1,
+              "references": [
+                "ALU-PLAT-30x3"
+              ]
+            }
+          ],
+          "quincaillerie": [],
+          "cotes": [
+            "Couvre-joint : bord gauche au ras du bord gauche du U ; bord avant 10 mm devant le bord côté mur du U"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 2,
+          "image": "notice-400x500-06-2.svg",
+          "consignes": [
+            "Le riveter sur le U tous les 181,2 mm : percer à Ø 4,9 à travers le plat et le U."
+          ],
+          "pieces": [],
+          "quincaillerie": [
+            {
+              "designation": "Rivets du couvre-joint sur le U",
+              "reference": "RIVET-ALU-4,8x10",
+              "article": "Rivet aveugle aluminium Ø 4,8 × 10",
+              "quantite": 6,
+              "mesure": "u"
+            }
+          ],
+          "cotes": [
+            "6 × RIVET-ALU-4,8x10 : dans le couvre-joint et le U, le premier à 15 mm du bord gauche du couvre-joint, puis tous les 181,2 mm, le dernier à 15 mm du bord droit du couvre-joint ; à 5 mm du bord avant du couvre-joint"
+          ],
+          "poses": [],
+          "liaisons": []
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "titre": "Poser les capteurs",
+      "reprend": [],
+      "sous_etapes": [
+        {
+          "numero": 1,
+          "image": "notice-400x500-07-1.svg",
+          "consignes": [
+            "Percer la patte aux cotes de l’image : en haut, deux trous Ø 4,9 pour les rivets ; en bas, deux trous Ø 3,5 pour le capteur. Ébavurer.",
+            "Sur l’établi, poser le dos plat du capteur contre la patte, bride en bas. Passer une vis M3 dans chaque trou de la patte et de la bride ; côté capteur, une rondelle puis un écrou frein. Serrer sans écraser la bride (1 N·m au plus).",
+            "Vantail fermé, présenter la patte contre la face avant du U : le capteur passe sous le U, en face de l’aimant, à 6,5 mm de lui. Percer l’aile avant du U à Ø 4,9 à travers les deux trous du haut, puis poser les rivets."
+          ],
+          "pieces": [
+            {
+              "designation": "Patte du capteur",
+              "section": "Patte 28×43, tôle aluminium 1,5 mm, 2 trous Ø 3,5 et 2 trous Ø 4,9",
+              "quantite": 1,
+              "references": [
+                "ALU-TOLE-1,5"
+              ]
+            },
+            {
+              "designation": "Capteur reed",
+              "section": "Littelfuse 59140-010, reed étanche IP67 à bride, 23×14×6",
+              "quantite": 1,
+              "references": [
+                "REED-ETANCHE"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Capteurs reed vissés sur leur patte (2 vis M3 par capteur)",
+              "reference": "VIS-INOX-M3x10",
+              "article": "Vis tête cylindrique inox A2 M3×10",
+              "quantite": 2,
+              "mesure": "u"
+            },
+            {
+              "designation": "Rondelles des vis des capteurs (2 par capteur)",
+              "reference": "RONDELLE-INOX-M3",
+              "article": "Rondelle plate inox A2 M3",
+              "quantite": 2,
+              "mesure": "u"
+            },
+            {
+              "designation": "Écrous des vis des capteurs (2 par capteur)",
+              "reference": "ECROU-FREIN-M3",
+              "article": "Écrou frein inox A2 M3",
+              "quantite": 2,
+              "mesure": "u"
+            },
+            {
+              "designation": "Pattes des capteurs rivetées sur l’aile avant du U (2 rivets par patte)",
+              "reference": "RIVET-ALU-4,8x10",
+              "article": "Rivet aveugle aluminium Ø 4,8 × 10",
+              "quantite": 2,
+              "mesure": "u"
+            }
+          ],
+          "cotes": [
+            "Patte « fermée » : milieu 467 mm à gauche du bord droit du U ; haut 14 mm sous le haut du U",
+            "Capteur « fermée » : milieu 14 mm à droite du bord gauche de la patte « fermée » ; milieu 8 mm au-dessus du bas de la patte « fermée »",
+            "2 × VIS-INOX-M3x10 : dans la patte « fermée » et le capteur « fermée », à 7 et 21 mm du bord gauche de la patte ; à 4 mm du bas de la patte",
+            "2 × RONDELLE-INOX-M3 : dans le capteur « fermée » et la patte « fermée », à 4,5 et 18,5 mm du bord gauche du capteur ; à 3 mm du bas du capteur",
+            "2 × ECROU-FREIN-M3 : dans le capteur « fermée » et la patte « fermée », à 4,5 et 18,5 mm du bord gauche du capteur ; à 3 mm du bas du capteur",
+            "2 × RIVET-ALU-4,8x10 : dans la patte « fermée » et le U, à 5 et 23 mm du bord gauche de la patte ; à 6 mm du haut de la patte"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 2,
+          "image": "notice-400x500-07-2.svg",
+          "consignes": [
+            "Faire de même avec le capteur « ouverte » : percer sa patte, l’y visser, puis ouvrir le vantail à fond et riveter la patte au U, le capteur en face de l’aimant."
+          ],
+          "pieces": [
+            {
+              "designation": "Patte du capteur",
+              "section": "Patte 28×43, tôle aluminium 1,5 mm, 2 trous Ø 3,5 et 2 trous Ø 4,9",
+              "quantite": 1,
+              "references": [
+                "ALU-TOLE-1,5"
+              ]
+            },
+            {
+              "designation": "Capteur reed",
+              "section": "Littelfuse 59140-010, reed étanche IP67 à bride, 23×14×6",
+              "quantite": 1,
+              "references": [
+                "REED-ETANCHE"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Capteurs reed vissés sur leur patte (2 vis M3 par capteur)",
+              "reference": "VIS-INOX-M3x10",
+              "article": "Vis tête cylindrique inox A2 M3×10",
+              "quantite": 2,
+              "mesure": "u"
+            },
+            {
+              "designation": "Rondelles des vis des capteurs (2 par capteur)",
+              "reference": "RONDELLE-INOX-M3",
+              "article": "Rondelle plate inox A2 M3",
+              "quantite": 2,
+              "mesure": "u"
+            },
+            {
+              "designation": "Écrous des vis des capteurs (2 par capteur)",
+              "reference": "ECROU-FREIN-M3",
+              "article": "Écrou frein inox A2 M3",
+              "quantite": 2,
+              "mesure": "u"
+            },
+            {
+              "designation": "Pattes des capteurs rivetées sur l’aile avant du U (2 rivets par patte)",
+              "reference": "RIVET-ALU-4,8x10",
+              "article": "Rivet aveugle aluminium Ø 4,8 × 10",
+              "quantite": 2,
+              "mesure": "u"
+            }
+          ],
+          "cotes": [
+            "Patte « ouverte » : milieu 25 mm à gauche du bord droit du U ; haut 14 mm sous le haut du U",
+            "Capteur « ouverte » : milieu 14 mm à droite du bord gauche de la patte « ouverte » ; milieu 8 mm au-dessus du bas de la patte « ouverte »",
+            "2 × VIS-INOX-M3x10 : dans la patte « ouverte » et le capteur « ouverte », à 7 et 21 mm du bord gauche de la patte ; à 4 mm du bas de la patte",
+            "2 × RONDELLE-INOX-M3 : dans le capteur « ouverte » et la patte « ouverte », à 4,5 et 18,5 mm du bord gauche du capteur ; à 3 mm du bas du capteur",
+            "2 × ECROU-FREIN-M3 : dans le capteur « ouverte » et la patte « ouverte », à 4,5 et 18,5 mm du bord gauche du capteur ; à 3 mm du bas du capteur",
+            "2 × RIVET-ALU-4,8x10 : dans la patte « ouverte » et le U, à 5 et 23 mm du bord gauche de la patte ; à 6 mm du haut de la patte"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 3,
+          "image": "notice-400x500-07-3.svg",
+          "consignes": [
+            "Les fils des capteurs (300 mm) n’atteignent pas le boîtier : les prolonger par la rallonge, 1 m de câble à 4 conducteurs. Deux conducteurs par capteur, dans l’ordre que l’on veut ; noter la couleur de chaque paire.",
+            "Un raccord étanche est un manchon qui soude et isole deux fils quand on le chauffe : l’anneau d’étain du milieu les soude, la colle des deux bouts empêche l’eau d’entrer. Il en faut un par fil, quatre en tout.",
+            "Mener les fils des deux capteurs jusqu’au milieu, devant le U. Glisser un manchon sur chaque fil, croiser les brins dénudés sous l’anneau d’étain et chauffer au décapeur jusqu’à ce que l’étain fonde et que la colle déborde aux deux bouts.",
+            "Coller la rallonge contre la face avant du U, entre les rivets des pattes et les vis des patins, par des points de mastic-colle ; y tenir aussi les fils, loin du vantail. Laisser son autre bout libre, côté passage, jusqu’au câblage du boîtier."
+          ],
+          "pieces": [],
+          "quincaillerie": [
+            {
+              "designation": "Rallonge des capteurs, des raccords à la carte (1 m)",
+              "reference": "CABLE-4x0,22",
+              "article": "Câble blindé rond 4 × 0,22 mm², Ø 4,9, noir, au mètre (CBR422)",
+              "quantite": 1,
+              "mesure": "m"
+            },
+            {
+              "designation": "Raccords étanches des fils des capteurs sur la rallonge (2 par capteur)",
+              "reference": "RACCORD-ETANCHE-0,25",
+              "article": "Manchons thermorétractables à souder (anneaux d’étain et de colle), boîte de 50 dont 10 blancs de 0,25 à 0,34 mm²",
+              "quantite": 4,
+              "mesure": "u"
+            },
+            {
+              "designation": "Rallonge collée sur la face avant du U (points de mastic)",
+              "reference": "MASTIC-COLLE-MS",
+              "article": "Mastic-colle polymère intérieur-extérieur, cartouche 290 ml",
+              "quantite": 0.06,
+              "mesure": "m"
+            }
+          ],
+          "cotes": [
+            "4 × RACCORD-ETANCHE-0,25 : devant le U, à 228 et 264 mm du bord droit du U ; à 8 et 16 mm du bas du U",
+            "Rallonge des capteurs : 1000 mm ; contre la face avant du U, son axe à 12 mm au-dessus du bas du U, sur 255,4 mm depuis les raccords ; 744,5 mm restent libres pour le boîtier",
+            "Points de mastic-colle : 3 points de 20 mm sur la rallonge, le premier à 20 mm des raccords, puis tous les 107,7 mm"
+          ],
+          "poses": [],
+          "liaisons": []
+        }
+      ]
+    },
+    {
+      "numero": 8,
+      "titre": "Fermer la zone de rangement",
+      "reprend": [],
+      "sous_etapes": [
+        {
+          "numero": 1,
+          "image": "notice-400x500-08-1.svg",
+          "consignes": [
+            "Couper deux équerres dans la cornière.",
+            "Poser la cloison derrière le vantail, côté mur, à 2 mm du dos du vantail et au-delà de son boudin quand il est rangé."
+          ],
+          "pieces": [
+            {
+              "designation": "Cloison arrière",
+              "section": "Tôle aluminium 1,5 mm découpée",
+              "quantite": 1,
+              "references": [
+                "ALU-TOLE-1,5"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Équerres de la cloison arrière, en haut et en bas (30 mm de cornière chacune)",
+              "reference": "ALU-CORNIERE-30x30x3",
+              "article": "Cornière aluminium 6060 30×30×3, coupe au cm",
+              "quantite": 0.06,
+              "mesure": "m"
+            }
+          ],
+          "cotes": [
+            "Cloison : bord droit 478,5 mm à gauche du bord gauche du montant côté rangement ; bord côté mur au ras du bord côté mur du montant côté rangement ; bas au ras du bas du montant côté rangement",
+            "Équerres à couper : 2 × 30 mm de cornière 30 × 30 × 3 ; celles posées derrière le U gardent une aile de 20 mm"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 2,
+          "image": "notice-400x500-08-2.svg",
+          "consignes": [
+            "Riveter l’équerre du haut sur la cloison et sur le dos du U (aile de 20 mm contre la cloison)."
+          ],
+          "pieces": [
+            {
+              "designation": "Équerre",
+              "section": "Cornière 30×30×3, coupée à 30, une aile à 20",
+              "quantite": 1,
+              "references": [
+                "ALU-CORNIERE-30x30x3"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Rivets des équerres de la cloison arrière (4 par équerre)",
+              "reference": "RIVET-ALU-4,8x10",
+              "article": "Rivet aveugle aluminium Ø 4,8 × 10",
+              "quantite": 4,
+              "mesure": "u"
+            }
+          ],
+          "cotes": [
+            "Équerre du haut de la cloison : bord côté mur au ras du bord côté mur de la cloison ; haut au ras du haut de la cloison",
+            "2 × RIVET-ALU-4,8x10 : dans l’équerre du haut de la cloison et le U, à 13,5 mm du bord droit de l’équerre ; à 9 et 21 mm du bas de l’équerre",
+            "2 × RIVET-ALU-4,8x10 : dans l’équerre du haut de la cloison et la cloison, à 8,5 mm du bord côté mur de l’équerre ; à 9 et 21 mm du bas de l’équerre"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 3,
+          "image": "notice-400x500-08-3.svg",
+          "consignes": [
+            "Riveter l’équerre du bas sur la cloison et sur l’aile couchée de la cornière côté mur.",
+            "Vérifier à la main que le vantail passe sans toucher la cloison."
+          ],
+          "pieces": [
+            {
+              "designation": "Équerre",
+              "section": "Cornière 30×30×3, coupée à 30",
+              "quantite": 1,
+              "references": [
+                "ALU-CORNIERE-30x30x3"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Rivets des équerres de la cloison arrière (4 par équerre)",
+              "reference": "RIVET-ALU-4,8x10",
+              "article": "Rivet aveugle aluminium Ø 4,8 × 10",
+              "quantite": 4,
+              "mesure": "u"
+            }
+          ],
+          "cotes": [
+            "Équerre du bas de la cloison : bord avant 3 mm derrière le bord avant de la cloison ; bas 3 mm au-dessus du bas de la cloison",
+            "2 × RIVET-ALU-4,8x10 : dans l’équerre du bas de la cloison et la cornière arrière, à 13,5 mm du bord droit de l’équerre ; à 9 et 21 mm du bord avant de l’équerre",
+            "2 × RIVET-ALU-4,8x10 : dans l’équerre du bas de la cloison et la cloison, à 9 et 21 mm du bord avant de l’équerre ; à 13,5 mm du haut de l’équerre"
+          ],
+          "poses": [],
+          "liaisons": []
+        }
+      ]
+    },
+    {
+      "numero": 9,
+      "titre": "Poser le support du boîtier",
+      "reprend": [],
+      "sous_etapes": [
+        {
+          "numero": 1,
+          "image": "notice-400x500-09-1.svg",
+          "consignes": [
+            "Plier le support à angle droit sur un bord franc (étau, cornière serrée), ailes selon la planche 3/6.",
+            "Poser l’aile basse du support sur le dessus du U, au-dessus du passage, contre le bord du couvre-joint, aile haute côté protégé (position sur la planche 3/6)."
+          ],
+          "pieces": [
+            {
+              "designation": "Support du boîtier",
+              "section": "Équerre pliée 60×60, tôle 3 mm",
+              "quantite": 1,
+              "references": [
+                "ALU-TOLE-3"
+              ]
+            }
+          ],
+          "quincaillerie": [],
+          "cotes": [
+            "Support du boîtier : bord gauche 347 mm à droite du bord gauche du U ; bord côté mur contre le bord avant du couvre-joint"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 2,
+          "image": "notice-400x500-09-2.svg",
+          "consignes": [
+            "La riveter sur le U (4 rivets)."
+          ],
+          "pieces": [],
+          "quincaillerie": [
+            {
+              "designation": "Support du boîtier riveté sur le U (4 rivets)",
+              "reference": "RIVET-ALU-4,8x10",
+              "article": "Rivet aveugle aluminium Ø 4,8 × 10",
+              "quantite": 4,
+              "mesure": "u"
+            }
+          ],
+          "cotes": [
+            "4 × RIVET-ALU-4,8x10 : dans le support du boîtier et le U, à 15 et 65 mm du bord gauche du support du boîtier ; à 8 et 22 mm du bord côté mur du support du boîtier"
+          ],
+          "poses": [],
+          "liaisons": []
+        }
+      ]
+    },
+    {
+      "numero": 10,
+      "titre": "Fixer le cadre au mur",
+      "reprend": [],
+      "sous_etapes": [
+        {
+          "numero": 1,
+          "image": "notice-400x500-10-1.svg",
+          "consignes": [
+            "Partir du mur percé : vérifier l’ouverture, 400 × 500 mm d’équerre, et le mur plein autour (voir « L’ouverture du mur »).",
+            "Présenter le cadre contre le mur, côté protégé vers soi, le passage en face de l’ouverture : le dessus des cornières de la fente basse au ras du bas de l’ouverture, le dessous du U au ras de son haut, la face intérieure du montant côté fermeture à 32 mm de son bord. Le mettre de niveau."
+          ],
+          "pieces": [],
+          "quincaillerie": [],
+          "cotes": [
+            "Montant côté fermeture : face intérieure à 32 mm du bord gauche de l’ouverture",
+            "Cornières : dessus au ras du bas de l’ouverture",
+            "U : dessous au ras du haut de l’ouverture"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 2,
+          "image": "notice-400x500-10-2.svg",
+          "consignes": [
+            "Pointer les trous des montants sur le mur (ou les tracer depuis le coin bas de l’ouverture, cotes sur le dessin du mur) ; retirer le cadre, percer à Ø 10 et poser les chevilles."
+          ],
+          "pieces": [],
+          "quincaillerie": [
+            {
+              "designation": "Fixation au mur : une cheville par tire-fond (mur en maçonnerie)",
+              "reference": "CHEVILLE-NYLON-10",
+              "article": "Cheville nylon universelle 10×50",
+              "quantite": 6,
+              "mesure": "u"
+            }
+          ],
+          "cotes": [
+            "3 × CHEVILLE-NYLON-10 : dans le mur, en face des trous du montant côté fermeture, à 52 mm à gauche du bord gauche de l’ouverture ; à 10, 255 et 500 mm du bas de l’ouverture",
+            "3 × CHEVILLE-NYLON-10 : dans le mur, en face des trous du montant côté rangement, à 924 mm du bord gauche de l’ouverture ; à 10, 255 et 500 mm du bas de l’ouverture"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 3,
+          "image": "notice-400x500-10-3.svg",
+          "consignes": [
+            "Remettre le cadre en place ; visser un tire-fond avec sa rondelle dans chaque trou, sans déformer les montants."
+          ],
+          "pieces": [],
+          "quincaillerie": [
+            {
+              "designation": "Fixation au mur : un tire-fond par trou des montants",
+              "reference": "TIRE-FOND-INOX-6x120",
+              "article": "Tire-fond tête hexagonale inox A2 6×120 DIN 571",
+              "quantite": 6,
+              "mesure": "u"
+            },
+            {
+              "designation": "Fixation au mur : une rondelle par tire-fond",
+              "reference": "RONDELLE-INOX-M6",
+              "article": "Rondelle plate large inox A2 M6",
+              "quantite": 6,
+              "mesure": "u"
+            }
+          ],
+          "cotes": [
+            "3 × TIRE-FOND-INOX-6x120 : dans le montant côté fermeture, au milieu, à 20 mm du bord gauche du montant ; à 40, 285 et 530 mm du bas du montant",
+            "3 × TIRE-FOND-INOX-6x120 : dans le montant côté rangement, au milieu, à 20 mm du bord gauche du montant ; à 40, 285 et 530 mm du bas du montant",
+            "3 × RONDELLE-INOX-M6 : dans le montant côté fermeture, au milieu, à 20 mm du bord gauche du montant ; à 40, 285 et 530 mm du bas du montant",
+            "3 × RONDELLE-INOX-M6 : dans le montant côté rangement, au milieu, à 20 mm du bord gauche du montant ; à 40, 285 et 530 mm du bas du montant"
+          ],
+          "poses": [],
+          "liaisons": []
+        }
+      ]
+    },
+    {
+      "numero": 11,
+      "titre": "Préparer la boîte",
+      "reprend": [],
+      "sous_etapes": [
+        {
+          "numero": 1,
+          "image": "notice-400x500-11-1.svg",
+          "consignes": [
+            "Sur l’établi, percer la boîte et son couvercle selon la planche 4/6 (foret étagé), ébavurer. Le couvercle, livré avec elle, est dessiné à sa gauche.",
+            "Le passage de l’arbre est une lumière, car l’arbre monte quand on débraye : percer deux trous Ø 9, l’un 4 mm au-dessus de l’autre, et limer ce qui reste entre eux.",
+            "La boîte est vendue IP56 : elle ne laisse pas entrer l’eau. Pour qu’elle le reste, chaque trou percé sera refermé par sa pièce. « Passage de l’arbre » : joint à lèvre et mousse ; « Vis du support 1 », « Vis du support 2 », « Vis du support 3 », « Vis du support 4 » : cordon de mastic ; « Bouton local » : joint du bouton, IP67 ; « LED tricolore » : support étanche, IP67 ; « Axe du levier », « Presse-étoupe câble », « Presse-étoupe capteurs » : presse-étoupe, IP68.",
+            "Ne percer aucun autre trou, pas même les trous de fixation amorcés dans le fond : ils restent bouchés."
+          ],
+          "pieces": [
+            {
+              "designation": "Boîte étanche",
+              "section": "Gewiss GW 44 208, 254×200×98, IP56",
+              "quantite": 1,
+              "references": [
+                "GEWISS-GW44208"
+              ]
+            }
+          ],
+          "quincaillerie": [],
+          "cotes": [
+            "Boîte : 250 mm de gauche à droite, 72 mm d’avant en arrière, 196 mm de haut",
+            "Perçage « Passage de l’arbre », Ø 9, allongé de 4 mm vers le haut : dans le fond, à 136 mm du bord gauche de la boîte ; à 26,8 mm du bas de la boîte",
+            "Perçage « Vis du support 1 », Ø 4,5 : dans le fond, à 29 mm du bord gauche de la boîte ; à 43,8 mm du bas de la boîte",
+            "Perçage « Vis du support 2 », Ø 4,5 : dans le fond, à 29 mm du bord gauche de la boîte ; à 79,8 mm du bas de la boîte",
+            "Perçage « Vis du support 3 », Ø 4,5 : dans le fond, à 79 mm du bord gauche de la boîte ; à 43,8 mm du bas de la boîte",
+            "Perçage « Vis du support 4 », Ø 4,5 : dans le fond, à 79 mm du bord gauche de la boîte ; à 79,8 mm du bas de la boîte",
+            "Perçage « Bouton local », Ø 16 : dans le couvercle, à 107 mm du bord gauche du couvercle ; à 178,2 mm du bas du couvercle",
+            "Perçage « LED tricolore », Ø 8 : dans le couvercle, à 147 mm du bord gauche du couvercle ; à 178,2 mm du bas du couvercle",
+            "Perçage « Axe du levier », Ø 16,5 : dans le couvercle, à 166 mm du bord gauche du couvercle ; à 36,3 mm du bas du couvercle",
+            "Perçage « Presse-étoupe câble », Ø 16,5 : dans le dessous, à 213,8 mm du bord gauche de la boîte ; à 20,8 mm de son bord ouvert, côté couvercle",
+            "Perçage « Presse-étoupe capteurs », Ø 16,5 : dans le dessous, à 213,8 mm du bord gauche de la boîte ; à 48,8 mm de son bord ouvert, côté couvercle"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 2,
+          "image": "notice-400x500-11-2.svg",
+          "consignes": [
+            "Visser les deux presse-étoupes dessous, leur joint plat dehors contre la boîte, l’écrou dedans."
+          ],
+          "pieces": [
+            {
+              "designation": "Presse-étoupe",
+              "section": "Presse-étoupe M16, IP68",
+              "quantite": 2,
+              "references": [
+                "PRESSE-ETOUPE-M16"
+              ]
+            }
+          ],
+          "quincaillerie": [],
+          "cotes": [
+            "Presse-étoupe du câble : milieu 36,2 mm à gauche du bord droit de la boîte ; milieu 20,8 mm derrière le bord avant de la boîte",
+            "Presse-étoupe des capteurs : milieu 36,2 mm à gauche du bord droit de la boîte ; milieu 23,2 mm devant le bord côté mur de la boîte"
+          ],
+          "poses": [],
+          "liaisons": []
+        }
+      ]
+    },
+    {
+      "numero": 12,
+      "titre": "Fixer la boîte sur son support",
+      "reprend": [
+        11
+      ],
+      "sous_etapes": [
+        {
+          "numero": 1,
+          "image": "notice-400x500-12-1.svg",
+          "consignes": [
+            "Adosser le fond de la boîte à l’aile haute du support, le passage de l’arbre en face de la lumière du U.",
+            "Tracer sur l’aile les quatre trous du fond. Retirer la boîte, percer l’aile à Ø 4,5, ébavurer, remettre la boîte."
+          ],
+          "pieces": [],
+          "quincaillerie": [],
+          "cotes": [
+            "Boîte : bord gauche 14 mm à gauche du bord gauche du support du boîtier ; bord côté mur 2 mm derrière le bord avant du support du boîtier ; bas 27,8 mm sous le bas du support du boîtier"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 2,
+          "image": "notice-400x500-12-2.svg",
+          "consignes": [
+            "Visser la boîte sur le support par les trous du fond : vis par l’intérieur, une rondelle de chaque côté, écrou frein derrière l’aile.",
+            "Un cordon de mastic autour de chaque vis, côté intérieur."
+          ],
+          "pieces": [],
+          "quincaillerie": [
+            {
+              "designation": "Boîte vissée sur le support par les trous du fond (4 vis M4)",
+              "reference": "VIS-INOX-M4x16",
+              "article": "Vis tête cylindrique inox A2 M4×16",
+              "quantite": 4,
+              "mesure": "u"
+            },
+            {
+              "designation": "Écrous des vis du support (4)",
+              "reference": "ECROU-FREIN-M4",
+              "article": "Écrou frein inox A2 M4 (DIN 985)",
+              "quantite": 4,
+              "mesure": "u"
+            },
+            {
+              "designation": "Rondelles des vis du support (2 par vis)",
+              "reference": "RONDELLE-INOX-M4",
+              "article": "Rondelle plate inox A2 M4",
+              "quantite": 8,
+              "mesure": "u"
+            },
+            {
+              "designation": "Étanchéité des vis du support dans le fond de la boîte",
+              "reference": "MASTIC-COLLE-MS",
+              "article": "Mastic-colle polymère intérieur-extérieur, cartouche 290 ml",
+              "quantite": 0.2,
+              "mesure": "m"
+            }
+          ],
+          "cotes": [
+            "4 × VIS-INOX-M4x16 : dans la boîte et le support du boîtier, à 29 et 79 mm du bord gauche de la boîte ; à 43,8 et 79,8 mm du bas de la boîte",
+            "4 × ECROU-FREIN-M4 : dans le support du boîtier, à 15 et 65 mm du bord gauche du support du boîtier ; à 8 et 44 mm du haut du support du boîtier",
+            "4 × RONDELLE-INOX-M4 : dans la boîte et le support du boîtier, à 29 et 79 mm du bord gauche de la boîte ; à 43,8 et 79,8 mm du bas de la boîte",
+            "4 × RONDELLE-INOX-M4 : dans le support du boîtier, à 15 et 65 mm du bord gauche du support du boîtier ; à 8 et 44 mm du haut du support du boîtier",
+            "Cordon de mastic-colle : 50 mm autour de chaque vis, côté intérieur de la boîte, aux positions des vis cotées ci-dessus"
+          ],
+          "poses": [],
+          "liaisons": []
+        }
+      ]
+    },
+    {
+      "numero": 13,
+      "titre": "Monter le moteur sur la platine",
+      "reprend": [],
+      "sous_etapes": [
+        {
+          "numero": 1,
+          "image": "notice-400x500-13-1.svg",
+          "consignes": [
+            "Sur l’établi, découper la platine et sa fenêtre et percer ses trous selon la planche 6/6 (pivot, guidage, bout de l’axe du levier, contact, vis de la platine). Ses coins sont coupés : les colonnes des vis du couvercle et les presse-étoupes y passent.",
+            "Percer les trous des entretoises en y présentant les cartes."
+          ],
+          "pieces": [
+            {
+              "designation": "Platine moteur",
+              "section": "Platine adaptatrice, tôle 3 mm",
+              "quantite": 1,
+              "references": [
+                "ALU-TOLE-3"
+              ]
+            }
+          ],
+          "quincaillerie": [],
+          "cotes": [
+            "Platine : 226 mm de gauche à droite, 3 mm d’avant en arrière, 172 mm de haut"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 2,
+          "image": "notice-400x500-13-2.svg",
+          "consignes": [
+            "Découper le berceau selon la planche 6/6. C’est la tôle qui porte le moteur : elle pivote de quelques degrés pour sortir le pignon des dents.",
+            "Graisser son dos et le poser sur la platine. Passer les deux vis par le dos de la platine : la plus loin de la fenêtre est le pivot, l’autre guide le berceau dans sa lumière.",
+            "Une rondelle et un écrou frein sur chacune : serrer, puis desserrer d’un quart de tour. Le berceau doit tourner à la main, sans ballotter."
+          ],
+          "pieces": [
+            {
+              "designation": "Berceau du moteur",
+              "section": "Berceau, tôle 3 mm",
+              "quantite": 1,
+              "references": [
+                "ALU-TOLE-3"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Pivot et guidage du berceau sur la platine (2 vis M4)",
+              "reference": "VIS-INOX-M4x16",
+              "article": "Vis tête cylindrique inox A2 M4×16",
+              "quantite": 2,
+              "mesure": "u"
+            },
+            {
+              "designation": "Rondelles du pivot et du guidage (2)",
+              "reference": "RONDELLE-INOX-M4",
+              "article": "Rondelle plate inox A2 M4",
+              "quantite": 2,
+              "mesure": "u"
+            },
+            {
+              "designation": "Écrous du pivot et du guidage (2)",
+              "reference": "ECROU-FREIN-M4",
+              "article": "Écrou frein inox A2 M4 (DIN 985)",
+              "quantite": 2,
+              "mesure": "u"
+            }
+          ],
+          "cotes": [
+            "Berceau : bord gauche 31,5 mm à droite du bord gauche de la platine ; bas 0,8 mm au-dessus du bas de la platine",
+            "2 × VIS-INOX-M4x16 : dans la platine et le berceau, à 39 et 141,5 mm du bord gauche de la platine ; à 11,8 et 16,8 mm du bas de la platine",
+            "2 × RONDELLE-INOX-M4 : dans le berceau et la platine, à 7,5 et 110 mm du bord gauche du berceau ; à 11 et 16 mm du bas du berceau",
+            "2 × ECROU-FREIN-M4 : dans le berceau et la platine, à 7,5 et 110 mm du bord gauche du berceau ; à 11 et 16 mm du bas du berceau"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 3,
+          "image": "notice-400x500-13-3.svg",
+          "consignes": [
+            "Visser le motoréducteur sur le berceau, par le dos, à travers la fenêtre de la platine, sortie du réducteur vers l’arrière.",
+            "Les têtes de ces vis et l’arbre montent dans la fenêtre avec le berceau : rien ne doit y toucher."
+          ],
+          "pieces": [
+            {
+              "designation": "Moteur",
+              "section": "Motoréducteur JGY-370 12 V à vis sans fin, 10 tr/min, codeur à effet Hall",
+              "quantite": 1,
+              "references": [
+                "JGY-370-10"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Moteur vissé sur le berceau (4 vis M3)",
+              "reference": "VIS-INOX-M3x10",
+              "article": "Vis tête cylindrique inox A2 M3×10",
+              "quantite": 4,
+              "mesure": "u"
+            }
+          ],
+          "cotes": [
+            "Motoréducteur : bord gauche 17,5 mm à droite du bord gauche du berceau ; bas au ras du bas du berceau",
+            "4 × VIS-INOX-M3x10 : dans le berceau et le motoréducteur, à 42,7 et 70,7 mm du bord droit du berceau ; à 5 et 27 mm du bas du berceau"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 4,
+          "image": "notice-400x500-13-4.svg",
+          "consignes": [
+            "L’accouplement prolonge la sortie du moteur par l’arbre : l’emmancher sur la sortie du réducteur, côté 6 mm, presque contre lui, et y enfoncer l’arbre jusqu’à son milieu.",
+            "Serrer ses vis de pression. Il doit tourner et monter avec le berceau sans rien toucher."
+          ],
+          "pieces": [
+            {
+              "designation": "Accouplement",
+              "section": "Accouplement rigide 6 → 8 mm, Ø 14×25",
+              "quantite": 1,
+              "references": [
+                "ACCOUPLEMENT-6x8"
+              ]
+            },
+            {
+              "designation": "Arbre",
+              "section": "Rond Ø 8, coupé dans la même barre que l’axe du levier",
+              "quantite": 1,
+              "references": [
+                "INOX-ROND-8"
+              ]
+            }
+          ],
+          "quincaillerie": [],
+          "cotes": [
+            "Accouplement : milieu 12 mm à gauche du bord droit du motoréducteur ; milieu 13 mm derrière le bord côté mur du motoréducteur ; milieu 16 mm au-dessus du bas du motoréducteur",
+            "Arbre : milieu 7 mm à droite du bord gauche de l’accouplement ; bord avant 12,5 mm derrière le bord avant de l’accouplement ; milieu 7 mm au-dessus du bas de l’accouplement"
+          ],
+          "poses": [],
+          "liaisons": []
+        }
+      ]
+    },
+    {
+      "numero": 14,
+      "titre": "Monter l’électronique et le contact « débrayée »",
+      "reprend": [],
+      "sous_etapes": [
+        {
+          "numero": 1,
+          "image": "notice-400x500-14-1.svg",
+          "consignes": [
+            "Dessiner les repères de l’image au feutre fin sur la carte : lettres le long des deux grands côtés, numéros le long des deux petits. Au dos, les lettres vont de droite à gauche.",
+            "Percer ses quatre trous d’angle à Ø 3,2 mm. Couper les deux supports de l’ESP32 à 22 contacts.",
+            "Poser chaque pièce du côté des pastilles repérées, pattes dans les trous du tableau. Retourner la carte, souder chaque patte, couper ce qui dépasse.",
+            "Ces résistances et ces condensateurs n’ont pas de sens. Lire la valeur d’une résistance au multimètre avant de la souder."
+          ],
+          "pieces": [
+            {
+              "designation": "Carte principale",
+              "section": "Plaque à pastilles 120×80×1,6, pas 2,54",
+              "quantite": 1,
+              "references": [
+                "CARTE-PASTILLES-80x120",
+                "FILS-CABLAGE",
+                "FIL-0,5"
+              ]
+            },
+            {
+              "designation": "Support de l’ESP32",
+              "section": "Barrette femelle 24 contacts, coupée à 22",
+              "quantite": 2,
+              "references": [
+                "SUPPORT-1x24"
+              ]
+            },
+            {
+              "designation": "Résistance",
+              "section": "1/4 W, 100 kΩ",
+              "quantite": 5,
+              "references": [
+                "RESISTANCE-100K"
+              ]
+            },
+            {
+              "designation": "Résistance",
+              "section": "1/4 W, 10 kΩ",
+              "quantite": 7,
+              "references": [
+                "RESISTANCE-10K"
+              ]
+            },
+            {
+              "designation": "Résistance",
+              "section": "1/4 W, 330 Ω",
+              "quantite": 3,
+              "references": [
+                "RESISTANCE-330"
+              ]
+            },
+            {
+              "designation": "Résistance",
+              "section": "1/4 W, 33 kΩ",
+              "quantite": 1,
+              "references": [
+                "RESISTANCE-33K"
+              ]
+            },
+            {
+              "designation": "Condensateur 100 nF",
+              "section": "Céramique, pas 5,08",
+              "quantite": 5,
+              "references": [
+                "CONDENSATEUR-100N"
+              ]
+            }
+          ],
+          "quincaillerie": [],
+          "cotes": [
+            "Carte principale : 120 mm de gauche à droite, 1,6 mm d’avant en arrière, 80 mm de haut"
+          ],
+          "poses": [
+            "Résistance 100 kΩ : R7 A19 et A22 ; R9 O19 et O22 ; R11 U19 et U22 ; R6 A23 et A26 ; R13 G23 et G26",
+            "Résistance 10 kΩ : R8 C19 et C22 ; R10 E19 et E22 ; R12 G19 et G22 ; R14 I19 et I22 ; R4 Q19 et Q22 ; R5 S19 et S22 ; R2 E23 et E26",
+            "Résistance 330 Ω : R15 K19 et K22 ; R16 M19 et M22 ; R17 I23 et I26",
+            "Résistance 33 kΩ : R1 C23 et C26",
+            "Condensateur 100 nF : C1 K23 et K25 ; C3 M23 et M25 ; C4 O23 et O25 ; C5 Q23 et Q25 ; C6 S23 et S25",
+            "Support de l’ESP32 : du bas de A18 à V18 ; du haut de A27 à V27"
+          ],
+          "liaisons": []
+        },
+        {
+          "numero": 2,
+          "image": "notice-400x500-14-2.svg",
+          "consignes": [
+            "Souder les borniers au bord de la carte, l’entrée des fils vers l’extérieur. Un bornier à quatre bornes est fait de deux borniers de deux, côte à côte.",
+            "Souder les deux diodes, le fusible, le condensateur de 100 µF et les micro-interrupteurs. Les diodes et ce condensateur ont un sens : l’anneau et la patte + se placent comme le dit le tableau."
+          ],
+          "pieces": [
+            {
+              "designation": "Bornier",
+              "section": "À vis, 2 bornes, pas 5,08",
+              "quantite": 13,
+              "references": [
+                "BORNIER-2"
+              ]
+            },
+            {
+              "designation": "Fusible réarmable",
+              "section": "RUEF185, 1,85 A",
+              "quantite": 1,
+              "references": [
+                "FUSIBLE-PTC"
+              ]
+            },
+            {
+              "designation": "Diode Schottky",
+              "section": "1N5822, 3 A",
+              "quantite": 1,
+              "references": [
+                "DIODE-1N5822"
+              ]
+            },
+            {
+              "designation": "Diode anti-retour",
+              "section": "1N4007, 1 A",
+              "quantite": 1,
+              "references": [
+                "DIODE-1N4007"
+              ]
+            },
+            {
+              "designation": "Condensateur 100 µF",
+              "section": "Chimique radial, 25 V",
+              "quantite": 1,
+              "references": [
+                "CONDENSATEUR-100U"
+              ]
+            },
+            {
+              "designation": "Micro-interrupteurs",
+              "section": "DIP à 4 voies",
+              "quantite": 1,
+              "references": [
+                "DIP-4"
+              ]
+            }
+          ],
+          "quincaillerie": [],
+          "cotes": [],
+          "poses": [
+            "Bornier J4 : borne 1 VCC en B2, borne 2 GND en D2, borne 3 A en F2, borne 4 B en H2 (entrée des fils vers le bord de la carte)",
+            "Bornier J6 : borne 1 DÉBRAYÉE en J2, borne 2 0V en L2, borne 3 BOUTON en N2, borne 4 0V en P2 (entrée des fils vers le bord de la carte)",
+            "Bornier J7 : borne 1 R en R2, borne 2 G en T2, borne 3 B en V2, borne 4 K en X2 (entrée des fils vers le bord de la carte)",
+            "Bornier J5 : borne 1 FERMÉE en Z2, borne 2 0V en AB2, borne 3 OUVERTE en AD2, borne 4 0V en AF2 (entrée des fils vers le bord de la carte)",
+            "Bornier J1 : borne 1 12V en AH2, borne 2 0V en AJ2, borne 3 A en AL2, borne 4 B en AN2 (entrée des fils vers le bord de la carte)",
+            "Bornier J2 : borne 1 IN+ en AP5, borne 2 IN− en AP7, borne 3 OUT+ en AP9, borne 4 OUT− en AP11 (entrée des fils vers le bord de la carte)",
+            "Bornier J3 : borne 1 + en AP13, borne 2 − en AP15 (entrée des fils vers le bord de la carte)",
+            "Fusible réarmable : F1 AE8 et AG8",
+            "Diode Schottky : D1 AD11 et AJ11 (anneau à droite)",
+            "Diode anti-retour : D3 AE14 et AI14 (anneau à droite)",
+            "Condensateur 100 µF : C2 Q15 et R15 (patte + (la plus longue) à gauche)",
+            "Micro-interrupteurs : S5 de U14 à X17 (voie 1 à gauche)"
+          ],
+          "liaisons": []
+        },
+        {
+          "numero": 3,
+          "image": "notice-400x500-14-3.svg",
+          "consignes": [
+            "Souder d’abord sa barrette sous chaque module, puis le module sur la carte, dans les trous du tableau. Le transistor se soude sur son adaptateur avant.",
+            "Sur le DRV8871, retirer la résistance de limite de courant et souder R3 à sa place : elle borne la force du moteur. Y monter son bornier du moteur.",
+            "La pile CR1220 du DS3231 se loge sous lui : la mettre avant de le souder, puce dessus, et tenir son circuit à 3,5 mm de la carte, pour que la pile ne la touche pas.",
+            "L’ESP32 attend la sous-étape 14.8."
+          ],
+          "pieces": [
+            {
+              "designation": "Module DRV8871",
+              "section": "Pilote de moteur Adafruit 3190, 24,1×20,3",
+              "quantite": 1,
+              "references": [
+                "DRV8871"
+              ]
+            },
+            {
+              "designation": "Résistance",
+              "section": "1/4 W, 220 kΩ",
+              "quantite": 1,
+              "references": [
+                "RESISTANCE-220K"
+              ]
+            },
+            {
+              "designation": "Module INA219",
+              "section": "Mesure de courant Adafruit 904, 25,4×20,3",
+              "quantite": 1,
+              "references": [
+                "INA219"
+              ]
+            },
+            {
+              "designation": "Module DS3231",
+              "section": "Horloge Adafruit 3013, 22,9×17,8",
+              "quantite": 1,
+              "references": [
+                "DS3231",
+                "PILE-CR1220"
+              ]
+            },
+            {
+              "designation": "Module RS-485",
+              "section": "Joy-IT COM-TTL-RS485, 45×15",
+              "quantite": 1,
+              "references": [
+                "RS485-3V3"
+              ]
+            },
+            {
+              "designation": "Abaisseur 5 V",
+              "section": "Pololu D36V6F5, 12,7×10,2",
+              "quantite": 1,
+              "references": [
+                "ABAISSEUR-5V"
+              ]
+            },
+            {
+              "designation": "Transistor de coupure",
+              "section": "IRLML6402 sur adaptateur SOT-23, 13,2×8,6",
+              "quantite": 1,
+              "references": [
+                "MOSFET-P",
+                "ADAPTATEUR-SOT23"
+              ]
+            }
+          ],
+          "quincaillerie": [],
+          "cotes": [],
+          "poses": [
+            "Module DRV8871 : U2 de G7 à G10 (bornier du moteur vers le bord gauche ; ne pas monter celui de l’alimentation)",
+            "Résistance 220 kΩ : R3 (soudée sur le DRV8871, à la place de sa résistance de limite)",
+            "Module INA219 : U3 de K6 à P6 (barrette en bas ; ne pas monter son bornier)",
+            "Module DS3231 : U5 de T6 à AA6 (barrette en bas, puce dessus, pile CR1220 dessous ; circuit à 3,5 mm de la carte)",
+            "Module RS-485 : U4 de Z23 à Z26 (barrette à gauche, VCC en haut)",
+            "Abaisseur 5 V : U6 de K14 à K17 (SHDN en haut, VOUT en bas)",
+            "Transistor de coupure : Q1 de B14 à B16 (les trois broches à gauche : S en haut, D, G en bas)"
+          ],
+          "liaisons": [
+            "R3, une patte : pastille ILIM du DRV8871, où était sa résistance de limite",
+            "R3, autre patte : l’autre pastille, au 0 V du module (aucun fil)"
+          ]
+        },
+        {
+          "numero": 4,
+          "image": "notice-400x500-14-4.svg",
+          "consignes": [
+            "Relier au dos de la carte, avec du fil isolé, les trous de chaque ligne du tableau, dans l’ordre. Les mots disent la pièce, la parenthèse son trou.",
+            "Ici, prendre le fil de 0,5 mm² : c’est le courant du moteur et de la réserve.",
+            "Ne jamais relier le 0 V du câble (J1, J2 IN−) au 0 V de la carte : le chargeur ne limiterait plus son courant."
+          ],
+          "pieces": [],
+          "quincaillerie": [],
+          "cotes": [],
+          "poses": [],
+          "liaisons": [
+            "F1 (AE8) → J1 12V (AH2)",
+            "J1 0V (AJ2) → J2 IN− (AP7)",
+            "D1 (AD11) → F1 (AG8)",
+            "R1 (C23) → D1 (AJ11) → J2 IN+ (AP5)",
+            "D3 (AE14) → J2 OUT+ (AP9)",
+            "U6 VIN (K16) → U3 VIN+ (P6) → D3 (AI14) → J3 + (AP13)",
+            "U2 VM (G9) → U3 VIN− (O6) → C2 (Q15)",
+            "U6 VOUT (K14) → U1 5V (U18)"
+          ]
+        },
+        {
+          "numero": 5,
+          "image": "notice-400x500-14-5.svg",
+          "consignes": [
+            "Faire de même, au fil fin, pour le 0 V de la carte et le 3,3 V : une couleur de fil par ligne.",
+            "Le 0 V passe par beaucoup de trous : cocher chaque trou une fois soudé."
+          ],
+          "pieces": [],
+          "quincaillerie": [],
+          "cotes": [],
+          "poses": [],
+          "liaisons": [
+            "U1 GND (A27) → R2 (E26) → C1 (K25) → C3 (M25) → C4 (O25) → C5 (Q25) → C6 (S25) → U1 GND (U27) → U1 GND (V27) → U4 GND (Z23) → U1 GND (V18) → S5 C2 (V14) → S5 C1 (U14) → S5 C3 (W14) → S5 C4 (X14) → C2 (R15) → U6 GND (K15) → U2 GND (G10) → U3 GND (L6) → J6 0V (L2) → J6 0V (P2) → U5 GND (U6) → J7 K (X2) → J5 0V (AB2) → J5 0V (AF2) → J2 OUT− (AP11) → J3 − (AP15) → J4 GND (D2)",
+            "U1 3V3 (A18) → R7 (A19) → U1 3V3 (B18) → Q1 S (B16) → R6 (A23) → R13 (G23) → R9 (O19) → R11 (U19) → U5 VIN (T6) → U3 VCC (K6)",
+            "J4 VCC (B2) → Q1 D (B15) → R4 (Q19) → R5 (S19) → U4 VCC (Z26)",
+            "R6 (A26) → U1 GPIO1 (D27) → Q1 G (B14)"
+          ]
+        },
+        {
+          "numero": 6,
+          "image": "notice-400x500-14-6.svg",
+          "consignes": [
+            "Relier le pilote du moteur, le codeur, l’horloge, la mesure de courant et le bus.",
+            "Les broches A et B du module RS-485 sont deux pastilles à son bout droit : y souder un fil directement."
+          ],
+          "pieces": [],
+          "quincaillerie": [],
+          "cotes": [],
+          "poses": [],
+          "liaisons": [
+            "U2 IN1 (G8) → U1 GPIO13 (S18)",
+            "U2 IN2 (G7) → U1 GPIO14 (T18)",
+            "J4 A (F2) → U1 GPIO11 (Q18) → R4 (Q22)",
+            "J4 B (H2) → U1 GPIO12 (R18) → R5 (S22)",
+            "U3 SCL (M6) → U5 SCL (V6) → U1 GPIO9 (O18)",
+            "U1 GPIO8 (L18) → U3 SDA (N6) → U5 SDA (W6)",
+            "U1 GPIO10 (P18) → U5 SQW (Z6)",
+            "U1 GPIO17 (J18) → U4 TXD (Z25)",
+            "U1 GPIO18 (K18) → U4 RXD (Z24)",
+            "J1 A (AL2) → U4 A (pastille A+ du module)",
+            "J1 B (AN2) → U4 B (pastille B− du module)"
+          ]
+        },
+        {
+          "numero": 7,
+          "image": "notice-400x500-14-7.svg",
+          "consignes": [
+            "Relier les capteurs, le contact « débrayée », le bouton, la LED et les micro-interrupteurs."
+          ],
+          "pieces": [],
+          "quincaillerie": [],
+          "cotes": [],
+          "poses": [],
+          "liaisons": [
+            "R1 (C26) → U1 GPIO2 (E27) → R2 (E23) → C1 (K23)",
+            "R7 (A22) → R8 (C19) → J5 FERMÉE (Z2)",
+            "R8 (C22) → U1 GPIO4 (D18) → C3 (M23)",
+            "R10 (E19) → R9 (O22) → J5 OUVERTE (AD2)",
+            "U1 GPIO5 (E18) → R10 (E22) → C4 (O23)",
+            "R12 (G19) → R11 (U22) → J6 DÉBRAYÉE (J2)",
+            "U1 GPIO6 (F18) → R12 (G22) → C5 (Q23)",
+            "R13 (G26) → R14 (I19) → J6 BOUTON (N2)",
+            "U1 GPIO7 (G18) → R14 (I22) → C6 (S23)",
+            "U1 GPIO15 (H18) → R15 (K19)",
+            "R15 (K22) → J7 R (R2)",
+            "U1 GPIO16 (I18) → R16 (M19)",
+            "R16 (M22) → J7 G (T2)",
+            "R17 (I23) → U1 GPIO21 (R27)",
+            "R17 (I26) → J7 B (V2)",
+            "U1 GPIO39 (I27) → S5 1 (U17)",
+            "U1 GPIO40 (H27) → S5 2 (V17)",
+            "U1 GPIO41 (G27) → S5 3 (W17)",
+            "U1 GPIO42 (F27) → S5 4 (X17)"
+          ]
+        },
+        {
+          "numero": 8,
+          "image": "notice-400x500-14-8.svg",
+          "consignes": [
+            "Rien n’est branché. Multimètre sur « continuité » : chaque ligne des quatre tableaux précédents doit sonner d’un bout à l’autre.",
+            "Puis chercher les courts-circuits : J3 + et J3 − ne doivent pas sonner, ni J1 12V et J1 0V, ni le 3,3 V (A18) et le 0 V (V18), ni le 5 V (U18) et le 0 V. Un bip bref qui s’arrête est un condensateur qui se charge.",
+            "J1 0V et J3 − ne doivent pas sonner non plus.",
+            "Tout est bon : retirer la LED d’alimentation de l’ESP32, qui viderait la réserve, puis l’enficher dans ses deux supports, antenne au bord gauche."
+          ],
+          "pieces": [
+            {
+              "designation": "Module ESP32-S3",
+              "section": "ESP32-S3-DevKitC-1, 62,7×25,4",
+              "quantite": 1,
+              "references": [
+                "ESP32-S3-DEVKITC-1"
+              ]
+            }
+          ],
+          "quincaillerie": [],
+          "cotes": [],
+          "poses": [
+            "Module ESP32-S3 : U1 de A18 à V27 (antenne à gauche, au bord de la carte ; broche 3V3 en bas à gauche)"
+          ],
+          "liaisons": []
+        },
+        {
+          "numero": 9,
+          "image": "notice-400x500-14-9.svg",
+          "consignes": [
+            "Recouper la plaque de 100 × 50 à 90 mm et y tracer les repères de l’image. Percer les quatre trous d’angle à Ø 3,2 mm et agrandir à Ø 2 mm les trous des supercondensateurs.",
+            "Les supercondensateurs sont neufs et vides. Chacun a un sens : la patte − est du côté de la bande imprimée. Les poser comme le dit le tableau, puis souder.",
+            "Au dos, souder les six résistances entre les deux pattes de chaque cellule, puis les fils du tableau, en fil de 0,5 mm². Ne rien brancher sur J8."
+          ],
+          "pieces": [
+            {
+              "designation": "Carte de la réserve",
+              "section": "Plaque à pastilles 100×50 recoupée à 90×50",
+              "quantite": 1,
+              "references": [
+                "CARTE-PASTILLES-9x5"
+              ]
+            },
+            {
+              "designation": "Supercondensateur",
+              "section": "BIGCAP 100 F 2,8 V, Ø 22,4×45,5",
+              "quantite": 6,
+              "references": [
+                "SUPERCONDENSATEUR"
+              ]
+            },
+            {
+              "designation": "Résistance",
+              "section": "1/4 W, 100 kΩ",
+              "quantite": 6,
+              "references": [
+                "RESISTANCE-100K"
+              ]
+            },
+            {
+              "designation": "Bornier",
+              "section": "À vis, 2 bornes, pas 5,08",
+              "quantite": 1,
+              "references": [
+                "BORNIER-2"
+              ]
+            }
+          ],
+          "quincaillerie": [],
+          "cotes": [
+            "Carte de la réserve : 90 mm de gauche à droite, 1,6 mm d’avant en arrière, 50 mm de haut"
+          ],
+          "poses": [
+            "Supercondensateur : cellule 6 AB14 et X14, patte + en AB14, − en X14 ; cellule 5 S14 et O14, patte + en S14, − en O14 ; cellule 4 J14 et F14, patte + en J14, − en F14 ; cellule 3 F5 et J5, patte + en F5, − en J5 ; cellule 2 O5 et S5, patte + en O5, − en S5 ; cellule 1 X5 et AB5, patte + en X5, − en AB5",
+            "Résistance 100 kΩ : R18 AB14 et X14 ; R19 S14 et O14 ; R20 J14 et F14 ; R21 F5 et J5 ; R22 O5 et S5 ; R23 X5 et AB5 (côté soudures)",
+            "Bornier J8 : borne 1 + en AG10, borne 2 − en AG8 (entrée des fils vers le bord de la carte)"
+          ],
+          "liaisons": [
+            "cellule 1 − (AB5) → R23 (AB5) → J8 − (AG8)",
+            "cellule 2 − (S5) → R22 (S5) → cellule 1 + (X5) → R23 (X5)",
+            "cellule 3 − (J5) → R21 (J5) → cellule 2 + (O5) → R22 (O5)",
+            "cellule 3 + (F5) → R21 (F5) → cellule 4 − (F14) → R20 (F14)",
+            "cellule 4 + (J14) → R20 (J14) → cellule 5 − (O14) → R19 (O14)",
+            "cellule 5 + (S14) → R19 (S14) → cellule 6 − (X14) → R18 (X14)",
+            "cellule 6 + (AB14) → R18 (AB14) → J8 + (AG10)"
+          ]
+        },
+        {
+          "numero": 10,
+          "image": "notice-400x500-14-10.svg",
+          "consignes": [
+            "Attention : une réserve chargée ne pique pas, mais un court-circuit fait fondre un outil. Retirer bagues et bracelets, garder la carte sur du bois, ne rien poser dessus.",
+            "Le chargeur remplit la réserve. Vides, les supercondensateurs prendraient tout le courant que l’alimentation peut donner : il limite le courant, et cesse de charger à la bonne tension. Son écran, ses deux boutons et sa molette ne servent qu’à le régler, ici ; ensuite il travaille seul, couvercle fermé.",
+            "Brancher le 12 V sur IN+ et IN−, rien sur OUT. Appuyer sur U/I, le bouton du bas : un chiffre de la tension clignote. Tourner la molette le change, appuyer sur la molette passe au chiffre suivant. Régler 2,50 V.",
+            "Appuyer encore sur U/I : c’est le tour du courant. Régler 0,50 A de même, puis appuyer une dernière fois sur U/I pour sortir (il sort seul après 10 s sans geste). SW, le bouton du haut, ne change que l’affichage.",
+            "Hors réglage, appuyer sur la molette allume ou coupe la sortie : le voyant ON le dit. Ne pas la tourner alors, elle changerait la tension. Couper la sortie.",
+            "Relier OUT+ à la patte + de la cellule 1 et OUT− à sa patte −, puis allumer la sortie. Attendre que le courant tombe presque à zéro (une dizaine de minutes), couper la sortie. Faire de même pour les cellules 2 à 6, une par une.",
+            "Mesurer chaque cellule : 2,5 V, jamais plus de 2,7 V. Toute la réserve fait alors 15 V.",
+            "Débrancher la dernière cellule, rien sur OUT. Par les mêmes gestes, régler 15,70 V et 0,50 A : la diode D3 de la carte en garde 0,7, la réserve reçoit 15 V.",
+            "Puis appuyer longuement sur U/I : l’écran montre OPEN OFF ou OPEN ON. Appuyer longuement sur la molette jusqu’à lire OPEN ON (la sortie s’allumera dès que le chargeur reçoit du courant), puis longuement sur U/I pour sortir.",
+            "Vérifier : couper puis remettre le 12 V. L’écran doit montrer 15,70 V et le voyant ON s’allumer seul. Débrancher le chargeur et couvrir la carte de la réserve."
+          ],
+          "pieces": [
+            {
+              "designation": "Chargeur",
+              "section": "ZK-4KX, 79×43×26",
+              "quantite": 1,
+              "references": [
+                "CHARGEUR-ZK4KX"
+              ]
+            }
+          ],
+          "quincaillerie": [],
+          "cotes": [
+            "Chargeur : 79 mm de gauche à droite, 26 mm d’avant en arrière, 43 mm de haut"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 11,
+          "image": "notice-400x500-14-11.svg",
+          "consignes": [
+            "Visser quatre entretoises par carte et quatre pour le chargeur, au-dessus du moteur, vis par le dos de la platine.",
+            "Relever d’abord la place des trous sur le chargeur lui-même : son fabricant ne la donne pas."
+          ],
+          "pieces": [],
+          "quincaillerie": [
+            {
+              "designation": "Entretoises des deux cartes et du chargeur sur la platine (4 chacun)",
+              "reference": "ENTRETOISE-M3-10",
+              "article": "Entretoise nylon femelle-femelle M3×10",
+              "quantite": 12,
+              "mesure": "u"
+            },
+            {
+              "designation": "Vis des entretoises (2 par entretoise)",
+              "reference": "VIS-INOX-M3x6",
+              "article": "Vis tête cylindrique inox A2 M3×6",
+              "quantite": 12,
+              "mesure": "u"
+            }
+          ],
+          "cotes": [
+            "4 × ENTRETOISE-M3-10 : dans la platine et la carte principale, à 12 et 126 mm du bord gauche de la platine ; à 39,2 et 113,2 mm du haut de la platine",
+            "4 × ENTRETOISE-M3-10 : dans la platine et la carte de la réserve, à 6 et 88 mm du bord droit de la platine ; à 22,2 et 64,2 mm du haut de la platine",
+            "4 × ENTRETOISE-M3-10 : dans la platine et le chargeur, à 17 et 88 mm du bord droit de la platine ; à 59,8 et 94,8 mm du bas de la platine",
+            "4 × VIS-INOX-M3x6 : dans la platine et la carte principale, à 12 et 126 mm du bord gauche de la platine ; à 39,2 et 113,2 mm du haut de la platine",
+            "4 × VIS-INOX-M3x6 : dans la platine et la carte de la réserve, à 6 et 88 mm du bord droit de la platine ; à 22,2 et 64,2 mm du haut de la platine",
+            "4 × VIS-INOX-M3x6 : dans la platine et le chargeur, à 17 et 88 mm du bord droit de la platine ; à 59,8 et 94,8 mm du bas de la platine"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 12,
+          "image": "notice-400x500-14-12.svg",
+          "consignes": [
+            "Visser la carte principale, le chargeur et la carte de la réserve sur leurs entretoises.",
+            "Brancher le chargeur et le moteur selon le tableau, en fil de 0,5 mm² (le codeur en fil fin).",
+            "Ne pas relier la réserve : elle est chargée. J8 se branche en dernier, à la sous-étape 19.2."
+          ],
+          "pieces": [],
+          "quincaillerie": [
+            {
+              "designation": "Vis des entretoises (2 par entretoise)",
+              "reference": "VIS-INOX-M3x6",
+              "article": "Vis tête cylindrique inox A2 M3×6",
+              "quantite": 12,
+              "mesure": "u"
+            }
+          ],
+          "cotes": [
+            "Carte principale : bord gauche 9 mm à droite du bord gauche de la platine ; bord côté mur 10 mm devant le bord avant de la platine ; haut 36,2 mm sous le haut de la platine",
+            "Carte de la réserve : bord droit 2 mm à gauche du bord droit de la platine ; bord côté mur 10 mm devant le bord avant de la platine ; haut 18,2 mm sous le haut de la platine",
+            "Chargeur : bord droit 13 mm à gauche du bord droit de la platine ; bord côté mur 10 mm devant le bord avant de la platine ; bas 55,8 mm au-dessus du bas de la platine",
+            "4 × VIS-INOX-M3x6 : dans la carte principale, à 3 et 117 mm du bord gauche de la carte principale ; à 3 et 77 mm du bas de la carte principale",
+            "4 × VIS-INOX-M3x6 : dans la carte de la réserve, à 4 et 86 mm du bord gauche de la carte de la réserve ; à 4 et 46 mm du bas de la carte de la réserve",
+            "4 × VIS-INOX-M3x6 : dans le chargeur, à 4 et 75 mm du bord gauche du chargeur ; à 4 et 39 mm du bas du chargeur"
+          ],
+          "poses": [],
+          "liaisons": [
+            "chargeur, IN+ → J2, borne 1 (IN+)",
+            "chargeur, IN− → J2, borne 2 (IN−)",
+            "chargeur, OUT+ → J2, borne 3 (OUT+)",
+            "chargeur, OUT− → J2, borne 4 (OUT−)",
+            "moteur, M+ → bornier du DRV8871, OUT1",
+            "moteur, M− → bornier du DRV8871, OUT2",
+            "codeur, VCC → J4, borne 1 (VCC)",
+            "codeur, GND → J4, borne 2 (GND)",
+            "codeur, A → J4, borne 3 (A)",
+            "codeur, B → J4, borne 4 (B)"
+          ]
+        },
+        {
+          "numero": 13,
+          "image": "notice-400x500-14-13.svg",
+          "consignes": [
+            "Couper la lame du contact « débrayée » à 32 mm de sa charnière, l’ébavurer.",
+            "Le visser debout au bout du berceau, la lame de son côté et vers le bas. Une rondelle entre lui et la platine à chaque vis : la lame passe ainsi devant le berceau sans le toucher. Écrous derrière la platine.",
+            "Relier J6 à ses cosses COM et NO : le contact se ferme quand le pignon est sorti des dents."
+          ],
+          "pieces": [
+            {
+              "designation": "Contact débrayée",
+              "section": "Micro-rupteur MS12L « débrayée », lame coupée",
+              "quantite": 1,
+              "references": [
+                "MICRO-RUPTEUR"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Contact « débrayée » vissé sur la platine (2 vis M3)",
+              "reference": "VIS-INOX-M3x20",
+              "article": "Vis tête cylindrique inox A2 M3×20 DIN 912",
+              "quantite": 2,
+              "mesure": "u"
+            },
+            {
+              "designation": "Rondelles entre le contact « débrayée » et la platine (2)",
+              "reference": "RONDELLE-INOX-M3",
+              "article": "Rondelle plate inox A2 M3",
+              "quantite": 2,
+              "mesure": "u"
+            },
+            {
+              "designation": "Écrous du contact « débrayée » (2)",
+              "reference": "ECROU-FREIN-M3",
+              "article": "Écrou frein inox A2 M3",
+              "quantite": 2,
+              "mesure": "u"
+            }
+          ],
+          "cotes": [
+            "Contact « débrayée » : bord droit 34,4 mm à gauche du bord droit de la platine ; milieu 5,6 mm devant le bord avant de la platine ; bas 7 mm au-dessus du bas de la platine",
+            "2 × VIS-INOX-M3x20 : dans le contact « débrayée » et la platine, à 9,4 et 19,7 mm du bord gauche du contact « débrayée » ; à 2,8 et 25 mm du haut du contact « débrayée »",
+            "2 × RONDELLE-INOX-M3 : dans la platine et le contact « débrayée », à 45,2 et 55,5 mm du bord droit de la platine ; à 24,6 et 46,8 mm du bas de la platine",
+            "2 × ECROU-FREIN-M3 : dans la platine, à 45,2 et 55,5 mm du bord droit de la platine ; à 24,6 et 46,8 mm du bas de la platine"
+          ],
+          "poses": [],
+          "liaisons": [
+            "contact « débrayée », fil 1 → J6, borne 1 (DÉBRAYÉE)",
+            "contact « débrayée », fil 2 → J6, borne 2 (0V)"
+          ]
+        }
+      ],
+      "sous_etapes_nue": [
+        {
+          "numero": 1,
+          "image": "notice-400x500-14-nue-1.svg",
+          "consignes": [
+            "Ces circuits n’ont encore jamais été essayés. Faire chaque contrôle dans l’ordre ; s’arrêter au premier qui ne donne pas le résultat écrit.",
+            "Rien à percer ni à relier : les pistes de la carte font les liaisons. Le nom et la valeur de chaque pièce sont imprimés à sa place.",
+            "Couper les deux supports de l’ESP32 à 22 contacts. Commencer par les résistances, puis les condensateurs, puis les supports.",
+            "Poser chaque pièce du côté imprimé, retourner la carte, souder chaque patte, couper ce qui dépasse. Laisser vides les petits trous sans anneau doré : ils relient les deux faces.",
+            "Ces résistances et ces condensateurs n’ont pas de sens. Lire la valeur d’une résistance au multimètre avant de la souder."
+          ],
+          "pieces": [
+            {
+              "designation": "Carte principale",
+              "section": "Circuit imprimé 120×80×1,6, nu, à souder",
+              "quantite": 1,
+              "references": [
+                "CIRCUIT-NU-PRINCIPALE",
+                "FILS-CABLAGE",
+                "FIL-0,5"
+              ]
+            },
+            {
+              "designation": "Support de l’ESP32",
+              "section": "Barrette femelle 24 contacts, coupée à 22",
+              "quantite": 2,
+              "references": [
+                "SUPPORT-1x24"
+              ]
+            },
+            {
+              "designation": "Résistance",
+              "section": "1/4 W, 100 kΩ",
+              "quantite": 5,
+              "references": [
+                "RESISTANCE-100K"
+              ]
+            },
+            {
+              "designation": "Résistance",
+              "section": "1/4 W, 10 kΩ",
+              "quantite": 7,
+              "references": [
+                "RESISTANCE-10K"
+              ]
+            },
+            {
+              "designation": "Résistance",
+              "section": "1/4 W, 330 Ω",
+              "quantite": 3,
+              "references": [
+                "RESISTANCE-330"
+              ]
+            },
+            {
+              "designation": "Résistance",
+              "section": "1/4 W, 33 kΩ",
+              "quantite": 1,
+              "references": [
+                "RESISTANCE-33K"
+              ]
+            },
+            {
+              "designation": "Condensateur 100 nF",
+              "section": "Céramique, pas 5,08",
+              "quantite": 5,
+              "references": [
+                "CONDENSATEUR-100N"
+              ]
+            }
+          ],
+          "quincaillerie": [],
+          "cotes": [
+            "Carte principale : 120 mm de gauche à droite, 1,6 mm d’avant en arrière, 80 mm de haut"
+          ],
+          "poses": [
+            "Résistance 100 kΩ : R7 ; R9 ; R11 ; R6 ; R13",
+            "Résistance 10 kΩ : R8 ; R10 ; R12 ; R14 ; R4 ; R5 ; R2",
+            "Résistance 330 Ω : R15 ; R16 ; R17",
+            "Résistance 33 kΩ : R1",
+            "Condensateur 100 nF : C1 ; C3 ; C4 ; C5 ; C6",
+            "Support de l’ESP32 : du bas ; du haut (sur les deux longues rangées de 22 trous)"
+          ],
+          "liaisons": []
+        },
+        {
+          "numero": 2,
+          "image": "notice-400x500-14-nue-2.svg",
+          "consignes": [
+            "Souder les borniers au bord de la carte, l’entrée des fils vers l’extérieur. Un bornier à quatre bornes est fait de deux borniers de deux, côte à côte.",
+            "Souder les deux diodes, le fusible, le condensateur de 100 µF et les micro-interrupteurs. Les diodes et ce condensateur ont un sens : l’anneau va du côté du trait épais imprimé, la patte + (la plus longue) du côté du « + »."
+          ],
+          "pieces": [
+            {
+              "designation": "Bornier",
+              "section": "À vis, 2 bornes, pas 5,08",
+              "quantite": 13,
+              "references": [
+                "BORNIER-2"
+              ]
+            },
+            {
+              "designation": "Fusible réarmable",
+              "section": "RUEF185, 1,85 A",
+              "quantite": 1,
+              "references": [
+                "FUSIBLE-PTC"
+              ]
+            },
+            {
+              "designation": "Diode Schottky",
+              "section": "1N5822, 3 A",
+              "quantite": 1,
+              "references": [
+                "DIODE-1N5822"
+              ]
+            },
+            {
+              "designation": "Diode anti-retour",
+              "section": "1N4007, 1 A",
+              "quantite": 1,
+              "references": [
+                "DIODE-1N4007"
+              ]
+            },
+            {
+              "designation": "Condensateur 100 µF",
+              "section": "Chimique radial, 25 V",
+              "quantite": 1,
+              "references": [
+                "CONDENSATEUR-100U"
+              ]
+            },
+            {
+              "designation": "Micro-interrupteurs",
+              "section": "DIP à 4 voies",
+              "quantite": 1,
+              "references": [
+                "DIP-4"
+              ]
+            }
+          ],
+          "quincaillerie": [],
+          "cotes": [],
+          "poses": [
+            "Bornier J4 : entrée des fils vers le bord de la carte",
+            "Bornier J6 : entrée des fils vers le bord de la carte",
+            "Bornier J7 : entrée des fils vers le bord de la carte",
+            "Bornier J5 : entrée des fils vers le bord de la carte",
+            "Bornier J1 : entrée des fils vers le bord de la carte",
+            "Bornier J2 : entrée des fils vers le bord de la carte",
+            "Bornier J3 : entrée des fils vers le bord de la carte",
+            "Fusible réarmable : F1",
+            "Diode Schottky : D1 (l’anneau du côté du trait épais imprimé)",
+            "Diode anti-retour : D3 (l’anneau du côté du trait épais imprimé)",
+            "Condensateur 100 µF : C2 (patte + (la plus longue) du côté du « + » imprimé)",
+            "Micro-interrupteurs : S5 (voie 1 à gauche)"
+          ],
+          "liaisons": []
+        },
+        {
+          "numero": 3,
+          "image": "notice-400x500-14-nue-3.svg",
+          "consignes": [
+            "Souder d’abord sa barrette sous chaque module, puis le module sur la carte, à la place qui porte son nom. Le transistor se soude sur son adaptateur avant.",
+            "Sur le DRV8871, retirer la résistance de limite de courant et souder R3 à sa place : elle borne la force du moteur. Y monter son bornier du moteur.",
+            "La pile CR1220 du DS3231 se loge sous lui : la mettre avant de le souder, puce dessus, et tenir son circuit à 3,5 mm de la carte, pour que la pile ne la touche pas.",
+            "Le module RS-485 a deux pastilles à son bout droit, A+ et B−, au-dessus des deux trous allongés de la carte. Passer dans chacune un bout de patte coupée et le souder en haut et en bas."
+          ],
+          "pieces": [
+            {
+              "designation": "Module DRV8871",
+              "section": "Pilote de moteur Adafruit 3190, 24,1×20,3",
+              "quantite": 1,
+              "references": [
+                "DRV8871"
+              ]
+            },
+            {
+              "designation": "Résistance",
+              "section": "1/4 W, 220 kΩ",
+              "quantite": 1,
+              "references": [
+                "RESISTANCE-220K"
+              ]
+            },
+            {
+              "designation": "Module INA219",
+              "section": "Mesure de courant Adafruit 904, 25,4×20,3",
+              "quantite": 1,
+              "references": [
+                "INA219"
+              ]
+            },
+            {
+              "designation": "Module DS3231",
+              "section": "Horloge Adafruit 3013, 22,9×17,8",
+              "quantite": 1,
+              "references": [
+                "DS3231",
+                "PILE-CR1220"
+              ]
+            },
+            {
+              "designation": "Module RS-485",
+              "section": "Joy-IT COM-TTL-RS485, 45×15",
+              "quantite": 1,
+              "references": [
+                "RS485-3V3"
+              ]
+            },
+            {
+              "designation": "Abaisseur 5 V",
+              "section": "Pololu D36V6F5, 12,7×10,2",
+              "quantite": 1,
+              "references": [
+                "ABAISSEUR-5V"
+              ]
+            },
+            {
+              "designation": "Transistor de coupure",
+              "section": "IRLML6402 sur adaptateur SOT-23, 13,2×8,6",
+              "quantite": 1,
+              "references": [
+                "MOSFET-P",
+                "ADAPTATEUR-SOT23"
+              ]
+            }
+          ],
+          "quincaillerie": [],
+          "cotes": [],
+          "poses": [
+            "Module DRV8871 : U2 (bornier du moteur vers le bord gauche ; ne pas monter celui de l’alimentation)",
+            "Résistance 220 kΩ : R3 (soudée sur le DRV8871, à la place de sa résistance de limite)",
+            "Module INA219 : U3 (barrette en bas ; ne pas monter son bornier)",
+            "Module DS3231 : U5 (barrette en bas, puce dessus, pile CR1220 dessous ; circuit à 3,5 mm de la carte)",
+            "Module RS-485 : U4 (barrette à gauche, VCC en haut ; A+ et B− au-dessus des deux trous allongés)",
+            "Abaisseur 5 V : U6 (SHDN en haut, VOUT en bas)",
+            "Transistor de coupure : Q1 (les trois broches à gauche : S en haut, D, G en bas)"
+          ],
+          "liaisons": [
+            "R3, une patte : pastille ILIM du DRV8871, où était sa résistance de limite",
+            "R3, autre patte : l’autre pastille, au 0 V du module (aucun fil)"
+          ]
+        },
+        {
+          "numero": 4,
+          "image": "notice-400x500-14-nue-4.svg",
+          "consignes": [
+            "Rien n’est branché. Multimètre sur « continuité ». Ces bornes ne doivent pas sonner entre elles : J3 + et J3 −, J1 12V et J1 0V, J1 0V et J3 −. Un bip bref qui s’arrête est un condensateur qui se charge.",
+            "Dans le support du bas, antenne à gauche, les contacts se comptent de gauche à droite : le 1 est le 3,3 V, le 21 le 5 V, le 22 le 0 V. Le 22 ne doit sonner ni avec le 1, ni avec le 21.",
+            "Tout est bon : retirer la LED d’alimentation de l’ESP32, qui viderait la réserve, puis l’enficher dans ses deux supports, antenne au bord gauche."
+          ],
+          "pieces": [
+            {
+              "designation": "Module ESP32-S3",
+              "section": "ESP32-S3-DevKitC-1, 62,7×25,4",
+              "quantite": 1,
+              "references": [
+                "ESP32-S3-DEVKITC-1"
+              ]
+            }
+          ],
+          "quincaillerie": [],
+          "cotes": [],
+          "poses": [
+            "Module ESP32-S3 : U1 (antenne à gauche, au bord de la carte ; broche 3V3 en bas à gauche)"
+          ],
+          "liaisons": []
+        },
+        {
+          "numero": 5,
+          "image": "notice-400x500-14-nue-5.svg",
+          "consignes": [
+            "Retourner le circuit de la réserve. Au dos, souder d’abord les six résistances couchées à plat : étamer une pastille, y poser une patte, chauffer, puis souder l’autre. Couper ce qui dépasse.",
+            "De l’autre côté, souder le bornier J8, l’entrée des fils vers le bord.",
+            "Les supercondensateurs sont neufs et vides. Chacun a un sens : la patte − est du côté de la bande imprimée, la patte + va dans la pastille carrée, près du « + » de la carte. Les poser à fond, puis souder leurs douze pattes au dos.",
+            "Multimètre sur « continuité » : J8 + et J8 − ne doivent pas sonner en continu. Ne rien brancher sur J8."
+          ],
+          "pieces": [
+            {
+              "designation": "Carte de la réserve",
+              "section": "Circuit imprimé 90×50×1,6, nu, à souder",
+              "quantite": 1,
+              "references": [
+                "CIRCUIT-NU-RESERVE"
+              ]
+            },
+            {
+              "designation": "Supercondensateur",
+              "section": "BIGCAP 100 F 2,8 V, Ø 22,4×45,5",
+              "quantite": 6,
+              "references": [
+                "SUPERCONDENSATEUR"
+              ]
+            },
+            {
+              "designation": "Résistance",
+              "section": "1/4 W, 100 kΩ",
+              "quantite": 6,
+              "references": [
+                "RESISTANCE-100K"
+              ]
+            },
+            {
+              "designation": "Bornier",
+              "section": "À vis, 2 bornes, pas 5,08",
+              "quantite": 1,
+              "references": [
+                "BORNIER-2"
+              ]
+            }
+          ],
+          "quincaillerie": [],
+          "cotes": [
+            "Carte de la réserve : 90 mm de gauche à droite, 1,6 mm d’avant en arrière, 50 mm de haut"
+          ],
+          "poses": [
+            "Supercondensateur : cellule 6 ; cellule 5 ; cellule 4 ; cellule 3 ; cellule 2 ; cellule 1 (patte + dans la pastille carrée, du côté du « + » imprimé)",
+            "Résistance 100 kΩ : R18 ; R19 ; R20 ; R21 ; R22 ; R23 (couchée à plat au dos de la carte, une patte sur chaque pastille)",
+            "Bornier J8 : entrée des fils vers le bord de la carte"
+          ],
+          "liaisons": []
+        },
+        {
+          "numero": 6,
+          "image": "notice-400x500-14-nue-6.svg",
+          "consignes": [
+            "Attention : une réserve chargée ne pique pas, mais un court-circuit fait fondre un outil. Retirer bagues et bracelets, garder la carte sur du bois, ne rien poser dessus.",
+            "Le chargeur remplit la réserve. Vides, les supercondensateurs prendraient tout le courant que l’alimentation peut donner : il limite le courant, et cesse de charger à la bonne tension. Son écran, ses deux boutons et sa molette ne servent qu’à le régler, ici ; ensuite il travaille seul, couvercle fermé.",
+            "Brancher le 12 V sur IN+ et IN−, rien sur OUT. Appuyer sur U/I, le bouton du bas : un chiffre de la tension clignote. Tourner la molette le change, appuyer sur la molette passe au chiffre suivant. Régler 2,50 V.",
+            "Appuyer encore sur U/I : c’est le tour du courant. Régler 0,50 A de même, puis appuyer une dernière fois sur U/I pour sortir (il sort seul après 10 s sans geste). SW, le bouton du haut, ne change que l’affichage.",
+            "Hors réglage, appuyer sur la molette allume ou coupe la sortie : le voyant ON le dit. Ne pas la tourner alors, elle changerait la tension. Couper la sortie.",
+            "Relier OUT+ à la patte + de la cellule 1 et OUT− à sa patte −, puis allumer la sortie. Attendre que le courant tombe presque à zéro (une dizaine de minutes), couper la sortie. Faire de même pour les cellules 2 à 6, une par une.",
+            "Mesurer chaque cellule : 2,5 V, jamais plus de 2,7 V. Toute la réserve fait alors 15 V.",
+            "Débrancher la dernière cellule, rien sur OUT. Par les mêmes gestes, régler 15,70 V et 0,50 A : la diode D3 de la carte en garde 0,7, la réserve reçoit 15 V.",
+            "Puis appuyer longuement sur U/I : l’écran montre OPEN OFF ou OPEN ON. Appuyer longuement sur la molette jusqu’à lire OPEN ON (la sortie s’allumera dès que le chargeur reçoit du courant), puis longuement sur U/I pour sortir.",
+            "Vérifier : couper puis remettre le 12 V. L’écran doit montrer 15,70 V et le voyant ON s’allumer seul. Débrancher le chargeur et couvrir la carte de la réserve."
+          ],
+          "pieces": [
+            {
+              "designation": "Chargeur",
+              "section": "ZK-4KX, 79×43×26",
+              "quantite": 1,
+              "references": [
+                "CHARGEUR-ZK4KX"
+              ]
+            }
+          ],
+          "quincaillerie": [],
+          "cotes": [
+            "Chargeur : 79 mm de gauche à droite, 26 mm d’avant en arrière, 43 mm de haut"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 7,
+          "image": "notice-400x500-14-nue-7.svg",
+          "consignes": [
+            "Visser quatre entretoises par carte et quatre pour le chargeur, au-dessus du moteur, vis par le dos de la platine.",
+            "Relever d’abord la place des trous sur le chargeur lui-même : son fabricant ne la donne pas."
+          ],
+          "pieces": [],
+          "quincaillerie": [
+            {
+              "designation": "Entretoises des deux cartes et du chargeur sur la platine (4 chacun)",
+              "reference": "ENTRETOISE-M3-10",
+              "article": "Entretoise nylon femelle-femelle M3×10",
+              "quantite": 12,
+              "mesure": "u"
+            },
+            {
+              "designation": "Vis des entretoises (2 par entretoise)",
+              "reference": "VIS-INOX-M3x6",
+              "article": "Vis tête cylindrique inox A2 M3×6",
+              "quantite": 12,
+              "mesure": "u"
+            }
+          ],
+          "cotes": [
+            "4 × ENTRETOISE-M3-10 : dans la platine et la carte principale, à 12 et 126 mm du bord gauche de la platine ; à 39,2 et 113,2 mm du haut de la platine",
+            "4 × ENTRETOISE-M3-10 : dans la platine et la carte de la réserve, à 6 et 88 mm du bord droit de la platine ; à 22,2 et 64,2 mm du haut de la platine",
+            "4 × ENTRETOISE-M3-10 : dans la platine et le chargeur, à 17 et 88 mm du bord droit de la platine ; à 59,8 et 94,8 mm du bas de la platine",
+            "4 × VIS-INOX-M3x6 : dans la platine et la carte principale, à 12 et 126 mm du bord gauche de la platine ; à 39,2 et 113,2 mm du haut de la platine",
+            "4 × VIS-INOX-M3x6 : dans la platine et la carte de la réserve, à 6 et 88 mm du bord droit de la platine ; à 22,2 et 64,2 mm du haut de la platine",
+            "4 × VIS-INOX-M3x6 : dans la platine et le chargeur, à 17 et 88 mm du bord droit de la platine ; à 59,8 et 94,8 mm du bas de la platine"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 8,
+          "image": "notice-400x500-14-nue-8.svg",
+          "consignes": [
+            "Visser la carte principale, le chargeur et la carte de la réserve sur leurs entretoises.",
+            "Brancher le chargeur et le moteur selon le tableau, en fil de 0,5 mm² (le codeur en fil fin).",
+            "Ne pas relier la réserve : elle est chargée. J8 se branche en dernier, à la sous-étape 19.2."
+          ],
+          "pieces": [],
+          "quincaillerie": [
+            {
+              "designation": "Vis des entretoises (2 par entretoise)",
+              "reference": "VIS-INOX-M3x6",
+              "article": "Vis tête cylindrique inox A2 M3×6",
+              "quantite": 12,
+              "mesure": "u"
+            }
+          ],
+          "cotes": [
+            "Carte principale : bord gauche 9 mm à droite du bord gauche de la platine ; bord côté mur 10 mm devant le bord avant de la platine ; haut 36,2 mm sous le haut de la platine",
+            "Carte de la réserve : bord droit 2 mm à gauche du bord droit de la platine ; bord côté mur 10 mm devant le bord avant de la platine ; haut 18,2 mm sous le haut de la platine",
+            "Chargeur : bord droit 13 mm à gauche du bord droit de la platine ; bord côté mur 10 mm devant le bord avant de la platine ; bas 55,8 mm au-dessus du bas de la platine",
+            "4 × VIS-INOX-M3x6 : dans la carte principale, à 3 et 117 mm du bord gauche de la carte principale ; à 3 et 77 mm du bas de la carte principale",
+            "4 × VIS-INOX-M3x6 : dans la carte de la réserve, à 4 et 86 mm du bord gauche de la carte de la réserve ; à 4 et 46 mm du bas de la carte de la réserve",
+            "4 × VIS-INOX-M3x6 : dans le chargeur, à 4 et 75 mm du bord gauche du chargeur ; à 4 et 39 mm du bas du chargeur"
+          ],
+          "poses": [],
+          "liaisons": [
+            "chargeur, IN+ → J2, borne 1 (IN+)",
+            "chargeur, IN− → J2, borne 2 (IN−)",
+            "chargeur, OUT+ → J2, borne 3 (OUT+)",
+            "chargeur, OUT− → J2, borne 4 (OUT−)",
+            "moteur, M+ → bornier du DRV8871, OUT1",
+            "moteur, M− → bornier du DRV8871, OUT2",
+            "codeur, VCC → J4, borne 1 (VCC)",
+            "codeur, GND → J4, borne 2 (GND)",
+            "codeur, A → J4, borne 3 (A)",
+            "codeur, B → J4, borne 4 (B)"
+          ]
+        },
+        {
+          "numero": 9,
+          "image": "notice-400x500-14-nue-9.svg",
+          "consignes": [
+            "Couper la lame du contact « débrayée » à 32 mm de sa charnière, l’ébavurer.",
+            "Le visser debout au bout du berceau, la lame de son côté et vers le bas. Une rondelle entre lui et la platine à chaque vis : la lame passe ainsi devant le berceau sans le toucher. Écrous derrière la platine.",
+            "Relier J6 à ses cosses COM et NO : le contact se ferme quand le pignon est sorti des dents."
+          ],
+          "pieces": [
+            {
+              "designation": "Contact débrayée",
+              "section": "Micro-rupteur MS12L « débrayée », lame coupée",
+              "quantite": 1,
+              "references": [
+                "MICRO-RUPTEUR"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Contact « débrayée » vissé sur la platine (2 vis M3)",
+              "reference": "VIS-INOX-M3x20",
+              "article": "Vis tête cylindrique inox A2 M3×20 DIN 912",
+              "quantite": 2,
+              "mesure": "u"
+            },
+            {
+              "designation": "Rondelles entre le contact « débrayée » et la platine (2)",
+              "reference": "RONDELLE-INOX-M3",
+              "article": "Rondelle plate inox A2 M3",
+              "quantite": 2,
+              "mesure": "u"
+            },
+            {
+              "designation": "Écrous du contact « débrayée » (2)",
+              "reference": "ECROU-FREIN-M3",
+              "article": "Écrou frein inox A2 M3",
+              "quantite": 2,
+              "mesure": "u"
+            }
+          ],
+          "cotes": [
+            "Contact « débrayée » : bord droit 34,4 mm à gauche du bord droit de la platine ; milieu 5,6 mm devant le bord avant de la platine ; bas 7 mm au-dessus du bas de la platine",
+            "2 × VIS-INOX-M3x20 : dans le contact « débrayée » et la platine, à 9,4 et 19,7 mm du bord gauche du contact « débrayée » ; à 2,8 et 25 mm du haut du contact « débrayée »",
+            "2 × RONDELLE-INOX-M3 : dans la platine et le contact « débrayée », à 45,2 et 55,5 mm du bord droit de la platine ; à 24,6 et 46,8 mm du bas de la platine",
+            "2 × ECROU-FREIN-M3 : dans la platine, à 45,2 et 55,5 mm du bord droit de la platine ; à 24,6 et 46,8 mm du bas de la platine"
+          ],
+          "poses": [],
+          "liaisons": [
+            "contact « débrayée », fil 1 → J6, borne 1 (DÉBRAYÉE)",
+            "contact « débrayée », fil 2 → J6, borne 2 (0V)"
+          ]
+        }
+      ],
+      "sous_etapes_commandee": [
+        {
+          "numero": 1,
+          "image": "notice-400x500-14-commandee-1.svg",
+          "consignes": [
+            "Ces cartes n’ont encore jamais été essayées. Faire chaque contrôle dans l’ordre ; s’arrêter au premier qui ne donne pas le résultat écrit.",
+            "Comparer la carte reçue à l’image : rien ne manque, rien n’est de travers, aucune goutte de soudure ne joint deux pattes.",
+            "Rien n’est branché. Multimètre sur « continuité ». Ces bornes ne doivent pas sonner entre elles : J3 + et J3 −, J1 12V et J1 0V, J1 0V et J3 −. Un bip bref qui s’arrête est un condensateur qui se charge.",
+            "Dans la barrette P1 (celle du bas), antenne à gauche, les contacts se comptent de gauche à droite : le 1 est le 3,3 V, le 21 le 5 V, le 22 le 0 V. Le 22 ne doit sonner ni avec le 1, ni avec le 21."
+          ],
+          "pieces": [
+            {
+              "designation": "Carte principale",
+              "section": "Circuit imprimé 120×80×1,6, commandé tout fait",
+              "quantite": 1,
+              "references": [
+                "CIRCUIT-PRINCIPALE",
+                "FILS-CABLAGE",
+                "FIL-0,5"
+              ]
+            }
+          ],
+          "quincaillerie": [],
+          "cotes": [
+            "Carte principale : 120 mm de gauche à droite, 15,6 mm d’avant en arrière, 80 mm de haut"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 2,
+          "image": "notice-400x500-14-commandee-2.svg",
+          "consignes": [
+            "Le chargeur remplit la réserve. Vides, les supercondensateurs prendraient tout le courant que l’alimentation peut donner : il limite le courant, et cesse de charger à la bonne tension. Son écran, ses deux boutons et sa molette ne servent qu’à le régler, ici ; ensuite il travaille seul, couvercle fermé.",
+            "Brancher le 12 V sur IN+ et IN−, rien sur OUT. Appuyer sur U/I, le bouton du bas : un chiffre de la tension clignote. Tourner la molette le change, appuyer sur la molette passe au chiffre suivant. Régler 15,00 V.",
+            "Appuyer encore sur U/I : c’est le tour du courant. Régler 0,50 A de même, puis appuyer une dernière fois sur U/I pour sortir (il sort seul après 10 s sans geste). SW, le bouton du haut, ne change que l’affichage.",
+            "Hors réglage, appuyer sur la molette allume ou coupe la sortie : le voyant ON le dit. Ne pas la tourner alors, elle changerait la tension. Couper la sortie.",
+            "Puis appuyer longuement sur U/I : l’écran montre OPEN OFF ou OPEN ON. Appuyer longuement sur la molette jusqu’à lire OPEN ON (la sortie s’allumera dès que le chargeur reçoit du courant), puis longuement sur U/I pour sortir.",
+            "Vérifier, rien sur OUT : couper puis remettre le 12 V. L’écran doit montrer 15,00 V et le voyant ON s’allumer seul. Couper le 12 V."
+          ],
+          "pieces": [
+            {
+              "designation": "Chargeur",
+              "section": "ZK-4KX, 79×43×26",
+              "quantite": 1,
+              "references": [
+                "CHARGEUR-ZK4KX"
+              ]
+            }
+          ],
+          "quincaillerie": [],
+          "cotes": [
+            "Chargeur : 79 mm de gauche à droite, 26 mm d’avant en arrière, 43 mm de haut"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 3,
+          "image": "notice-400x500-14-commandee-3.svg",
+          "consignes": [
+            "L’ESP32 n’est pas encore enfiché. 12 V coupé, relier OUT+ du chargeur à J3 + et OUT− à J3 −, rouge sur +, noir sur −.",
+            "Multimètre sur « tension continue ». Remettre le 12 V et mesurer dans la barrette P1 entre le contact 21 et le contact 22 : entre 4,8 et 5,2 V. Les pointes ne doivent pas se toucher.",
+            "Autre valeur, odeur ou puce brûlante : couper aussitôt et ne pas enficher l’ESP32, il serait détruit.",
+            "Tout est bon : couper le 12 V et retirer les deux fils de J3. Attendre que la tension entre J3 + et J3 − tombe sous 1 V."
+          ],
+          "pieces": [],
+          "quincaillerie": [],
+          "cotes": [],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 4,
+          "image": "notice-400x500-14-commandee-4.svg",
+          "consignes": [
+            "Glisser la pile dans son support, le + vers le haut.",
+            "Retirer la LED d’alimentation de l’ESP32, qui viderait la réserve.",
+            "L’enficher dans les barrettes P1 et P2, antenne à gauche, au bord de la carte. Vérifier que ses 44 broches sont entrées, sans décalage."
+          ],
+          "pieces": [
+            {
+              "designation": "Pile CR1220",
+              "section": "Lithium 3 V, Ø 12,5 × 2",
+              "quantite": 1,
+              "references": [
+                "PILE-CR1220"
+              ]
+            },
+            {
+              "designation": "Module ESP32-S3",
+              "section": "ESP32-S3-DevKitC-1, 62,7×25,4",
+              "quantite": 1,
+              "references": [
+                "ESP32-S3-DEVKITC-1"
+              ]
+            }
+          ],
+          "quincaillerie": [],
+          "cotes": [],
+          "poses": [
+            "Module ESP32-S3 : U1 (dans les deux barrettes P1 et P2, antenne à gauche, au bord de la carte)",
+            "Pile CR1220 : pile (dans son support, le + vers le haut)"
+          ],
+          "liaisons": []
+        },
+        {
+          "numero": 5,
+          "image": "notice-400x500-14-commandee-5.svg",
+          "consignes": [
+            "La carte de la réserve arrive avec ses six supercondensateurs et son bornier. S’il en manque, suivre la page « Cartes électroniques » du site avant d’aller plus loin.",
+            "Sur chacun, la bande imprimée marque la patte − : elle doit être du côté opposé au « + » de la carte. Un seul à l’envers : ne pas se servir de la carte.",
+            "Multimètre sur « continuité » : J8 + et J8 − ne doivent pas sonner en continu."
+          ],
+          "pieces": [
+            {
+              "designation": "Carte de la réserve",
+              "section": "Circuit imprimé 90×50×1,6, commandé tout fait",
+              "quantite": 1,
+              "references": [
+                "CIRCUIT-RESERVE"
+              ]
+            }
+          ],
+          "quincaillerie": [],
+          "cotes": [
+            "Carte de la réserve : 90 mm de gauche à droite, 48,6 mm d’avant en arrière, 50 mm de haut"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 6,
+          "image": "notice-400x500-14-commandee-6.svg",
+          "consignes": [
+            "Attention : une réserve chargée ne pique pas, mais un court-circuit fait fondre un outil. Retirer bagues et bracelets. Retourner la carte sur du bois, debout sur ses six supercondensateurs, et ne rien poser dessus.",
+            "12 V coupé, relier OUT+ du chargeur à J8 + et OUT− à J8 −. Vérifier le sens deux fois : inversée, la réserve serait détruite.",
+            "Remettre le 12 V. Les six cellules se chargent ensemble, en une dizaine de minutes : la carte les équilibre seule, rien à charger une par une.",
+            "Pendant la charge, mesurer chaque cellule entre ses deux pattes, l’une après l’autre, sans arrêt. Si l’une dépasse 2,8 V, couper le 12 V aussitôt et ne pas se servir de la carte.",
+            "Les résistances sous la carte chauffent quand une cellule se vide : ne pas les toucher.",
+            "À la fin, J8 mesure 15 V et chaque cellule entre 2,3 et 2,8 V. Couper le 12 V, retirer les fils de J8 et couvrir la carte.",
+            "Rien sur OUT, remettre le 12 V et régler le chargeur à 15,70 V, par les mêmes gestes : il sera branché sur la carte principale, dont la diode D3 garde 0,7 V. Couper puis remettre le 12 V : l’écran doit montrer 15,70 V. Couper le 12 V."
+          ],
+          "pieces": [],
+          "quincaillerie": [],
+          "cotes": [],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 7,
+          "image": "notice-400x500-14-commandee-7.svg",
+          "consignes": [
+            "Visser quatre entretoises par carte et quatre pour le chargeur, au-dessus du moteur, vis par le dos de la platine.",
+            "Relever d’abord la place des trous sur le chargeur lui-même : son fabricant ne la donne pas."
+          ],
+          "pieces": [],
+          "quincaillerie": [
+            {
+              "designation": "Entretoises des deux cartes et du chargeur sur la platine (4 chacun)",
+              "reference": "ENTRETOISE-M3-10",
+              "article": "Entretoise nylon femelle-femelle M3×10",
+              "quantite": 12,
+              "mesure": "u"
+            },
+            {
+              "designation": "Vis des entretoises (2 par entretoise)",
+              "reference": "VIS-INOX-M3x6",
+              "article": "Vis tête cylindrique inox A2 M3×6",
+              "quantite": 12,
+              "mesure": "u"
+            }
+          ],
+          "cotes": [
+            "4 × ENTRETOISE-M3-10 : dans la platine et la carte principale, à 12 et 126 mm du bord gauche de la platine ; à 39,2 et 113,2 mm du haut de la platine",
+            "4 × ENTRETOISE-M3-10 : dans la platine et la carte de la réserve, à 6 et 88 mm du bord droit de la platine ; à 22,2 et 64,2 mm du haut de la platine",
+            "4 × ENTRETOISE-M3-10 : dans la platine et le chargeur, à 17 et 88 mm du bord droit de la platine ; à 59,8 et 94,8 mm du bas de la platine",
+            "4 × VIS-INOX-M3x6 : dans la platine et la carte principale, à 12 et 126 mm du bord gauche de la platine ; à 39,2 et 113,2 mm du haut de la platine",
+            "4 × VIS-INOX-M3x6 : dans la platine et la carte de la réserve, à 6 et 88 mm du bord droit de la platine ; à 22,2 et 64,2 mm du haut de la platine",
+            "4 × VIS-INOX-M3x6 : dans la platine et le chargeur, à 17 et 88 mm du bord droit de la platine ; à 59,8 et 94,8 mm du bas de la platine"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 8,
+          "image": "notice-400x500-14-commandee-8.svg",
+          "consignes": [
+            "Visser la carte principale, le chargeur et la carte de la réserve sur leurs entretoises.",
+            "Brancher le chargeur et le moteur selon le tableau, en fil de 0,5 mm² (le codeur en fil fin). Les deux fils du moteur vont au bornier J9.",
+            "Ne pas relier la réserve : elle est chargée. J8 se branche en dernier, à la sous-étape 19.2."
+          ],
+          "pieces": [],
+          "quincaillerie": [
+            {
+              "designation": "Vis des entretoises (2 par entretoise)",
+              "reference": "VIS-INOX-M3x6",
+              "article": "Vis tête cylindrique inox A2 M3×6",
+              "quantite": 12,
+              "mesure": "u"
+            }
+          ],
+          "cotes": [
+            "Carte principale : bord gauche 9 mm à droite du bord gauche de la platine ; bord côté mur 10 mm devant le bord avant de la platine ; haut 36,2 mm sous le haut de la platine",
+            "Chargeur : bord droit 13 mm à gauche du bord droit de la platine ; bord côté mur 10 mm devant le bord avant de la platine ; bas 55,8 mm au-dessus du bas de la platine",
+            "Carte de la réserve : bord droit 2 mm à gauche du bord droit de la platine ; bord côté mur 10 mm devant le bord avant de la platine ; haut 18,2 mm sous le haut de la platine",
+            "4 × VIS-INOX-M3x6 : dans la carte principale, à 3 et 117 mm du bord gauche de la carte principale ; à 3 et 77 mm du bas de la carte principale",
+            "4 × VIS-INOX-M3x6 : dans la carte de la réserve, à 4 et 86 mm du bord gauche de la carte de la réserve ; à 4 et 46 mm du bas de la carte de la réserve",
+            "4 × VIS-INOX-M3x6 : dans le chargeur, à 4 et 75 mm du bord gauche du chargeur ; à 4 et 39 mm du bas du chargeur"
+          ],
+          "poses": [],
+          "liaisons": [
+            "chargeur, IN+ → J2, borne 1 (IN+)",
+            "chargeur, IN− → J2, borne 2 (IN−)",
+            "chargeur, OUT+ → J2, borne 3 (OUT+)",
+            "chargeur, OUT− → J2, borne 4 (OUT−)",
+            "moteur, M+ → J9, borne M+",
+            "moteur, M− → J9, borne M-",
+            "codeur, VCC → J4, borne 1 (VCC)",
+            "codeur, GND → J4, borne 2 (GND)",
+            "codeur, A → J4, borne 3 (A)",
+            "codeur, B → J4, borne 4 (B)"
+          ]
+        },
+        {
+          "numero": 9,
+          "image": "notice-400x500-14-commandee-9.svg",
+          "consignes": [
+            "Couper la lame du contact « débrayée » à 32 mm de sa charnière, l’ébavurer.",
+            "Le visser debout au bout du berceau, la lame de son côté et vers le bas. Une rondelle entre lui et la platine à chaque vis : la lame passe ainsi devant le berceau sans le toucher. Écrous derrière la platine.",
+            "Relier J6 à ses cosses COM et NO : le contact se ferme quand le pignon est sorti des dents."
+          ],
+          "pieces": [
+            {
+              "designation": "Contact débrayée",
+              "section": "Micro-rupteur MS12L « débrayée », lame coupée",
+              "quantite": 1,
+              "references": [
+                "MICRO-RUPTEUR"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Contact « débrayée » vissé sur la platine (2 vis M3)",
+              "reference": "VIS-INOX-M3x20",
+              "article": "Vis tête cylindrique inox A2 M3×20 DIN 912",
+              "quantite": 2,
+              "mesure": "u"
+            },
+            {
+              "designation": "Rondelles entre le contact « débrayée » et la platine (2)",
+              "reference": "RONDELLE-INOX-M3",
+              "article": "Rondelle plate inox A2 M3",
+              "quantite": 2,
+              "mesure": "u"
+            },
+            {
+              "designation": "Écrous du contact « débrayée » (2)",
+              "reference": "ECROU-FREIN-M3",
+              "article": "Écrou frein inox A2 M3",
+              "quantite": 2,
+              "mesure": "u"
+            }
+          ],
+          "cotes": [
+            "Contact « débrayée » : bord droit 34,4 mm à gauche du bord droit de la platine ; milieu 5,6 mm devant le bord avant de la platine ; bas 7 mm au-dessus du bas de la platine",
+            "2 × VIS-INOX-M3x20 : dans le contact « débrayée » et la platine, à 9,4 et 19,7 mm du bord gauche du contact « débrayée » ; à 2,8 et 25 mm du haut du contact « débrayée »",
+            "2 × RONDELLE-INOX-M3 : dans la platine et le contact « débrayée », à 45,2 et 55,5 mm du bord droit de la platine ; à 24,6 et 46,8 mm du bas de la platine",
+            "2 × ECROU-FREIN-M3 : dans la platine, à 45,2 et 55,5 mm du bord droit de la platine ; à 24,6 et 46,8 mm du bas de la platine"
+          ],
+          "poses": [],
+          "liaisons": [
+            "contact « débrayée », fil 1 → J6, borne 1 (DÉBRAYÉE)",
+            "contact « débrayée », fil 2 → J6, borne 2 (0V)"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 15,
+      "titre": "Poser la platine dans la boîte",
+      "reprend": [
+        13,
+        14
+      ],
+      "sous_etapes": [
+        {
+          "numero": 1,
+          "image": "notice-400x500-15-1.svg",
+          "consignes": [
+            "Graisser le joint à lèvre (graisse silicone) et le tenir dehors contre le fond de la boîte, devant la lumière de l’arbre, le côté du petit ressort vers le U.",
+            "Passer une vis dans chacun des quatre trous de la platine et visser une entretoise derrière : elle tient la platine au-dessus des vis du support.",
+            "Glisser l’arbre dans la lumière du fond, dans le joint, puis dans la lumière du U ; poser la platine équipée, ses quatre entretoises sur les plots du fond.",
+            "Le joint n’est pas fixé à la boîte : il monte et descend avec l’arbre, et couvre toujours toute la lumière."
+          ],
+          "pieces": [
+            {
+              "designation": "Joint à lèvre",
+              "section": "Joint à lèvre 8×22×7",
+              "quantite": 1,
+              "references": [
+                "JOINT-LEVRE-8x22x7"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Cales de la platine, une par plot (4 entretoises)",
+              "reference": "ENTRETOISE-M3-10",
+              "article": "Entretoise nylon femelle-femelle M3×10",
+              "quantite": 4,
+              "mesure": "u"
+            }
+          ],
+          "cotes": [
+            "Joint à lèvre : milieu 114 mm à gauche du bord droit de la boîte ; milieu 1,5 mm derrière le bord côté mur de la boîte ; milieu 26,8 mm au-dessus du bas de la boîte",
+            "Platine : bord gauche 12 mm à droite du bord gauche de la boîte ; bord côté mur 25,2 mm devant le bord côté mur de la boîte ; bas 10 mm au-dessus du bas de la boîte",
+            "4 × ENTRETOISE-M3-10 : dans la platine et la boîte, à 4,5, 63, 163 et 221,5 mm du bord gauche de la platine ; à 5,5 et 111,5 mm du haut de la platine"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 2,
+          "image": "notice-400x500-15-2.svg",
+          "consignes": [
+            "Visser les quatre vis dans les plots, à la main : elles taillent leur filet dans le plastique. Arrêter dès que la platine ne bouge plus.",
+            "Les quatre têtes se voient de devant : deux au-dessus des cartes, une de chaque côté."
+          ],
+          "pieces": [],
+          "quincaillerie": [
+            {
+              "designation": "Platine vissée dans les plots de la boîte (4 vis M3)",
+              "reference": "VIS-INOX-M3x20",
+              "article": "Vis tête cylindrique inox A2 M3×20 DIN 912",
+              "quantite": 4,
+              "mesure": "u"
+            }
+          ],
+          "cotes": [
+            "4 × VIS-INOX-M3x20 : dans la platine et la boîte, à 4,5, 63, 163 et 221,5 mm du bord gauche de la platine ; à 5,5 et 111,5 mm du haut de la platine"
+          ],
+          "poses": [],
+          "liaisons": []
+        }
+      ]
+    },
+    {
+      "numero": 16,
+      "titre": "Monter le pignon",
+      "reprend": [],
+      "sous_etapes": [
+        {
+          "numero": 1,
+          "image": "notice-400x500-16-1.svg",
+          "consignes": [
+            "Enfiler le pignon sur l’arbre dans la lumière du U, centré sur la crémaillère."
+          ],
+          "pieces": [
+            {
+              "designation": "Pignon",
+              "section": "Pignon module 1, 20 dents",
+              "quantite": 1,
+              "references": [
+                "PIGNON-M1-Z20"
+              ]
+            }
+          ],
+          "quincaillerie": [],
+          "cotes": [
+            "Pignon : milieu 15 mm à gauche du bord droit de la crémaillère ; milieu 5 mm derrière le bord avant de la crémaillère ; milieu 9 mm au-dessus du haut de la crémaillère"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 2,
+          "image": "notice-400x500-16-2.svg",
+          "consignes": [
+            "Serrer sa vis de pression : le pignon entre dans les dents de la crémaillère sur toute leur hauteur (l’engrènement se vérifie au premier essai, étape 20)."
+          ],
+          "pieces": [],
+          "quincaillerie": [],
+          "cotes": [],
+          "poses": [],
+          "liaisons": []
+        }
+      ]
+    },
+    {
+      "numero": 17,
+      "titre": "Poser le capot",
+      "reprend": [],
+      "sous_etapes": [
+        {
+          "numero": 1,
+          "image": "notice-400x500-17-1.svg",
+          "consignes": [
+            "Plier le capot à angle droit sur un bord franc (étau, cornière serrée), ailes selon la planche 3/6.",
+            "Coller un carré de mousse de 30 mm sur sa face avant, au milieu de la lumière de l’arbre, et découper la mousse au bord de cette lumière. Une fois le capot en place, elle presse le joint à lèvre contre la boîte : l’eau n’entre pas par le passage de l’arbre.",
+            "Le poser sur la zone de rangement, l’arbre dans sa lumière ; sa face avant couvre le bord du montant côté rangement."
+          ],
+          "pieces": [
+            {
+              "designation": "Capot",
+              "section": "Tôle aluminium 1,5 mm pliée",
+              "quantite": 1,
+              "references": [
+                "ALU-TOLE-1,5"
+              ]
+            },
+            {
+              "designation": "Mousse du joint",
+              "section": "Mousse EPDM adhésive 30×3, serrée à 2 mm, lumière 10×14",
+              "quantite": 1,
+              "references": [
+                "MOUSSE-EPDM-30x3"
+              ]
+            }
+          ],
+          "quincaillerie": [],
+          "cotes": [
+            "Capot : bord droit 12 mm à droite du bord gauche du montant côté rangement ; bord côté mur au ras du bord côté mur du montant côté rangement ; bas au ras du bas du montant côté rangement",
+            "Mousse du joint : bord gauche 17 mm à droite du bord gauche du capot ; haut 2,5 mm sous le haut du capot"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 2,
+          "image": "notice-400x500-17-2.svg",
+          "consignes": [
+            "Le visser sur le couvre-joint tous les 117,2 mm et, par sa face avant, sur le montant côté rangement (2 vis)."
+          ],
+          "pieces": [],
+          "quincaillerie": [
+            {
+              "designation": "Vis du capot sur le couvre-joint et sur le montant (2)",
+              "reference": "VIS-AUTOPERCEUSE-4,2x13",
+              "article": "Vis autoperceuse inox A2 4,2×13",
+              "quantite": 7,
+              "mesure": "u"
+            }
+          ],
+          "cotes": [
+            "5 × VIS-AUTOPERCEUSE-4,2x13 : dans le capot et le couvre-joint, la première à 15 mm du bord gauche du capot, puis tous les 117,2 mm, la dernière à 27 mm du bord droit du capot ; à 15 mm du bord côté mur du capot",
+            "2 × VIS-AUTOPERCEUSE-4,2x13 : dans le capot et le montant côté rangement, à 6 mm du bord droit du capot ; à 15 et 555 mm du bas du capot"
+          ],
+          "poses": [],
+          "liaisons": []
+        }
+      ]
+    },
+    {
+      "numero": 18,
+      "titre": "Équiper le couvercle",
+      "reprend": [],
+      "sous_etapes": [
+        {
+          "numero": 1,
+          "image": "notice-400x500-18-1.svg",
+          "consignes": [
+            "Sur l’établi, monter le bouton local dans son trou du couvercle."
+          ],
+          "pieces": [
+            {
+              "designation": "Couvercle",
+              "section": "Couvercle GW 44 208",
+              "quantite": 1,
+              "fournie_avec": "Boîte étanche"
+            },
+            {
+              "designation": "Bouton local",
+              "section": "Bouton étanche Ø 16",
+              "quantite": 1,
+              "references": [
+                "BOUTON-ETANCHE-16"
+              ]
+            }
+          ],
+          "quincaillerie": [],
+          "cotes": [
+            "Couvercle : 254 mm de gauche à droite, 28 mm d’avant en arrière, 200 mm de haut",
+            "Bouton : milieu 107 mm à droite du bord gauche du couvercle ; milieu 21,8 mm sous le haut du couvercle"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 2,
+          "image": "notice-400x500-18-2.svg",
+          "consignes": [
+            "Monter la LED tricolore dans son support, puis dans son trou."
+          ],
+          "pieces": [
+            {
+              "designation": "LED tricolore",
+              "section": "LED tricolore Ø 8, rouge-vert-bleu",
+              "quantite": 1,
+              "references": [
+                "LED-RGB-8",
+                "SUPPORT-LED-8"
+              ]
+            }
+          ],
+          "quincaillerie": [],
+          "cotes": [
+            "LED : milieu 107 mm à gauche du bord droit du couvercle ; milieu 21,8 mm sous le haut du couvercle"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 3,
+          "image": "notice-400x500-18-3.svg",
+          "consignes": [
+            "L’axe du levier traverse le couvercle par un presse-étoupe, serré sur l’axe : c’est lui qui garde la boîte étanche.",
+            "Passer le presse-étoupe par l’intérieur, son chapeau et son joint plat dedans.",
+            "Dehors, enfiler la patte du ressort (découpée et pliée selon la planche 6/6), le pli en haut, puis l’écrou. Serrer, la patte d’équerre avec le couvercle."
+          ],
+          "pieces": [
+            {
+              "designation": "Presse-étoupe du levier",
+              "section": "Presse-étoupe M16, IP68, serre 5 à 10 mm",
+              "quantite": 1,
+              "references": [
+                "PRESSE-ETOUPE-M16"
+              ]
+            },
+            {
+              "designation": "Patte du ressort",
+              "section": "Patte 48×45,5 pliée à 19,8, tôle aluminium 1,5 mm",
+              "quantite": 1,
+              "references": [
+                "ALU-TOLE-1,5"
+              ]
+            }
+          ],
+          "quincaillerie": [],
+          "cotes": [
+            "Presse-étoupe du levier : milieu 88 mm à gauche du bord droit du couvercle ; bord côté mur 0,5 mm devant le bord côté mur du couvercle ; milieu 36,3 mm au-dessus du bas du couvercle",
+            "Patte du ressort : bord droit 74 mm à gauche du bord droit du couvercle ; bas 22,3 mm au-dessus du bas du couvercle"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 4,
+          "image": "notice-400x500-18-4.svg",
+          "consignes": [
+            "Couper l’axe et découper la manivelle selon la planche 6/6. Limer un petit méplat sur l’axe là où porte chaque vis de pression.",
+            "Visser le moyeu sur la manivelle (3 vis) et y monter le téton : une vis M4, son écrou frein bien serré. Fixer ce moyeu près du bout de l’axe, à la cote de l’image.",
+            "Enfiler la bague d’arrêt. Graisser l’axe et le passer par l’intérieur dans le presse-étoupe ; serrer la bague contre le chapeau : l’axe ne peut plus sortir.",
+            "Serrer le chapeau jusqu’à ce que l’axe tourne encore, mais en freinant un peu."
+          ],
+          "pieces": [
+            {
+              "designation": "Axe du levier",
+              "section": "Rond Ø 8",
+              "quantite": 1,
+              "references": [
+                "INOX-ROND-8"
+              ]
+            },
+            {
+              "designation": "Moyeu",
+              "section": "Moyeu Pololu 2693, alésage 8, Ø 25,4",
+              "quantite": 1,
+              "references": [
+                "MOYEU-8"
+              ]
+            },
+            {
+              "designation": "Manivelle",
+              "section": "Tôle 3 mm, téton à 18 mm de l’axe",
+              "quantite": 1,
+              "references": [
+                "ALU-TOLE-3"
+              ]
+            },
+            {
+              "designation": "Bague d’arrêt",
+              "section": "Bague d’arrêt 8×16×8, DIN 705",
+              "quantite": 1,
+              "references": [
+                "BAGUE-ARRET-8"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Moyeux vissés sur la manivelle et sur le levier (3 vis M3 chacun)",
+              "reference": "VIS-INOX-M3x6",
+              "article": "Vis tête cylindrique inox A2 M3×6",
+              "quantite": 3,
+              "mesure": "u"
+            },
+            {
+              "designation": "Téton de la manivelle (une vis M4)",
+              "reference": "VIS-INOX-M4x16",
+              "article": "Vis tête cylindrique inox A2 M4×16",
+              "quantite": 1,
+              "mesure": "u"
+            },
+            {
+              "designation": "Écrou du téton",
+              "reference": "ECROU-FREIN-M4",
+              "article": "Écrou frein inox A2 M4 (DIN 985)",
+              "quantite": 1,
+              "mesure": "u"
+            }
+          ],
+          "cotes": [
+            "Axe du levier : milieu 88 mm à gauche du bord droit du couvercle ; bord avant 19,7 mm devant le bord avant du couvercle ; milieu 36,3 mm au-dessus du bas du couvercle",
+            "Moyeu de la manivelle : bord côté mur 18,8 mm devant le bord côté mur de l’axe du levier",
+            "Manivelle : bord côté mur 15,8 mm devant le bord côté mur de l’axe du levier",
+            "Bague d’arrêt : bord côté mur 36,1 mm devant le bord côté mur de l’axe du levier",
+            "3 × VIS-INOX-M3x6 : dans la manivelle et le moyeu de la manivelle, à 5,8, 14 et 22,2 mm du bord gauche de la manivelle ; à 4,5 et 18,8 mm du haut de la manivelle",
+            "1 × VIS-INOX-M4x16 : dans la manivelle, au milieu, à 14 mm du bord gauche de la manivelle ; à 6 mm du bas de la manivelle",
+            "1 × ECROU-FREIN-M4 : dans la manivelle, au milieu, à 14 mm du bord gauche de la manivelle ; à 6 mm du bas de la manivelle"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 5,
+          "image": "notice-400x500-18-5.svg",
+          "consignes": [
+            "Découper le levier selon la planche 6/6 et le visser sur le second moyeu (3 vis).",
+            "L’enfiler dehors au bout de l’axe, la longue poignée du côté opposé à la patte. Tourner l’axe pour que le téton de la manivelle soit juste dessous, le levier horizontal, puis serrer les vis de pression."
+          ],
+          "pieces": [
+            {
+              "designation": "Moyeu",
+              "section": "Moyeu Pololu 2693, alésage 8, Ø 25,4",
+              "quantite": 1,
+              "references": [
+                "MOYEU-8"
+              ]
+            },
+            {
+              "designation": "Levier de débrayage",
+              "section": "Tôle 3 mm, bouts ronds",
+              "quantite": 1,
+              "references": [
+                "ALU-TOLE-3"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Moyeux vissés sur la manivelle et sur le levier (3 vis M3 chacun)",
+              "reference": "VIS-INOX-M3x6",
+              "article": "Vis tête cylindrique inox A2 M3×6",
+              "quantite": 3,
+              "mesure": "u"
+            }
+          ],
+          "cotes": [
+            "Moyeu du levier : bord avant 3 mm derrière le bord avant de l’axe du levier",
+            "Levier : bord droit 18 mm à gauche du bord droit du couvercle ; bord côté mur 16,7 mm devant le bord avant du couvercle ; bas 23,3 mm au-dessus du bas du couvercle",
+            "3 × VIS-INOX-M3x6 : dans le levier et le moyeu du levier, à 22,8, 31 et 39,2 mm du bord gauche du levier ; à 3,5 et 17,8 mm du haut du levier"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 6,
+          "image": "notice-400x500-18-6.svg",
+          "consignes": [
+            "Accrocher une boucle du ressort dans le trou du pli de la patte, l’autre dans le trou au bout court du levier.",
+            "Essayer : lever la poignée (flèche de l’image) tend le ressort ; lâchée, elle redescend seule."
+          ],
+          "pieces": [
+            {
+              "designation": "Ressort du levier",
+              "section": "Ressort de traction Ø 9, fil 0,8, 25,4 à vide",
+              "quantite": 1,
+              "references": [
+                "RESSORT-LEVIER"
+              ]
+            }
+          ],
+          "quincaillerie": [],
+          "cotes": [
+            "Ressort : une boucle dans le trou du pli de la patte, l’autre dans le trou au bout court du levier ; 30,4 mm d’une boucle à l’autre au repos, 50,5 mm levier levé"
+          ],
+          "poses": [],
+          "liaisons": []
+        }
+      ]
+    },
+    {
+      "numero": 19,
+      "titre": "Câbler le boîtier",
+      "reprend": [],
+      "sous_etapes": [
+        {
+          "numero": 1,
+          "image": "notice-400x500-19-1.svg",
+          "consignes": [
+            "Passer le câble du bus et la rallonge des capteurs par leurs presse-étoupes ; les brancher selon le tableau. Le câble du bus va au bornier J1 : 12 V, 0 V, A et B, dans cet ordre.",
+            "La rallonge sort du capot par son bout ouvert, au-dessus du passage, longe le capot sous la boîte et fait sa propre boucle d’égouttage avant de monter à son presse-étoupe.",
+            "Brancher le bouton et la LED. Laisser le couvercle ouvert : l’adresse Modbus se règle à l’étape suivante."
+          ],
+          "pieces": [],
+          "quincaillerie": [],
+          "cotes": [],
+          "poses": [],
+          "liaisons": [
+            "capteur « fermée », fil 1 → J5, borne 1 (FERMÉE)",
+            "capteur « fermée », fil 2 → J5, borne 2 (0V)",
+            "capteur « ouverte », fil 1 → J5, borne 3 (OUVERTE)",
+            "capteur « ouverte », fil 2 → J5, borne 4 (0V)",
+            "bouton, fil 1 → J6, borne 3 (BOUTON)",
+            "bouton, fil 2 → J6, borne 4 (0V)",
+            "LED, R → J7, borne 1 (R)",
+            "LED, G → J7, borne 2 (G)",
+            "LED, B → J7, borne 3 (B)",
+            "LED, K → J7, borne 4 (K)"
+          ]
+        },
+        {
+          "numero": 2,
+          "image": "notice-400x500-19-2.svg",
+          "consignes": [
+            "Vérifier que le 12 V est coupé. Couper et dénuder les deux fils de la réserve, en 0,5 mm² : un rouge, un noir.",
+            "Les visser d’abord sur J3 de la carte principale, puis sur J8 de la carte de la réserve : le − d’abord, le + ensuite. Les deux bouts libres ne doivent jamais se toucher.",
+            "Rouge sur + aux deux bouts, noir sur − : inversée, la réserve détruirait la carte."
+          ],
+          "pieces": [],
+          "quincaillerie": [],
+          "cotes": [],
+          "poses": [],
+          "liaisons": [
+            "carte de la réserve J8, + → J3, borne 1 (+)",
+            "carte de la réserve J8, − → J3, borne 2 (−)"
+          ]
+        },
+        {
+          "numero": 3,
+          "image": "notice-400x500-19-3.svg",
+          "consignes": [
+            "Les presse-étoupes sont sous la boîte pour que l’eau ne remonte pas le long des câbles jusque dans la boîte : elle coule vers le bas et goutte avant de les atteindre.",
+            "Dehors, laisser le câble du bus descendre sous son presse-étoupe en une boucle d’égouttage, son creux 60 mm plus bas, puis remonter contre le capot : ce creux est le point le plus bas du câble, l’eau goutte là.",
+            "Le mener le long du capot jusqu’au montant côté rangement, contourner le montant et le faire suivre le mur, au-delà du cadre, jusqu’au contrôleur. Il reste du côté protégé, au-dessus de la zone de rangement puis contre le mur : jamais devant le passage.",
+            "Recommandation de pose : une attache tous les 150 mm au plus (collier sur embase adhésive sur le capot, sans le percer ; cheville et collier sur le mur), câble posé sans tension. S’il arrive d’en bas, le faire descendre le long du mur de même, au-delà du montant, en gardant la boucle sous le presse-étoupe."
+          ],
+          "pieces": [],
+          "quincaillerie": [],
+          "cotes": [
+            "Boucle d’égouttage : creux à 60 mm sous le presse-étoupe du câble",
+            "Câble le long du capot : à 492,2 mm au-dessus du bas du capot ; 4 attaches, tous les 119,7 mm",
+            "Câble le long du mur : au-delà du montant côté rangement ; 2 attaches, la première à 20 mm au-dessus de la course le long du capot, puis tous les 110 mm"
+          ],
+          "poses": [],
+          "liaisons": []
+        }
+      ]
+    },
+    {
+      "numero": 20,
+      "titre": "Régler au premier essai",
+      "reprend": [
+        18
+      ],
+      "sous_etapes": [
+        {
+          "numero": 1,
+          "image": "notice-400x500-20-1.svg",
+          "consignes": [
+            "Adresse Modbus : régler les 4 micro-interrupteurs de la carte ; l’adresse est leur valeur binaire + 1, de 1 à 16.",
+            "Une adresse différente par porte du bus (voir le contrat d’API)."
+          ],
+          "pieces": [],
+          "quincaillerie": [],
+          "cotes": [],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 2,
+          "image": "notice-400x500-20-2.svg",
+          "consignes": [
+            "Fermer le couvercle : le bout de l’axe entre dans son trou de la platine, qui le guide. Bouger doucement le levier jusqu’à ce que le téton tombe dans la lumière du berceau, puis visser le couvercle.",
+            "Brancher le 12 V. Après quelques minutes, la réserve doit mesurer 15 V, à 0,2 V près, et chaque cellule moins de 2,7 V (2,8 V sur une carte commandée toute faite)."
+          ],
+          "pieces": [],
+          "quincaillerie": [],
+          "cotes": [
+            "Couvercle : bord gauche 2 mm à gauche du bord gauche de la boîte ; bord côté mur 2 mm derrière le bord avant de la boîte ; bas 2 mm sous le bas de la boîte"
+          ],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 3,
+          "image": "notice-400x500-20-3.svg",
+          "consignes": [
+            "Débrayage : lever la poignée du levier jusqu’en butée et la tenir. Le berceau pivote et lève le moteur et le pignon de 4 mm, hors des dents.",
+            "Levier levé, pousser le vantail à la main d’un bout à l’autre : c’est ainsi qu’on ouvre la porte sans courant. Le contact « débrayée » se ferme.",
+            "Lâcher le levier : le ressort rentre le pignon dans les dents et la porte est de nouveau bloquée. Si le levier ne redescend pas à fond, deux dents se touchent par la pointe : pousser le vantail de quelques millimètres."
+          ],
+          "pieces": [],
+          "quincaillerie": [],
+          "cotes": [],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 4,
+          "image": "notice-400x500-20-4.svg",
+          "consignes": [
+            "Engrènement (pignon et crémaillère sous le capot) : commander une ouverture puis une fermeture. Le pignon (module 1, 20 dents) entre dans les dents de la crémaillère sur toute leur hauteur, sans point dur sur la course.",
+            "Aux deux bouts de la course, la crémaillère dépasse l’axe du pignon d’au moins 15 mm."
+          ],
+          "pieces": [],
+          "quincaillerie": [],
+          "cotes": [],
+          "poses": [],
+          "liaisons": []
+        },
+        {
+          "numero": 5,
+          "image": "notice-400x500-20-5.svg",
+          "consignes": [
+            "Aimants face aux capteurs (sous le U) : porte fermée, le capteur « fermée » bascule ; porte ouverte, le capteur « ouverte ». Sinon, rapprocher le capteur de l’aimant : une rondelle M3 de plus sur chaque vis, entre la patte et le capteur.",
+            "Écart entre l’aimant et chaque capteur : 6,5 mm ; le fabricant donne une détection à 6,8 mm garantis."
+          ],
+          "pieces": [],
+          "quincaillerie": [],
+          "cotes": [],
+          "poses": [],
+          "liaisons": []
+        }
+      ]
+    }
+  ],
+  "reglages": {
+    "engrenement": {
+      "module": 1,
+      "dents_pignon": 20,
+      "marge_mm": 15
+    },
+    "debrayage_mm": 4,
+    "capteurs": {
+      "portee_mm": 6.8,
+      "ecart_mm": 6.5
+    },
+    "adresse_modbus": {
+      "interrupteurs": 4,
+      "premiere": 1,
+      "derniere": 16
+    }
+  }
+}

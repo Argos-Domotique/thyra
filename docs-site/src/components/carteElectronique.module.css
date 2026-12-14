@@ -1,0 +1,10 @@
+/* Le tableau défile dans la colonne de texte au lieu de passer sous la table
+   des matières (custom.css met les tableaux en display: table). */
+.defilement {
+  overflow-x: auto;
+}
+
+.nombre {
+  text-align: right;
+  white-space: nowrap;
+}

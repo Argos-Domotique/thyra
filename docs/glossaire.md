@@ -1,1 +1,32 @@
 # Glossary
+
+- **Porte** — le produit Thyra : un vantail coulissant motorisé sur son cadre, avec son boîtier électronique, ses capteurs et son API.
+- **Passage** — l’ouverture libre que la porte ferme, en largeur × hauteur. Ses cotes sont les paramètres de la porte (250–600 × 300–700 mm).
+- **Préréglage** — un jeu de cotes de passage nommé par ses cotes (« 350 × 450 », « 400 × 500 ») pour lequel les livrables sont générés.
+- **Vantail** — la plaque qui coulisse et ferme le passage.
+- **Cadre** — l’ensemble en aluminium qui porte glissières, crémaillère, boîtier, capteurs et capot, et se fixe par des trous cotés : l’interface de montage.
+- **Côté de rangement** — le côté (gauche ou droite), vu du côté protégé, où le vantail se range quand la porte est ouverte.
+- **Côté protégé** — le côté du mécanisme, du levier de débrayage et du bouton : celui qu’un prédateur n’atteint pas.
+- **Débrayage** — sortir le pignon de la crémaillère par le levier pour manœuvrer le vantail à la main. On lève le levier et on le tient ; lâché, son ressort rengrène le pignon.
+- **Berceau** — la tôle qui porte le moteur et pivote sur la platine quand on débraye.
+- **État principal** — ce qu’on lit d’abord de la porte : ouverte, fermée, en mouvement ou alarme.
+- **Défaut** — le détail d’une alarme : bloquée, obstacle, débrayée, sur réserve, contact perdu. Un défaut verrouillé ne se lève que par « acquitter ».
+- **Réserve** — les supercondensateurs de la porte, qui lui permettent de fermer sans courant.
+- **Perte de contact** — aucune trame valide adressée à la porte depuis un délai réglable.
+- **Contrat** — `api/contrat.yaml`, la description indépendante du transport de ce que la porte expose ; ses formes Modbus et HTTP en sont générées.
+- **Table des registres** — `docs-site/static/api/registres-modbus.csv` : la forme Modbus RTU du contrat, générée par `api/generer.py`, une ligne par registre ou bobine.
+- **Compteur d’événements** — le nombre, sur 16 bits, des changements d’état principal et des apparitions ou disparitions de défaut ; il montre à un contrôleur qu’un événement est survenu entre deux interrogations.
+- **Fiche d’intégration** — le fichier JSON d’un préréglage qui donne à un intégrateur l’encombrement, les fixations, le câble, la masse, la consommation et le prix.
+- **Table de prix** — `modele/prix.csv`, tenue à la main : une ligne par article, avec son prix TTC et la date de son relevé.
+- **Liste des pièces chiffrée** — le CSV d’un préréglage qui relie chaque pièce du modèle à ses références et à leur prix ; une pièce sans prix y est signalée, le total est daté du relevé le plus ancien.
+- **Plans** — les six planches A3 PDF d’un préréglage (ensemble, vantail, cadre, perçages du boîtier, positions de pose, débrayage), générées par le modèle.
+- **Perçage** — un trou rond (allongé pour le passage de l’arbre) à faire dans la boîte du boîtier ou son couvercle (passage de l’arbre, bouton, LED, axe du levier, presse-étoupes), coté sur la planche « Perçages du boîtier ».
+- **Carte** — la carte principale : la carte à pastilles du boîtier et ses modules du commerce ; son schéma KiCad est généré depuis `electronique/carte.py`.
+- **Carte de la réserve** — la petite carte à pastilles qui porte les six supercondensateurs, à côté de la carte principale.
+- **Version commandée toute faite** — les deux circuits imprimés (carte principale et carte de la réserve) que le fabricant fabrique et assemble, à la place des cartes à pastilles et des modules ; source `electronique/commandee.py`. Le chargeur et l’ESP32-S3 DevKitC-1 restent les mêmes.
+- **Circuit nu à souder** — les deux mêmes circuits imprimés commandés sans composants : on y soude les modules et les pièces à pattes de la version à la main, chacun à sa place imprimée, sans fil entre eux ; source `electronique/nue.py`.
+- **Devis calculé** — le prix des circuits nus ou des cartes toutes faites, calculé depuis les tarifs du fabricant (`modele/tarifs-cartes.csv`), pour une et trois portes ; chaque poste y est « publié », « relevé » (lu sur son site avec nos fichiers) ou « estimé », et le reste « non connu ».
+- **Purge** — sur la carte de la réserve commandée, ce qui vide une cellule trop chargée (≈ 2,6 V) dans deux résistances, jusqu’à ≈ 2,5 V : les cellules s’équilibrent seules.
+- **Chargeur** — le module qui charge la réserve depuis le 12 V, à courant limité ; vissé à part, jamais soudé sur une carte.
+- **Liste des modules** — `docs-site/static/electronique/modules.json` : chaque module de la carte, son rôle et sa consommation annoncée, le bornier, les broches de l’ESP32-S3 et le dimensionnement de la réserve.
+- **Bornier** — les quatre bornes du câble de la porte : 12 V, 0 V, A et B (bus RS-485).

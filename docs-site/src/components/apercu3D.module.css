@@ -1,0 +1,102 @@
+.fenetre {
+  width: min(56rem, 94vw);
+  max-height: 92vh;
+  padding: 0;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-global-radius);
+  background: var(--ifm-background-color);
+  color: var(--ifm-font-color-base);
+}
+
+.fenetre::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--ifm-color-emphasis-300);
+}
+
+.titre {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.fermer {
+  border: none;
+  background: none;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  color: inherit;
+}
+
+.contenu {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 1rem;
+  padding: 1rem;
+}
+
+@media (max-width: 768px) {
+  .contenu {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cadre {
+  position: relative;
+  height: 24rem;
+  border-radius: var(--ifm-global-radius);
+  overflow: hidden;
+  background: #e4edf4;
+}
+
+.canevas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+.etat {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--ifm-color-emphasis-700);
+  pointer-events: none;
+}
+
+.fiche {
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.fiche dt {
+  font-weight: 600;
+}
+
+.fiche dd {
+  margin: 0 0 0.5rem;
+}
+
+.bouton {
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--ifm-color-primary);
+  border-radius: var(--ifm-global-radius);
+  background: none;
+  color: var(--ifm-color-primary);
+  font-size: 0.85rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.bouton:hover {
+  background: var(--ifm-color-primary);
+  color: var(--ifm-color-white);
+}

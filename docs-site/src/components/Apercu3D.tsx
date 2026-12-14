@@ -1,0 +1,123 @@
+import {useEffect, useRef, useState, type ReactNode} from 'react';
+import BrowserOnly from '@docusaurus/BrowserOnly';
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+import {cadrer, chargerGlbUneFois as charger, copierNoeud, ouvrirScene, type Donnees} from './scene3D';
+import styles from './apercu3D.module.css';
+
+type Props = {
+  /** Chemin du .glb sous static/, ex. « /porte/porte-350x450.glb ». */
+  src: string;
+  titre: string;
+  /** Le nœud à montrer, choisi sur ses extras : le premier qui convient. */
+  garder: (donnees: Donnees) => boolean;
+  onFermer: () => void;
+  /** La fiche, à côté de la vue. */
+  children?: ReactNode;
+};
+
+/** La vue tournante d’un seul exemplaire : les autres, à leur écart réel sur la
+ *  porte, le feraient voir minuscule. Elle tourne seule jusqu’au premier geste ;
+ *  ensuite on la tourne (glisser), la zoome (molette) et la déplace (clic droit)
+ *  comme la vue 3D. */
+function Vue({url, garder}: {url: string; garder: Props['garder']}): ReactNode {
+  const canevas = useRef<HTMLCanvasElement>(null);
+  const [etat, setEtat] = useState<string | null>('Chargement de la vue 3D…');
+
+  useEffect(() => {
+    const element = canevas.current;
+    if (!element) return undefined;
+    let abandon = false;
+    let nettoyer = () => {};
+
+    (async () => {
+      const vue = await ouvrirScene(element);
+      if (abandon) {
+        vue.nettoyer();
+        return;
+      }
+      const {THREE, renderer, scene, controles, ajuster} = vue;
+      const soleil = new THREE.DirectionalLight(0xfff4e0, 1.6);
+      soleil.position.set(1, 2, 1.5);
+      scene.add(soleil);
+      nettoyer = () => {
+        renderer.setAnimationLoop(null);
+        vue.nettoyer();
+      };
+      try {
+        const gltf = await charger(url);
+        if (abandon) return;
+        const copie = copierNoeud(gltf, garder);
+        if (!copie) {
+          setEtat('Rien à montrer dans la vue 3D.');
+          return;
+        }
+        scene.add(copie);
+        cadrer(vue, copie, [0.55, 0.4, 0.75], 1.4);
+        controles.autoRotate = true;
+        controles.autoRotateSpeed = 3;
+        renderer.setAnimationLoop(() => controles.update());
+        controles.addEventListener('start', () => {
+          controles.autoRotate = false;
+          renderer.setAnimationLoop(null);
+        });
+        setEtat(null);
+        ajuster();
+      } catch {
+        if (!abandon) setEtat('La vue 3D n’a pas pu être chargée.');
+      }
+    })();
+
+    return () => {
+      abandon = true;
+      nettoyer();
+    };
+    // garder est choisi à l’ouverture : la fenêtre se remonte pour un autre choix.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [url]);
+
+  return (
+    <div className={styles.cadre}>
+      <canvas ref={canevas} className={styles.canevas} />
+      {etat && <div className={styles.etat}>{etat}</div>}
+    </div>
+  );
+}
+
+function Fenetre({url, titre, garder, onFermer, children}: Omit<Props, 'src'> & {url: string}): ReactNode {
+  const fenetre = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const dialogue = fenetre.current;
+    if (dialogue && !dialogue.open) dialogue.showModal();
+  }, []);
+  return (
+    <dialog
+      ref={fenetre}
+      className={styles.fenetre}
+      aria-label={titre}
+      onClose={onFermer}
+      onClick={(e) => e.target === e.currentTarget && onFermer()}>
+      <header className={styles.entete}>
+        <h3 className={styles.titre}>{titre}</h3>
+        <button type="button" className={styles.fermer} aria-label="Fermer" onClick={onFermer}>
+          ×
+        </button>
+      </header>
+      <div className={styles.contenu}>
+        <Vue url={url} garder={garder} />
+        {children}
+      </div>
+    </dialog>
+  );
+}
+
+/**
+ * Une fenêtre qui montre en 3D une partie d’un .glb : le premier nœud que
+ * `garder` choisit sur ses extras (une pièce de la porte, un article du
+ * catalogue), seul et en grand, avec sa fiche à côté. Échap, la croix ou un
+ * clic hors de la fenêtre la ferment.
+ */
+export default function Apercu3D({src, ...reste}: Props): ReactNode {
+  const url = useBaseUrl(src);
+  return <BrowserOnly>{() => <Fenetre url={url} {...reste} />}</BrowserOnly>;
+}

@@ -1,33 +1,14 @@
 # Feuille de route de dev
 
-La porte automatique Thyra, conçue pour le poulailler [alektor](https://github.com/Argos-Domotique/alektor), qui attend `conception-porte` pour la dessiner dans ses plans et `firmware-porte` pour la commander. Contexte et décisions : [`docs/contexte.md`](../../contexte.md).
+La porte automatique Thyra, conçue pour le poulailler [alektor](https://github.com/Argos-Domotique/alektor), qui peut la dessiner dans ses plans depuis `conception-porte` et attend `firmware-porte` pour la commander. Contexte et décisions : [`docs/contexte.md`](../../contexte.md).
 
 ## Déjà livré
 
-## Prochaine : Concevoir la porte
+- **conception-porte** — Concevoir la porte ([#1](https://github.com/Argos-Domotique/thyra/issues/1), [spec](../../specs/conception-porte.md)) : les plans complets de la porte et son prix. Un modèle 3D paramétrique de porte à coulissement horizontal, en deux préréglages (350 × 450 et 400 × 500), avec ses plans A3, sa liste d’achat chiffrée, sa notice de montage illustrée et sa fiche d’intégration ; le schéma électronique et trois façons d’avoir les cartes (à la main, circuits nus à souder, commandées toutes faites) ; le contrat d’API, servi en Modbus RTU et en HTTP local. Aucune porte ni aucune carte n’a encore été construite. Sans Release.
+
+## Prochaine : Le programme de la porte
 
 **État.** Ouvrable.
-
-**Nom.** `conception-porte`
-
-**Type.** documentation
-
-**N° prévu.** Aucun (pas de Release).
-
-**Objectif.** Le propriétaire a les plans complets de sa porte et sait ce qu’elle coûte : un modèle 3D paramétrique de la porte (vantail, glissières, moteur, boîtier électronique propre à la porte, capteurs de position, bord souple, verrou), en deux tailles (porte des poules 350 × 450, trappe de parc 400 × 500), avec sa liste des pièces chiffrée, son schéma électronique et son contrat d’API publié, consultables sur la documentation. Alektor peut alors dessiner la porte dans ses plans.
-
-**Bloquée par.** Aucune.
-
-**À trancher au grilling.** Le sens de coulissement de chaque taille, l’entraînement et le moteur, la liaison avec le poulailler, le comportement sans poulailler et en coupure de courant, l’outil de conception 3D, la fabrication du boîtier.
-
-**Hors périmètre.**
-
-- Le programme de la carte → `firmware-porte`.
-- La construction et l’essai d’une vraie porte → `essai-porte`.
-
-## Ensuite : Le programme de la porte
-
-**État.** Bloquée : il reste **conception-porte**.
 
 **Nom.** `firmware-porte`
 
@@ -66,3 +47,7 @@ La porte automatique Thyra, conçue pour le poulailler [alektor](https://github.
 - La pose au poulailler → `choix-portes` puis `mise-en-service` d’alektor.
 
 ## Plus tard (pas encore planifié)
+
+### Coulissement vertical
+
+Proposer une variante de la porte qui coulisse de bas en haut, pour les poses où il n’y a pas de place sur les côtés du passage. Écartée de `conception-porte`, qui ne fait que le coulissement horizontal (ADR 0001) ; à reprendre si un cas d’usage le demande.

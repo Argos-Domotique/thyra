@@ -1,0 +1,1940 @@
+(kicad_sch
+	(version 20250114)
+	(generator "thyra-generer")
+	(generator_version "1")
+	(uuid "5f56662e-6824-5038-bb0e-177bbb8b7488")
+	(paper "A3")
+	(title_block
+		(title "Thyra : carte de la réserve, circuit nu à souder")
+		(rev "conception-porte")
+		(company "Argos-Domotique")
+		(comment 1 "Généré par electronique/generer.py depuis electronique/nue.py : ne pas éditer à la main.")
+		(comment 2 "Carte jamais commandée ni essayée (version essai-porte).")
+	)
+	(lib_symbols
+		(symbol "thyra:Bornier_du_banc"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.508)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "J"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "Bornier_du_banc_0_1"
+				(rectangle
+					(start -7.62 5.08)
+					(end 7.62 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "Bornier_du_banc_1_1"
+				(pin passive line
+					(at -10.16 2.54 0)
+					(length 2.54)
+					(name "+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -10.16 0 0)
+					(length 2.54)
+					(name "−"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+		)
+		(symbol "thyra:CP"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.508)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "C"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "CP_0_1"
+				(polyline
+					(pts
+						(xy -0.508 1.524)
+						(xy -0.508 -1.524)
+					)
+					(stroke
+						(width 0.3048)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 1.016 1.524)
+					(mid 0.508 0)
+					(end 1.016 -1.524)
+					(stroke
+						(width 0.3048)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.54 0)
+						(xy -0.508 0)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.508 0)
+						(xy 2.54 0)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.778 1.778)
+						(xy -1.016 1.778)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.397 2.159)
+						(xy -1.397 1.397)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "CP_1_1"
+				(pin passive line
+					(at -3.81 0 0)
+					(length 1.27)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 3.81 0 180)
+					(length 1.27)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+		)
+		(symbol "thyra:R"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.508)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "R"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "R_0_1"
+				(rectangle
+					(start -2.54 1.016)
+					(end 2.54 -1.016)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_1_1"
+				(pin passive line
+					(at -3.81 0 0)
+					(length 1.27)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 3.81 0 180)
+					(length 1.27)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+		)
+	)
+	(text "Réserve"
+		(exclude_from_sim no)
+		(at 15.24 23.32 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "84423284-27e6-55d0-9f48-47ce4cce0c69")
+	)
+	(text "Cellule 6"
+		(exclude_from_sim no)
+		(at 60.96 23.32 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "46f8d4c2-b922-51be-ad48-809a7b168ddd")
+	)
+	(text "Cellule 5"
+		(exclude_from_sim no)
+		(at 172.72 23.32 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "0ce69cb3-c548-535a-88f0-3a76f7ccf04e")
+	)
+	(text "Cellule 4"
+		(exclude_from_sim no)
+		(at 284.48 23.32 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "2118ac3d-5f99-5dc1-96ca-061a361fc029")
+	)
+	(text "Cellule 3"
+		(exclude_from_sim no)
+		(at 60.96 124.92 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "e1deee5b-4732-5cb0-8e4f-8adfbb56b263")
+	)
+	(text "Cellule 2"
+		(exclude_from_sim no)
+		(at 172.72 124.92 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "b0da0347-3dd6-5c91-aacd-074c860f3b57")
+	)
+	(text "Cellule 1"
+		(exclude_from_sim no)
+		(at 284.48 124.92 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "09a7f013-5b86-5de0-9bda-0ab3e9c37b85")
+	)
+	(text "Notes"
+		(exclude_from_sim no)
+		(at 15.24 226.06 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "3941005d-2a48-5465-af4e-50892f0252b6")
+	)
+	(text "Équilibrer les six cellules une par une à 2,5 V avant la première charge, comme sur la carte à pastilles."
+		(exclude_from_sim no)
+		(at 15.24 229.846 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "248ea4d0-fcf5-5bc2-977b-a0387251cca3")
+	)
+	(text "R18 à R23 se soudent à plat sous la carte, sur leurs pastilles sans trou."
+		(exclude_from_sim no)
+		(at 15.24 232.132 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bc24cfe9-2706-53f5-84c1-53245c5db077")
+	)
+	(wire
+		(pts
+			(xy 27.94 30.48)
+			(xy 22.86 30.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bca0cfc3-e58b-5dc7-b6b5-9f11eea61e08")
+	)
+	(label "V_RESERVE"
+		(at 22.86 30.48 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b097212a-0767-5c3c-98f1-04bc6e5b4708")
+	)
+	(wire
+		(pts
+			(xy 27.94 33.02)
+			(xy 22.86 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fd46a281-24f1-5bbe-9b51-d8c53cdd9e8b")
+	)
+	(label "GND"
+		(at 22.86 33.02 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6d59c0c1-cd32-55de-9fed-455075e42f26")
+	)
+	(wire
+		(pts
+			(xy 82.55 30.48)
+			(xy 77.47 30.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "acdf6408-2353-50f4-abe6-2b03d31582f5")
+	)
+	(label "V_RESERVE"
+		(at 77.47 30.48 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "8ec41050-959a-5535-9a1d-4e8fe972540e")
+	)
+	(wire
+		(pts
+			(xy 90.17 30.48)
+			(xy 95.25 30.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8e3a35f1-51a9-50a6-84f9-a4d17ce06037")
+	)
+	(label "RESERVE_5"
+		(at 95.25 30.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3b72a3dd-c9d1-5270-81ff-9ec595b644ea")
+	)
+	(wire
+		(pts
+			(xy 133.35 30.48)
+			(xy 128.27 30.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3e3db9e9-dc95-5fc0-bdcf-1fc4b40681ad")
+	)
+	(label "V_RESERVE"
+		(at 128.27 30.48 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6bd37fe2-3277-5959-a0fe-cf271e46e757")
+	)
+	(wire
+		(pts
+			(xy 140.97 30.48)
+			(xy 146.05 30.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "846a550f-a493-585b-83bd-8b645b5c0445")
+	)
+	(label "RESERVE_5"
+		(at 146.05 30.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "dd96cb9c-653a-55c4-8851-37b58d0490d7")
+	)
+	(wire
+		(pts
+			(xy 194.31 30.48)
+			(xy 189.23 30.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0e2136e4-c95f-5571-9d8f-7ee2da59248d")
+	)
+	(label "RESERVE_5"
+		(at 189.23 30.48 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f828eda2-1952-595f-ab50-ed9d82aa87a5")
+	)
+	(wire
+		(pts
+			(xy 201.93 30.48)
+			(xy 207.01 30.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "747d635d-d1e8-501a-97d1-87e4efaa980d")
+	)
+	(label "RESERVE_4"
+		(at 207.01 30.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "75ff234a-92a6-5c65-b470-189d807f0b2b")
+	)
+	(wire
+		(pts
+			(xy 245.11 30.48)
+			(xy 240.03 30.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2d771004-8cd6-57b9-aad9-be4b5ab062a0")
+	)
+	(label "RESERVE_5"
+		(at 240.03 30.48 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "9b28a99e-6d22-5f54-87bf-693811ddd455")
+	)
+	(wire
+		(pts
+			(xy 252.73 30.48)
+			(xy 257.81 30.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "757bf0ae-acc1-5d4d-9627-b2bc0b7e297a")
+	)
+	(label "RESERVE_4"
+		(at 257.81 30.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c4d63894-e4d6-5693-b12a-f2b5018fd879")
+	)
+	(wire
+		(pts
+			(xy 306.07 30.48)
+			(xy 300.99 30.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c838ff3f-53a1-545f-942d-47ee24d04002")
+	)
+	(label "RESERVE_4"
+		(at 300.99 30.48 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "09b814c1-7028-5364-bf67-3d8b32885e15")
+	)
+	(wire
+		(pts
+			(xy 313.69 30.48)
+			(xy 318.77 30.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f7ba033e-7a1b-509e-9db0-9978411704c4")
+	)
+	(label "RESERVE_3"
+		(at 318.77 30.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bcd8ca5e-8196-5429-83f8-0a1e48801611")
+	)
+	(wire
+		(pts
+			(xy 356.87 30.48)
+			(xy 351.79 30.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "13e651e8-cf88-5f55-850e-dab00a566f4f")
+	)
+	(label "RESERVE_4"
+		(at 351.79 30.48 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c537235c-f7c3-5ab1-affb-1774cf44ad87")
+	)
+	(wire
+		(pts
+			(xy 364.49 30.48)
+			(xy 369.57 30.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ef094f37-4682-5d69-8e16-eacd5f3c1174")
+	)
+	(label "RESERVE_3"
+		(at 369.57 30.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f0f20014-b98b-52d5-82da-b42613ace190")
+	)
+	(wire
+		(pts
+			(xy 82.55 132.08)
+			(xy 77.47 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7180bfda-16c7-56ad-af0f-ff57c5f437d0")
+	)
+	(label "RESERVE_3"
+		(at 77.47 132.08 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "0f3e7c31-6123-5396-a5b6-220fc79a744c")
+	)
+	(wire
+		(pts
+			(xy 90.17 132.08)
+			(xy 95.25 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2c14e081-62f2-5749-be4b-a471183e225e")
+	)
+	(label "RESERVE_2"
+		(at 95.25 132.08 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9d098da6-8fcf-5804-8a41-ea664798792c")
+	)
+	(wire
+		(pts
+			(xy 133.35 132.08)
+			(xy 128.27 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "829cfb50-42b6-579b-9571-78358e16c286")
+	)
+	(label "RESERVE_3"
+		(at 128.27 132.08 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "94938f03-4b95-5252-89df-91cb8fa13ed0")
+	)
+	(wire
+		(pts
+			(xy 140.97 132.08)
+			(xy 146.05 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4d1069ae-1105-53c5-b486-53f49694db5f")
+	)
+	(label "RESERVE_2"
+		(at 146.05 132.08 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6e3719c0-1f76-5837-aa92-e57cb85e449f")
+	)
+	(wire
+		(pts
+			(xy 194.31 132.08)
+			(xy 189.23 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b91ccef6-d3aa-5898-ae58-d3d575883f25")
+	)
+	(label "RESERVE_2"
+		(at 189.23 132.08 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "7dc38b83-2227-59cf-b8a5-dd68b2c7bebd")
+	)
+	(wire
+		(pts
+			(xy 201.93 132.08)
+			(xy 207.01 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b91a1bb0-cf6e-556e-b2c9-5560a9a88997")
+	)
+	(label "RESERVE_1"
+		(at 207.01 132.08 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "65564859-4e40-5684-ad4e-dd1b91d4092b")
+	)
+	(wire
+		(pts
+			(xy 245.11 132.08)
+			(xy 240.03 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ca9e954c-4c59-5315-a2c6-8a26539ca24e")
+	)
+	(label "RESERVE_2"
+		(at 240.03 132.08 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5fe0d5b7-18af-59c9-8ae1-6cf95ac18c01")
+	)
+	(wire
+		(pts
+			(xy 252.73 132.08)
+			(xy 257.81 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "279fbac5-e4d9-57f3-a6de-3c08d0ae8fd9")
+	)
+	(label "RESERVE_1"
+		(at 257.81 132.08 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b7ed5fb2-3f6b-5536-9290-7fbae7ca9f3f")
+	)
+	(wire
+		(pts
+			(xy 306.07 132.08)
+			(xy 300.99 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "be7bf78e-2c7b-5742-b8e3-cb20238056cf")
+	)
+	(label "RESERVE_1"
+		(at 300.99 132.08 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "bcca9cc0-9c6b-5d3f-8698-999dc3648464")
+	)
+	(wire
+		(pts
+			(xy 313.69 132.08)
+			(xy 318.77 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "adf8bc57-5854-5d65-9e35-bb018f8ece99")
+	)
+	(label "GND"
+		(at 318.77 132.08 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "db628cc1-dfa9-5843-a059-0ae14f49b632")
+	)
+	(wire
+		(pts
+			(xy 356.87 132.08)
+			(xy 351.79 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1a338ea2-307f-5ad6-8c89-04908da75ae0")
+	)
+	(label "RESERVE_1"
+		(at 351.79 132.08 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "3c292ab5-bbbe-58a4-9e73-e77708a596bc")
+	)
+	(wire
+		(pts
+			(xy 364.49 132.08)
+			(xy 369.57 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6a2389c6-e522-5d29-9e45-4a535901b4cf")
+	)
+	(label "GND"
+		(at 369.57 132.08 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ac6994ef-ecfe-5d72-b8fe-7bb0048aaa71")
+	)
+	(symbol
+		(lib_id "thyra:Bornier_du_banc")
+		(at 38.1 33.02 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f175a5aa-a245-57e9-bf5d-944954170fd7")
+		(property "Reference" "J8"
+			(at 38.1 26.416 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Bornier du banc"
+			(at 38.1 40.132 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "thyra:Bornier_SC02_P5.08mm_inverse"
+			(at 38.1 33.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 38.1 33.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Bornier sur la carte de la réserve : vers J3"
+			(at 38.1 33.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "5371b41a-d148-5ee2-b521-214c28a20310")
+		)
+		(pin "2"
+			(uuid "3b9f487a-e695-5ff2-a823-d976bdc88cf0")
+		)
+		(instances
+			(project "nue-reserve"
+				(path "/5f56662e-6824-5038-bb0e-177bbb8b7488"
+					(reference "J8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "thyra:CP")
+		(at 86.36 30.48 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "6dbd3a52-5e2f-584f-a855-e58db3cff8f3")
+		(property "Reference" "SC6"
+			(at 86.36 27.178 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100F 2,8V"
+			(at 86.36 33.782 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "thyra:CP_Radial_D22.0mm_P10.00mm_SnapIn"
+			(at 86.36 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 86.36 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Supercondensateur, cellule 6"
+			(at 86.36 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "0c033937-8090-5ac2-b050-41d790532a93")
+		)
+		(pin "2"
+			(uuid "bf9ec0e0-e147-54ab-b34a-77f95d7fc27e")
+		)
+		(instances
+			(project "nue-reserve"
+				(path "/5f56662e-6824-5038-bb0e-177bbb8b7488"
+					(reference "SC6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "thyra:R")
+		(at 137.16 30.48 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "831c0e6c-5390-5c5e-b788-61d44246f0cf")
+		(property "Reference" "R18"
+			(at 137.16 27.178 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100k"
+			(at 137.16 33.782 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "thyra:R_Axial_a_plat"
+			(at 137.16 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 137.16 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Équilibrage de la cellule entre V_RESERVE et RESERVE_5"
+			(at 137.16 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "28617e22-acbe-515d-8361-56e56b5c680e")
+		)
+		(pin "2"
+			(uuid "5aff2ca2-eee1-54c7-ba21-8de1756ade12")
+		)
+		(instances
+			(project "nue-reserve"
+				(path "/5f56662e-6824-5038-bb0e-177bbb8b7488"
+					(reference "R18")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "thyra:CP")
+		(at 198.12 30.48 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "463265de-0787-51d3-a32f-020e4916b8a8")
+		(property "Reference" "SC5"
+			(at 198.12 27.178 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100F 2,8V"
+			(at 198.12 33.782 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "thyra:CP_Radial_D22.0mm_P10.00mm_SnapIn"
+			(at 198.12 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 198.12 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Supercondensateur, cellule 5"
+			(at 198.12 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ad663f1b-2362-530f-8804-cf18d37c5042")
+		)
+		(pin "2"
+			(uuid "a0a05654-eefe-5319-a173-5c259d23ec28")
+		)
+		(instances
+			(project "nue-reserve"
+				(path "/5f56662e-6824-5038-bb0e-177bbb8b7488"
+					(reference "SC5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "thyra:R")
+		(at 248.92 30.48 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b24792ca-cc0c-56ee-8660-8574db917ce2")
+		(property "Reference" "R19"
+			(at 248.92 27.178 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100k"
+			(at 248.92 33.782 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "thyra:R_Axial_a_plat"
+			(at 248.92 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 248.92 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Équilibrage de la cellule entre RESERVE_5 et RESERVE_4"
+			(at 248.92 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "a5cba7d0-b1d6-5a1c-8d72-7d792762a50d")
+		)
+		(pin "2"
+			(uuid "f165c968-41a0-5322-bf51-e087ae69d0f7")
+		)
+		(instances
+			(project "nue-reserve"
+				(path "/5f56662e-6824-5038-bb0e-177bbb8b7488"
+					(reference "R19")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "thyra:CP")
+		(at 309.88 30.48 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "6456d749-cb05-5a19-a1f5-6d25bbe5709c")
+		(property "Reference" "SC4"
+			(at 309.88 27.178 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100F 2,8V"
+			(at 309.88 33.782 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "thyra:CP_Radial_D22.0mm_P10.00mm_SnapIn"
+			(at 309.88 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 309.88 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Supercondensateur, cellule 4"
+			(at 309.88 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "e14d6a7c-ccea-56d6-af61-8a11a4ce4e49")
+		)
+		(pin "2"
+			(uuid "15a11973-8c02-5977-a83c-850271770966")
+		)
+		(instances
+			(project "nue-reserve"
+				(path "/5f56662e-6824-5038-bb0e-177bbb8b7488"
+					(reference "SC4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "thyra:R")
+		(at 360.68 30.48 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "69e25517-acc3-5e08-85fd-ae48aca62dfb")
+		(property "Reference" "R20"
+			(at 360.68 27.178 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100k"
+			(at 360.68 33.782 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "thyra:R_Axial_a_plat"
+			(at 360.68 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 360.68 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Équilibrage de la cellule entre RESERVE_4 et RESERVE_3"
+			(at 360.68 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "bc750e13-5a96-57e3-9633-20fb54480b4b")
+		)
+		(pin "2"
+			(uuid "35c7ac76-0d70-5bb4-8ca4-23995071dc08")
+		)
+		(instances
+			(project "nue-reserve"
+				(path "/5f56662e-6824-5038-bb0e-177bbb8b7488"
+					(reference "R20")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "thyra:CP")
+		(at 86.36 132.08 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8ac2dac7-441e-5d11-95ca-a687e4fdf410")
+		(property "Reference" "SC3"
+			(at 86.36 128.778 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100F 2,8V"
+			(at 86.36 135.382 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "thyra:CP_Radial_D22.0mm_P10.00mm_SnapIn"
+			(at 86.36 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 86.36 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Supercondensateur, cellule 3"
+			(at 86.36 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "e995b5ff-7cbd-52e3-bfcd-d2d467f9c2ee")
+		)
+		(pin "2"
+			(uuid "970f0f75-96b2-5bae-a003-f2d4e9a819b0")
+		)
+		(instances
+			(project "nue-reserve"
+				(path "/5f56662e-6824-5038-bb0e-177bbb8b7488"
+					(reference "SC3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "thyra:R")
+		(at 137.16 132.08 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "770fa2a1-4ade-52dc-a95c-d1da0d22ac52")
+		(property "Reference" "R21"
+			(at 137.16 128.778 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100k"
+			(at 137.16 135.382 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "thyra:R_Axial_a_plat"
+			(at 137.16 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 137.16 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Équilibrage de la cellule entre RESERVE_3 et RESERVE_2"
+			(at 137.16 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "5424a988-3b08-59f2-acef-5d4e5b856baa")
+		)
+		(pin "2"
+			(uuid "ffd0bc5e-3174-5309-a571-13cab61be893")
+		)
+		(instances
+			(project "nue-reserve"
+				(path "/5f56662e-6824-5038-bb0e-177bbb8b7488"
+					(reference "R21")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "thyra:CP")
+		(at 198.12 132.08 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "75475be8-2ac5-5c3e-9034-fd5fc892b2d2")
+		(property "Reference" "SC2"
+			(at 198.12 128.778 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100F 2,8V"
+			(at 198.12 135.382 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "thyra:CP_Radial_D22.0mm_P10.00mm_SnapIn"
+			(at 198.12 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 198.12 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Supercondensateur, cellule 2"
+			(at 198.12 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "c3e7e00b-7498-5507-9c3f-651c5595e6f6")
+		)
+		(pin "2"
+			(uuid "72139571-601f-5d80-aa00-f541b5d3ee29")
+		)
+		(instances
+			(project "nue-reserve"
+				(path "/5f56662e-6824-5038-bb0e-177bbb8b7488"
+					(reference "SC2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "thyra:R")
+		(at 248.92 132.08 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d0499848-99d1-57a4-9804-18161bc51d8c")
+		(property "Reference" "R22"
+			(at 248.92 128.778 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100k"
+			(at 248.92 135.382 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "thyra:R_Axial_a_plat"
+			(at 248.92 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 248.92 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Équilibrage de la cellule entre RESERVE_2 et RESERVE_1"
+			(at 248.92 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "73abfd50-51ce-5913-82c4-7265a60db77f")
+		)
+		(pin "2"
+			(uuid "a922aef8-0524-56a6-99c3-3621dc8834e3")
+		)
+		(instances
+			(project "nue-reserve"
+				(path "/5f56662e-6824-5038-bb0e-177bbb8b7488"
+					(reference "R22")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "thyra:CP")
+		(at 309.88 132.08 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2e13a7f3-1d42-5e44-b347-9a69f6192fe7")
+		(property "Reference" "SC1"
+			(at 309.88 128.778 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100F 2,8V"
+			(at 309.88 135.382 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "thyra:CP_Radial_D22.0mm_P10.00mm_SnapIn"
+			(at 309.88 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 309.88 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Supercondensateur, cellule 1"
+			(at 309.88 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "044b8ec2-07ed-5b73-8893-d29c8ef51617")
+		)
+		(pin "2"
+			(uuid "04266b83-9edc-5649-a220-b99f9bba72ce")
+		)
+		(instances
+			(project "nue-reserve"
+				(path "/5f56662e-6824-5038-bb0e-177bbb8b7488"
+					(reference "SC1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "thyra:R")
+		(at 360.68 132.08 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5f0622b0-87e8-5636-971e-c5454c2661f2")
+		(property "Reference" "R23"
+			(at 360.68 128.778 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100k"
+			(at 360.68 135.382 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "thyra:R_Axial_a_plat"
+			(at 360.68 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 360.68 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Équilibrage de la cellule entre RESERVE_1 et GND"
+			(at 360.68 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "5bff6637-b55e-54e4-ad2b-500a8d49c846")
+		)
+		(pin "2"
+			(uuid "51025130-d573-521a-8d2a-8e970db3a6d2")
+		)
+		(instances
+			(project "nue-reserve"
+				(path "/5f56662e-6824-5038-bb0e-177bbb8b7488"
+					(reference "R23")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

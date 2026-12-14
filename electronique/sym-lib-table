@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "thyra") (type "KiCad") (uri "${KIPRJMOD}/thyra.kicad_sym") (options "") (descr "Symboles de la carte Thyra"))
+)

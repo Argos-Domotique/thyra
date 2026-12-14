@@ -18,11 +18,12 @@ const config: Config = {
   tagline: TAGLINE,
   url: `https://${OWNER}.github.io`,
   baseUrl: `/${REPO}/`,
+  favicon: 'img/thyra.svg',
 
   organizationName: OWNER,
   projectName: REPO,
 
-  onBrokenLinks: 'warn',
+  onBrokenLinks: 'throw',
   markdown: {
     hooks: {
       onBrokenMarkdownLinks: 'warn',
@@ -44,15 +45,9 @@ const config: Config = {
           sidebarPath: './sidebars.ts',
           numberPrefixParser: false,
           beforeDefaultRemarkPlugins: [remarkGlossaire],
-          exclude: [
-            'suivi-avancement/**',
-            'specs/**',
-            'dev/**',
-            'img/**',
-            'changelog/README.md',
-            'feuille-de-route/README.md',
-            'bugs/README.md',
-          ],
+          // Ce que le site publie, rien d’autre : le reste de docs/ (feuille de
+          // route, changelog, bugs, ADR, contexte…) sert au dépôt.
+          include: ['porte/**/*.{md,mdx}', 'glossaire.md'],
         },
         blog: false,
         theme: {
@@ -70,6 +65,10 @@ const config: Config = {
     },
     navbar: {
       title: TITLE,
+      logo: {
+        alt: 'Thyra',
+        src: 'img/thyra.svg',
+      },
       items: [
         {
           to: '/',
@@ -78,27 +77,9 @@ const config: Config = {
         },
         {
           type: 'docSidebar',
-          sidebarId: 'featuresSidebar',
+          sidebarId: 'porteSidebar',
           position: 'left',
-          label: 'Features',
-        },
-        {
-          type: 'docSidebar',
-          sidebarId: 'changelogSidebar',
-          position: 'left',
-          label: 'Changelog',
-        },
-        {
-          type: 'docSidebar',
-          sidebarId: 'bugsSidebar',
-          position: 'left',
-          label: 'Bugs',
-        },
-        {
-          type: 'docSidebar',
-          sidebarId: 'adrSidebar',
-          position: 'left',
-          label: 'ADR',
+          label: 'La porte',
         },
         {
           type: 'doc',

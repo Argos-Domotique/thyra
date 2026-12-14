@@ -1,0 +1,73 @@
+.vue {
+  margin-bottom: var(--ifm-leading);
+}
+
+.prereglages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0 0 0.75rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-global-radius);
+}
+
+.prereglages legend {
+  padding: 0 0.3rem;
+  font-weight: 600;
+}
+
+.prereglages label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+}
+
+.cadre {
+  position: relative;
+  width: 100%;
+  height: 32rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-global-radius);
+  overflow: hidden;
+  background: #e4edf4;
+}
+
+.canevas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+.groupes {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.5rem 0.75rem;
+  border: none;
+  border-radius: var(--ifm-global-radius);
+  background: rgba(255, 255, 255, 0.85);
+  color: #1c1e21;
+  font-size: 0.875rem;
+}
+
+.groupes label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+}
+
+.etat {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--ifm-color-emphasis-700);
+  pointer-events: none;
+}

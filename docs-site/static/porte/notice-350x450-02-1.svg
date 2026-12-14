@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 718" width="1000" height="718">
+<title>Étape 2.1 : Découper le U et y visser les patins</title>
+<rect width="1000" height="718" fill="#ffffff"/>
+<defs><marker id="fleche-cote" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#7048e8"/></marker></defs>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path class="etape" stroke="#d9480f" stroke-width="1.6" d="M215 253.6 L215 227.3M215 253.6 L771.7 385.2M215 227.3 L228.3 214.8M215 227.3 L484.7 291.1M228.3 214.8 L785 346.4M484.7 301 L484.7 291.1M484.7 301 L485.7 300M484.7 301 L503.3 305.4M484.7 291.1 L493.6 282.6M485.7 300 L485.7 292.1M485.7 300 L503.3 304.2M485.7 292.1 L493.6 284.6M493.6 284.6 L493.6 282.6M493.6 284.6 L510.6 288.6M493.6 282.6 L512.3 287M503.3 305.4 L503.3 295.5M503.3 295.5 L512.3 287M503.3 295.5 L771.7 359M771.7 385.2 L771.7 359M771.7 385.2 L772.6 384.3M771.7 359 L785 346.4M772.6 384.3 L772.6 360M772.6 370.9 L784 373.5M772.6 360 L784 349.3M784 373.5 L784 349.3M784 373.5 L785 372.6M785 372.6 L785 346.4"/>
+</g>
+<g class="cotes">
+<g class="cote" data-numero="1">
+<path d="M215 253.6 L771.6 385.2" stroke="#7048e8" stroke-width="1" fill="none" marker-start="url(#fleche-cote)" marker-end="url(#fleche-cote)"/>
+<path d="M215 253.6 L215 227.4" stroke="#7048e8" stroke-width="1" fill="none" marker-start="url(#fleche-cote)" marker-end="url(#fleche-cote)"/>
+<circle cx="493.3" cy="319.4" r="8.5" fill="#ffffff" stroke="#7048e8" stroke-width="1.3"/>
+<text x="493.3" y="319.9" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="700" fill="#7048e8">1</text>
+</g>
+<g class="cote" data-numero="2">
+<path d="M215 227.4 L484.7 291.1" stroke="#7048e8" stroke-width="1" fill="none" marker-start="url(#fleche-cote)" marker-end="url(#fleche-cote)"/>
+<path d="M771.6 359 L503.3 295.5" stroke="#7048e8" stroke-width="1" fill="none" marker-start="url(#fleche-cote)" marker-end="url(#fleche-cote)"/>
+<circle cx="349.8" cy="259.2" r="8.5" fill="#ffffff" stroke="#7048e8" stroke-width="1.3"/>
+<text x="349.8" y="259.7" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="700" fill="#7048e8">2</text>
+</g>
+</g>
+<g class="loupe">
+<clipPath id="loupe"><circle cx="672" cy="467" r="105"/></clipPath>
+<circle cx="498.5" cy="291.8" r="26" fill="none" stroke="#1864ab" stroke-width="1"/>
+<path d="M516.8 310.2 L598.1 392.4" stroke="#1864ab" stroke-width="1"/>
+<circle cx="672" cy="467" r="105" fill="#ffffff"/>
+<g clip-path="url(#loupe)">
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path class="etape" stroke="#d9480f" stroke-width="1.6" d="M-473.5 312.8 L1775.8 844.6M-473.5 206.6 L616.3 464.4M-419.6 155.8 L1829.6 687.6M616.3 504.1 L616.3 464.4M616.3 504.1 L620.2 500.2M616.3 504.1 L691.5 521.9M616.3 464.4 L652.4 429.8M620.2 500.2 L620.2 468.3M620.2 500.2 L691.5 517M620.2 468.3 L652.4 437.9M652.4 437.9 L652.4 429.8M652.4 437.9 L721 454.2M652.4 429.8 L727.9 447.9M691.5 521.9 L691.5 482.1M691.5 482.1 L727.9 447.9M691.5 482.1 L1775.8 738.4"/>
+</g>
+<g class="cote" data-numero="3">
+<path d="M652.5 429.9 L727.8 447.8" stroke="#7048e8" stroke-width="1" fill="none" marker-start="url(#fleche-cote)" marker-end="url(#fleche-cote)"/>
+<path d="M691.5 482.1 L727.8 447.8" stroke="#7048e8" stroke-width="1" fill="none" marker-start="url(#fleche-cote)" marker-end="url(#fleche-cote)"/>
+<circle cx="690.2" cy="438.9" r="8.5" fill="#ffffff" stroke="#7048e8" stroke-width="1.3"/>
+<text x="690.2" y="439.4" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="700" fill="#7048e8">3</text>
+</g>
+<g class="cote" data-numero="4">
+<path d="M616.2 464.3 L616.2 504.1" stroke="#7048e8" stroke-width="1" fill="none" marker-start="url(#fleche-cote)" marker-end="url(#fleche-cote)"/>
+<circle cx="616.2" cy="484.2" r="8.5" fill="#ffffff" stroke="#7048e8" stroke-width="1.3"/>
+<text x="616.2" y="484.7" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="700" fill="#7048e8">4</text>
+</g>
+</g>
+<circle cx="672" cy="467" r="105" fill="none" stroke="#1864ab" stroke-width="1.5"/>
+</g>
+<g class="tableau-cotes" font-family="sans-serif" font-size="12.5" fill="#212529">
+<path d="M20 600 L980 600" stroke="#8a9099" stroke-width="0.8"/>
+<text x="20" y="620" font-weight="700">Cotes de pose, en mm <tspan font-weight="400" fill="#495057">(gauche et droite vus du côté protégé ; chaque cote part d’un bord ou d’un repère visible)</tspan></text>
+<g class="ligne-cote" data-numero="1">
+<circle cx="28.5" cy="642.5" r="8.5" fill="#ffffff" stroke="#7048e8" stroke-width="1.3"/>
+<text x="28.5" y="643" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="700" fill="#7048e8">1</text>
+<text x="45.0" y="646.5"><tspan font-weight="700">U :</tspan> 836 mm de gauche à droite, 40 mm d’avant en arrière, 40 mm de haut</text>
+</g>
+<g class="ligne-cote" data-numero="2">
+<circle cx="28.5" cy="661.5" r="8.5" fill="#ffffff" stroke="#7048e8" stroke-width="1.3"/>
+<text x="28.5" y="662" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="700" fill="#7048e8">2</text>
+<text x="45.0" y="665.5"><tspan font-weight="700">Place de la lumière :</tspan> de 405 mm du bord gauche du U à 403 mm de son bord droit</text>
+</g>
+<g class="ligne-cote" data-numero="3">
+<circle cx="28.5" cy="680.5" r="8.5" fill="#ffffff" stroke="#7048e8" stroke-width="1.3"/>
+<text x="28.5" y="681" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="700" fill="#7048e8">3</text>
+<text x="45.0" y="684.5"><tspan font-weight="700">Lumière dans l’âme (le dessus) :</tspan> 28 mm de large, 27 mm de profondeur depuis la face avant</text>
+</g>
+<g class="ligne-cote" data-numero="4">
+<circle cx="28.5" cy="699.5" r="8.5" fill="#ffffff" stroke="#7048e8" stroke-width="1.3"/>
+<text x="28.5" y="700" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="700" fill="#7048e8">4</text>
+<text x="45.0" y="703.5"><tspan font-weight="700">Lumière dans l’aile avant :</tspan> même largeur, 15 mm de haut depuis le dessus</text>
+</g>
+</g>
+</svg>

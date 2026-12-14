@@ -17,9 +17,9 @@
   display: block;
   margin: 0;
   padding: 1rem 1.1rem 1.05rem;
-  border: 1px solid var(--bbass-bordure);
+  border: 1px solid var(--thyra-bordure);
   border-radius: 0.65rem;
-  background: var(--bbass-fond);
+  background: var(--thyra-fond);
   box-shadow: 0 1px 2px rgb(60 56 68 / 4%);
   text-decoration: none !important;
   color: inherit;
@@ -33,14 +33,14 @@
 
 .carte:hover .titre,
 .carte:hover .lire {
-  color: var(--bbass-rouge);
+  color: var(--thyra-rouge);
 }
 
 .carteProchaine {
-  border-color: color-mix(in srgb, var(--bbass-rouge) 28%, var(--bbass-bordure));
+  border-color: color-mix(in srgb, var(--thyra-rouge) 28%, var(--thyra-bordure));
   background: linear-gradient(
     165deg,
-    color-mix(in srgb, var(--bbass-rouge) 5%, white) 0%,
+    color-mix(in srgb, var(--thyra-rouge) 5%, white) 0%,
     white 55%
   );
 }
@@ -58,15 +58,15 @@
   font-weight: 700;
   letter-spacing: 0.03em;
   font-variant-numeric: tabular-nums;
-  color: var(--bbass-anthracite);
-  background: var(--bbass-muted);
+  color: var(--thyra-anthracite);
+  background: var(--thyra-muted);
   padding: 0.2rem 0.5rem;
   border-radius: 999px;
 }
 
 .carteProchaine .badge {
   color: white;
-  background: var(--bbass-rouge);
+  background: var(--thyra-rouge);
 }
 
 .lire {
@@ -74,7 +74,7 @@
   margin-top: 0.65rem;
   font-size: 0.82rem;
   font-weight: 650;
-  color: var(--bbass-anthracite);
+  color: var(--thyra-anthracite);
   transition: color 0.15s ease;
 }
 
@@ -83,7 +83,7 @@
   font-weight: 650;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: var(--bbass-rouge);
+  color: var(--thyra-rouge);
 }
 
 .etatOuvrable,
@@ -102,8 +102,8 @@
 }
 
 .etatBloquee {
-  color: var(--bbass-muted-texte);
-  background: var(--bbass-muted);
+  color: var(--thyra-muted-texte);
+  background: var(--thyra-muted);
 }
 
 .carteBloquee {
@@ -114,12 +114,12 @@
   margin: 0.5rem 0 0;
   font-size: 0.8rem;
   line-height: 1.4;
-  color: var(--bbass-muted-texte);
+  color: var(--thyra-muted-texte);
 }
 
 .ouvrables {
   padding: 0.85rem 1rem;
-  border: 1px solid color-mix(in srgb, #1b6b3a 25%, var(--bbass-bordure));
+  border: 1px solid color-mix(in srgb, #1b6b3a 25%, var(--thyra-bordure));
   border-radius: 0.65rem;
   background: color-mix(in srgb, #1b6b3a 4%, white);
 }
@@ -145,19 +145,19 @@
   font-size: 1.02rem;
   font-weight: 650;
   line-height: 1.35;
-  color: var(--bbass-anthracite);
+  color: var(--thyra-anthracite);
 }
 
 .resume {
   margin: 0;
   font-size: 0.88rem;
   line-height: 1.45;
-  color: var(--bbass-muted-texte);
+  color: var(--thyra-muted-texte);
 }
 
 .plusTard {
   padding-top: 0.25rem;
-  border-top: 1px solid var(--bbass-bordure);
+  border-top: 1px solid var(--thyra-bordure);
 }
 
 .plusTardTitre {
@@ -166,7 +166,7 @@
   font-weight: 650;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--bbass-muted-texte);
+  color: var(--thyra-muted-texte);
 }
 
 .chips {
@@ -182,8 +182,8 @@
   max-width: 100%;
   font-size: 0.75rem;
   line-height: 1.3;
-  color: var(--bbass-texte);
-  background: var(--bbass-muted);
+  color: var(--thyra-texte);
+  background: var(--thyra-muted);
   border-radius: 0.4rem;
   padding: 0.35rem 0.55rem;
   overflow: hidden;
@@ -192,6 +192,6 @@
 }
 
 .vide {
-  color: var(--bbass-muted-texte);
+  color: var(--thyra-muted-texte);
   font-size: 0.9rem;
 }
