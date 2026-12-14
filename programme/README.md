@@ -16,20 +16,47 @@ Le programme de la carte. Il a deux parties ([ADR 0006](../docs/adr/0006-decisio
 | `seuils.py` | **Le seul endroit des seuils** d’obstacle et de blocage (courant, vitesse, durées), tirés de `electronique/moteur.py`. **Provisoires** : à calibrer à `essai-porte`. |
 | `decisions/seuils.h` | **Généré** depuis `seuils.py` par `generer.py`. Ne pas retoucher ; la CI refuse un écart. |
 | `decisions/contrat.h` | **Généré** depuis `api/contrat.yaml` par `generer.py` : adresses, bornes, valeurs d’usine et codes. Ne pas retoucher ; la CI refuse un écart. |
-| `simulee/` | La porte simulée : mécanique et composants imités (`porte_simulee.cpp`), compilation (`construction.py`), accès depuis Python (`porte.py`), port série virtuel (`port_serie.py`). |
-| `lancer.py` | Lance une porte simulée sur un port série virtuel. |
+| `simulee/` | La porte simulée : mécanique et composants imités (`porte_simulee.cpp`), compilation (`construction.py`), accès depuis Python (`porte.py`), port série virtuel (`port_serie.py`), page locale (`page.py`, `page.html`) et banc d’essai que le port et la page se partagent (`banc.py`). |
+| `lancer.py` | Lance une porte simulée, sa page locale et son port série virtuel. |
 
 ## Lancer la porte simulée
 
 Il faut macOS ou Linux, Python 3.11 ou plus et un compilateur C++17 (`c++`).
 
 ```bash
-python3 programme/lancer.py --adresse 1
+python3 programme/lancer.py
 ```
 
-La commande affiche le port à ouvrir dans le contrôleur, **sans parité** : un port virtuel ne la transmet pas, la vraie porte parle en 8E1. `--vitesse 10` fait passer le temps dix fois plus vite.
+La commande affiche deux choses : l’adresse de la **page**, à ouvrir dans un navigateur récent, et le **port série** à ouvrir dans un contrôleur. Les deux agissent sur la même porte, en même temps. Ctrl-C arrête tout ; rien n’est gardé.
 
-Bouton, LED, porte neuve, côté de rangement, coupure de courant, redémarrage, réglages sans contrôleur, heure perdue, obstacle, allure du vantail, capteur muet et débrayage se manipulent depuis Python (`simulee/porte.py`), pas encore depuis `lancer.py`, qui lance une porte fermée connaissant déjà sa course.
+| Option | Effet |
+| --- | --- |
+| `--taille 400x500` | Le passage, parmi les préréglages. Sans elle, `350x450`. |
+| `--rangement gauche` | Le côté de rangement. Sans elle, `droite`. |
+| `--neuve` | La porte n’a pas encore appris sa course. |
+| `--adresse 3` | Son adresse Modbus, de 1 à 16. Sans elle, 1. |
+| `--vitesse 10` | Le temps passe dix fois plus vite. |
+
+### La page
+
+Elle montre le vantail, la LED, l’état principal, les défauts, l’heure simulée et l’horloge de la porte. Elle n’est servie qu’à l’ordinateur qui la lance, et refuse ce qu’un autre site ouvert dans le navigateur lui demanderait.
+
+| Geste | À savoir |
+| --- | --- |
+| Appuyer sur le bouton | Court, long ou 10 s. Le temps de l’appui passe d’un coup. |
+| Mettre un obstacle | Sa place se compte depuis la porte fermée. Devant un vantail ouvert, il gêne la fermeture ; derrière un vantail fermé, l’ouverture. |
+| Bloquer avant « ouverte » ou « fermée » | Le capteur ne voit plus le vantail : arrivée au bout, la porte se dit « bloquée ». Un vantail retenu en chemin, c’est un obstacle. |
+| Débrayer, couper le 12 V | Un second clic rembraye, ou remet le 12 V. |
+| Vider la pile de l’horloge | L’horloge repart de l’an 2000, jusqu’à ce qu’on la remette à l’heure. |
+| Avancer l’heure | D’une minute à un jour. Un contrôleur branché ne peut pas parler pendant ce saut : au-delà du délai réglé, la porte le croit perdu, jusqu’à sa trame suivante. |
+| Régler | Les réglages du contrat, avec les mêmes refus. La page n’est pas un contrôleur : s’en servir ne fait pas connaître de contrôleur à la porte. |
+| Changer de porte | Taille, côté de rangement, neuve ou non. Elle part fermée, réglée comme à l’usine, à la même heure et sur le même port. |
+
+### Le port série
+
+Il s’ouvre **sans parité** : un port virtuel ne la transmet pas, la vraie porte parle en 8E1.
+
+L’allure du vantail, le redémarrage de la carte et le vantail poussé à la main ne se manipulent que depuis Python (`simulee/porte.py`).
 
 ## Bouton et LED
 
@@ -148,7 +175,7 @@ python3 programme/generer.py
 
 ## Tests
 
-Ils agissent de l’extérieur, par des trames Modbus et par le monde autour de la porte, dans un temps simulé. Une fois :
+Ils agissent de l’extérieur, par des trames Modbus, par la page locale et par le monde autour de la porte, dans un temps simulé. Le dessin de la page, lui, se vérifie à l’œil. Une fois :
 
 ```bash
 python3 -m venv programme/.venv

@@ -94,10 +94,12 @@ public:
     thyra::Led led() const { return ordres_.led; }
     double position_mm() const { return position_mm_; }
 
-    // L’obstacle retient le vantail du côté où il se trouve.
-    void poser_obstacle(double ou_mm) {
+    // L’obstacle retient le vantail du côté où il se trouve. Vrai s’il gêne la fermeture.
+    bool poser_obstacle(double ou_mm) {
         retirer_obstacle();
-        (ou_mm < position_mm_ ? butee_fermee_mm_ : butee_ouverte_mm_) = ou_mm;
+        const bool fermeture = ou_mm < position_mm_;
+        (fermeture ? butee_fermee_mm_ : butee_ouverte_mm_) = ou_mm;
+        return fermeture;
     }
     void retirer_obstacle() {
         butee_fermee_mm_ = 0;
@@ -216,7 +218,7 @@ bool porte_reveil_utc(const PorteSimulee* porte, uint32_t* heure_utc) {
     if (reveil) *heure_utc = *reveil;
     return reveil.has_value();
 }
-void porte_poser_obstacle(PorteSimulee* porte, double ou_mm) { porte->poser_obstacle(ou_mm); }
+bool porte_poser_obstacle(PorteSimulee* porte, double ou_mm) { return porte->poser_obstacle(ou_mm); }
 void porte_retirer_obstacle(PorteSimulee* porte) { porte->retirer_obstacle(); }
 void porte_changer_allure(PorteSimulee* porte, double vitesse_mm_s, uint16_t courant_ma) {
     porte->changer_allure(vitesse_mm_s, courant_ma);

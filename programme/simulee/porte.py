@@ -68,7 +68,7 @@ def _bibliotheque() -> ctypes.CDLL:
         ("porte_alimenter", None, [porte, ctypes.c_bool]),
         ("porte_endormie", ctypes.c_bool, [porte]),
         ("porte_reveil_utc", ctypes.c_bool, [porte, ctypes.POINTER(ctypes.c_uint32)]),
-        ("porte_poser_obstacle", None, [porte, ctypes.c_double]),
+        ("porte_poser_obstacle", ctypes.c_bool, [porte, ctypes.c_double]),
         ("porte_retirer_obstacle", None, [porte]),
         ("porte_changer_allure", None, [porte, ctypes.c_double, ctypes.c_uint16]),
         ("porte_taire_capteur", None, [porte, ctypes.c_bool, ctypes.c_bool]),
@@ -112,6 +112,7 @@ class PorteSimulee:
         if position_mm is None:
             position_mm = course_mm if ouverte else 0
         self.course_mm = course_mm
+        self._heure_ms = heure_utc * 1000
         self._b = _bibliotheque()
         self._porte = self._b.porte_creer(_Caracteristiques(
             adresse=adresse, position_mm=position_mm, rangee_a_droite=rangement == "droite", neuve=neuve,
@@ -128,7 +129,14 @@ class PorteSimulee:
 
     def avancer(self, duree_s: float) -> None:
         """Fait passer le temps."""
-        self._b.porte_avancer(self._porte, round(duree_s * 1000))
+        duree_ms = round(duree_s * 1000)
+        self._b.porte_avancer(self._porte, duree_ms)
+        self._heure_ms += duree_ms
+
+    @property
+    def heure_utc(self) -> int:
+        """L’heure qu’il est autour de la porte, quoi qu’en dise son horloge."""
+        return self._heure_ms // 1000
 
     def echanger(self, trame: bytes) -> bytes:
         """La réponse de la porte à une trame Modbus RTU ; vide si elle se tait."""
@@ -207,9 +215,10 @@ class PorteSimulee:
         """Coulisse le vantail à la main ; sans effet sur une porte embrayée."""
         self._b.porte_pousser(self._porte, position_mm)
 
-    def poser_obstacle(self, position_mm: float) -> None:
-        """Retient le vantail à cette position, du côté où il se trouve."""
-        self._b.porte_poser_obstacle(self._porte, position_mm)
+    def poser_obstacle(self, position_mm: float) -> str:
+        """Retient le vantail à cette position, du côté où il se trouve : rend « fermeture » ou « ouverture »."""
+        fermeture = self._b.porte_poser_obstacle(self._porte, position_mm)
+        return "fermeture" if fermeture else "ouverture"
 
     def retirer_obstacle(self) -> None:
         self._b.porte_retirer_obstacle(self._porte)

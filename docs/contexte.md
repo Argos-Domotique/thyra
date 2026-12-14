@@ -323,6 +323,11 @@ Spec : [`specs/firmware-porte.md`](specs/firmware-porte.md). ADR : [0005](adr/00
   - **« Fermée d’elle-même »** est gardée en mémoire permanente : une réserve vidée ne l’efface pas. Le contrôleur qui parle après le retour du courant reprend la décision, même s’il se tait ensuite.
   - **Le levier ne réveille pas la porte** : débrayée au crépuscule puis rembrayée, elle reste ouverte jusqu’à un appui ou au retour du 12 V. Risque accepté, à revoir à `essai-porte` : sa broche (GPIO6) saurait réveiller la puce.
   - Une décision de la porte **attend la fin d’un appui en cours** : sinon l’appui qui la réveille arrêterait la fermeture qu’il déclenche.
+- **Page locale de la porte simulée** (ticket #48) : `python3 programme/lancer.py` sert la page et le port série sur la même porte, avec la seule bibliothèque standard de Python : rien à installer. Choix :
+  - Elle n’écoute que sur la boucle locale, et refuse les demandes d’un autre site (en-têtes `Host` et `Origin`) : la position qu’on y saisit ne doit pas pouvoir être lue par une page web ouverte à côté.
+  - **« Bloquer » rend muet un capteur** : c’est ce que la porte nomme « bloquée ». Un vantail retenu en chemin se dit « obstacle », et se fait avec l’obstacle.
+  - Régler depuis la page passe par le chemin sans contrôleur, comme le fera l’USB : la porte reste autonome.
+  - Les tailles proposées sont les préréglages, lus dans leurs fiches d’intégration ; titres, défauts et réglages viennent du contrat publié. Rien n’est recopié.
 - **Contrat 1.1, Modbus seul** (ticket #43) : l’OpenAPI, son générateur et le contrôle entre transports sont retirés ; un élément sans place dans la table Modbus fait toujours échouer la génération. Défauts « à apprendre » (6) et « heure inconnue » (7) ajoutés, non verrouillés. Choix :
   - Les adresses, formats et codes publiés en 1.0 sont **recopiés à la main dans un test** (`api/tests/test_adresses_publiees.py`) : ils ne se régénèrent pas, donc un changement du contrat ne peut pas les déplacer sans le voir.
   - La liste `evenements` du contrat est retirée avec le flux HTTP qu’elle nommait ; ce qui compte comme un événement reste dit par le compteur.
