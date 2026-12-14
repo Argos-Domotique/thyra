@@ -22,6 +22,7 @@ import moteur  # noqa: E402
 REGISTRES = DEPOT / "docs-site" / "static" / "api" / "registres-modbus.csv"
 
 TRAME_MAX = 256
+MEMOIRE_MAX = 256
 LEDS = ("eteinte", "verte", "rouge", "orange")  # l’énumération « Led » des décisions
 
 # Ce que la course ajoute à la largeur du passage, la même pour toutes les portes.
@@ -65,6 +66,8 @@ def _bibliotheque() -> ctypes.CDLL:
                                          ctypes.POINTER(ctypes.c_int64), ctypes.c_size_t]),
         ("porte_enfoncer_bouton", None, [porte, ctypes.c_bool]),
         ("porte_redemarrer", None, [porte]),
+        ("porte_memoire", ctypes.c_size_t, [porte, ctypes.c_char_p]),
+        ("porte_remplacer_memoire", None, [porte, ctypes.c_char_p, ctypes.c_size_t]),
         ("porte_alimenter", None, [porte, ctypes.c_bool]),
         ("porte_endormie", ctypes.c_bool, [porte]),
         ("porte_reveil_utc", ctypes.c_bool, [porte, ctypes.POINTER(ctypes.c_uint32)]),
@@ -99,12 +102,14 @@ class PorteSimulee:
     """Une porte et son temps, qui n’avance que par ``avancer``. À fermer (``with``).
 
     Elle connaît déjà sa course, sauf ``neuve``. ``position_mm`` remplace
-    ``ouverte`` pour un vantail trouvé entre les deux.
+    ``ouverte`` pour un vantail trouvé entre les deux. ``memoire`` remplace ce
+    qu’elle connaît par la mémoire permanente d’une autre carte.
     """
 
     def __init__(self, *, adresse: int = 1, ouverte: bool = False, debrayee: bool = False,
                  heure_utc: int = 1_800_000_000, course_mm: float = COURSE_350_MM,
-                 position_mm: float | None = None, rangement: str = "droite", neuve: bool = False):
+                 position_mm: float | None = None, rangement: str = "droite", neuve: bool = False,
+                 memoire: bytes | None = None):
         if not 1 <= adresse <= 16:
             raise ValueError(f"adresse {adresse} : attendue de 1 à 16")
         if rangement not in ("gauche", "droite"):
@@ -119,6 +124,8 @@ class PorteSimulee:
             debrayee=debrayee, heure_utc=heure_utc,
             course_mm=course_mm, vitesse_mm_s=moteur.VITESSE_MM_S,
             courant_mouvement_ma=COURANT_MOUVEMENT_MA, courant_calage_ma=COURANT_CALAGE_MA))
+        if memoire is not None:
+            self._b.porte_remplacer_memoire(self._porte, memoire, len(memoire))
 
     def __enter__(self) -> PorteSimulee:
         return self
@@ -186,6 +193,13 @@ class PorteSimulee:
     def redemarrer(self) -> None:
         """Éteint et rallume la carte, réserve comprise : il ne lui reste que sa mémoire permanente."""
         self._b.porte_redemarrer(self._porte)
+
+    @property
+    def memoire(self) -> bytes:
+        """Les octets de sa mémoire permanente."""
+        octets = ctypes.create_string_buffer(MEMOIRE_MAX)
+        longueur = self._b.porte_memoire(self._porte, octets)
+        return octets.raw[:longueur]
 
     def couper(self) -> None:
         """Coupe le 12 V : la porte vit sur sa réserve, qui ne s’épuise pas ici."""

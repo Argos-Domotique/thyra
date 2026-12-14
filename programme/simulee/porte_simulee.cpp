@@ -10,6 +10,7 @@
 #include <optional>
 
 #include "../decisions/led.h"
+#include "../decisions/memoire.h"
 #include "../decisions/modbus.h"
 #include "../decisions/porte.h"
 
@@ -40,7 +41,9 @@ public:
     explicit PorteSimulee(const Caracteristiques& c)
         : c_(c), position_mm_(c.position_mm), butee_ouverte_mm_(c.course_mm),
           vitesse_mm_s_(c.vitesse_mm_s), courant_ma_(c.courant_mouvement_ma), debrayee_(c.debrayee),
-          horloge_ms_(uint64_t{c.heure_utc} * 1000), memoire_(memoire_de_depart()), porte_(entrees(), memoire_) {}
+          horloge_ms_(uint64_t{c.heure_utc} * 1000), porte_(entrees(), memoire_de_depart()) {
+        garder(porte_.memoire());
+    }
 
     void avancer(uint64_t duree_ms) {
         while (duree_ms > 0) {
@@ -55,7 +58,7 @@ public:
                 horloge_ms_ = uint64_t{ordres_.heure_utc} * 1000;
                 heure_connue_ = true;
             }
-            if (ordres_.memoriser) memoire_ = porte_.memoire();
+            if (ordres_.memoriser) garder(porte_.memoire());
             bouton_au_coucher_ = bouton_;
         }
     }
@@ -65,7 +68,19 @@ public:
         temps_ms_ = 0;
         codeur_mm_ = 0;
         ordres_ = {};
-        porte_ = thyra::Porte(entrees(), memoire_);
+        porte_ = thyra::Porte(entrees(), thyra::memoire::relire(memoire_, longueur_memoire_));
+    }
+
+    size_t memoire(uint8_t (&octets)[thyra::memoire::TAILLE_MAX]) const {
+        std::copy_n(memoire_, longueur_memoire_, octets);
+        return longueur_memoire_;
+    }
+    // La mémoire d’une autre carte, ou d’un autre programme ; la porte redémarre avec.
+    void remplacer_memoire(const uint8_t* octets, size_t longueur) {
+        longueur_memoire_ = std::min(longueur, std::size(memoire_));
+        std::copy_n(octets, longueur_memoire_, memoire_);
+        redemarrer();
+        garder(porte_.memoire());
     }
 
     void alimenter(bool presence_12v) { presence_12v_ = presence_12v; }
@@ -148,6 +163,8 @@ private:
         return c_.rangee_a_droite ? thyra::Rotation::directe : thyra::Rotation::inverse;
     }
 
+    void garder(const thyra::Memoire& memoire) { longueur_memoire_ = thyra::memoire::ecrire(memoire, memoire_); }
+
     thyra::Memoire memoire_de_depart() const {
         thyra::Memoire memoire;
         if (!c_.neuve) memoire.course = course();
@@ -195,7 +212,8 @@ private:
     uint64_t horloge_ms_;
     bool heure_connue_ = true;
     thyra::Ordres ordres_{};
-    thyra::Memoire memoire_;  // la mémoire permanente de la carte
+    uint8_t memoire_[thyra::memoire::TAILLE_MAX]{};  // la mémoire permanente de la carte
+    size_t longueur_memoire_ = 0;
     thyra::Porte porte_;  // en dernier : elle se construit avec les entrées ci-dessus
 };
 
@@ -210,6 +228,16 @@ void porte_debrayer(PorteSimulee* porte, bool debrayee) { porte->debrayer(debray
 void porte_perdre_l_heure(PorteSimulee* porte) { porte->perdre_l_heure(); }
 void porte_enfoncer_bouton(PorteSimulee* porte, bool enfonce) { porte->enfoncer(enfonce); }
 void porte_redemarrer(PorteSimulee* porte) { porte->redemarrer(); }
+// « octets » a la place de toute la mémoire (256 octets). Rend ce qui en est occupé.
+size_t porte_memoire(const PorteSimulee* porte, uint8_t* octets) {
+    uint8_t tampon[thyra::memoire::TAILLE_MAX];
+    const size_t longueur = porte->memoire(tampon);
+    std::copy_n(tampon, longueur, octets);
+    return longueur;
+}
+void porte_remplacer_memoire(PorteSimulee* porte, const uint8_t* octets, size_t longueur) {
+    porte->remplacer_memoire(octets, longueur);
+}
 void porte_alimenter(PorteSimulee* porte, bool presence_12v) { porte->alimenter(presence_12v); }
 bool porte_endormie(const PorteSimulee* porte) { return porte->endormie(); }
 // Faux si la porte n’a demandé aucune heure de réveil.

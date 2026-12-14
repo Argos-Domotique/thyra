@@ -1,0 +1,6 @@
+# La mémoire permanente de la porte (réglages, course, contrôleur connu) a sa
+# place à elle, avant le programme : réécrire celui-ci ne la touche pas.
+# NE PLUS DÉPLACER « memoire » une fois une carte installée : elle oublierait tout.
+# Nom,    Type, Sous-type, Début,   Taille
+memoire,  data, nvs,       0x9000,  0x10000
+thyra,    app,  factory,   0x20000, 0x200000

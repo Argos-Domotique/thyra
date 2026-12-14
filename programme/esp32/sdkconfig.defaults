@@ -1,0 +1,22 @@
+# Ce qui diffère des valeurs d’ESP-IDF. Le sdkconfig complet naît dans construit/.
+CONFIG_IDF_TARGET="esp32s3"
+
+# DevKitC-1 : 8 Mo de mémoire flash au moins.
+CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# La boucle de la porte tourne toutes les 10 ms.
+CONFIG_FREERTOS_HZ=1000
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+
+# Chien de garde : une boucle muette 2 s est une panne. Une panne arrête le
+# moteur (moteur.cpp), puis redémarre la carte.
+CONFIG_ESP_TASK_WDT_INIT=y
+CONFIG_ESP_TASK_WDT_PANIC=y
+CONFIG_ESP_TASK_WDT_TIMEOUT_S=2
+CONFIG_ESP_SYSTEM_PANIC_PRINT_REBOOT=y
+
+# La console est l’UART0, et lui seul.
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+CONFIG_ESP_CONSOLE_SECONDARY_NONE=y

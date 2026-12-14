@@ -1,6 +1,6 @@
 # Programme
 
-Le programme de la carte. Il a deux parties ([ADR 0006](../docs/adr/0006-decisions-separees-des-pilotes.md)) : les **décisions**, qui ne touchent à aucun composant, et les pilotes de l’ESP32-S3, pas encore écrits. La **porte simulée** fait tourner les mêmes décisions sur un ordinateur. Rien n’a encore été essayé sur une vraie porte.
+Le programme de la carte. Il a deux parties ([ADR 0006](../docs/adr/0006-decisions-separees-des-pilotes.md)) : les **décisions**, qui ne touchent à aucun composant, et les **pilotes** de l’ESP32-S3, qui ne décident rien. La **porte simulée** fait tourner les mêmes décisions sur un ordinateur. Rien n’a encore été essayé sur une vraie porte.
 
 | Dossier ou fichier | Rôle |
 | --- | --- |
@@ -12,10 +12,12 @@ Le programme de la carte. Il a deux parties ([ADR 0006](../docs/adr/0006-decisio
 | `decisions/led.*` | La couleur de la LED, d’après l’état principal et les défauts. |
 | `decisions/soleil.*` | Fait-il nuit ? Le crépuscule civil et le lever du jour, calculés dans la porte. |
 | `decisions/reglages.*` | Les réglages : valeurs d’usine, bornes, choix qui exigent des coordonnées. Les mêmes refus pour tous les chemins. |
+| `decisions/memoire.*` | La forme de la mémoire permanente : ce qu’un autre programme, plus ancien ou plus récent, sait y relire. |
 | `decisions/modbus.*` | Les réponses Modbus RTU : fonctions 03, 04, 05, 06 et 16, exceptions. |
 | `seuils.py` | **Le seul endroit des seuils** d’obstacle et de blocage (courant, vitesse, durées), tirés de `electronique/moteur.py`. **Provisoires** : à calibrer à `essai-porte`. |
 | `decisions/seuils.h` | **Généré** depuis `seuils.py` par `generer.py`. Ne pas retoucher ; la CI refuse un écart. |
 | `decisions/contrat.h` | **Généré** depuis `api/contrat.yaml` par `generer.py` : adresses, bornes, valeurs d’usine et codes. Ne pas retoucher ; la CI refuse un écart. |
+| `esp32/` | Le programme de la carte : pilotes (`main/`), partitions, réglages d’ESP-IDF, compilation et émulateur. Voir [Le programme de la carte](#le-programme-de-la-carte). |
 | `simulee/` | La porte simulée : mécanique et composants imités (`porte_simulee.cpp`), compilation (`construction.py`), accès depuis Python (`porte.py`), port série virtuel (`port_serie.py`), page locale (`page.py`, `page.html`) et banc d’essai que le port et la page se partagent (`banc.py`). |
 | `lancer.py` | Lance une porte simulée, sa page locale et son port série virtuel. |
 
@@ -165,13 +167,38 @@ Endormie, elle ne répond pas en Modbus et sa LED est éteinte. Elle garde ses d
 
 Une écriture de plusieurs registres est acceptée ou refusée en entier. Une trame au CRC faux, ou adressée à une autre porte, reste sans réponse ; la diffusion (adresse 0) aussi.
 
+## Le programme de la carte
+
+Il se compile avec **Docker seul**, dans l’image officielle d’ESP-IDF, version figée dans `esp32/idf.sh` :
+
+```bash
+programme/esp32/compiler.sh
+```
+
+L’image prend environ 13 Go, une fois. Le résultat est dans `programme/esp32/construit/`. `programme/esp32/idf.sh` lance toute autre commande d’ESP-IDF : `programme/esp32/idf.sh idf.py -B construit size`.
+
+| Fichier de `esp32/` | Rôle |
+| --- | --- |
+| `main/principal.cpp` | La boucle, toutes les 10 ms : lire, décider, obéir. Chien de garde de 2 s. |
+| `main/moteur.*` | Le DRV8871 : 12 V moyens, que la réserve soit pleine ou non. Coupe le moteur au démarrage et à toute panne du programme, avant même de l’écrire sur la console. |
+| `main/codeur.*`, `main/mesures.*` | Le chemin du vantail ; le courant du moteur et la tension de la réserve (INA219). |
+| `main/capteurs.*`, `main/led.*` | Capteurs, levier, bouton et micro-interrupteurs d’adresse ; LED. |
+| `main/bus.*` | Le RS-485 : 19 200 bauds, 8E1, une trame finit au silence. |
+| `main/permanente.*` | La mémoire permanente, dans sa partition (`partitions.csv`) : réécrire le programme ne la touche pas. |
+| `main/conversions.h` | Les calculs des pilotes, essayés sur l’ordinateur. |
+| `main/broches.h`, `main/montage.h` | **Générés**. Ne pas retoucher ; la CI refuse un écart. |
+| `emulateur.py` | La carte dans l’émulateur d’Espressif, pour `tests/test_emulateur.py`. |
+| `A-VERIFIER.md` | **Ce qui reste à vérifier sur une vraie carte.** |
+
+Ni Wi-Fi ni Bluetooth : ils ne sont pas compilés. Sans réponse de l’INA219, la porte ne peut pas forcer sans le savoir : elle s’arrête dès qu’elle bouge, en « obstacle ». L’horloge, la détection de coupure et le sommeil n’ont pas encore de pilote (#50) : sur la carte, l’heure est inconnue et le 12 V supposé présent.
+
 ## Régénérer
 
 ```bash
 python3 programme/generer.py
 ```
 
-Écrit `decisions/contrat.h` et `decisions/seuils.h`. Demande PyYAML.
+Écrit `decisions/contrat.h`, `decisions/seuils.h`, `esp32/main/broches.h` (depuis `electronique/carte.py`, la source du schéma) et `esp32/main/montage.h` (depuis `electronique/moteur.py` et `bilan.py`). Demande PyYAML.
 
 ## Tests
 
@@ -183,3 +210,5 @@ programme/.venv/bin/python -m pip install pyyaml pytest 'pymodbus>=3.11,<4' pyse
 ```
 
 Puis `/t`, ou `cd programme && .venv/bin/python -m pytest`. La CI (`.github/workflows/programme.yml`) les lance sur chaque PR.
+
+`tests/test_emulateur.py` démarre le programme de la carte dans l’émulateur : Docker, et `programme/esp32/compiler.sh` relancé après chaque changement, sinon ces essais sont sautés. La CI compile, puis les exige.

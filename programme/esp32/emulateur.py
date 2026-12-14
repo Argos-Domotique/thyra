@@ -1,0 +1,150 @@
+"""La carte dans l’émulateur d’Espressif (QEMU), lancé dans l’image d’ESP-IDF.
+
+Il fait tourner le programme compilé par ``compiler.sh``, depuis une mémoire
+flash qui dure d’un démarrage à l’autre. Aucun composant n’est branché : toutes
+les broches se lisent à 0, donc tous les contacts sont fermés, l’adresse est 16
+et l’INA219 ne répond pas.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import socket
+import subprocess
+import time
+from pathlib import Path
+
+ICI = Path(__file__).resolve().parent
+CONSTRUIT = ICI / "construit"
+PROGRAMME = CONSTRUIT / "thyra.bin"
+
+ADRESSE = 16
+TAILLE_FLASH = 8 * 1024 * 1024
+DEBUT_MEMOIRE, TAILLE_MEMOIRE = 0x9000, 0x10000  # partitions.csv
+
+_SOURCES = [*ICI.glob("main/*"), ICI / "CMakeLists.txt", ICI / "sdkconfig.defaults", ICI / "partitions.csv",
+            *(ICI.parent / "decisions").iterdir()]
+
+_PORT_BUS, _PORT_GDB = 5556, 1234
+_GDB = "/opt/esp/tools/xtensa-esp-elf-gdb/*/xtensa-esp-elf-gdb/bin/xtensa-esp32s3-elf-gdb"
+
+
+def programme_a_jour() -> bool:
+    """Le programme est compilé, et aucune de ses sources n’a changé depuis."""
+    return PROGRAMME.exists() and all(s.stat().st_mtime <= PROGRAMME.stat().st_mtime for s in _SOURCES)
+
+
+def _idf(commande: list[str], options: str = "") -> list[str]:
+    # « env » : OPTIONS_DOCKER ne vaut que pour cette commande.
+    return ["env", f"OPTIONS_DOCKER={options}", str(ICI / "idf.sh"), *commande]
+
+
+class Emulateur:
+    """Une carte : sa mémoire flash, et son programme quand elle est allumée. À fermer (``with``)."""
+
+    def __init__(self):
+        self._nom = f"thyra-emulateur-{os.getpid()}-{time.monotonic_ns()}"
+        self._flash = CONSTRUIT / f"{self._nom}.bin"
+        self._flash.write_bytes(b"\xff" * TAILLE_FLASH)
+        self._console = self._flash.with_suffix(".console")
+        self._qemu = None
+        self._bus = None
+        self.installer()
+
+    def __enter__(self) -> Emulateur:
+        return self
+
+    def __exit__(self, *_) -> None:
+        self.eteindre()
+        self._flash.unlink(missing_ok=True)
+        self._console.unlink(missing_ok=True)
+
+    @property
+    def console(self) -> str:
+        """Ce que la carte a écrit sur sa console depuis l’allumage."""
+        return self._console.read_text("utf-8", "replace")
+
+    def _ecrire(self, debut: int, octets: bytes) -> None:
+        with open(self._flash, "r+b") as f:
+            f.seek(debut)
+            f.write(octets)
+
+    def installer(self) -> None:
+        """Écrit le programme, et lui seul, comme une première installation ou une mise à jour."""
+        fichiers = json.loads((CONSTRUIT / "flasher_args.json").read_text("utf-8"))["flash_files"]
+        for debut, fichier in fichiers.items():
+            self._ecrire(int(debut, 16), (CONSTRUIT / fichier).read_bytes())
+
+    def garder(self, memoire: bytes) -> None:
+        """Met ces octets en mémoire permanente, comme si la carte les avait gardés."""
+        source, image = self._flash.with_suffix(".csv"), self._flash.with_suffix(".nvs.bin")
+        source.write_text("key,type,encoding,value\nporte,namespace,,\n"
+                          f"memoire,data,hex2bin,{memoire.hex()}\n", "utf-8")
+        try:
+            subprocess.run(_idf(["python", "-m", "esp_idf_nvs_partition_gen", "generate",
+                                 f"construit/{source.name}", f"construit/{image.name}", hex(TAILLE_MEMOIRE)]),
+                           check=True, capture_output=True)
+            self._ecrire(DEBUT_MEMOIRE, image.read_bytes())
+        finally:
+            source.unlink(missing_ok=True)
+            image.unlink(missing_ok=True)
+
+    def allumer(self) -> None:
+        """Démarre la carte et attend que la porte tourne."""
+        self._console.write_text("")
+        self._qemu = subprocess.Popen(
+            _idf(["qemu-system-xtensa", "-nographic", "-monitor", "none", "-machine", "esp32s3",
+                  "-drive", f"file=construit/{self._flash.name},if=mtd,format=raw",
+                  "-serial", f"file:construit/{self._console.name}", "-serial", f"tcp:0.0.0.0:{_PORT_BUS},server=on,wait=off",
+                  "-gdb", f"tcp:127.0.0.1:{_PORT_GDB}"],
+                 f"--name {self._nom} --publish 127.0.0.1::{_PORT_BUS}"),
+            stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL)
+        self.attendre("la porte tourne", 90)
+        port = subprocess.run(["docker", "port", self._nom, str(_PORT_BUS)],
+                              check=True, capture_output=True, text=True).stdout.split(":")[-1]
+        self._bus = socket.create_connection(("127.0.0.1", int(port)), timeout=5)
+
+    def eteindre(self) -> None:
+        if self._qemu is None:
+            return
+        if self._bus:
+            self._bus.close()
+        subprocess.run(["docker", "kill", self._nom], capture_output=True)
+        self._qemu.wait(30)
+        self._qemu = self._bus = None
+
+    def attendre(self, motif: str, delai_s: float, fois: int = 1) -> None:
+        """Attend que la console ait écrit ce motif, ce nombre de fois depuis l’allumage."""
+        fin = time.monotonic() + delai_s
+        while len(re.findall(motif, self.console)) < fois:
+            assert self._qemu.poll() is None, f"l’émulateur s’est arrêté :\n{self.console}"
+            assert time.monotonic() < fin, f"« {motif} » pas vu {fois} fois en {delai_s} s :\n{self.console}"
+            time.sleep(0.05)
+
+    def echanger(self, trame: bytes) -> bytes:
+        """La réponse de la carte à une trame Modbus RTU, sur son port RS-485 ; vide si elle se tait."""
+        self._bus.sendall(trame)
+        reponse = b""
+        self._bus.settimeout(3)
+        try:
+            while morceau := self._bus.recv(256):
+                reponse += morceau
+                self._bus.settimeout(0.3)
+        except TimeoutError:
+            pass
+        return reponse
+
+    def deboguer(self, *commandes: str) -> str:
+        """Arrête la carte, lance ces commandes de gdb, la relâche, et rend ce qu’il a dit."""
+        options = [f"-ex {_entre_quotes(c)}" for c in
+                   ["set pagination off", f"target remote 127.0.0.1:{_PORT_GDB}", *commandes, "delete", "detach"]]
+        resultat = subprocess.run(
+            ["docker", "exec", self._nom, "bash", "-c", f"{_GDB} -q -batch {' '.join(options)} construit/thyra.elf"],
+            capture_output=True, text=True, timeout=90)
+        return resultat.stdout + resultat.stderr
+
+
+def _entre_quotes(texte: str) -> str:
+    return "'" + texte.replace("'", "'\\''") + "'"

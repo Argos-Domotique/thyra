@@ -14,6 +14,7 @@ from pathlib import Path
 
 ICI = Path(__file__).resolve().parent
 DECISIONS = ICI.parent / "decisions"
+CARTE = ICI.parent / "esp32" / "main"  # seuls ses calculs se compilent ici, pas ses pilotes
 CONSTRUIT = ICI / "construit"
 
 OPTIONS = ["-std=c++17", "-O2", "-Wall", "-Wextra", "-Wconversion", "-Werror",
@@ -26,7 +27,7 @@ def _sources() -> list[Path]:
 
 def _empreinte(compilateur: str) -> str:
     h = hashlib.sha256(" ".join([compilateur, *OPTIONS]).encode())
-    for chemin in [*_sources(), *sorted(DECISIONS.glob("*.h"))]:
+    for chemin in [*_sources(), *sorted(DECISIONS.glob("*.h")), *sorted(CARTE.glob("*.h"))]:
         h.update(chemin.name.encode() + b"\0" + chemin.read_bytes())
     return h.hexdigest()[:16]
 

@@ -328,6 +328,13 @@ Spec : [`specs/firmware-porte.md`](specs/firmware-porte.md). ADR : [0005](adr/00
   - **« Bloquer » rend muet un capteur** : c’est ce que la porte nomme « bloquée ». Un vantail retenu en chemin se dit « obstacle », et se fait avec l’obstacle.
   - Régler depuis la page passe par le chemin sans contrôleur, comme le fera l’USB : la porte reste autonome.
   - Les tailles proposées sont les préréglages, lus dans leurs fiches d’intégration ; titres, défauts et réglages viennent du contrat publié. Rien n’est recopié.
+- **Programme sur l’ESP32-S3** (ticket #49) : `programme/esp32/`, ESP-IDF **6.1.1** dans l’image Docker officielle (`programme/esp32/compiler.sh`), compilé et démarré dans l’émulateur par la CI (job `carte`). Choix :
+  - **Une panne coupe le moteur avant d’être décrite** : le traitement des pannes d’ESP-IDF est précédé du nôtre, qui reprend les deux broches du moteur à la MLI. Sinon elle tournerait pendant l’écriture sur la console. Chien de garde : 2 s, soit 2 cm de vantail, à force bornée par R3.
+  - **L’INA219 voit le courant de la réserve, pas celui du moteur** : le programme divise par la part du temps où le moteur y est relié. Sans cela, le seuil d’obstacle ne vaudrait rien à demi-allure ni réserve pleine.
+  - **INA219 muet : courant donné au plus fort**, donc porte arrêtée en « obstacle » dès qu’elle bouge. Jamais de mouvement sans mesure de la force.
+  - **Codeur** : 11 impulsions par tour et réducteur 1:600, annonces de vendeurs (certains disent 1:576), dans `electronique/moteur.py`.
+  - **Mémoire permanente** : une partition à part, une suite de champs (`decisions/memoire.*`) où un réglage a pour clé son registre Modbus. Un programme plus ancien ou plus récent y reprend ce qu’il connaît ; un test garde les octets de la première forme, à ne jamais régénérer. La partition ne doit plus bouger une fois une carte installée.
+  - **L’émulateur ne montre pas tout** : ni les broches, ni l’échéance du chien de garde. La liste pour `essai-porte` est `programme/esp32/A-VERIFIER.md`.
 - **Contrat 1.1, Modbus seul** (ticket #43) : l’OpenAPI, son générateur et le contrôle entre transports sont retirés ; un élément sans place dans la table Modbus fait toujours échouer la génération. Défauts « à apprendre » (6) et « heure inconnue » (7) ajoutés, non verrouillés. Choix :
   - Les adresses, formats et codes publiés en 1.0 sont **recopiés à la main dans un test** (`api/tests/test_adresses_publiees.py`) : ils ne se régénèrent pas, donc un changement du contrat ne peut pas les déplacer sans le voir.
   - La liste `evenements` du contrat est retirée avec le flux HTTP qu’elle nommait ; ce qui compte comme un événement reste dit par le compteur.
@@ -335,7 +342,7 @@ Spec : [`specs/firmware-porte.md`](specs/firmware-porte.md). ADR : [0005](adr/00
 
 ## Ouvert à ce jour
 
-- Programme, à vérifier à `essai-porte` : ce que l’ordinateur ne montre pas (moteur, codeur, mesure du courant, sommeil et réveils, installation par USB sur une vraie carte), et les seuils d’obstacle, provisoires.
+- Programme, à vérifier à `essai-porte` : ce que l’ordinateur ne montre pas (moteur, codeur, mesure du courant, sommeil et réveils, installation par USB sur une vraie carte), et les seuils d’obstacle, provisoires. Liste : `programme/esp32/A-VERIFIER.md`.
 
 - À trancher à l’essai (bloc retiré de la page « Monter la porte » au ticket #25) :
   - le capot et l’arbre : la lumière de l’arbre dans le capot est fermée sur le modèle ; la notice pose le pignon puis le capot ; s’il ne s’enfile pas, fendre la lumière jusqu’au pli ;

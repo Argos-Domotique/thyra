@@ -1,14 +1,19 @@
-"""Régénère ``decisions/contrat.h`` (depuis ``api/contrat.yaml``) et ``decisions/seuils.h`` (depuis ``seuils.py``).
+"""Régénère les en-têtes que le programme tire d’une autre source.
 
     python3 programme/generer.py
 
-Les adresses Modbus, bornes, valeurs d’usine et codes du contrat ne sont jamais
-recopiés dans le programme, ni les données du moteur dont viennent les seuils :
-il les lit dans ces en-têtes, que la CI compare.
+- ``decisions/contrat.h`` depuis ``api/contrat.yaml`` ;
+- ``decisions/seuils.h`` depuis ``seuils.py`` ;
+- ``esp32/main/broches.h`` depuis ``electronique/carte.py``, la source du schéma ;
+- ``esp32/main/montage.h`` depuis ``electronique/moteur.py`` et ``bilan.py``.
+
+Adresses Modbus, bornes, broches, données du moteur : rien n’est recopié dans le
+programme, et la CI compare ces en-têtes à leurs sources.
 """
 
 from __future__ import annotations
 
+import math
 import sys
 from pathlib import Path
 
@@ -19,10 +24,16 @@ sys.path.insert(0, str(DEPOT / "api"))
 import contrat  # noqa: E402
 import modbus  # noqa: E402
 
-import seuils  # noqa: E402
+import seuils  # noqa: E402  (met aussi electronique/ sur le chemin)
+
+import bilan  # noqa: E402
+import carte  # noqa: E402
+import moteur  # noqa: E402
 
 ENTETE = ICI / "decisions" / "contrat.h"
 ENTETE_SEUILS = ICI / "decisions" / "seuils.h"
+ENTETE_BROCHES = ICI / "esp32" / "main" / "broches.h"
+ENTETE_MONTAGE = ICI / "esp32" / "main" / "montage.h"
 
 
 def _enumeration(nom: str, valeurs: list[tuple[str, int]]) -> list[str]:
@@ -162,7 +173,44 @@ inline constexpr uint32_t DUREE_MAX_POURCENT = {seuils.DUREE_MAX_POURCENT};
 """
 
 
+def entete_broches() -> str:
+    broches = [f"inline constexpr gpio_num_t {reseau} = GPIO_NUM_{gpio.removeprefix('GPIO')};  // {usage}"
+               for gpio, (reseau, usage) in carte.AFFECTATION_ESP32.items()]
+    return "\n".join([
+        "// Généré depuis electronique/carte.py, la source du schéma, par « python3 programme/generer.py » :",
+        "// ne pas retoucher.",
+        "#pragma once", "",
+        '#include "soc/gpio_num.h"', "",
+        "namespace thyra::broches {", "",
+        *broches, "",
+        "}  // namespace thyra::broches",
+    ]) + "\n"
+
+
+def entete_montage() -> str:
+    return f"""\
+// Généré depuis electronique/moteur.py et bilan.py par « python3 programme/generer.py » : ne pas retoucher.
+//
+// Le codeur est une annonce de vendeur : à mesurer à « essai-porte ».
+#pragma once
+
+#include <cstdint>
+
+namespace thyra::montage {{
+
+// Le chemin du vantail pour un tour de pignon, et les fronts du codeur pendant ce tour.
+inline constexpr int32_t PERIMETRE_PIGNON_UM = {round(math.pi * moteur.DIAMETRE_PRIMITIF_MM * 1000)};
+inline constexpr int32_t FRONTS_CODEUR_PAR_TOUR = {moteur.FRONTS_CODEUR_PAR_TOUR};
+
+inline constexpr uint16_t TENSION_MOTEUR_MV = {round(bilan.TENSION_MOTEUR_V * 1000)};  // moyenne, à pleine allure
+inline constexpr uint16_t TENSION_RESERVE_PLEINE_MV = {round(bilan.TENSION_CHARGE_V * 1000)};
+
+}}  // namespace thyra::montage
+"""
+
+
 if __name__ == "__main__":
-    for chemin, texte in [(ENTETE, entete(contrat.charger())), (ENTETE_SEUILS, entete_seuils())]:
+    for chemin, texte in [(ENTETE, entete(contrat.charger())), (ENTETE_SEUILS, entete_seuils()),
+                          (ENTETE_BROCHES, entete_broches()), (ENTETE_MONTAGE, entete_montage())]:
         chemin.write_text(texte, encoding="utf-8")
         print(chemin.relative_to(DEPOT))
