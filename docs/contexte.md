@@ -272,7 +272,26 @@ Spec : [`specs/conception-porte.md`](specs/conception-porte.md). ADR : [0001](ad
   - **Non vu** : le paiement, l’achat des supercondensateurs (le bouton a répondu « Invalid operation » au script), leur délai, leur choix dans « My Inventory » et tout ce qui suit la commande. Le tutoriel le dit « Non vérifié ».
 - **Outils** : FreeCAD 26.3 piloté par Python, livrables vérifiés par la CI comme dans alektor ; prix dans `prix.csv` tenu à la main. Livrables par préréglage : `.glb`, plans A3, leurs aperçus SVG, pièces chiffrées, **fiche d’intégration** JSON, **notice de montage** (JSON, une image SVG par sous-étape, le dessin coté du mur percé et la notice à imprimer en PDF A4) (sans zones RFID : alektor les réserve) ; une fois pour tous, le **catalogue de quincaillerie** (JSON et `.glb`).
 
+## Décisions du 14 décembre 2026 (grilling de `firmware-porte`)
+
+Spec : [`specs/firmware-porte.md`](specs/firmware-porte.md). ADR : [0005](adr/0005-modbus-seul-transport.md), [0006](adr/0006-decisions-separees-des-pilotes.md).
+
+- **La porte réagit, elle ne décide pas** des règles de son usage : elle obéit au bouton et au contrôleur, et garde ses réflexes de sécurité.
+- **Aucun matériel avant la fin de la version** : tout se vérifie sur ordinateur, face à une porte simulée ; premier démarrage réel à `essai-porte`. La Release 0.1.0 est publiée quand même, avec un avertissement.
+- **Modbus seul** : le transport HTTP sur Wi-Fi, décidé à `conception-porte`, est retiré et n’est pas prévu (remplace « servi en Modbus RTU et en HTTP local » ci-dessus ; ADR 0005).
+- **Porte sans contrôleur** : jamais d’alarme « contact perdu » tant qu’aucun contrôleur ne lui a parlé ; les réglages de perte de contact s’y appliquent, ce qui en fait une porte autonome qui peut suivre le soleil. Réglage d’usine inchangé : ne rien faire.
+- **Heure réelle du crépuscule**, calculée chaque jour dans la porte, jamais une heure fixe.
+- **Apprentissage au bouton** : sens et longueur de la course, sans cote à saisir ; défaut « à apprendre » jusque-là, et aucun mouvement de soi-même.
+- **Bouton** : court (ouvre, ferme, arrête ; arrêtée au milieu, repart dans l’autre sens ; neuve, lance l’apprentissage), long (acquitte), 10 s (oublie l’apprentissage et le contrôleur, garde les réglages).
+- **Contact perdu alors qu’il fait nuit** : avec « au crépuscule », fermer tout de suite ; rouverte au bouton, elle reste ouverte jusqu’au crépuscule suivant.
+- **Matin après une coupure** : la porte rattrape l’ouverture au lever seulement si elle est sans contact et avait fermé d’elle-même.
+- **Heure inconnue** : défaut signalé si un réglage utilise le soleil ; sans contact ou en coupure, une porte réglée pour le crépuscule ferme tout de suite. Risque accepté : enfermer dehors en plein jour plutôt que rester ouverte la nuit.
+- **Installation, réglages et mises à jour par USB**, depuis une page du site ; la position ne quitte pas l’ordinateur.
+- **ESP-IDF en C++**, décisions séparées des pilotes (ADR 0006).
+
 ## Ouvert à ce jour
+
+- Programme, à vérifier à `essai-porte` : ce que l’ordinateur ne montre pas (moteur, codeur, mesure du courant, sommeil et réveils, installation par USB sur une vraie carte), et les seuils d’obstacle, provisoires.
 
 - À trancher à l’essai (bloc retiré de la page « Monter la porte » au ticket #25) :
   - le capot et l’arbre : la lumière de l’arbre dans le capot est fermée sur le modèle ; la notice pose le pignon puis le capot ; s’il ne s’enfile pas, fendre la lumière jusqu’au pli ;
