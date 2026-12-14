@@ -335,6 +335,14 @@ Spec : [`specs/firmware-porte.md`](specs/firmware-porte.md). ADR : [0005](adr/00
   - **Codeur** : 11 impulsions par tour et réducteur 1:600, annonces de vendeurs (certains disent 1:576), dans `electronique/moteur.py`.
   - **Mémoire permanente** : une partition à part, une suite de champs (`decisions/memoire.*`) où un réglage a pour clé son registre Modbus. Un programme plus ancien ou plus récent y reprend ce qu’il connaît ; un test garde les octets de la première forme, à ne jamais régénérer. La partition ne doit plus bouger une fois une carte installée.
   - **L’émulateur ne montre pas tout** : ni les broches, ni l’échéance du chien de garde. La liste pour `essai-porte` est `programme/esp32/A-VERIFIER.md`.
+- **Horloge, réserve et sommeil sur la carte** (ticket #50) : pilotes du DS3231, du 12 V et du sommeil profond. Choix :
+  - **Le 12 V se lit comme un niveau, il ne se mesure pas** : c’est ce même niveau, derrière R1–R2, qui réveille la puce. Deux seuils différents auraient pu la faire dormir sans réveil possible, ou se réveiller sans cesse. L’émulateur ne sait d’ailleurs pas imiter l’ADC.
+  - **La tension de la réserve n’a pas de diviseur** : l’INA219 est branché sur la réserve même. Le seul diviseur du schéma est celui du 12 V.
+  - **Le sommeil profond efface la mémoire vive** : la `Porte` est recopiée octet pour octet dans la mémoire qu’il épargne, avec une somme de contrôle, et n’est reprise qu’à un réveil. La porte simulée dort avec le même code.
+  - **Deux jeux de réveils**, selon que le bouton est relâché ou enfoncé quand la carte s’endort : la puce ne surveille un groupe de broches qu’à un seul niveau.
+  - **L’appui qui réveille est rejoué** à son heure : la carte met ≈ 250 ms (estimation) à redémarrer, et un appui bref serait perdu, un appui de 2,1 s pris pour un court.
+  - **Une lecture manquée de l’horloge est tolérée une seconde** : sans l’heure, la porte fait comme s’il faisait nuit et fermerait en plein jour sur un simple parasite.
+  - **Pas d’alarme, pas de sommeil** : si l’horloge refuse l’alarme demandée, la carte reste éveillée plutôt que de manquer le crépuscule.
 - **Contrat 1.1, Modbus seul** (ticket #43) : l’OpenAPI, son générateur et le contrôle entre transports sont retirés ; un élément sans place dans la table Modbus fait toujours échouer la génération. Défauts « à apprendre » (6) et « heure inconnue » (7) ajoutés, non verrouillés. Choix :
   - Les adresses, formats et codes publiés en 1.0 sont **recopiés à la main dans un test** (`api/tests/test_adresses_publiees.py`) : ils ne se régénèrent pas, donc un changement du contrat ne peut pas les déplacer sans le voir.
   - La liste `evenements` du contrat est retirée avec le flux HTTP qu’elle nommait ; ce qui compte comme un événement reste dit par le compteur.

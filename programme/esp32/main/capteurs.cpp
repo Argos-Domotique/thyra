@@ -28,7 +28,7 @@ void ouvrir_entrees(uint64_t broches, gpio_pullup_t rappel) {
 Capteurs::Capteurs() {
     // Le rappel et le filtre de ceux-ci sont sur la carte.
     ouvrir_entrees(masque(broches::CAPTEUR_FERMEE) | masque(broches::CAPTEUR_OUVERTE) |
-                       masque(broches::DEBRAYEE) | masque(broches::BOUTON),
+                       masque(broches::DEBRAYEE) | masque(broches::BOUTON) | masque(broches::PRESENCE_12V),
                    GPIO_PULLUP_DISABLE);
     uint64_t adresse = 0;
     for (const gpio_num_t broche : ADRESSE) adresse |= masque(broche);
@@ -40,6 +40,9 @@ void Capteurs::lire(Entrees& entrees) const {
     entrees.capteur_ouverte = ferme(broches::CAPTEUR_OUVERTE);
     entrees.debrayee = ferme(broches::DEBRAYEE);
     entrees.bouton = ferme(broches::BOUTON);
+    // Lu comme un niveau, pas mesuré : c’est ce même niveau qui réveille la puce,
+    // et les deux ne peuvent donc pas se contredire.
+    entrees.presence_12v = gpio_get_level(broches::PRESENCE_12V) != 0;
     uint8_t valeur = 0;
     for (unsigned k = 0; k < 4; ++k) valeur |= static_cast<uint8_t>(ferme(ADRESSE[k]) << k);
     entrees.adresse = valeur + 1;

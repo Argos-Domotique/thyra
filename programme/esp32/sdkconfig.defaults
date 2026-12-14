@@ -20,3 +20,7 @@ CONFIG_ESP_SYSTEM_PANIC_PRINT_REBOOT=y
 # La console est l’UART0, et lui seul.
 CONFIG_ESP_CONSOLE_UART_DEFAULT=y
 CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
+
+# Au réveil, le programme n’est pas revérifié : il l’a été à la mise sous
+# tension, et un appui sur le bouton attend.
+CONFIG_BOOTLOADER_SKIP_VALIDATE_IN_DEEP_SLEEP=y

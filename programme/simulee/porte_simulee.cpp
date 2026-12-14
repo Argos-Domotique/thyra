@@ -13,6 +13,7 @@
 #include "../decisions/memoire.h"
 #include "../decisions/modbus.h"
 #include "../decisions/porte.h"
+#include "../esp32/main/reprise.h"
 
 namespace {
 
@@ -52,14 +53,18 @@ public:
             horloge_ms_ += pas;
             temps_ms_ += pas;
             deplacer(static_cast<double>(pas) / 1000);
-            if (endormie() && !reveillee()) continue;
-            ordres_ = porte_.avancer(entrees());
+            if (endormie() && !reveiller()) continue;
+            thyra::Entrees lues = entrees();
+            appui_manque_.rejouer(lues);
+            ordres_ = porte_.avancer(lues);
             if (ordres_.regler_horloge) {
                 horloge_ms_ = uint64_t{ordres_.heure_utc} * 1000;
                 heure_connue_ = true;
             }
             if (ordres_.memoriser) garder(porte_.memoire());
+            if (!ordres_.dormir) continue;
             bouton_au_coucher_ = bouton_;
+            retenue_.retenir(porte_, {temps_ms_, 0, bouton_, false});
         }
     }
 
@@ -68,6 +73,8 @@ public:
         temps_ms_ = 0;
         codeur_mm_ = 0;
         ordres_ = {};
+        eveillee_a_ms_.reset();
+        appui_manque_ = {};
         porte_ = thyra::Porte(entrees(), thyra::memoire::relire(memoire_, longueur_memoire_));
     }
 
@@ -131,10 +138,22 @@ public:
     }
 
 private:
-    // Le 12 V, le bouton ou l’alarme de l’horloge ; une horloge arrêtée ne sonne pas.
-    bool reveillee() const {
-        const bool alarme = heure_connue_ && ordres_.reveil_utc && horloge_ms_ / 1000 >= *ordres_.reveil_utc;
-        return presence_12v_ || bouton_ != bouton_au_coucher_ || alarme;
+    // Le 12 V, le bouton ou l’alarme de l’horloge ; une horloge arrêtée ne sonne
+    // pas. La carte met un moment à redémarrer, avec ce qu’elle a retenu pour
+    // seule mémoire. Vrai une fois la porte de retour.
+    bool reveiller() {
+        if (!eveillee_a_ms_) {
+            const bool alarme = heure_connue_ && ordres_.reveil_utc && horloge_ms_ / 1000 >= *ordres_.reveil_utc;
+            const bool par_le_bouton = bouton_ != bouton_au_coucher_;
+            if (!presence_12v_ && !par_le_bouton && !alarme) return false;
+            eveillee_a_ms_ = temps_ms_;
+            appui_manque_ = par_le_bouton ? thyra::carte::AppuiManque(bouton_, temps_ms_) : thyra::carte::AppuiManque();
+        }
+        if (temps_ms_ - *eveillee_a_ms_ < thyra::carte::DUREE_REVEIL_MS) return false;
+        eveillee_a_ms_.reset();
+        porte_ = thyra::Porte(entrees(), thyra::memoire::relire(memoire_, longueur_memoire_));
+        thyra::carte::Suite suite{};
+        return retenue_.rendre(porte_, suite);
     }
 
     void deplacer(double duree_s) {
@@ -206,7 +225,10 @@ private:
     bool fermee_muet_ = false;
     bool debrayee_;
     bool bouton_ = false;
+    thyra::carte::Retenue retenue_{};  // pendant son sommeil
     bool bouton_au_coucher_ = false;
+    std::optional<uint64_t> eveillee_a_ms_;  // réveillée, elle redémarre
+    thyra::carte::AppuiManque appui_manque_;
     bool presence_12v_ = true;
     uint64_t temps_ms_ = 0;
     uint64_t horloge_ms_;

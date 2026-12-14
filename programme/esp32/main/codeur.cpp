@@ -49,10 +49,14 @@ Codeur::Codeur() {
     ESP_ERROR_CHECK(pcnt_unit_start(compteur_));
 }
 
-int32_t Codeur::chemin_um() const {
+int32_t Codeur::fronts_comptes() const {
     int fronts = 0;
     ESP_ERROR_CHECK(pcnt_unit_get_count(compteur_, &fronts));
-    return carte::chemin_um(fronts);
+    return fronts;
 }
+
+int32_t Codeur::fronts() const { return depart_ + fronts_comptes(); }
+
+int32_t Codeur::chemin_um() const { return carte::chemin_um(fronts()); }
 
 }  // namespace thyra::carte

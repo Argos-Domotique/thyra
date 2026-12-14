@@ -18,7 +18,7 @@ CARTE = ICI.parent / "esp32" / "main"  # seuls ses calculs se compilent ici, pas
 CONSTRUIT = ICI / "construit"
 
 OPTIONS = ["-std=c++17", "-O2", "-Wall", "-Wextra", "-Wconversion", "-Werror",
-           "-fno-exceptions", "-fno-rtti", "-fPIC", "-shared"]
+           "-fno-exceptions", "-fno-rtti", "-fPIC", "-shared", "-I", str(DECISIONS)]
 
 
 def _sources() -> list[Path]:

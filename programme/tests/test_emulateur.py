@@ -22,9 +22,9 @@ if not emulateur.programme_a_jour():
         pytest.fail(raison, pytrace=False)
     pytest.skip(raison, allow_module_level=True)
 
-A_APPRENDRE = 1 << 5
+SUR_RESERVE, A_APPRENDRE = 1 << 3, 1 << 5
 # Causes de redémarrage d’ESP-IDF (esp_reset_reason_t).
-PANNE, CHIEN_DE_GARDE = 4, 6
+PANNE, CHIEN_DE_GARDE, REVEIL = 4, 6, 8
 
 
 @pytest.fixture
@@ -37,12 +37,75 @@ def _controleur(carte) -> Controleur:
     return Controleur(carte, emulateur.ADRESSE)
 
 
-def test_la_carte_tourne_sans_redemarrer_et_repond_en_modbus(carte):
+def test_la_carte_tourne_sans_redemarrer_repond_en_modbus_puis_dort(carte):
+    """L’émulateur n’a pas de 12 V : la carte se croit en coupure, donc s’endort au bout de 10 s."""
     carte.allumer()
     assert _controleur(carte).lire("version_majeure") == 1
-    assert _controleur(carte).lire("defauts") & A_APPRENDRE
-    carte.attendre("2000 tours", 60)  # vingt secondes, dix fois le chien de garde
+    assert _controleur(carte).lire("defauts") & (A_APPRENDRE | SUR_RESERVE) == A_APPRENDRE | SUR_RESERVE
+    carte.attendre("la carte dort", 60)  # dix secondes, cinq fois le chien de garde
+    assert "1000 tours" in carte.console
     assert carte.console.count("démarrage, cause") == 1, carte.console
+
+
+# Les broches du schéma : 12 V sur GPIO2, bouton sur GPIO7, alarme sur GPIO10.
+SECTEUR, BOUTON, ALARME = 2, 7, 10
+VOIR_LES_REVEILS = ("hbreak rtc_sleep_start", "continue",
+                    "printf \"REVEILS %u %u %u %u\\n\", s_config.ext0_rtc_gpio_num, s_config.ext0_trigger_level, "
+                    "s_config.ext1_rtc_gpio_mask, s_config.ext1_rtc_gpio_mask & s_config.ext1_trigger_mode")
+
+
+@pytest.mark.parametrize("bouton_enfonce, avec_alarme, seul, ensemble", [
+    (0, 1, (SECTEUR, 1), ({BOUTON, ALARME}, 0)),
+    (1, 1, (ALARME, 0), ({BOUTON, SECTEUR}, 1)),
+    (1, 0, (SECTEUR, 1), ({BOUTON}, 1)),
+])
+def test_la_carte_coupe_ses_peripheriques_et_dort_jusqu_au_12_v_au_bouton_ou_a_l_alarme(
+        carte, bouton_enfonce, avec_alarme, seul, ensemble):
+    carte.allumer()
+    # À l’entrée d’une fonction, ses arguments sont encore dans les registres de l’appelant.
+    vu = carte.deboguer(
+        "hbreak thyra::carte::Mesures::eteindre", "continue",
+        "hbreak gpio_set_level", "continue", "printf \"BROCHE %u %u\\n\", $a10, $a11",
+        "hbreak thyra::carte::dormir", "continue",
+        f"set $a10 = {bouton_enfonce}", f"set $a11 = {avec_alarme}", "delete",
+        *VOIR_LES_REVEILS)
+    assert _arrets(vu) == ["thyra::carte::Mesures::eteindre", "gpio_set_level", "thyra::carte::dormir",
+                           "rtc_sleep_start"], vu
+    assert "BROCHE 1 1" in vu  # GPIO1 haut : codeur et RS-485 sans courant
+    broches, niveau = ensemble
+    masque = sum(1 << b for b in broches)
+    assert f"REVEILS {seul[0]} {seul[1]} {masque} {masque if niveau else 0}\n" in vu, vu
+
+
+def _reveiller(carte) -> None:
+    """L’émulateur ne réveille pas la puce : on la redémarre, et on lui dit que c’est un réveil."""
+    vu = carte.deboguer("hbreak app_main", "monitor system_reset", "continue",
+                        f"set var s_reset_reason = {REVEIL}")
+    assert _arrets(vu) == ["app_main"], vu
+    carte.attendre("la porte tourne", 60, fois=2)
+
+
+def test_au_reveil_la_carte_reprend_ce_qu_elle_savait(carte):
+    carte.garder(PREMIERE_MEMOIRE)
+    carte.allumer()
+    controleur = _controleur(carte)
+    # Un choix lié au soleil, sans heure : un défaut de plus, que seule la mémoire vive compte.
+    controleur.ecrire("perte_contact_fermer", 1)
+    controleur.ecrire("perte_contact_fermer", 0)
+    controleur.ecrire("en_coupure", 2)
+    noms = ("compteur_evenements", "dernier_defaut", "defauts")
+    su = {nom: controleur.lire(nom) for nom in noms}
+    assert su["compteur_evenements"] > 0
+    carte.attendre("la carte dort", 60)
+
+    _reveiller(carte)
+    assert "réveil : la porte reprend" in carte.console
+    assert {nom: controleur.lire(nom) for nom in noms} == su
+    carte.attendre("la carte dort", 60, fois=2)  # et se rendort
+
+    carte.eteindre()
+    carte.allumer()
+    assert controleur.lire("compteur_evenements") == 0  # éteinte pour de bon, elle repart de sa mémoire permanente
 
 
 def test_une_mise_a_jour_garde_les_reglages_et_l_apprentissage(carte):

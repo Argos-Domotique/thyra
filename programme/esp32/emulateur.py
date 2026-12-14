@@ -3,7 +3,8 @@
 Il fait tourner le programme compilé par ``compiler.sh``, depuis une mémoire
 flash qui dure d’un démarrage à l’autre. Aucun composant n’est branché : toutes
 les broches se lisent à 0, donc tous les contacts sont fermés, l’adresse est 16
-et l’INA219 ne répond pas.
+et le 12 V manque : la carte s’endort au bout de 10 s, et rien ici ne la réveille.
+Ni l’INA219 ni l’horloge ne répondent.
 """
 
 from __future__ import annotations

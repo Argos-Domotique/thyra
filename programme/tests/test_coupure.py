@@ -262,6 +262,43 @@ def test_le_bouton_reveille_la_porte_et_lui_obeit():
         assert ouverte(porte)
 
 
+@pytest.mark.parametrize("duree_s", [0.05, 0.1, 0.2])
+def test_un_appui_relache_avant_que_la_carte_ait_redemarre_compte_quand_meme(duree_s):
+    with a_paris(MIDI) as porte:
+        porte.couper()
+        porte.avancer(HEURE_S)
+        assert porte.endormie
+        porte.appuyer(duree_s)
+        porte.avancer(COURSE_S)
+        assert fermee(porte)
+
+
+def test_l_appui_qui_reveille_se_mesure_depuis_son_debut():
+    """Un appui à peine long acquitte ; pris pour un court, il ferait bouger la porte."""
+    with a_paris(MIDI) as porte:
+        porte.couper()
+        porte.avancer(HEURE_S)
+        porte.appuyer(2.1)
+        porte.avancer(COURSE_S)
+        assert ouverte(porte)
+
+
+def test_la_porte_reprend_avec_tout_ce_qu_elle_savait():
+    with a_paris(NUIT, ouvrir=1) as porte:
+        porte.couper()
+        porte.avancer(COURSE_S)
+        su = {nom: porte.lire(nom) for nom in ("dernier_defaut", "date_dernier_defaut", "compteur_evenements")}
+        assert su["dernier_defaut"] == 4 and abs(su["date_dernier_defaut"] - NUIT) < 5
+        porte.avancer(LENDEMAIN_10_H_S)
+        assert porte.endormie
+        porte.appuyer(LONG_S)
+        assert not porte.endormie
+        assert {nom: porte.lire(nom) for nom in su} == su
+        porte.retablir()
+        porte.avancer(COURSE_S)
+        assert ouverte(porte), "elle sait encore qu’elle avait fermé d’elle-même"
+
+
 def test_la_porte_ne_s_endort_pas_pendant_un_appui():
     with a_paris(MIDI) as porte:
         porte.couper()

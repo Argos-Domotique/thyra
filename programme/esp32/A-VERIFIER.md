@@ -26,6 +26,26 @@ Pour `essai-porte`. Le programme est compilé, et démarré dans l’émulateur 
 - [ ] **Tension de la réserve** : celle d’un voltmètre.
 - [ ] **Seuils d’obstacle** (`programme/seuils.py`), tous provisoires : force au bord du vantail, faux obstacles par temps froid ou rail sale.
 
+## Horloge
+
+- [ ] **L’heure tient** carte éteinte, sur la pile, et se relit juste après 24 h.
+- [ ] **Pile ôtée**, carte éteinte : « heure inconnue » au démarrage, jusqu’à ce qu’on écrive l’heure.
+- [ ] **Moteur en marche**, l’heure ne devient jamais inconnue.
+
+## Coupure, sommeil et réveils
+
+L’émulateur montre que la carte demande à dormir et surveille les bonnes broches. Il ne dort pas, et ne réveille rien.
+
+- [ ] **12 V** : 2,8 V sur GPIO2 quand il est là, 0 V quand il manque. Moteur en marche et réserve en charge, la porte ne se dit jamais « sur réserve ».
+- [ ] **Réveils**, un par un : le 12 V revient ; le bouton s’enfonce ; le bouton se relâche, s’il était enfoncé en s’endormant ; l’alarme sonne, à l’heure dite.
+- [ ] **Rien d’autre ne la réveille** pendant une nuit entière.
+- [ ] **Au réveil** : mêmes défauts, même dernier défaut et sa date, même compteur ; le vantail retrouve sa position à 1 mm près.
+- [ ] **Appui bref** (0,1 s) sur la porte endormie : il compte. Appui de 2,5 s : il acquitte, sans bouger.
+- [ ] **Durée du réveil**, du bouton au premier tour : 250 ms supposées (`main/reprise.h`).
+- [ ] **Consommation endormie** : ≈ 5 mW supposés (`electronique/bilan.py`), INA219 éteint, codeur et RS-485 sans 3,3 V, LED d’alimentation de la DevKitC-1 retirée. Mesurer aussi sa LED RGB, éteinte mais alimentée.
+- [ ] **Moteur** : IN1 et IN2 restent à 0 V pendant tout le sommeil, par les seuls rappels du DRV8871.
+- [ ] **24 h de coupure** puis une fermeture, sur une réserve pleine.
+
 ## Bus RS-485
 
 - [ ] Un contrôleur lit et commande la porte à 19 200 bauds, **parité paire**, au bout d’un câble de la longueur prévue.

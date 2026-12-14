@@ -181,8 +181,11 @@ L’image prend environ 13 Go, une fois. Le résultat est dans `programme/esp32/
 | --- | --- |
 | `main/principal.cpp` | La boucle, toutes les 10 ms : lire, décider, obéir. Chien de garde de 2 s. |
 | `main/moteur.*` | Le DRV8871 : 12 V moyens, que la réserve soit pleine ou non. Coupe le moteur au démarrage et à toute panne du programme, avant même de l’écrire sur la console. |
-| `main/codeur.*`, `main/mesures.*` | Le chemin du vantail ; le courant du moteur et la tension de la réserve (INA219). |
-| `main/capteurs.*`, `main/led.*` | Capteurs, levier, bouton et micro-interrupteurs d’adresse ; LED. |
+| `main/codeur.*`, `main/mesures.*` | Le chemin du vantail ; le courant du moteur et la tension de la réserve (INA219, branché sur la réserve même). |
+| `main/capteurs.*`, `main/led.*` | Capteurs, levier, bouton, micro-interrupteurs d’adresse et présence du 12 V ; LED. |
+| `main/horloge.*`, `main/ds3231.h` | L’horloge DS3231 : heure, heure perdue, alarme. Ses registres s’essaient sur l’ordinateur. |
+| `main/sommeil.*`, `main/reprise.h` | Le sommeil profond et ses réveils ; ce que la carte garde en dormant, que la porte simulée emploie aussi. |
+| `main/i2c.*` | Le bus que l’INA219 et l’horloge se partagent. |
 | `main/bus.*` | Le RS-485 : 19 200 bauds, 8E1, une trame finit au silence. |
 | `main/permanente.*` | La mémoire permanente, dans sa partition (`partitions.csv`) : réécrire le programme ne la touche pas. |
 | `main/conversions.h` | Les calculs des pilotes, essayés sur l’ordinateur. |
@@ -190,7 +193,10 @@ L’image prend environ 13 Go, une fois. Le résultat est dans `programme/esp32/
 | `emulateur.py` | La carte dans l’émulateur d’Espressif, pour `tests/test_emulateur.py`. |
 | `A-VERIFIER.md` | **Ce qui reste à vérifier sur une vraie carte.** |
 
-Ni Wi-Fi ni Bluetooth : ils ne sont pas compilés. Sans réponse de l’INA219, la porte ne peut pas forcer sans le savoir : elle s’arrête dès qu’elle bouge, en « obstacle ». L’horloge, la détection de coupure et le sommeil n’ont pas encore de pilote (#50) : sur la carte, l’heure est inconnue et le 12 V supposé présent.
+Ni Wi-Fi ni Bluetooth : ils ne sont pas compilés. Sans réponse de l’INA219, la porte ne peut pas forcer sans le savoir : elle s’arrête dès qu’elle bouge, en « obstacle ».
+**L’horloge** compte de 2000 à 2099 : une heure hors de là n’y est pas écrite. Muette, ou arrêtée depuis qu’on l’a réglée, elle rend l’heure inconnue. Une lecture manquée ne compte pas avant une seconde.
+
+**En s’endormant**, la carte met l’alarme, éteint l’INA219, coupe le codeur et le RS-485, puis passe en sommeil profond. Si l’alarme demandée ne peut pas être mise, elle ne dort pas. **Le réveil** est un redémarrage d’environ un quart de seconde (estimation) : la porte, elle, reprend où elle en était, et un appui déjà relâché compte quand même. Après une vraie extinction, il ne reste que la mémoire permanente.
 
 ## Régénérer
 
