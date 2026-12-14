@@ -1,10 +1,10 @@
 table;fonctions;adresse;mots;nom;titre;format;unite;echelle;valeurs;absente;acces;usine
 entree;04;0;1;version_majeure;Version du contrat (majeure);uint16;;1;1;;lecture;
-entree;04;1;1;version_mineure;Version du contrat (mineure);uint16;;1;0;;lecture;
+entree;04;1;1;version_mineure;Version du contrat (mineure);uint16;;1;1;;lecture;
 entree;04;10;1;etat;État principal;uint16;;1;0 ouverte, 1 fermee, 2 en_mouvement, 3 alarme;;lecture;
-entree;04;11;1;defauts;Défauts actifs;bits;;1;bit 0 bloquee, bit 1 obstacle, bit 2 debrayee, bit 3 sur_reserve, bit 4 contact_perdu;;lecture;
+entree;04;11;1;defauts;Défauts actifs;bits;;1;bit 0 bloquee, bit 1 obstacle, bit 2 debrayee, bit 3 sur_reserve, bit 4 contact_perdu, bit 5 a_apprendre, bit 6 heure_inconnue;;lecture;
 entree;04;20;1;compteur_evenements;Compteur d’événements;uint16;;1;0 à 65535;;lecture;
-entree;04;21;1;dernier_defaut;Dernier défaut;uint16;;1;0 aucun, 1 bloquee, 2 obstacle, 3 debrayee, 4 sur_reserve, 5 contact_perdu;;lecture;
+entree;04;21;1;dernier_defaut;Dernier défaut;uint16;;1;0 aucun, 1 bloquee, 2 obstacle, 3 debrayee, 4 sur_reserve, 5 contact_perdu, 6 a_apprendre, 7 heure_inconnue;;lecture;
 entree;04;22;2;date_dernier_defaut;Date du dernier défaut;uint32;;1;secondes depuis le 1er janvier 1970, UTC;4294967295;lecture;
 entree;04;30;1;courant;Courant du moteur;uint16;mA;1;0 à 5000;;lecture;
 entree;04;31;1;tension_reserve;Tension de la réserve;uint16;mV;1;0 à 16000;;lecture;

@@ -18,7 +18,7 @@ L’électronique du boîtier : des modules du commerce sur deux cartes à pasti
 - **Tout passe par la réserve** : le 12 V charge les supercondensateurs, la carte et le moteur tirent dessus.
 - **Le câble ne voit jamais le moteur** : le courant pris au 12 V reste borné par le chargeur.
 - **Une coupure ne change rien** : la carte continue sur la réserve.
-- **Sur réserve, la carte dort** et se réveille au crépuscule, au retour du 12 V ou sur le bouton. Endormie, elle ne répond ni sur le bus ni en Wi-Fi.
+- **Sur réserve, la carte dort** et se réveille au crépuscule, au retour du 12 V ou sur le bouton. Endormie, elle ne répond pas sur le bus.
 - Au premier branchement, compter **8 minutes** de charge avant le premier mouvement.
 
 <details>
@@ -48,6 +48,8 @@ Un seul câble à 4 conducteurs : l’alimentation et le bus Modbus, partagé pa
 
 <Consommation12V />
 
+Repos et mouvement **majorés** : ils comptent le Wi-Fi, pourtant éteint.
+
 ## À faire au montage
 
 Pour les cartes câblées à la main ; l’étape 14 de [la notice](monter-la-porte.mdx) montre où poser chaque module et quels trous relier.
@@ -62,7 +64,7 @@ Pour les cartes câblées à la main ; l’étape 14 de [la notice](monter-la-po
 <details>
 <summary>Les broches de l’ESP32-S3</summary>
 
-Les réveils sont sur des broches RTC (GPIO0 à GPIO21), la mesure du 12 V sur l’ADC1 (l’ADC2 est pris par le Wi-Fi). Capteurs, contact « débrayée » et bouton : rappel 100 kΩ, filtre 10 kΩ / 100 nF, contact au 0 V.
+Les réveils sont sur des broches RTC (GPIO0 à GPIO21), la mesure du 12 V sur l’ADC1 (l’ADC2 est partagé avec le Wi-Fi, qui reste éteint). Capteurs, contact « débrayée » et bouton : rappel 100 kΩ, filtre 10 kΩ / 100 nF, contact au 0 V.
 
 <BrochesEsp32 />
 

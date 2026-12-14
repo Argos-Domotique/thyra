@@ -71,6 +71,11 @@ def test_les_valeurs_sont_decrites(table):
     assert _ligne(table, "dernier_defaut")["valeurs"].startswith("0 aucun, 1 bloquee")
 
 
+def test_les_defauts_de_la_1_1_sont_dans_la_table(table):
+    assert _ligne(table, "defauts")["valeurs"].endswith("bit 5 a_apprendre, bit 6 heure_inconnue")
+    assert _ligne(table, "dernier_defaut")["valeurs"].endswith("6 a_apprendre, 7 heure_inconnue")
+
+
 def test_aucun_registre_partage(table):
     occupes = {}
     for l in table:

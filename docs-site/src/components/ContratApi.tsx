@@ -1,9 +1,8 @@
 import type {ReactNode} from 'react';
 import publie from '@site/static/api/contrat.json';
-import openapi from '@site/static/api/openapi.json';
 import styles from './carteElectronique.module.css';
 
-// contrat.json et openapi.json sont écrits par api/generer.py depuis api/contrat.yaml.
+// contrat.json est écrit par api/generer.py depuis api/contrat.yaml.
 
 const {contrat, registres} = publie;
 
@@ -126,7 +125,6 @@ export function Commandes(): ReactNode {
         <tr>
           <th>Commande</th>
           <th>Bobine</th>
-          <th>Route HTTP</th>
           <th>Effet</th>
         </tr>
       </thead>
@@ -137,9 +135,6 @@ export function Commandes(): ReactNode {
               <strong>{e.titre}</strong>
             </td>
             <td className={styles.nombre}>{e.bobine}</td>
-            <td>
-              <code>POST /commandes/{e.nom}</code>
-            </td>
             <td>{e.description}</td>
           </tr>
         ))}
@@ -247,38 +242,6 @@ export function RegistresModbus(): ReactNode {
   );
 }
 
-const METHODES = ['get', 'post', 'put', 'patch'] as const;
-
-/** Les routes de l’OpenAPI (toutes exigent la clé). */
-export function RoutesHttp(): ReactNode {
-  const paths = openapi.paths as Record<string, Partial<Record<(typeof METHODES)[number], {summary: string}>>>;
-  const routes = Object.entries(paths).flatMap(([route, ops]) =>
-    METHODES.filter((m) => ops[m]).map((m) => ({route, methode: m.toUpperCase(), resume: ops[m]!.summary})),
-  );
-  return (
-    <table>
-      <thead>
-        <tr>
-          <th>Route</th>
-          <th>Rôle</th>
-        </tr>
-      </thead>
-      <tbody>
-        {routes.map((r) => (
-          <tr key={`${r.methode} ${r.route}`}>
-            <td>
-              <code>
-                {r.methode} {r.route}
-              </code>
-            </td>
-            <td>{r.resume}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  );
-}
-
-/** Les paramètres de chaque transport, lus dans le contrat. */
+/** Les paramètres de la liaison Modbus, lus dans le contrat. */
 export const transports = contrat.transports;
 export const versionContrat = contrat.version;

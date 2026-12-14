@@ -5,10 +5,9 @@
 Écrit sous ``docs-site/static/api/`` :
 
 - ``registres-modbus.csv`` : la table des registres Modbus RTU (« ; », virgule décimale) ;
-- ``openapi.json`` : l’OpenAPI 3.1 du transport HTTP local ;
 - ``contrat.json`` : le contrat et la table des registres, lus par la page « Contrat d’API ».
 
-Échoue si un élément du contrat manque sur un transport.
+Échoue si un élément du contrat n’a pas sa place dans la table des registres.
 """
 
 from __future__ import annotations
@@ -20,15 +19,12 @@ from pathlib import Path
 ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI))
 
-import coherence  # noqa: E402
 import contrat  # noqa: E402
 import modbus  # noqa: E402
-import openapi  # noqa: E402
 
 DEPOT = ICI.parent
 LIVRABLES = DEPOT / "docs-site" / "static" / "api"
 NOM_CSV = "registres-modbus.csv"
-NOM_OPENAPI = "openapi.json"
 NOM_CONTRAT = "contrat.json"
 
 COLONNES = ["table", "fonctions", "adresse", "mots", "nom", "titre", "format", "unite",
@@ -60,14 +56,9 @@ def _json(donnees) -> str:
 def ecrire_tout(dossier: Path = LIVRABLES) -> list[Path]:
     c = contrat.charger()
     table = modbus.table(c)
-    doc = openapi.document(c)
-    absents = coherence.manquants(c, table, doc)
-    if absents:
-        raise SystemExit("Contrat incomplet sur un transport : " + " ; ".join(absents))
     dossier.mkdir(parents=True, exist_ok=True)
     fichiers = {
         NOM_CSV: csv_modbus(table),
-        NOM_OPENAPI: _json(doc),
         NOM_CONTRAT: _json({"contrat": c, "registres": table}),
     }
     ecrits = []

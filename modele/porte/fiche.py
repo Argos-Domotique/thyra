@@ -86,7 +86,7 @@ PERIMETRE_PRIX = ("pièces du modèle et leur quincaillerie (vis, rivets, chevil
                   "ni l’outillage (chiffré à part), ni le câble du bus")
 NOTE_MASSE = ("majorée : chaque pièce est comptée pleine dans son enveloppe du modèle "
               "(le moteur surtout)")
-NOTE_VEILLE = ("Veille : porte immobile, réserve pleine, Wi-Fi allumé (pire cas). "
+NOTE_VEILLE = ("Veille : porte immobile, réserve pleine ; majorée, car elle compte le Wi-Fi allumé alors qu’il reste éteint. "
                "Pic : le plus fort des trois, borné par le courant du chargeur")
 
 

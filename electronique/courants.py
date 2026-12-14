@@ -21,7 +21,7 @@ FUSIBLE_A = 4.0        # ce qui déclenche F1 (SMD1812P200TF16) : le 12 V doit l
 CHARGE_A = 0.5         # limite réglée sur le chargeur
 MOTEUR_A = moteur.COURANT_CALAGE_A  # au calage ; R3 le borne plus bas
 ABAISSEUR_A = 0.42     # 0,5 A sous 5 V, tirés d’une réserve à 7 V, rendement 85 %
-CINQ_VOLTS_A = 0.5     # l’ESP32, crêtes du Wi-Fi
+CINQ_VOLTS_A = 0.5     # l’ESP32, majoré : crêtes du Wi-Fi, qui reste éteint
 RESERVE_A = MOTEUR_A + ABAISSEUR_A
 PURGE_A = 2.75 / 4.1   # une cellule au plus haut, dans ses deux résistances de 8,2 Ω
 

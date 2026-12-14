@@ -1,7 +1,7 @@
 {
   "contrat": {
     "nom": "Thyra",
-    "version": "1.0",
+    "version": "1.1",
     "transports": {
       "modbus": {
         "vitesse_bauds": 19200,
@@ -9,11 +9,6 @@
         "adresses": "1 à 16, par les micro-interrupteurs de la carte (valeur + 1)",
         "interrogation_max_s": 5,
         "mots_32_bits": "mot de poids fort au premier registre"
-      },
-      "http": {
-        "sse_clients_max": 3,
-        "webhook_essais": 3,
-        "webhook_intervalle_s": 30
       }
     },
     "etat_principal": {
@@ -75,14 +70,28 @@
         "code": 4,
         "titre": "Sur réserve",
         "verrouille": false,
-        "description": "Le 12 V est coupé ; la porte vit sur ses supercondensateurs. Elle dort alors entre ses réveils, bus et Wi-Fi coupés : elle ne répond ni en Modbus ni en HTTP. Un contrôleur voit donc d’abord des interrogations sans réponse, et lit ce défaut seulement quand elle est réveillée."
+        "description": "Le 12 V est coupé ; la porte vit sur ses supercondensateurs. Elle dort alors entre ses réveils, bus coupé : elle ne répond pas. Un contrôleur voit donc d’abord des interrogations sans réponse, et lit ce défaut seulement quand elle est réveillée."
       },
       {
         "nom": "contact_perdu",
         "code": 5,
         "titre": "Contact perdu",
         "verrouille": false,
-        "description": "Aucune trame valide adressée à la porte depuis le délai de perte de contact."
+        "description": "Un contrôleur a déjà parlé à la porte, et aucune trame valide ne lui a été adressée depuis le délai de perte de contact. La porte se souvient du contrôleur après une coupure ; un appui de 10 s sur le bouton le lui fait oublier. Une porte sans contrôleur n’a jamais ce défaut."
+      },
+      {
+        "nom": "a_apprendre",
+        "code": 6,
+        "titre": "À apprendre",
+        "verrouille": false,
+        "description": "La porte ne connaît pas sa course : elle est neuve, ou un appui de 10 s sur le bouton la lui a fait oublier. Elle refuse d’ouvrir et de fermer jusqu’à la fin de l’apprentissage, lancé d’un appui court sur le bouton."
+      },
+      {
+        "nom": "heure_inconnue",
+        "code": 7,
+        "titre": "Heure inconnue",
+        "verrouille": false,
+        "description": "L’horloge a perdu l’heure, et un réglage utilise le soleil. Écrire l’heure lève ce défaut. D’ici là, les commandes et le bouton marchent ; sans contact ou en coupure, une porte réglée pour fermer au crépuscule ferme tout de suite et n’ouvre plus d’elle-même."
       }
     ],
     "commandes": [
@@ -90,13 +99,13 @@
         "nom": "ouvrir",
         "titre": "Ouvrir",
         "bobine": 0,
-        "description": "Ouvre la porte. Refusée tant qu’un défaut verrouillé ou « débrayée » est actif."
+        "description": "Ouvre la porte. Refusée tant qu’un défaut verrouillé, « débrayée » ou « à apprendre » est actif."
       },
       {
         "nom": "fermer",
         "titre": "Fermer",
         "bobine": 1,
-        "description": "Ferme la porte. Refusée tant qu’un défaut verrouillé ou « débrayée » est actif."
+        "description": "Ferme la porte. Refusée tant qu’un défaut verrouillé, « débrayée » ou « à apprendre » est actif."
       },
       {
         "nom": "arreter",
@@ -224,7 +233,7 @@
         "max": 1440,
         "usine": 10,
         "registre": 106,
-        "description": "Sans trame valide adressée à la porte pendant ce délai, elle est en perte de contact. Toute trame valide (Modbus) ou requête authentifiée (HTTP) le remet à zéro."
+        "description": "Sans trame valide adressée à la porte pendant ce délai, elle est en perte de contact, si un contrôleur lui a déjà parlé. Toute trame valide le remet à zéro."
       },
       {
         "nom": "perte_contact_fermer",
@@ -232,7 +241,7 @@
         "type": "enumeration",
         "usine": "jamais",
         "registre": 107,
-        "description": "Ce que fait la porte, ouverte, quand le contact est perdu.",
+        "description": "Ce que fait la porte, ouverte, quand elle est sans contact : contact perdu, ou aucun contrôleur ne lui a jamais parlé.",
         "valeurs": [
           {
             "nom": "jamais",
@@ -243,6 +252,7 @@
             "nom": "crepuscule",
             "code": 1,
             "titre": "Au crépuscule",
+            "description": "Plus le décalage. Si le contact est perdu alors qu’il fait déjà nuit, ferme tout de suite. Rouverte au bouton, la porte reste ouverte jusqu’au crépuscule suivant.",
             "exige_coordonnees": true
           },
           {
@@ -259,7 +269,7 @@
         "usine": false,
         "exige_coordonnees": true,
         "registre": 108,
-        "description": "Oui pour ouvrir la porte au lever du jour (plus le décalage) tant que le contact reste perdu."
+        "description": "Oui pour ouvrir la porte au lever du jour (plus le décalage) tant qu’elle est sans contact : contact perdu, ou aucun contrôleur ne lui a jamais parlé."
       },
       {
         "nom": "en_coupure",
@@ -267,13 +277,13 @@
         "type": "enumeration",
         "usine": "fermer_a_la_tombee_de_la_nuit",
         "registre": 109,
-        "description": "Ce que fait la porte quand le 12 V est coupé. Au retour du courant, une porte fermée reste fermée jusqu’à une commande.",
+        "description": "Ce que fait la porte quand le 12 V est coupé ; les réglages de perte de contact ne comptent pas pendant la coupure. Au retour du courant, une porte fermée reste fermée jusqu’à une commande, sauf si elle avait fermé d’elle-même, qu’il fait jour, que « ouvrir au lever » est activé et qu’elle est sans contact : elle ouvre alors. Si elle connaît un contrôleur, elle attend d’abord le délai de perte de contact.",
         "valeurs": [
           {
             "nom": "fermer_a_la_tombee_de_la_nuit",
             "code": 0,
             "titre": "Fermer à la tombée de la nuit",
-            "description": "Reste où elle est le jour et ferme au crépuscule (plus le décalage) si le courant n’est pas revenu ; ferme tout de suite si la coupure survient de nuit ou sans coordonnées."
+            "description": "Reste où elle est le jour et ferme au crépuscule (plus le décalage) si le courant n’est pas revenu ; ferme tout de suite si la coupure survient de nuit, sans coordonnées ou l’heure inconnue."
           },
           {
             "nom": "fermer_tout_de_suite",
@@ -304,18 +314,6 @@
         "registre": 40,
         "description": "Lue sur les micro-interrupteurs de la carte ; ne s’écrit pas par l’API."
       }
-    ],
-    "evenements": [
-      {
-        "nom": "etat",
-        "titre": "Changement d’état",
-        "description": "L’état principal a changé."
-      },
-      {
-        "nom": "defaut",
-        "titre": "Défaut",
-        "description": "Un défaut est apparu ou a disparu."
-      }
     ]
   },
   "registres": [
@@ -345,11 +343,11 @@
       "format": "uint16",
       "unite": "",
       "echelle": 1,
-      "valeurs": "0",
+      "valeurs": "1",
       "absente": null,
       "acces": "lecture",
       "usine": null,
-      "valeur": 0
+      "valeur": 1
     },
     {
       "table": "entree",
@@ -376,7 +374,7 @@
       "format": "bits",
       "unite": "",
       "echelle": 1,
-      "valeurs": "bit 0 bloquee, bit 1 obstacle, bit 2 debrayee, bit 3 sur_reserve, bit 4 contact_perdu",
+      "valeurs": "bit 0 bloquee, bit 1 obstacle, bit 2 debrayee, bit 3 sur_reserve, bit 4 contact_perdu, bit 5 a_apprendre, bit 6 heure_inconnue",
       "absente": null,
       "acces": "lecture",
       "usine": null
@@ -406,7 +404,7 @@
       "format": "uint16",
       "unite": "",
       "echelle": 1,
-      "valeurs": "0 aucun, 1 bloquee, 2 obstacle, 3 debrayee, 4 sur_reserve, 5 contact_perdu",
+      "valeurs": "0 aucun, 1 bloquee, 2 obstacle, 3 debrayee, 4 sur_reserve, 5 contact_perdu, 6 a_apprendre, 7 heure_inconnue",
       "absente": null,
       "acces": "lecture",
       "usine": null

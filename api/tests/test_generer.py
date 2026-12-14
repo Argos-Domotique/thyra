@@ -36,7 +36,7 @@ def test_le_contrat_json_reprend_le_yaml(tmp_path):
     assert publie["registres"][0]["nom"] == "version_majeure"
 
 
-def test_la_generation_echoue_si_un_element_manque_sur_un_transport(tmp_path, monkeypatch):
-    monkeypatch.setattr(generer.coherence, "manquants", lambda *a: ["courant manque sur HTTP"])
-    with pytest.raises(SystemExit, match="courant manque sur HTTP"):
-        generer.ecrire_tout(tmp_path)
+def test_seules_la_table_et_le_contrat_sont_publies(tmp_path):
+    ecrits = {p.name for p in generer.ecrire_tout(tmp_path)}
+    assert ecrits == {"registres-modbus.csv", "contrat.json"}
+    assert {p.name for p in generer.LIVRABLES.iterdir()} == ecrits

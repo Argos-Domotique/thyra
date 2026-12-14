@@ -6,7 +6,7 @@
 namespace thyra::contrat {
 
 inline constexpr uint16_t VERSION_MAJEURE = 1;
-inline constexpr uint16_t VERSION_MINEURE = 0;
+inline constexpr uint16_t VERSION_MINEURE = 1;
 inline constexpr uint32_t VITESSE_BAUDS = 19200;
 
 enum class Etat : uint16_t {
@@ -23,6 +23,8 @@ enum class Defaut : uint16_t {
     debrayee = 3,
     sur_reserve = 4,
     contact_perdu = 5,
+    a_apprendre = 6,
+    heure_inconnue = 7,
 };
 
 // Un bit par défaut (code - 1), comme le registre « defauts ».

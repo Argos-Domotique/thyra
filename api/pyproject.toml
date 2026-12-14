@@ -1,12 +1,12 @@
 [project]
 name = "thyra-api"
 version = "0.0.0"
-description = "Contrat d’API de la porte Thyra et ses formes générées (Modbus RTU, OpenAPI)"
+description = "Contrat d’API de la porte Thyra et ses formes générées (Modbus RTU)"
 requires-python = ">=3.11"
 dependencies = ["pyyaml"]
 
 [project.optional-dependencies]
-test = ["pytest", "openapi-spec-validator"]
+test = ["pytest"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

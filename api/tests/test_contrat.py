@@ -24,7 +24,8 @@ def test_un_etat_principal_a_cinq_valeurs_est_refuse(c):
 
 def test_les_defauts_sont_ceux_de_la_spec(c):
     assert [d["nom"] for d in c["defauts"]] == [
-        "bloquee", "obstacle", "debrayee", "sur_reserve", "contact_perdu"]
+        "bloquee", "obstacle", "debrayee", "sur_reserve", "contact_perdu",
+        "a_apprendre", "heure_inconnue"]
     verrouilles = {d["nom"] for d in c["defauts"] if d["verrouille"]}
     assert verrouilles == {"bloquee", "obstacle"}
 
@@ -97,6 +98,15 @@ def test_deux_elements_de_meme_nom_sont_refuses(c):
         contrat.valider(brut)
 
 
-def test_le_contrat_porte_sa_version(c):
-    majeure, mineure = contrat.version(c)
-    assert majeure >= 1 and mineure >= 0
+def test_le_contrat_est_en_version_1_1(c):
+    assert contrat.version(c) == (1, 1)
+
+
+def test_le_contrat_n_est_servi_qu_en_modbus(c):
+    assert set(c["transports"]) == {"modbus"}
+
+
+def test_a_apprendre_fait_refuser_d_ouvrir_et_de_fermer(c):
+    commandes = {e["nom"]: e for e in c["commandes"]}
+    for nom in ("ouvrir", "fermer"):
+        assert "« à apprendre »" in commandes[nom]["description"]

@@ -44,13 +44,13 @@
     {
       "reference": "U1",
       "module": "ESP32-S3 DevKitC-1",
-      "role": "Microcontrôleur : logique de la porte, Modbus, Wi-Fi (HTTP local)",
+      "role": "Microcontrôleur : logique de la porte, Modbus",
       "consommation_annoncee": {
         "rail": "5 V",
         "repos_mA": 120,
         "mouvement_mA": 120,
         "veille_mA": 0.25,
-        "note": "Wi-Fi allumé au repos (pire cas) ; sommeil profond en veille, LED d’alimentation de la carte retirée"
+        "note": "valeur majorée : compte le Wi-Fi allumé, alors qu’il reste éteint ; sommeil profond en veille, LED d’alimentation de la carte retirée"
       },
       "note": "retirer la LED d’alimentation, qui tirerait plus que toute la carte endormie"
     },
@@ -219,7 +219,7 @@
     {
       "reference": "U1",
       "valeur": "ESP32-S3 DevKitC-1",
-      "role": "Microcontrôleur : logique de la porte, Modbus, Wi-Fi (HTTP local)"
+      "role": "Microcontrôleur : logique de la porte, Modbus"
     },
     {
       "reference": "U3",

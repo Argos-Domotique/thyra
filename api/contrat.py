@@ -1,7 +1,7 @@
 """Lecture et validation du contrat d’API (``api/contrat.yaml``).
 
 Le contrat est un dictionnaire tel que YAML le lit ; ``valider`` refuse ce qui
-le rendrait ambigu pour un transport (nom en double, type inconnu, valeur
+le rendrait ambigu (nom en double, type inconnu, valeur
 d’usine hors bornes, état principal autre que les quatre valeurs).
 """
 
