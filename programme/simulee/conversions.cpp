@@ -80,7 +80,7 @@ bool conversions_retenue_relue(int32_t octet_abime) {
 }
 bool conversions_retenue_vierge_relue(uint8_t octet) {
     Retenue retenue;
-    std::memset(&retenue, octet, sizeof retenue);
+    std::memset(static_cast<void*>(&retenue), octet, sizeof retenue);
     return relue(retenue);
 }
 
