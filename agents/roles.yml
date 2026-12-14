@@ -46,6 +46,7 @@ roles:
       - modele/
       - electronique/
       - api/
+      - programme/
   agent-adapter:
     paths:
       - AGENTS.md

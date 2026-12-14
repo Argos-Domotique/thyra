@@ -288,6 +288,13 @@ Spec : [`specs/firmware-porte.md`](specs/firmware-porte.md). ADR : [0005](adr/00
 - **Heure inconnue** : défaut signalé si un réglage utilise le soleil ; sans contact ou en coupure, une porte réglée pour le crépuscule ferme tout de suite. Risque accepté : enfermer dehors en plein jour plutôt que rester ouverte la nuit.
 - **Installation, réglages et mises à jour par USB**, depuis une page du site ; la position ne quitte pas l’ordinateur.
 - **ESP-IDF en C++**, décisions séparées des pilotes (ADR 0006).
+- **Décisions et porte simulée** (`programme/`, ticket #42) : `programme/decisions/` en C++17 sans dépendance, compilé en bibliothèque pour l’ordinateur avec la mécanique simulée, et piloté par pytest dans un temps simulé ; `python3 programme/lancer.py` ouvre un port série virtuel. Constantes du contrat générées dans `programme/decisions/contrat.h` (`programme/generer.py`), comparées par la CI (`.github/workflows/programme.yml`). Choix :
+  - **Refus Modbus** précisés : 01 fonction non servie, 02 registre inconnu, en lecture seule ou valeur de 32 bits écrite à moitié, 03 valeur refusée, 04 commande refusée. Une écriture de plusieurs registres passe en entier ou pas du tout ; coordonnées et choix liés au soleil peuvent donc s’écrire ensemble.
+  - **Une coordonnée ne s’efface pas** tant qu’un choix lié au soleil l’exige (exception 03).
+  - **La diffusion Modbus** (adresse 0) est ignorée : un contrôleur commande chaque porte et lit sa réponse.
+  - Deux capteurs qui voient le vantail à la fois se contredisent : alarme, sans croire aucun des deux.
+  - Ce que la porte trouve à la mise sous tension ne compte pas comme un événement ; un défaut déjà présent devient quand même « dernier défaut ».
+  - Le contact « débrayée » est déjà lu (défaut, arrêt, refus) : c’est le seul défaut qui prouve les refus et le suivi avant le ticket #44.
 
 ## Ouvert à ce jour
 

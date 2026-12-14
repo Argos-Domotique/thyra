@@ -1,0 +1,13 @@
+[project]
+name = "thyra-programme"
+version = "0.0.0"
+description = "Programme de la carte de la porte Thyra : ses décisions, et la porte simulée qui les fait tourner"
+requires-python = ">=3.11"
+dependencies = ["pyyaml"]
+
+[project.optional-dependencies]
+test = ["pytest", "pymodbus>=3.11,<4", "pyserial"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

@@ -55,7 +55,7 @@ Un choix lié au soleil demande les coordonnées, écrites à l’installation, 
 
 - Toute trame valide adressée à la porte remet à zéro le délai de perte de contact. La porte est esclave.
 - **32 bits** : deux registres, {transports.modbus.mots_32_bits}. Une valeur facultative absente a tous ses bits à 1 (non signée) ou vaut la plus petite valeur du format (signée) : colonne « Absente ».
-- **Refus** : valeur hors bornes, choix lié au soleil sans coordonnées ou écriture d’un registre d’entrée : exception 03 ou 02 ; commande refusée : exception 04.
+- **Refus** : fonction non servie : exception 01 ; registre inconnu, écriture d’un registre d’entrée ou d’une moitié de valeur 32 bits : exception 02 ; valeur hors bornes ou choix lié au soleil sans coordonnées : exception 03 ; commande refusée : exception 04. Une écriture de plusieurs registres est acceptée ou refusée en entier.
 - Sans coordonnées, « en coupure, fermer à la tombée de la nuit » ferme tout de suite.
 
 </details>
