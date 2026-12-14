@@ -65,9 +65,10 @@ jobs:
           # l’AppImage y chargerait une libpython qui n’est pas la sienne.
           env -u LD_LIBRARY_PATH "$RUNNER_TEMP/freecad/AppRun" freecadcmd -c "import os, sys; sys.path.insert(0, '$RUNNER_TEMP/pytest'); import pytest; code = pytest.main(['-q', '-p', 'no:cacheprovider']); sys.stdout.flush(); os._exit(int(code))"
 
-      # Les CSV et les PDF octet pour octet ; les .glb par ce qu’ils disent du
-      # modèle, car OCC ne triangule pas pareil sous macOS et sous Linux
-      # (modele/comparer_livrables.py).
+      # Les CSV, JSON, SVG et PDF octet pour octet (les traits projetés s’écrivent
+      # d’une seule façon sur les deux systèmes : porte.dessin.epurer) ;
+      # les .glb par ce qu’ils disent du modèle, car OCC ne triangule pas pareil
+      # sous macOS et sous Linux (modele/comparer_livrables.py).
       - name: Comparer avec les livrables commités
         run: |
           if ! python modele/comparer_livrables.py "$RUNNER_TEMP/livrables-commites" docs-site/static/porte; then

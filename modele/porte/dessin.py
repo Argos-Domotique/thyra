@@ -97,6 +97,141 @@ class Vue:
         return min(us), min(vs), max(us), max(vs)
 
 
+# Deux traits à moins de ça (mm du modèle, le pas d’arrondi des points) sont la
+# même encre : au 1:1, la moitié d’un trait vu.
+MEME_ENCRE = 0.1
+CASE = 5.0  # mm : la grille qui range les segments
+
+
+def segments(traits):
+    for trait in traits:
+        yield from zip(trait, trait[1:])
+
+
+def _distance(p, a, b) -> float:
+    (px, py), (ax, ay), (bx, by) = p, a, b
+    dx, dy = bx - ax, by - ay
+    longueur2 = dx * dx + dy * dy
+    t = 0.0 if longueur2 == 0 else max(0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / longueur2))
+    return math.hypot(px - (ax + t * dx), py - (ay + t * dy))
+
+
+class Grille:
+    """Les segments de traits, rangés par case, pour trouver vite si un point
+    tombe sur l’un d’eux, à `tolerance` près."""
+
+    def __init__(self, traits=(), tolerance: float = MEME_ENCRE):
+        self.cases: dict[tuple[int, int], list] = {}
+        self.tolerance = tolerance + 1e-9  # une distance d’un pas tout juste compte
+        self.ajouter(traits)
+
+    def ajouter(self, traits) -> None:
+        for a, b in segments(traits):
+            for i in range(math.floor((min(a[0], b[0]) - self.tolerance) / CASE),
+                           math.floor((max(a[0], b[0]) + self.tolerance) / CASE) + 1):
+                for j in range(math.floor((min(a[1], b[1]) - self.tolerance) / CASE),
+                               math.floor((max(a[1], b[1]) + self.tolerance) / CASE) + 1):
+                    self.cases.setdefault((i, j), []).append((a, b))
+
+    def contient(self, p) -> bool:
+        case = (math.floor(p[0] / CASE), math.floor(p[1] / CASE))
+        return any(_distance(p, a, b) <= self.tolerance for a, b in self.cases.get(case, ()))
+
+
+def _sans_points_inutiles(trait: Polyligne) -> Polyligne:
+    """Le trait sans ses points répétés ni ceux qui tombent pile sur la droite
+    de leurs voisins (une courbe vue par la tranche). Calcul en dixièmes
+    entiers : exact, donc le même partout."""
+    garde: list[tuple[int, int]] = []
+    for q in ((round(x * 10), round(y * 10)) for x, y in trait):
+        if garde and q == garde[-1]:
+            continue
+        while len(garde) >= 2:
+            (ax, ay), (bx, by) = garde[-2:]
+            ux, uy, vx, vy = bx - ax, by - ay, q[0] - bx, q[1] - by
+            if ux * vy - uy * vx or ux * vx + uy * vy < 0:
+                break
+            garde.pop()
+        garde.append(q)
+    return tuple((x / 10, y / 10) for x, y in garde)
+
+
+def _recoller(droits: set[Polyligne]) -> list[Polyligne]:
+    """Les segments bout à bout et alignés, d’un seul tenant. Chaque jointure
+    effacée reste à MEME_ENCRE du segment recollé."""
+    par_bout: dict[tuple[float, float], set[Polyligne]] = {}
+    for s in droits:
+        for p in s:
+            par_bout.setdefault(p, set()).add(s)
+
+    def prolonger(a, b, jointures):
+        """Le segment a → b, prolongé au-delà de b tant qu’il reste droit."""
+        while True:
+            suite = None
+            for s in sorted(par_bout.get(b, ())):
+                c = s[1] if s[0] == b else s[0]
+                devant = (b[0] - a[0]) * (c[0] - b[0]) + (b[1] - a[1]) * (c[1] - b[1]) > 0
+                if devant and all(_distance(j, a, c) <= MEME_ENCRE for j in (*jointures, b)):
+                    suite = s, c
+                    break
+            if suite is None:
+                return b
+            s, c = suite
+            for p in s:
+                par_bout[p].discard(s)
+            restants.discard(s)
+            jointures.append(b)
+            b = c
+
+    restants, sortie = set(droits), []
+    for s in sorted(droits):
+        if s not in restants:
+            continue
+        restants.discard(s)
+        for p in s:
+            par_bout[p].discard(s)
+        a, b = s
+        jointures: list[tuple[float, float]] = []
+        b = prolonger(a, b, jointures)
+        a = prolonger(b, a, jointures)
+        sortie.append(min((a, b), (b, a)))
+    return sortie
+
+
+def _temoins_serres(trait: Polyligne):
+    """Des points du trait, à MEME_ENCRE au plus l’un de l’autre."""
+    yield from trait
+    for (ax, ay), (bx, by) in segments([trait]):
+        n = math.ceil(math.hypot(bx - ax, by - ay) / MEME_ENCRE)
+        for k in range(1, n):
+            yield ax + (bx - ax) * k / n, ay + (by - ay) * k / n
+
+
+def epurer(traits) -> list[Polyligne]:
+    """Les mêmes traits à l’encre, écrits d’une seule façon.
+
+    Quand deux arêtes se projettent l’une sur l’autre (le pied d’un plot vu
+    dans son axe tombe sur le cercle de son sommet), « vue » ou « cachée » se
+    joue à un arrondi du calcul d’OCC, que macOS et Linux ne tranchent pas
+    pareil : l’un rend un arc déjà dessiné, une arête coupée en deux ou un point
+    de plus sur une droite, l’autre non. Le dessin est le même, pas le fichier.
+    Ici : pas de point inutile, les segments alignés recollés,
+    et aucun trait déjà couvert par de plus longs."""
+    nets = {t for t in map(_sans_points_inutiles, traits) if len(t) >= 2}
+    droits = {min(t, t[::-1]) for t in nets if len(t) == 2}
+    nets = {t for t in nets if len(t) > 2} | set(_recoller(droits))
+
+    def longueur(t):
+        return sum(math.dist(a, b) for a, b in segments([t]))
+
+    encre, gardes = Grille(), []
+    for trait in sorted(nets, key=lambda t: (-round(longueur(t), 6), t)):
+        if not all(encre.contient(p) for p in _temoins_serres(trait)):
+            encre.ajouter([trait])
+            gardes.append(trait)
+    return sorted(gardes)
+
+
 def _lignes_cachees(forme: Part.Shape) -> list:
     """TechDraw : lignes cachées calculées sur les surfaces exactes, vues de
     dessus (les formes sont déjà tournées vers l’écran).
@@ -113,7 +248,8 @@ def _lignes_cachees(forme: Part.Shape) -> list:
 def projeter(formes, direction, coupes=()) -> Vue:
     """La vue des formes depuis `direction`, lignes cachées retirées. `coupes` :
     des arêtes dans le plan de coupe, face à l’observateur, dessinées telles
-    quelles. Les traits sont triés : l’ordre ne dépend pas du calcul."""
+    quelles. Les traits sont triés : l’ordre ne dépend pas du calcul ; les
+    dessiner passe par `epurer`."""
     matrice = _vers_ecran(direction)
     # checkScale : une rotation reste une transformation rigide (gp_Trsf) ;
     # sinon OCC convertit les formes en B-splines.
@@ -205,7 +341,7 @@ class Repere:
         return self.p(0, self.v1)[1]
 
     def dessiner(self) -> None:
-        for trait in self.vue.traits:
+        for trait in epurer(self.vue.traits):
             self.page.trait([self.p(*q) for q in trait], epaisseur=TRAIT_VU)
         for trait in self.vue.coupes:
             self.page.trait([self.p(*q) for q in trait], epaisseur=TRAIT_COUPE)

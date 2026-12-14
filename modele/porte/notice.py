@@ -94,7 +94,8 @@ from porte.cable import (
 )
 from porte import cotes as C
 from porte.cotes import Cote
-from porte.dessin import Polyligne, axes, formes, mm, projeter
+from porte.dessin import (Grille, Polyligne, axes, epurer, formes, mm, projeter,
+                          segments)
 from porte.fixations import SUR_ENTRETOISES, Emplacement, emplacements
 from porte.pdf import largeur_texte
 from porte.modele import CORNIERE, CORNIERE_EP, EQUERRE, MONTANT_Y, Modele, construire
@@ -1409,38 +1410,6 @@ def nom_image_mur(prereglage: str) -> str:
 LARGEUR_IMAGE, HAUTEUR_IMAGE, MARGE_IMAGE = 800, 560, 20
 GRIS, COULEUR, MUR = "#8a9099", "#d9480f", "#a0785a"
 TOLERANCE = 0.2  # mm du modèle : un trait vu est sur un trait de l’étape
-CASE = 5.0  # mm : la grille qui range les segments de l’étape
-
-
-def _segments(traits):
-    for trait in traits:
-        yield from zip(trait, trait[1:])
-
-
-def _distance(p, a, b) -> float:
-    (px, py), (ax, ay), (bx, by) = p, a, b
-    dx, dy = bx - ax, by - ay
-    longueur2 = dx * dx + dy * dy
-    t = 0.0 if longueur2 == 0 else max(0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / longueur2))
-    return math.hypot(px - (ax + t * dx), py - (ay + t * dy))
-
-
-class _Grille:
-    """Les segments de l’étape, rangés par case, pour trouver vite si un point
-    tombe sur l’un d’eux."""
-
-    def __init__(self, traits):
-        self.cases: dict[tuple[int, int], list] = {}
-        for a, b in _segments(traits):
-            for i in range(math.floor((min(a[0], b[0]) - TOLERANCE) / CASE),
-                           math.floor((max(a[0], b[0]) + TOLERANCE) / CASE) + 1):
-                for j in range(math.floor((min(a[1], b[1]) - TOLERANCE) / CASE),
-                               math.floor((max(a[1], b[1]) + TOLERANCE) / CASE) + 1):
-                    self.cases.setdefault((i, j), []).append((a, b))
-
-    def contient(self, p) -> bool:
-        case = (math.floor(p[0] / CASE), math.floor(p[1] / CASE))
-        return any(_distance(p, a, b) <= TOLERANCE for a, b in self.cases.get(case, ()))
 
 
 def _temoins(trait: Polyligne) -> list[tuple[float, float]]:
@@ -1523,11 +1492,12 @@ def genre(reference: str) -> str:
 
 def _classer(en_valeur, grises, murs, vue):
     """Les traits vus de la scène, classés : ceux des pièces mises en valeur,
-    ceux du mur et le reste ; et la boîte de la scène."""
+    ceux du mur et le reste, épurés ; et la boîte de la scène. Épurer vient
+    après : deux arêtes alignées de pièces différentes n’ont pas la même couleur."""
     scene = projeter(formes(grises + en_valeur) + murs, vue)
     etape = projeter(formes(en_valeur), vue) if en_valeur else None
     if etape is not None:
-        grille = _Grille(etape.traits)
+        grille = Grille(etape.traits, TOLERANCE)
         a_l_etape = [all(grille.contient(p) for p in _temoins(t)) for t in scene.traits]
     else:
         a_l_etape = [False] * len(scene.traits)
@@ -1535,11 +1505,11 @@ def _classer(en_valeur, grises, murs, vue):
     reste = [t for t, oui in zip(scene.traits, a_l_etape) if not oui]
     mur = []
     if murs:
-        grille_mur = _Grille(projeter(murs, vue).traits)
+        grille_mur = Grille(projeter(murs, vue).traits, TOLERANCE)
         au_mur = [all(grille_mur.contient(p) for p in _temoins(t)) for t in reste]
         mur = [t for t, oui in zip(reste, au_mur) if oui]
         reste = [t for t, oui in zip(reste, au_mur) if not oui]
-    return valeur, reste, mur, scene
+    return epurer(valeur), epurer(reste), epurer(mur), scene
 
 
 def _projete(vue):
@@ -1849,7 +1819,7 @@ class _Mots:
 
     def __init__(self, bornes, traits=(), cercles=(), dans=None, corps: float = REPERE_TEXTE):
         self.bornes = bornes  # (x0, y0, x1, y1)
-        self.segments = list(_segments(traits))
+        self.segments = list(segments(traits))
         self.cercles = list(cercles)
         self.dans = dans  # le cercle d’où les mots ne sortent pas (la loupe)
         self.corps = corps
@@ -2155,7 +2125,7 @@ def image(posee: Posee) -> str:
                                          posee.vue)
     # Les pièces à montrer que le reste cache toutes (sous le capot, dans la
     # boîte fermée : les réglages du premier essai) se dessinent en tirets.
-    cachees = (projeter(formes(list(posee.en_valeur)), posee.vue).traits
+    cachees = (epurer(projeter(formes(list(posee.en_valeur)), posee.vue).traits)
                if posee.en_valeur and not valeur else [])
     classes = (bord, mur, reste, valeur, posee.apercu, cachees)
     cadre = (COLONNE, MARGE_IMAGE, LARGEUR_SOUS - COLONNE, HAUTEUR_SOUS - MARGE_IMAGE)

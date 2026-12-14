@@ -15,39 +15,29 @@
 <text x="660.47" y="777.54" font-size="5.95" fill="#000">Généré par modele/generer.py depuis modele/parametres.py</text>
 <text x="660.47" y="787.75" font-size="5.95" fill="#000">Choix de dessin à revoir à l’essai (version essai-porte)</text>
 <polyline points="355.25,258.32 355.25,96.75" stroke="#000" stroke-width="0.51"/>
-<polyline points="355.25,258.32 366.59,258.32" stroke="#000" stroke-width="0.51"/>
-<polyline points="355.25,96.75 366.59,96.75" stroke="#000" stroke-width="0.51"/>
+<polyline points="355.25,258.32 643.25,258.32" stroke="#000" stroke-width="0.51"/>
+<polyline points="355.25,96.75 643.25,96.75" stroke="#000" stroke-width="0.51"/>
 <polyline points="360.92,245.99 361.23,246.05 361.52,246.19 361.74,246.44 361.89,246.73 361.91,247.07 361.83,247.38 361.66,247.66 361.4,247.86 361.09,247.97 360.75,247.97 360.44,247.86 360.18,247.66 360.01,247.38 359.93,247.07 359.96,246.73 360.1,246.44 360.33,246.19 360.61,246.05 360.92,245.99" stroke="#000" stroke-width="0.51"/>
 <polyline points="360.92,176.54 361.23,176.6 361.52,176.74 361.74,177 361.89,177.28 361.91,177.62 361.83,177.93 361.66,178.21 361.4,178.41 361.09,178.53 360.75,178.53 360.44,178.41 360.18,178.21 360.01,177.93 359.93,177.62 359.96,177.28 360.1,177 360.33,176.74 360.61,176.6 360.92,176.54" stroke="#000" stroke-width="0.51"/>
 <polyline points="360.92,107.09 361.23,107.15 361.52,107.29 361.74,107.55 361.89,107.83 361.91,108.17 361.83,108.48 361.66,108.77 361.4,108.96 361.09,109.08 360.75,109.08 360.44,108.96 360.18,108.77 360.01,108.48 359.93,108.17 359.96,107.83 360.1,107.55 360.33,107.29 360.61,107.15 360.92,107.09" stroke="#000" stroke-width="0.51"/>
-<polyline points="366.59,258.32 366.59,96.75" stroke="#000" stroke-width="0.51"/>
-<polyline points="366.59,258.32 631.91,258.32" stroke="#000" stroke-width="0.51"/>
-<polyline points="366.59,257.47 375.09,257.47" stroke="#000" stroke-width="0.51"/>
+<polyline points="366.59,258.32 366.59,95.9" stroke="#000" stroke-width="0.51"/>
+<polyline points="366.59,257.47 631.91,257.47" stroke="#000" stroke-width="0.51"/>
 <polyline points="366.59,248.97 367.44,248.97" stroke="#000" stroke-width="0.51"/>
 <polyline points="366.59,108.09 631.91,108.09" stroke="#000" stroke-width="0.51"/>
-<polyline points="366.59,96.75 366.59,95.9" stroke="#000" stroke-width="0.51"/>
-<polyline points="366.59,96.75 495.57,96.75" stroke="#000" stroke-width="0.51"/>
 <polyline points="366.59,95.9 631.91,95.9" stroke="#000" stroke-width="0.51"/>
 <polyline points="367.44,256.62 367.44,248.97" stroke="#000" stroke-width="0.51"/>
 <polyline points="367.44,256.62 375.09,256.62" stroke="#000" stroke-width="0.51"/>
 <polyline points="367.44,249.82 631.06,249.82" stroke="#000" stroke-width="0.51"/>
 <polyline points="375.09,257.47 375.09,256.62" stroke="#000" stroke-width="0.51"/>
-<polyline points="375.09,257.47 623.41,257.47" stroke="#000" stroke-width="0.51"/>
+<polyline points="495.57,101 495.57,96.75" stroke="#000" stroke-width="0.51"/>
 <polyline points="495.57,101 503.5,101" stroke="#000" stroke-width="0.51"/>
-<polyline points="495.57,96.75 495.57,101" stroke="#000" stroke-width="0.51"/>
-<polyline points="503.5,97.6 495.57,97.6" stroke="#000" stroke-width="0.51"/>
-<polyline points="503.5,96.75 495.57,96.75" stroke="#000" stroke-width="0.51"/>
-<polyline points="503.5,96.75 503.5,101" stroke="#000" stroke-width="0.51"/>
-<polyline points="503.5,96.75 631.91,96.75" stroke="#000" stroke-width="0.51"/>
+<polyline points="495.57,97.6 503.5,97.6" stroke="#000" stroke-width="0.51"/>
+<polyline points="503.5,101 503.5,96.75" stroke="#000" stroke-width="0.51"/>
 <polyline points="623.41,257.47 623.41,256.62" stroke="#000" stroke-width="0.51"/>
-<polyline points="623.41,257.47 631.91,257.47" stroke="#000" stroke-width="0.51"/>
 <polyline points="623.41,256.62 631.06,256.62" stroke="#000" stroke-width="0.51"/>
 <polyline points="631.06,256.62 631.06,248.97" stroke="#000" stroke-width="0.51"/>
 <polyline points="631.06,248.97 631.91,248.97" stroke="#000" stroke-width="0.51"/>
-<polyline points="631.91,258.32 631.91,96.75" stroke="#000" stroke-width="0.51"/>
-<polyline points="631.91,258.32 643.25,258.32" stroke="#000" stroke-width="0.51"/>
-<polyline points="631.91,96.75 631.91,95.9" stroke="#000" stroke-width="0.51"/>
-<polyline points="631.91,96.75 643.25,96.75" stroke="#000" stroke-width="0.51"/>
+<polyline points="631.91,258.32 631.91,95.9" stroke="#000" stroke-width="0.51"/>
 <polyline points="637.58,245.99 637.89,246.05 638.18,246.19 638.4,246.44 638.55,246.73 638.57,247.07 638.49,247.38 638.32,247.66 638.06,247.86 637.75,247.97 637.41,247.97 637.1,247.86 636.85,247.66 636.68,247.38 636.59,247.07 636.62,246.73 636.76,246.44 636.99,246.19 637.27,246.05 637.58,245.99" stroke="#000" stroke-width="0.51"/>
 <polyline points="637.58,176.54 637.89,176.6 638.18,176.74 638.4,177 638.55,177.28 638.57,177.62 638.49,177.93 638.32,178.21 638.06,178.41 637.75,178.53 637.41,178.53 637.1,178.41 636.85,178.21 636.68,177.93 636.59,177.62 636.62,177.28 636.76,177 636.99,176.74 637.27,176.6 637.58,176.54" stroke="#000" stroke-width="0.51"/>
 <polyline points="637.58,107.09 637.89,107.15 638.18,107.29 638.4,107.55 638.55,107.83 638.57,108.17 638.49,108.48 638.32,108.77 638.06,108.96 637.75,109.08 637.41,109.08 637.1,108.96 636.85,108.77 636.68,108.48 636.59,108.17 636.62,107.83 636.76,107.55 636.99,107.29 637.27,107.15 637.58,107.09" stroke="#000" stroke-width="0.51"/>
@@ -104,78 +94,51 @@
 <polyline points="434.85,314.45 563.66,314.45" stroke="#000" stroke-width="0.71"/>
 <text x="427.15" y="324.94" font-size="6.24" fill="#000">1:10 ; côté protégé ; trous Ø 7 percés de part en part</text>
 <polyline points="988.23,246.98 988.23,85.41" stroke="#000" stroke-width="0.51"/>
-<polyline points="988.23,246.98 990.07,246.98" stroke="#000" stroke-width="0.51"/>
-<polyline points="988.23,85.41 993.9,85.41" stroke="#000" stroke-width="0.51"/>
-<polyline points="989.22,246.13 989.22,245.28" stroke="#000" stroke-width="0.51"/>
-<polyline points="989.22,246.13 990.07,246.13" stroke="#000" stroke-width="0.51"/>
-<polyline points="989.22,245.28 989.22,237.63" stroke="#000" stroke-width="0.51"/>
+<polyline points="988.23,246.98 1010.91,246.98" stroke="#000" stroke-width="0.51"/>
+<polyline points="988.23,85.41 1005.24,85.41" stroke="#000" stroke-width="0.51"/>
+<polyline points="989.22,246.13 989.22,237.63" stroke="#000" stroke-width="0.51"/>
+<polyline points="989.22,246.13 997.72,246.13" stroke="#000" stroke-width="0.51"/>
 <polyline points="989.22,245.28 997.72,245.28" stroke="#000" stroke-width="0.51"/>
 <polyline points="989.22,237.63 997.72,237.63" stroke="#000" stroke-width="0.51"/>
-<polyline points="990.07,246.13 990.07,246.98" stroke="#000" stroke-width="0.51"/>
-<polyline points="990.07,246.13 997.72,246.13" stroke="#000" stroke-width="0.51"/>
-<polyline points="993.9,96.75 994.75,96.75" stroke="#000" stroke-width="0.51"/>
-<polyline points="993.9,85.41 993.9,96.75" stroke="#000" stroke-width="0.51"/>
-<polyline points="993.9,85.41 1005.24,85.41" stroke="#000" stroke-width="0.51"/>
-<polyline points="994.75,96.75 999,96.75" stroke="#000" stroke-width="0.51"/>
-<polyline points="994.75,92.49 994.75,96.75" stroke="#000" stroke-width="0.51"/>
+<polyline points="990.07,246.98 990.07,246.13" stroke="#000" stroke-width="0.51"/>
+<polyline points="993.9,96.75 993.9,85.41" stroke="#000" stroke-width="0.51"/>
+<polyline points="993.9,96.75 999.14,96.75" stroke="#000" stroke-width="0.51"/>
+<polyline points="994.75,96.75 994.75,86.26" stroke="#000" stroke-width="0.51"/>
 <polyline points="994.75,92.49 999,92.49" stroke="#000" stroke-width="0.51"/>
-<polyline points="994.75,86.26 994.75,96.75" stroke="#000" stroke-width="0.51"/>
 <polyline points="994.75,86.26 1004.39,86.26" stroke="#000" stroke-width="0.51"/>
-<polyline points="997.72,246.13 997.72,245.28" stroke="#000" stroke-width="0.51"/>
-<polyline points="997.72,238.48 997.72,246.13" stroke="#000" stroke-width="0.51"/>
-<polyline points="997.72,238.48 997.72,237.63" stroke="#000" stroke-width="0.51"/>
-<polyline points="997.72,238.48 998.57,238.48" stroke="#000" stroke-width="0.51"/>
+<polyline points="997.72,246.13 997.72,237.63" stroke="#000" stroke-width="0.51"/>
+<polyline points="997.72,238.48 999.14,238.48" stroke="#000" stroke-width="0.51"/>
 <polyline points="997.87,238.48 997.87,96.75" stroke="#000" stroke-width="0.51"/>
+<polyline points="998.15,91.08 998.15,88.24" stroke="#000" stroke-width="0.51"/>
 <polyline points="998.15,91.08 1000.98,91.08" stroke="#000" stroke-width="0.51"/>
-<polyline points="998.15,88.87 998.15,91.08" stroke="#000" stroke-width="0.51"/>
-<polyline points="998.15,88.24 998.15,88.87" stroke="#000" stroke-width="0.51"/>
+<polyline points="998.15,88.87 1000.98,88.87" stroke="#000" stroke-width="0.51"/>
 <polyline points="998.15,88.24 1000.98,88.24" stroke="#000" stroke-width="0.51"/>
-<polyline points="998.57,246.98 990.07,246.98" stroke="#000" stroke-width="0.51"/>
-<polyline points="998.57,246.98 1000.56,246.98" stroke="#000" stroke-width="0.51"/>
-<polyline points="998.57,238.48 998.57,246.98" stroke="#000" stroke-width="0.51"/>
-<polyline points="998.57,238.48 998.6,238.48 998.66,238.48 998.69,238.48 998.72,238.48 998.77,238.48 998.8,238.48 998.86,238.48 998.89,238.48 998.91,238.48 998.97,238.48 999,238.48 999.06,238.48 999.09,238.48 999.14,238.48" stroke="#000" stroke-width="0.51"/>
-<polyline points="999,96.75 999,96.75 999.03,96.75 999.03,96.75 999.03,96.75 999.06,96.75 999.06,96.75 999.06,96.75 999.09,96.75 999.09,96.75 999.11,96.75 999.11,96.75 999.11,96.75 999.14,96.75 999.14,96.75" stroke="#000" stroke-width="0.51"/>
-<polyline points="999,92.49 999,96.75" stroke="#000" stroke-width="0.51"/>
+<polyline points="998.57,246.98 998.57,238.48" stroke="#000" stroke-width="0.51"/>
+<polyline points="999,96.75 999,92.49" stroke="#000" stroke-width="0.51"/>
+<polyline points="999.14,244.15 999.14,91.08" stroke="#000" stroke-width="0.51"/>
 <polyline points="999.14,244.15 999.99,244.15" stroke="#000" stroke-width="0.51"/>
-<polyline points="999.14,91.08 999.14,244.15" stroke="#000" stroke-width="0.51"/>
-<polyline points="999.14,91.08 999.99,91.08" stroke="#000" stroke-width="0.51"/>
-<polyline points="999.99,238.48 1000.05,238.48 1000.08,238.48 1000.13,238.48 1000.16,238.48 1000.22,238.48 1000.25,238.48 1000.28,238.48 1000.33,238.48 1000.36,238.48 1000.42,238.48 1000.45,238.48 1000.47,238.48 1000.53,238.48 1000.56,238.48" stroke="#000" stroke-width="0.51"/>
-<polyline points="999.99,96.75 999.99,96.75 1000.02,96.75 1000.02,96.75 1000.02,96.75 1000.05,96.75 1000.05,96.75 1000.08,96.75 1000.08,96.75 1000.08,96.75 1000.11,96.75 1000.11,96.75 1000.11,96.75 1000.13,96.75 1000.13,96.75" stroke="#000" stroke-width="0.51"/>
-<polyline points="999.99,91.08 999.99,244.15" stroke="#000" stroke-width="0.51"/>
-<polyline points="1000.13,96.75 1004.39,96.75" stroke="#000" stroke-width="0.51"/>
-<polyline points="1000.13,92.49 1000.13,96.75" stroke="#000" stroke-width="0.51"/>
+<polyline points="999.99,244.15 999.99,91.08" stroke="#000" stroke-width="0.51"/>
+<polyline points="999.99,238.48 1001.41,238.48" stroke="#000" stroke-width="0.51"/>
+<polyline points="999.99,96.75 1005.24,96.75" stroke="#000" stroke-width="0.51"/>
+<polyline points="1000.13,96.75 1000.13,92.49" stroke="#000" stroke-width="0.51"/>
 <polyline points="1000.13,92.49 1004.39,92.49" stroke="#000" stroke-width="0.51"/>
-<polyline points="1000.56,238.48 1000.56,246.98" stroke="#000" stroke-width="0.51"/>
-<polyline points="1000.56,238.48 1001.41,238.48" stroke="#000" stroke-width="0.51"/>
-<polyline points="1000.98,88.87 998.15,88.87" stroke="#000" stroke-width="0.51"/>
-<polyline points="1000.98,88.87 1000.98,91.08" stroke="#000" stroke-width="0.51"/>
-<polyline points="1000.98,88.24 1000.98,88.87" stroke="#000" stroke-width="0.51"/>
+<polyline points="1000.56,246.98 1000.56,238.48" stroke="#000" stroke-width="0.51"/>
+<polyline points="1000.98,91.08 1000.98,88.24" stroke="#000" stroke-width="0.51"/>
 <polyline points="1001.27,238.48 1001.27,96.75" stroke="#000" stroke-width="0.51"/>
-<polyline points="1001.41,246.13 1001.41,245.28" stroke="#000" stroke-width="0.51"/>
-<polyline points="1001.41,246.13 1009.06,246.13" stroke="#000" stroke-width="0.51"/>
+<polyline points="1001.41,246.13 1001.41,237.63" stroke="#000" stroke-width="0.51"/>
+<polyline points="1001.41,246.13 1009.91,246.13" stroke="#000" stroke-width="0.51"/>
 <polyline points="1001.41,245.28 1009.91,245.28" stroke="#000" stroke-width="0.51"/>
-<polyline points="1001.41,238.48 1001.41,246.13" stroke="#000" stroke-width="0.51"/>
-<polyline points="1001.41,238.48 1001.41,237.63" stroke="#000" stroke-width="0.51"/>
 <polyline points="1001.41,237.63 1009.91,237.63" stroke="#000" stroke-width="0.51"/>
+<polyline points="1002.4,85.41 1002.4,84.56" stroke="#000" stroke-width="0.51"/>
 <polyline points="1002.4,85.41 1010.91,85.41" stroke="#000" stroke-width="0.51"/>
-<polyline points="1002.4,84.56 1002.4,85.41" stroke="#000" stroke-width="0.51"/>
 <polyline points="1002.4,84.56 1010.91,84.56" stroke="#000" stroke-width="0.51"/>
-<polyline points="1004.39,96.75 1005.24,96.75" stroke="#000" stroke-width="0.51"/>
-<polyline points="1004.39,92.49 1004.39,96.75" stroke="#000" stroke-width="0.51"/>
-<polyline points="1004.39,86.26 1004.39,96.75" stroke="#000" stroke-width="0.51"/>
-<polyline points="1005.24,93.91 1006.09,93.91" stroke="#000" stroke-width="0.51"/>
-<polyline points="1005.24,85.41 1005.24,96.75" stroke="#000" stroke-width="0.51"/>
+<polyline points="1004.39,96.75 1004.39,86.26" stroke="#000" stroke-width="0.51"/>
+<polyline points="1005.24,96.75 1005.24,85.41" stroke="#000" stroke-width="0.51"/>
+<polyline points="1005.24,93.91 1010.91,93.91" stroke="#000" stroke-width="0.51"/>
 <polyline points="1006.09,93.91 1006.09,85.41" stroke="#000" stroke-width="0.51"/>
-<polyline points="1006.09,93.91 1010.91,93.91" stroke="#000" stroke-width="0.51"/>
-<polyline points="1009.06,246.98 1000.56,246.98" stroke="#000" stroke-width="0.51"/>
-<polyline points="1009.06,246.98 1010.91,246.98" stroke="#000" stroke-width="0.51"/>
-<polyline points="1009.06,246.13 1009.06,246.98" stroke="#000" stroke-width="0.51"/>
-<polyline points="1009.06,246.13 1009.91,246.13" stroke="#000" stroke-width="0.51"/>
-<polyline points="1009.91,246.13 1009.91,245.28" stroke="#000" stroke-width="0.51"/>
-<polyline points="1009.91,245.28 1009.91,237.63" stroke="#000" stroke-width="0.51"/>
-<polyline points="1010.91,246.98 1010.91,93.91" stroke="#000" stroke-width="0.51"/>
-<polyline points="1010.91,93.91 1010.91,85.41" stroke="#000" stroke-width="0.51"/>
-<polyline points="1010.91,84.56 1010.91,85.41" stroke="#000" stroke-width="0.51"/>
+<polyline points="1009.06,246.98 1009.06,246.13" stroke="#000" stroke-width="0.51"/>
+<polyline points="1009.91,246.13 1009.91,237.63" stroke="#000" stroke-width="0.51"/>
+<polyline points="1010.91,246.98 1010.91,84.56" stroke="#000" stroke-width="0.51"/>
 <polyline points="990.07,246.13 990.07,246.98" stroke="#000" stroke-width="1.42"/>
 <polyline points="990.07,246.13 997.72,246.13" stroke="#000" stroke-width="1.42"/>
 <polyline points="993.9,96.75 994.75,96.75" stroke="#000" stroke-width="1.42"/>
@@ -238,14 +201,12 @@
 <polyline points="938.64,303.11 1060.49,303.11" stroke="#000" stroke-width="0.71"/>
 <text x="938.21" y="313.6" font-size="6.24" fill="#000">1:10 ; engagement 20 mm en haut et en bas</text>
 <polyline points="181.86,409.52 181.86,398.18" stroke="#000" stroke-width="0.51"/>
-<polyline points="181.86,409.52 310.83,409.52" stroke="#000" stroke-width="0.51"/>
+<polyline points="181.86,409.52 447.18,409.52" stroke="#000" stroke-width="0.51"/>
 <polyline points="181.86,398.18 447.18,398.18" stroke="#000" stroke-width="0.51"/>
 <polyline points="310.83,409.52 310.83,401.87" stroke="#000" stroke-width="0.51"/>
-<polyline points="310.83,409.52 318.77,409.52" stroke="#000" stroke-width="0.51"/>
 <polyline points="310.83,408.67 318.77,408.67" stroke="#000" stroke-width="0.51"/>
+<polyline points="310.83,401.87 318.77,401.87" stroke="#000" stroke-width="0.51"/>
 <polyline points="318.77,409.52 318.77,401.87" stroke="#000" stroke-width="0.51"/>
-<polyline points="318.77,409.52 447.18,409.52" stroke="#000" stroke-width="0.51"/>
-<polyline points="318.77,401.87 310.83,401.87" stroke="#000" stroke-width="0.51"/>
 <polyline points="447.18,409.52 447.18,398.18" stroke="#000" stroke-width="0.51"/>
 <polyline points="181.86,412.36 181.86,429.36" stroke="#000" stroke-width="0.37"/>
 <polyline points="310.83,412.36 310.83,429.36" stroke="#000" stroke-width="0.37"/>
@@ -276,13 +237,11 @@
 <text x="265.22" y="470.47" font-size="6.24" fill="#000">1:10 ; lumière du pignon dans l’âme</text>
 <polyline points="181.86,576.82 181.86,565.48" stroke="#000" stroke-width="0.51"/>
 <polyline points="181.86,576.82 447.18,576.82" stroke="#000" stroke-width="0.51"/>
-<polyline points="181.86,565.48 310.83,565.48" stroke="#000" stroke-width="0.51"/>
+<polyline points="181.86,565.48 447.18,565.48" stroke="#000" stroke-width="0.51"/>
+<polyline points="310.83,569.74 310.83,565.48" stroke="#000" stroke-width="0.51"/>
 <polyline points="310.83,569.74 318.77,569.74" stroke="#000" stroke-width="0.51"/>
-<polyline points="310.83,565.48 310.83,569.74" stroke="#000" stroke-width="0.51"/>
-<polyline points="318.77,566.33 310.83,566.33" stroke="#000" stroke-width="0.51"/>
-<polyline points="318.77,565.48 310.83,565.48" stroke="#000" stroke-width="0.51"/>
-<polyline points="318.77,565.48 318.77,569.74" stroke="#000" stroke-width="0.51"/>
-<polyline points="318.77,565.48 447.18,565.48" stroke="#000" stroke-width="0.51"/>
+<polyline points="310.83,566.33 318.77,566.33" stroke="#000" stroke-width="0.51"/>
+<polyline points="318.77,569.74 318.77,565.48" stroke="#000" stroke-width="0.51"/>
 <polyline points="447.18,576.82 447.18,565.48" stroke="#000" stroke-width="0.51"/>
 <polyline points="450.01,569.74 467.02,569.74" stroke="#000" stroke-width="0.37"/>
 <polyline points="450.01,565.48 467.02,565.48" stroke="#000" stroke-width="0.37"/>
@@ -297,9 +256,9 @@
 <polyline points="663.04,445.56 735.47,445.56" stroke="#000" stroke-width="0.51"/>
 <polyline points="663.04,362.15 735.47,362.15" stroke="#000" stroke-width="0.51"/>
 <polyline points="666.87,365.62 666.87,363.64" stroke="#000" stroke-width="0.51"/>
-<polyline points="668.29,365.62 666.87,365.62" stroke="#000" stroke-width="0.51"/>
+<polyline points="666.87,365.62 668.29,365.62" stroke="#000" stroke-width="0.51"/>
+<polyline points="666.87,363.64 668.29,363.64" stroke="#000" stroke-width="0.51"/>
 <polyline points="668.29,365.62 668.29,363.64" stroke="#000" stroke-width="0.51"/>
-<polyline points="668.29,363.64 666.87,363.64" stroke="#000" stroke-width="0.51"/>
 <polyline points="735.47,445.56 735.47,362.15" stroke="#000" stroke-width="0.51"/>
 <polyline points="663.04,448.39 663.04,465.4" stroke="#000" stroke-width="0.37"/>
 <polyline points="666.87,448.39 666.87,465.4" stroke="#000" stroke-width="0.37"/>
@@ -329,14 +288,14 @@
 <polyline points="661.57,496.01 736.94,496.01" stroke="#000" stroke-width="0.71"/>
 <text x="666.6" y="506.5" font-size="6.24" fill="#000">1:20 ; lumière de l’arbre</text>
 <polyline points="624.71,607.29 624.71,536.43" stroke="#000" stroke-width="0.51"/>
+<polyline points="624.71,607.29 625.13,607.29" stroke="#000" stroke-width="0.51"/>
+<polyline points="624.71,536.43 627.05,536.43" stroke="#000" stroke-width="0.51"/>
 <polyline points="625.13,611.12 625.13,607.29" stroke="#000" stroke-width="0.51"/>
-<polyline points="625.13,607.29 624.71,607.29" stroke="#000" stroke-width="0.51"/>
-<polyline points="627.05,536.43 624.71,536.43" stroke="#000" stroke-width="0.51"/>
+<polyline points="625.13,611.12 628.96,611.12" stroke="#000" stroke-width="0.51"/>
 <polyline points="627.05,536.43 627.05,530.76" stroke="#000" stroke-width="0.51"/>
 <polyline points="627.05,530.76 629.88,530.76" stroke="#000" stroke-width="0.51"/>
 <polyline points="628.96,611.55 628.96,611.12" stroke="#000" stroke-width="0.51"/>
 <polyline points="628.96,611.55 629.88,611.55" stroke="#000" stroke-width="0.51"/>
-<polyline points="628.96,611.12 625.13,611.12" stroke="#000" stroke-width="0.51"/>
 <polyline points="629.88,611.55 629.88,530.76" stroke="#000" stroke-width="0.51"/>
 <polyline points="624.71,614.38 624.71,631.39" stroke="#000" stroke-width="0.37"/>
 <polyline points="629.88,614.38 629.88,631.39" stroke="#000" stroke-width="0.37"/>
