@@ -1,9 +1,10 @@
-"""Régénère ``programme/decisions/contrat.h`` depuis ``api/contrat.yaml``.
+"""Régénère ``decisions/contrat.h`` (depuis ``api/contrat.yaml``) et ``decisions/seuils.h`` (depuis ``seuils.py``).
 
     python3 programme/generer.py
 
 Les adresses Modbus, bornes, valeurs d’usine et codes du contrat ne sont jamais
-recopiés dans le programme : il les lit dans cet en-tête, que la CI compare.
+recopiés dans le programme, ni les données du moteur dont viennent les seuils :
+il les lit dans ces en-têtes, que la CI compare.
 """
 
 from __future__ import annotations
@@ -18,7 +19,10 @@ sys.path.insert(0, str(DEPOT / "api"))
 import contrat  # noqa: E402
 import modbus  # noqa: E402
 
+import seuils  # noqa: E402
+
 ENTETE = ICI / "decisions" / "contrat.h"
+ENTETE_SEUILS = ICI / "decisions" / "seuils.h"
 
 
 def _enumeration(nom: str, valeurs: list[tuple[str, int]]) -> list[str]:
@@ -131,6 +135,32 @@ def entete(c: dict) -> str:
     return "\n".join(lignes) + "\n"
 
 
+def entete_seuils() -> str:
+    return f"""\
+// Généré depuis programme/seuils.py par « python3 programme/generer.py » : ne pas retoucher.
+//
+// Seuils PROVISOIRES, tirés d’annonces de vendeurs : à calibrer à « essai-porte ».
+#pragma once
+
+#include <cstdint>
+
+namespace thyra::seuils {{
+
+inline constexpr uint16_t COURANT_OBSTACLE_MA = {seuils.COURANT_OBSTACLE_MA};
+inline constexpr uint32_t PERSISTANCE_COURANT_MS = {seuils.PERSISTANCE_COURANT_MS};
+inline constexpr int32_t VITESSE_OBSTACLE_UM_S = {seuils.VITESSE_OBSTACLE_UM_S};
+inline constexpr uint32_t FENETRE_VITESSE_MS = {seuils.FENETRE_VITESSE_MS};
+inline constexpr uint32_t DEMARRAGE_MS = {seuils.DEMARRAGE_MS};
+inline constexpr int32_t TOLERANCE_BOUT_DE_COURSE_UM = {seuils.TOLERANCE_BOUT_DE_COURSE_UM};
+
+// Part de la durée normale d’une course : une règle de la spec, pas un seuil à calibrer.
+inline constexpr uint32_t DUREE_MAX_POURCENT = {seuils.DUREE_MAX_POURCENT};
+
+}}  // namespace thyra::seuils
+"""
+
+
 if __name__ == "__main__":
-    ENTETE.write_text(entete(contrat.charger()), encoding="utf-8")
-    print(ENTETE.relative_to(DEPOT))
+    for chemin, texte in [(ENTETE, entete(contrat.charger())), (ENTETE_SEUILS, entete_seuils())]:
+        chemin.write_text(texte, encoding="utf-8")
+        print(chemin.relative_to(DEPOT))

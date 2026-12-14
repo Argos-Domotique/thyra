@@ -2,8 +2,8 @@ name: Programme
 
 # Lance les tests du programme de la carte (programme/tests) : ses décisions,
 # compilées pour l’ordinateur, face à une porte simulée, sans matériel. Puis
-# régénère les constantes tirées du contrat : échoue si
-# programme/decisions/contrat.h ne correspond plus à api/contrat.yaml.
+# régénère les constantes du contrat et les seuils : échoue si un en-tête de
+# programme/decisions ne correspond plus à api/contrat.yaml ou à programme/seuils.py.
 
 on:
   pull_request:
@@ -35,10 +35,10 @@ jobs:
           python -m pip install --quiet pyyaml pytest "pymodbus>=3.11,<4" pyserial
           python -m pytest -q -p no:cacheprovider
 
-      - name: Régénérer les constantes du contrat
+      - name: Régénérer les constantes du contrat et les seuils
         run: |
           python programme/generer.py
           if ! git diff --exit-code -- programme/decisions; then
-            echo "::error::programme/decisions/contrat.h ne correspond plus à api/contrat.yaml : lance « python3 programme/generer.py » et commite."
+            echo "::error::Un en-tête de programme/decisions ne correspond plus à api/contrat.yaml ou à programme/seuils.py : lance « python3 programme/generer.py » et commite."
             exit 1
           fi

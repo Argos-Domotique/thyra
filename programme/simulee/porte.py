@@ -24,6 +24,10 @@ TRAME_MAX = 256
 COURSE_AU_DELA_DU_PASSAGE_MM = moteur.COURSE_MAX_MM - moteur.LARGEUR_MAX_MM
 COURSE_350_MM = 350 + COURSE_AU_DELA_DU_PASSAGE_MM
 
+COURANT_MOUVEMENT_MA = round(moteur.COURANT_A_VIDE_A * 1000)
+# Vantail retenu : le pilote du moteur borne le courant (R3 de la carte).
+COURANT_CALAGE_MA = round(moteur.CONSTANTE_ILIM / moteur.resistance_ilim() * 1000)
+
 
 class _Caracteristiques(ctypes.Structure):
     """La structure ``Caracteristiques`` de ``porte_simulee.cpp``."""
@@ -36,6 +40,7 @@ class _Caracteristiques(ctypes.Structure):
         ("course_mm", ctypes.c_double),
         ("vitesse_mm_s", ctypes.c_double),
         ("courant_mouvement_ma", ctypes.c_uint16),
+        ("courant_calage_ma", ctypes.c_uint16),
     ]
 
 
@@ -48,6 +53,11 @@ def _bibliotheque() -> ctypes.CDLL:
         ("porte_detruire", None, [porte]),
         ("porte_avancer", None, [porte, ctypes.c_uint64]),
         ("porte_debrayer", None, [porte, ctypes.c_bool]),
+        ("porte_poser_obstacle", None, [porte, ctypes.c_double]),
+        ("porte_retirer_obstacle", None, [porte]),
+        ("porte_changer_allure", None, [porte, ctypes.c_double, ctypes.c_uint16]),
+        ("porte_taire_capteur", None, [porte, ctypes.c_bool, ctypes.c_bool]),
+        ("porte_pousser", None, [porte, ctypes.c_double]),
         ("porte_position_mm", ctypes.c_double, [porte]),
         ("porte_echanger", ctypes.c_size_t, [porte, ctypes.c_char_p, ctypes.c_size_t, ctypes.c_char_p]),
     ]:
@@ -68,7 +78,7 @@ class PorteSimulee:
         self._porte = self._b.porte_creer(_Caracteristiques(
             adresse=adresse, ouverte=ouverte, debrayee=debrayee, heure_utc=heure_utc,
             course_mm=course_mm, vitesse_mm_s=moteur.VITESSE_MM_S,
-            courant_mouvement_ma=round(moteur.COURANT_A_VIDE_A * 1000)))
+            courant_mouvement_ma=COURANT_MOUVEMENT_MA, courant_calage_ma=COURANT_CALAGE_MA))
 
     def __enter__(self) -> PorteSimulee:
         return self
@@ -92,6 +102,27 @@ class PorteSimulee:
 
     def rembrayer(self) -> None:
         self._b.porte_debrayer(self._porte, False)
+
+    def pousser(self, position_mm: float) -> None:
+        """Coulisse le vantail à la main ; sans effet sur une porte embrayée."""
+        self._b.porte_pousser(self._porte, position_mm)
+
+    def poser_obstacle(self, position_mm: float) -> None:
+        """Retient le vantail à cette position, du côté où il se trouve."""
+        self._b.porte_poser_obstacle(self._porte, position_mm)
+
+    def retirer_obstacle(self) -> None:
+        self._b.porte_retirer_obstacle(self._porte)
+
+    def changer_allure(self, *, vitesse: float = 1, courant_ma: int = COURANT_MOUVEMENT_MA) -> None:
+        """L’allure du vantail que rien ne retient : part de la vitesse normale, et courant."""
+        self._b.porte_changer_allure(self._porte, vitesse * moteur.VITESSE_MM_S, courant_ma)
+
+    def taire_capteur(self, nom: str, muet: bool = True) -> None:
+        """Le capteur « ouverte » ou « fermee » ne voit plus le vantail."""
+        if nom not in ("ouverte", "fermee"):
+            raise ValueError(f"capteur {nom} : attendu « ouverte » ou « fermee »")
+        self._b.porte_taire_capteur(self._porte, nom == "ouverte", muet)
 
     @property
     def position_mm(self) -> float:

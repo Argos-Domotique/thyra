@@ -117,7 +117,7 @@
         "nom": "acquitter",
         "titre": "Acquitter",
         "bobine": 3,
-        "description": "Lève les défauts verrouillés (bloquée, obstacle), comme un appui long sur le bouton. Un défaut dont la cause demeure revient aussitôt."
+        "description": "Lève les défauts verrouillés (bloquée, obstacle), comme un appui long sur le bouton. Un défaut dont la cause demeure revient au mouvement suivant : à l’arrêt, la porte ne sent pas un obstacle."
       }
     ],
     "mesures": [
