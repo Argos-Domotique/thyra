@@ -4,6 +4,7 @@ title: Installer et régler le programme
 ---
 
 import InstallerProgramme from '@site/src/components/InstallerProgramme';
+import ReglerPorte from '@site/src/components/ReglerPorte';
 
 # Installer et régler le programme
 
@@ -49,4 +50,23 @@ Recommencer suffit : une installation interrompue n’abîme pas la carte, et ne
 
 ## Régler la porte
 
-Le réglage par USB n’est pas encore prêt. D’ici là, un contrôleur écrit les réglages par [le contrat d’API](./contrat-api#les-réglages).
+Pour une porte sans contrôleur : lire son état, la mettre à l’heure et écrire ses réglages. Un contrôleur peut écrire les mêmes par [le contrat d’API](./contrat-api#les-réglages).
+
+Ici, l’ESP32 est **dans ses supports** et la porte a son **12 V** : son horloge est sur la carte, et sans 12 V la porte s’endort.
+
+1. Ouvrir le boîtier. Laisser le 12 V : **brancher l’USB seulement quand il est là**.
+2. Relier l’ordinateur à la prise **UART** de l’ESP32.
+3. Cliquer sur « Lire la porte », puis choisir son port.
+4. À la fin, retirer le câble USB **avant** de couper le 12 V.
+
+:::caution La porte peut bouger
+
+Garder les mains loin du vantail. Selon les réglages et l’heure, elle peut se fermer dès qu’ils sont écrits. Brancher le câble peut aussi la redémarrer, donc l’arrêter en pleine course.
+
+:::
+
+<ReglerPorte />
+
+**La position ne quitte pas l’ordinateur**, sauf pour aller dans la porte. Le site ne l’envoie nulle part et ne la garde pas. Au centième de degré près, elle suffit pour le crépuscule.
+
+Régler la porte ici ne compte pas comme un contrôleur : elle reste autonome, sans alarme « contact perdu ».

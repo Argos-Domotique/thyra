@@ -2,6 +2,7 @@ import {useEffect, useState, type ReactNode} from 'react';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import Admonition from '@theme/Admonition';
 import {installer, Refus, saitInstaller} from './ecrireProgramme.mjs';
+import {choisirPort, raisonDuPort} from './portSerie';
 import styles from './installerProgramme.module.css';
 
 // programme.json est écrit par scripts/recuperer-programme.mjs, depuis la dernière Release.
@@ -18,13 +19,11 @@ type Etape = {nom: 'attente' | 'connexion' | 'fini'} | {nom: 'ecriture'; part: n
 const SANS_REPONSE =
   'La carte ne répond pas, ou plus. Vérifier que le câble transporte les données et qu’il est sur la prise « UART ». ' +
   'Sinon, tenir le bouton BOOT de la carte, appuyer un instant sur RST, lâcher BOOT, puis recommencer.';
-const PORT_PRIS = 'Un autre logiciel ou un autre onglet se sert déjà de ce port. Le fermer, puis recommencer.';
 const PAS_TELECHARGE = 'Le programme n’a pas pu être téléchargé depuis le site. Vérifier la connexion, puis recommencer.';
 
 function raison(erreur: unknown): string {
   if (erreur instanceof Refus) return erreur.message;
-  if (erreur instanceof DOMException && ['NetworkError', 'InvalidStateError'].includes(erreur.name)) return PORT_PRIS;
-  return SANS_REPONSE;
+  return raisonDuPort(erreur) ?? SANS_REPONSE;
 }
 
 async function telecharger(dossier: string, {version, fichiers}: Servi) {
@@ -43,12 +42,8 @@ function Bouton({dossier, servi}: {dossier: string; servi: Servi}): ReactNode {
   const occupe = etape.nom === 'connexion' || etape.nom === 'ecriture';
 
   const lancer = async () => {
-    let port: unknown;
-    try {
-      port = await (navigator as unknown as {serial: {requestPort(): Promise<unknown>}}).serial.requestPort();
-    } catch {
-      return; // la fenêtre du navigateur a été fermée sans choisir de port
-    }
+    const port = await choisirPort();
+    if (!port) return;
     setEtape({nom: 'connexion'});
     try {
       const images = await telecharger(dossier, servi);

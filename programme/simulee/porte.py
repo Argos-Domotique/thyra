@@ -23,6 +23,7 @@ REGISTRES = DEPOT / "docs-site" / "static" / "api" / "registres-modbus.csv"
 
 TRAME_MAX = 256
 MEMOIRE_MAX = 256
+LIGNE_USB_MAX = 513
 LEDS = ("eteinte", "verte", "rouge", "orange")  # l’énumération « Led » des décisions
 
 # Ce que la course ajoute à la largeur du passage, la même pour toutes les portes.
@@ -80,6 +81,7 @@ def _bibliotheque() -> ctypes.CDLL:
         ("led_montree", ctypes.c_uint8, [ctypes.c_uint16, ctypes.c_uint16, ctypes.c_uint64]),
         ("porte_position_mm", ctypes.c_double, [porte]),
         ("porte_echanger", ctypes.c_size_t, [porte, ctypes.c_char_p, ctypes.c_size_t, ctypes.c_char_p]),
+        ("porte_recevoir_usb", ctypes.c_size_t, [porte, ctypes.c_char, ctypes.c_char_p]),
     ]:
         fonction = getattr(b, nom)
         fonction.restype, fonction.argtypes = resultat, arguments
@@ -150,6 +152,15 @@ class PorteSimulee:
         reponse = ctypes.create_string_buffer(TRAME_MAX)
         longueur = self._b.porte_echanger(self._porte, trame, len(trame), reponse)
         return reponse.raw[:longueur]
+
+    def echanger_usb(self, octets: bytes) -> bytes:
+        """Ce que la porte rend sur son port USB à ces octets, coupés n’importe où ; vide si elle se tait."""
+        ligne = ctypes.create_string_buffer(LIGNE_USB_MAX)
+        rendu = b""
+        for octet in octets:
+            longueur = self._b.porte_recevoir_usb(self._porte, bytes([octet]), ligne)
+            rendu += ligne.raw[:longueur]
+        return rendu
 
     def lire(self, nom: str) -> int:
         """Une lecture ou un réglage du contrat, sans passer par Modbus : aucun contrôleur ne parle.

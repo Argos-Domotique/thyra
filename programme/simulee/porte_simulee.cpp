@@ -13,6 +13,7 @@
 #include "../decisions/memoire.h"
 #include "../decisions/modbus.h"
 #include "../decisions/porte.h"
+#include "../decisions/usb.h"
 #include "../esp32/main/reprise.h"
 
 namespace {
@@ -98,6 +99,12 @@ public:
     size_t echanger(const uint8_t* trame, size_t longueur, uint8_t (&reponse)[thyra::modbus::TRAME_MAX]) {
         if (endormie()) return 0;
         return thyra::modbus::repondre(porte_, trame, longueur, reponse);
+    }
+
+    // Un caractère arrive par le câble USB : écrit la ligne que la porte rend, s’il finit une demande.
+    size_t recevoir_usb(char caractere, char (&ligne)[thyra::usb::LIGNE_MAX]) {
+        if (endormie() || !demande_usb_.ajouter(caractere)) return 0;
+        return demande_usb_.repondre(porte_, ligne);
     }
 
     // Par un autre chemin que Modbus : aucun contrôleur n’a parlé.
@@ -234,6 +241,7 @@ private:
     uint64_t horloge_ms_;
     bool heure_connue_ = true;
     thyra::Ordres ordres_{};
+    thyra::usb::Demande demande_usb_;
     uint8_t memoire_[thyra::memoire::TAILLE_MAX]{};  // la mémoire permanente de la carte
     size_t longueur_memoire_ = 0;
     thyra::Porte porte_;  // en dernier : elle se construit avec les entrées ci-dessus
@@ -315,6 +323,14 @@ size_t porte_echanger(PorteSimulee* porte, const uint8_t* trame, size_t longueur
     uint8_t tampon[thyra::modbus::TRAME_MAX];
     const size_t ecrits = porte->echanger(trame, longueur, tampon);
     std::copy_n(tampon, ecrits, reponse);
+    return ecrits;
+}
+
+// « ligne » a la place de la plus longue (513 octets).
+size_t porte_recevoir_usb(PorteSimulee* porte, char caractere, char* ligne) {
+    char tampon[thyra::usb::LIGNE_MAX];
+    const size_t ecrits = porte->recevoir_usb(caractere, tampon);
+    std::copy_n(tampon, ecrits, ligne);
     return ecrits;
 }
 

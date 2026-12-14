@@ -12,6 +12,7 @@ import re
 
 import pytest
 
+from cable_usb import regler
 from controleur import Controleur
 from esp32 import emulateur
 from test_memoire import PREMIERE_MEMOIRE
@@ -47,6 +48,23 @@ def test_la_carte_tourne_sans_redemarrer_repond_en_modbus_puis_dort(carte):
     assert carte.console.count("démarrage, cause") == 1, carte.console
 
 
+def test_la_carte_se_regle_sur_le_port_serie_de_son_journal(carte):
+    """Avec le code de la page du site ; l’horloge, absente de l’émulateur, ne garde pas l’heure."""
+    carte.allumer()
+    etat, ecrit, lus, refus = regler(carte.port_usb, ["etat"], ["regler", {"latitude": "10", "longitude": "-20,5"}],
+                                     ["lire"], ["regler", {"delai_perte_contact": "0"}])["rendus"]
+    assert etat["defauts"] & (A_APPRENDRE | SUR_RESERVE) == A_APPRENDRE | SUR_RESERVE
+    assert ecrit is None
+    assert (lus["latitude"], lus["longitude"]) == ("10", "-20,5")
+    assert refus["refus"].startswith("Délai de perte de contact")
+    assert _controleur(carte).lire("longitude") == -20_500_000
+    assert "la porte tourne" in carte.console and carte.console.count("démarrage, cause") == 1
+
+    carte.eteindre()
+    carte.allumer()
+    assert _controleur(carte).lire("latitude") == 10_000_000
+
+
 # Les broches du schéma : 12 V sur GPIO2, bouton sur GPIO7, alarme sur GPIO10.
 SECTEUR, BOUTON, ALARME = 2, 7, 10
 VOIR_LES_REVEILS = ("hbreak rtc_sleep_start", "continue",
@@ -66,6 +84,7 @@ def test_la_carte_coupe_ses_peripheriques_et_dort_jusqu_au_12_v_au_bouton_ou_a_l
     vu = carte.deboguer(
         "hbreak thyra::carte::Mesures::eteindre", "continue",
         "hbreak gpio_set_level", "continue", "printf \"BROCHE %u %u\\n\", $a10, $a11",
+        "delete",  # une interruption au départ d’un point d’arrêt y ramène parfois gdb
         "hbreak thyra::carte::dormir", "continue",
         f"set $a10 = {bouton_enfonce}", f"set $a11 = {avec_alarme}", "delete",
         *VOIR_LES_REVEILS)

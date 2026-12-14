@@ -18,7 +18,18 @@ La page du site a écrit le programme dans la puce émulée, sans toucher à la 
 - [ ] **Depuis la page**, ESP32 seul sur la table, prise « UART » : Chrome et Edge, sous Windows, macOS et Linux. Le port apparaît, l’écriture va au bout, la carte redémarre seule.
 - [ ] **Sans appuyer sur BOOT** : le câble met seul la carte en attente. Sinon le dire sur la page dès le début.
 - [ ] **Câble arraché** en pleine écriture : recommencer suffit, réglages et apprentissage sont toujours là.
-- [ ] **ESP32 enfiché**, 12 V coupé mais réserve chargée : le 5 V de la carte et celui de l’USB se rencontrent. Tant que ce n’est pas vérifié, la page demande de sortir l’ESP32 de ses supports.
+- [ ] **ESP32 enfiché**, 12 V coupé mais réserve chargée : le 5 V de la carte et celui de l’USB se rencontrent. Tant que ce n’est pas vérifié, la page demande de sortir l’ESP32 de ses supports pour l’installer.
+
+## Réglage par USB
+
+Essayé avec le code de la page face à la porte simulée, et à la carte émulée sans horloge. Se fait ESP32 enfiché, 12 V présent.
+
+- [ ] **Avant de brancher l’USB** : la diode D1 de la DevKitC-1 (prise UART vers la broche 5V) est là. Elle est sur le schéma d’Espressif (v1.1) ; une copie peut ne pas l’avoir, et le 5 V de la porte remonterait dans l’ordinateur.
+- [ ] **12 V présent**, câble branché : aucun courant ne va de la carte vers l’ordinateur, ni de l’USB vers la réserve. Espressif dit ses façons d’alimenter la carte exclusives l’une de l’autre.
+- [ ] **12 V coupé, USB branché** : mesurer ce qui remonte par l’abaisseur vers la réserve. Tant que ce n’est pas vérifié, la page demande de retirer l’USB avant de couper le 12 V.
+- [ ] **Brancher, « Lire la porte », « Terminer »**, sous Windows, macOS et Linux : la carte ne redémarre pas, ou la page attend son retour.
+- [ ] **« Mettre à l’heure »** : l’horloge garde l’heure, et la page la dit à l’heure.
+- [ ] **Câble arraché** pendant une écriture : réglages d’avant ou nouveaux, jamais un mélange.
 
 ## Moteur et codeur
 

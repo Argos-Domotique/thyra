@@ -24,6 +24,7 @@
 #include "mesures.h"
 #include "moteur.h"
 #include "permanente.h"
+#include "port_usb.h"
 #include "porte.h"
 #include "sommeil.h"
 
@@ -72,6 +73,7 @@ public:
         // Si la carte ne peut pas dormir, la porte est rappelée comme à un réveil.
         if (ordres.dormir) s_endormir(lues, ordres.reveil_utc);
         bus_.servir(porte_);
+        port_usb_.servir(porte_);
     }
 
 private:
@@ -135,7 +137,8 @@ private:
     Permanente permanente_;
     Porte porte_;
     AppuiManque appui_manque_;
-    Bus bus_;  // en dernier : il n’écoute qu’une fois la porte là
+    Bus bus_;  // en dernier, avec le port USB : ils n’écoutent qu’une fois la porte là
+    PortUsb port_usb_;
     bool a_garder_ = false;
     uint64_t prochain_essai_ms_ = 0;
 };

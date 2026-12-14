@@ -13,7 +13,6 @@ namespace {
 
 constexpr uint8_t LIRE_MAINTIEN = 0x03;
 constexpr uint8_t LIRE_ENTREE = 0x04;
-constexpr uint8_t ECRIRE_BOBINE = 0x05;
 constexpr uint8_t ECRIRE_REGISTRE = 0x06;
 constexpr uint8_t ECRIRE_REGISTRES = 0x10;
 
@@ -179,7 +178,25 @@ Refus traiter(Porte& porte, const Demande& demande, uint8_t* donnees, size_t& lo
     return Refus::aucun;
 }
 
+size_t refuser(uint8_t fonction, Refus refus, uint8_t* reponse) {
+    reponse[0] = fonction | 0x80;
+    reponse[1] = static_cast<uint8_t>(refus);
+    return 2;
+}
+
 }  // namespace
+
+size_t executer(Porte& porte, const uint8_t* demande, size_t longueur, uint8_t* reponse) {
+    size_t donnees = 0;
+    const Refus refus = traiter(porte, {demande[0], demande + 1, longueur - 1}, reponse + 1, donnees);
+    if (refus != Refus::aucun) return refuser(demande[0], refus, reponse);
+    reponse[0] = demande[0];
+    return 1 + donnees;
+}
+
+size_t refuser_la_fonction(uint8_t fonction, uint8_t* reponse) {
+    return refuser(fonction, Refus::fonction, reponse);
+}
 
 size_t repondre(Porte& porte, const uint8_t* trame, size_t longueur, uint8_t (&reponse)[TRAME_MAX]) {
     if (longueur < 4 || longueur > TRAME_MAX) return 0;
@@ -190,20 +207,12 @@ size_t repondre(Porte& porte, const uint8_t* trame, size_t longueur, uint8_t (&r
     if (trame[0] != porte.lire(Lecture::adresse)) return 0;
     porte.entendre_le_controleur();
 
-    const Demande demande{trame[1], trame + 2, corps - 2};
-    size_t donnees = 0;
-    const Refus refus = traiter(porte, demande, reponse + 2, donnees);
     reponse[0] = trame[0];
-    reponse[1] = demande.fonction;
-    if (refus != Refus::aucun) {
-        reponse[1] |= 0x80;
-        reponse[2] = static_cast<uint8_t>(refus);
-        donnees = 1;
-    }
-    const uint16_t sceau = crc(reponse, 2 + donnees);
-    reponse[2 + donnees] = static_cast<uint8_t>(sceau);
-    reponse[3 + donnees] = static_cast<uint8_t>(sceau >> 8);
-    return 4 + donnees;
+    const size_t ecrits = 1 + executer(porte, trame + 1, corps - 1, reponse + 1);
+    const uint16_t sceau = crc(reponse, ecrits);
+    reponse[ecrits] = static_cast<uint8_t>(sceau);
+    reponse[ecrits + 1] = static_cast<uint8_t>(sceau >> 8);
+    return ecrits + 2;
 }
 
 }  // namespace thyra::modbus

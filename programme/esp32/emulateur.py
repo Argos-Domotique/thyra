@@ -14,6 +14,7 @@ import os
 import re
 import socket
 import subprocess
+import threading
 import time
 from pathlib import Path
 
@@ -28,7 +29,7 @@ DEBUT_MEMOIRE, TAILLE_MEMOIRE = 0x9000, 0x10000  # partitions.csv
 _SOURCES = [*ICI.glob("main/*"), ICI / "CMakeLists.txt", ICI / "sdkconfig.defaults", ICI / "partitions.csv",
             *(ICI.parent / "decisions").iterdir()]
 
-_PORT_BUS, _PORT_GDB = 5556, 1234
+_PORT_BUS, _PORT_USB, _PORT_GDB = 5556, 5557, 1234
 _GDB = "/opt/esp/tools/xtensa-esp-elf-gdb/*/xtensa-esp-elf-gdb/bin/xtensa-esp32s3-elf-gdb"
 
 
@@ -51,7 +52,7 @@ class Emulateur:
         self._flash.write_bytes(b"\xff" * TAILLE_FLASH)
         self._console = self._flash.with_suffix(".console")
         self._qemu = None
-        self._bus = None
+        self._bus = self._usb = None
         if not vierge:
             self.installer()
 
@@ -100,11 +101,35 @@ class Emulateur:
     def allumer(self) -> None:
         """Démarre la carte et attend que la porte tourne."""
         self._console.write_text("")
-        self._lancer("-serial", f"file:construit/{self._console.name}",
+        # « wait=on » : la carte ne démarre qu’une fois son port USB écouté, et il le reste :
+        # sans personne au bout, QEMU jette ce qu’elle y écrit.
+        self._lancer("-serial", f"tcp:0.0.0.0:{_PORT_USB},server=on,wait=on",
                      "-serial", f"tcp:0.0.0.0:{_PORT_BUS},server=on,wait=off",
                      "-gdb", f"tcp:127.0.0.1:{_PORT_GDB}")
+        self._usb = _CableUsb(self._ecouter(_PORT_USB), self._console)
         self.attendre("la porte tourne", 90)
         self._bus = socket.create_connection(("127.0.0.1", self._port_publie()), timeout=5)
+
+    @property
+    def port_usb(self) -> int:
+        """Le port TCP du port série de la prise USB, programme en marche."""
+        return self._usb.port
+
+    def _ecouter(self, port_interne: int) -> socket.socket:
+        """Une connexion à ce port, dès que QEMU l’a vraiment acceptée : Docker répond avant lui."""
+        fin = time.monotonic() + 90
+        while True:
+            assert self._qemu.poll() is None, "l’émulateur s’est arrêté"
+            assert time.monotonic() < fin, "l’émulateur n’écoute pas"
+            try:
+                prise = socket.create_connection(("127.0.0.1", self._port_publie(port_interne)), timeout=10)
+                if prise.recv(1, socket.MSG_PEEK):
+                    prise.settimeout(None)
+                    return prise
+                prise.close()
+            except (OSError, ValueError, subprocess.CalledProcessError):
+                pass
+            time.sleep(0.2)
 
     def attendre_une_installation(self) -> int:
         """Démarre la puce prête à recevoir un programme, comme le fait le câble USB, et
@@ -129,11 +154,11 @@ class Emulateur:
         self._qemu = subprocess.Popen(
             _idf(["qemu-system-xtensa", "-nographic", "-monitor", "none", "-machine", "esp32s3",
                   "-drive", f"file=construit/{self._flash.name},if=mtd,format=raw", *options],
-                 f"--name {self._nom} --publish 127.0.0.1::{_PORT_BUS}"),
+                 f"--name {self._nom} --publish 127.0.0.1::{_PORT_BUS} --publish 127.0.0.1::{_PORT_USB}"),
             stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL)
 
-    def _port_publie(self) -> int:
-        port = subprocess.run(["docker", "port", self._nom, str(_PORT_BUS)],
+    def _port_publie(self, port_interne: int = _PORT_BUS) -> int:
+        port = subprocess.run(["docker", "port", self._nom, str(port_interne)],
                               check=True, capture_output=True, text=True).stdout
         return int(port.split(":")[-1])
 
@@ -142,10 +167,12 @@ class Emulateur:
             return
         if self._bus:
             self._bus.close()
+        if self._usb:
+            self._usb.fermer()
         # « stop », pas « kill » : QEMU finit d’écrire la mémoire flash.
         subprocess.run(["docker", "stop", self._nom], capture_output=True)
         self._qemu.wait(30)
-        self._qemu = self._bus = None
+        self._qemu = self._bus = self._usb = None
 
     def attendre(self, motif: str, delai_s: float, fois: int = 1) -> None:
         """Attend que la console ait écrit ce motif, ce nombre de fois depuis l’allumage."""
@@ -176,6 +203,51 @@ class Emulateur:
             ["docker", "exec", self._nom, "bash", "-c", f"{_GDB} -q -batch {' '.join(options)} construit/thyra.elf"],
             capture_output=True, text=True, timeout=90)
         return resultat.stdout + resultat.stderr
+
+
+class _CableUsb:
+    """Le port série de la prise USB : recopie dans un fichier ce que la carte y écrit, et laisse
+    un programme à la fois s’y brancher, sur un port TCP."""
+
+    def __init__(self, carte: socket.socket, console: Path):
+        self._carte = carte
+        self._serveur = socket.create_server(("127.0.0.1", 0))
+        self.port = self._serveur.getsockname()[1]
+        self._branche: socket.socket | None = None
+        threading.Thread(target=self._recopier, args=(console,), daemon=True).start()
+        threading.Thread(target=self._servir, daemon=True).start()
+
+    def fermer(self) -> None:
+        self._serveur.close()
+        self._carte.close()
+
+    def _recopier(self, console: Path) -> None:
+        with open(console, "ab", buffering=0) as f:
+            try:
+                while octets := self._carte.recv(4096):
+                    f.write(octets)
+                    if branche := self._branche:
+                        try:
+                            branche.sendall(octets)
+                        except OSError:
+                            pass  # il vient de se débrancher
+            except OSError:
+                pass  # la carte s’éteint
+
+    def _servir(self) -> None:
+        while True:
+            try:
+                prise, _ = self._serveur.accept()
+            except OSError:
+                return  # fermé
+            with prise:
+                self._branche = prise
+                try:
+                    while octets := prise.recv(4096):
+                        self._carte.sendall(octets)
+                except OSError:
+                    pass
+                self._branche = None
 
 
 def _entre_quotes(texte: str) -> str:

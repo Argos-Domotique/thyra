@@ -14,6 +14,7 @@ Le programme de la carte. Il a deux parties ([ADR 0006](../docs/adr/0006-decisio
 | `decisions/reglages.*` | Les réglages : valeurs d’usine, bornes, choix qui exigent des coordonnées. Les mêmes refus pour tous les chemins. |
 | `decisions/memoire.*` | La forme de la mémoire permanente : ce qu’un autre programme, plus ancien ou plus récent, sait y relire. |
 | `decisions/modbus.*` | Les réponses Modbus RTU : fonctions 03, 04, 05, 06 et 16, exceptions. |
+| `decisions/usb.*` | Le réglage par USB : les mêmes demandes Modbus, une par ligne de texte. |
 | `seuils.py` | **Le seul endroit des seuils** d’obstacle et de blocage (courant, vitesse, durées), tirés de `electronique/moteur.py`. **Provisoires** : à calibrer à `essai-porte`. |
 | `decisions/seuils.h` | **Généré** depuis `seuils.py` par `generer.py`. Ne pas retoucher ; la CI refuse un écart. |
 | `decisions/contrat.h` | **Généré** depuis `api/contrat.yaml` par `generer.py` : adresses, bornes, valeurs d’usine et codes. Ne pas retoucher ; la CI refuse un écart. |
@@ -167,6 +168,16 @@ Endormie, elle ne répond pas en Modbus et sa LED est éteinte. Elle garde ses d
 
 Une écriture de plusieurs registres est acceptée ou refusée en entier. Une trame au CRC faux, ou adressée à une autre porte, reste sans réponse ; la diffusion (adresse 0) aussi.
 
+## Réglage par USB
+
+La page du site règle la porte par le port série de sa prise USB (UART0, 115 200 bauds, 8N1), où la carte écrit aussi son journal. Son dialogue est dans `docs-site/src/components/dialogueUsb.mjs`.
+
+- **Modbus ASCII** : `:`, des chiffres hexadécimaux majuscules, une somme LRC, une fin de ligne. Une réponse peut suivre un morceau du journal : la chercher à partir de son `:`.
+- **Adresse 248**, quelle que soit celle de la porte sur son bus.
+- Fonctions 03, 04, 06 et 16, avec les refus du tableau ci-dessus. **Les commandes sont refusées** (exception 01) : ce chemin règle la porte, il ne la fait pas bouger sur ordre.
+- Y parler ne fait pas connaître de contrôleur, et ne remplace pas celui qui se tait.
+- Endormie, la porte ne répond pas.
+
 ## Le programme de la carte
 
 Il se compile avec **Docker seul**, dans l’image officielle d’ESP-IDF, version figée dans `esp32/idf.sh` :
@@ -187,6 +198,7 @@ L’image prend environ 13 Go, une fois. Le résultat est dans `programme/esp32/
 | `main/sommeil.*`, `main/reprise.h` | Le sommeil profond et ses réveils ; ce que la carte garde en dormant, que la porte simulée emploie aussi. |
 | `main/i2c.*` | Le bus que l’INA219 et l’horloge se partagent. |
 | `main/bus.*` | Le RS-485 : 19 200 bauds, 8E1, une trame finit au silence. |
+| `main/port_usb.*` | Le port série de la prise USB : le réglage, au milieu du journal. |
 | `main/permanente.*` | La mémoire permanente, dans sa partition (`partitions.csv`) : réécrire le programme ne la touche pas. |
 | `main/conversions.h` | Les calculs des pilotes, essayés sur l’ordinateur. |
 | `main/broches.h`, `main/montage.h` | **Générés**. Ne pas retoucher ; la CI refuse un écart. |
@@ -237,3 +249,5 @@ Puis `/t`, ou `cd programme && .venv/bin/python -m pytest`. La CI (`.github/work
 `tests/test_emulateur.py` démarre le programme de la carte dans l’émulateur : Docker, et `programme/esp32/compiler.sh` relancé après chaque changement, sinon ces essais sont sautés. La CI compile, puis les exige.
 
 `tests/test_installation.py` installe le programme dans la puce émulée avec le code même de la page du site. Il lui faut en plus Node et `npm ci` dans `docs-site/`.
+
+`tests/test_dialogue_usb.py` règle la porte simulée avec le code de cette page ; il lui faut Node. `tests/test_page_reglage.py` le refait sur la page elle-même, dans un navigateur, et y cherche la position dans les requêtes et les stockages : `npm ci`, `npm run build` et `npx playwright install chromium` dans `docs-site/`. La CI ne le lance pas.
