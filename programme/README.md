@@ -19,7 +19,7 @@ Le programme de la carte. Il a deux parties ([ADR 0006](../docs/adr/0006-decisio
 | `decisions/seuils.h` | **Généré** depuis `seuils.py` par `generer.py`. Ne pas retoucher ; la CI refuse un écart. |
 | `decisions/contrat.h` | **Généré** depuis `api/contrat.yaml` par `generer.py` : adresses, bornes, valeurs d’usine et codes. Ne pas retoucher ; la CI refuse un écart. |
 | `esp32/` | Le programme de la carte : pilotes (`main/`), partitions, réglages d’ESP-IDF, compilation et émulateur. Voir [Le programme de la carte](#le-programme-de-la-carte). |
-| `simulee/` | La porte simulée : mécanique et composants imités (`porte_simulee.cpp`), compilation (`construction.py`), accès depuis Python (`porte.py`), port série virtuel (`port_serie.py`), page locale (`page.py`, `page.html`) et banc d’essai que le port et la page se partagent (`banc.py`). |
+| `simulee/` | La porte simulée : mécanique et composants imités (`porte_simulee.cpp`), compilation (`construction.py`), accès depuis Python (`porte.py`), port série virtuel (`port_serie.py`), page locale (`page.py`, `page.html`), banc d’essai que le port et la page se partagent (`banc.py`), et les calculs des pilotes de la carte rendus essayables depuis Python (`conversions.cpp`, `conversions.py`). |
 | `lancer.py` | Lance une porte simulée, sa page locale et son port série virtuel. |
 
 ## Lancer la porte simulée

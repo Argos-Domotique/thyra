@@ -305,6 +305,19 @@ def test_une_porte_neuve_ne_bouge_pas_d_elle_meme():
         assert ouverte(porte)
 
 
+def test_une_porte_qui_vient_d_oublier_sa_course_ne_bouge_pas_d_elle_meme(porte):
+    """L’oubli rend la porte sans contrôleur, mais aussi sans course : elle ne ferme pas seule."""
+    c = Controleur(porte)
+    c.ecrire("perte_contact_fermer", TOUT_DE_SUITE)
+    c.commander("ouvrir")
+    porte.avancer(COURSE_S)
+    position = porte.position_mm
+    porte.appuyer(OUBLI_S)
+    porte.avancer(COURSE_S)
+    assert c.lire("defauts") == A_APPRENDRE
+    assert porte.position_mm == position
+
+
 def test_un_obstacle_suit_les_memes_regles_que_sur_commande(perdre):
     with a_paris(NUIT) as porte:
         porte.poser_obstacle(150)

@@ -146,6 +146,8 @@ bool Porte::commander(Commande commande) {
 
 bool Porte::demarrer(Moteur sens, Auteur auteur) {
     if ((defauts_ & INTERDISENT_DE_BOUGER) != 0) return false;
+    // Les défauts datent du tour précédent : un oubli ou un débrayage de ce tour-ci interdit déjà de bouger.
+    if (!memoire_.course || entrees_.debrayee) return false;
     a_faire_ = Moteur::arret;
     // Une commande « fermer » fait sienne une fermeture décidée par la porte ; jamais l’inverse.
     if (auteur == Auteur::quelqu_un) {
