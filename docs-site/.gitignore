@@ -4,3 +4,5 @@ build
 .cache-loader
 # Compteurs générés en CI (Deploy docs)
 static/stats/
+# Programme de la dernière Release (scripts/recuperer-programme.mjs)
+static/programme/

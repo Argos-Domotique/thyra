@@ -26945,7 +26945,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 184 0 R >>
 endobj
 184 0 obj
-<< /Length 58684 >>
+<< /Length 59801 >>
 stream
 0 g 0 G 1 J 1 j
 q 0.85 0.28 0.06 rg BT /F2 18.43 Tf 1 0 0 1 34.02 789.45 Tm (20) Tj ET Q
@@ -26965,14 +26965,35 @@ q
 Q
 q 0 0 0 rg BT /F2 9.07 Tf 1 0 0 1 38.75 420.66 Tm (1.) Tj ET Q
 q
-0 0 0 rg BT 1 0 0 1 51.02 420.66 Tm /F1 9.07 Tf (Engrènement \(pignon et crémaillère sous le capot\) : commander une ouverture puis une fermeture. Le pignon \(module 1, 20) Tj ET
+0 0 0 rg BT 1 0 0 1 51.02 420.66 Tm /F1 9.07 Tf (Engrènement \(pignon et crémaillère sous le capot\) : il se vérifie porte en marche. La LED est rouge : la porte ne connaît pas) Tj ET
 Q
 q
-0 0 0 rg BT 1 0 0 1 51.02 408.47 Tm /F1 9.07 Tf (dents\) entre dans les dents de la crémaillère sur toute leur hauteur, sans point dur sur la course.) Tj ET
+0 0 0 rg BT 1 0 0 1 51.02 408.47 Tm /F1 9.07 Tf (encore sa course. Dégager le passage ; un appui court sur le bouton la lui apprend, par un aller-retour lent, puis la LED passe) Tj ET
 Q
-q 0 0 0 rg BT /F2 9.07 Tf 1 0 0 1 38.75 396.28 Tm (2.) Tj ET Q
 q
-0 0 0 rg BT 1 0 0 1 51.02 396.28 Tm /F1 9.07 Tf (Aux deux bouts de la course, la crémaillère dépasse l’axe du pignon d’au moins 15 mm.) Tj ET
+0 0 0 rg BT 1 0 0 1 51.02 396.28 Tm /F1 9.07 Tf (au vert. LED éteinte : l’ESP32 n’a pas son programme \(page « Installer et régler le programme » du site\).) Tj ET
+Q
+q 0 0 0 rg BT /F2 9.07 Tf 1 0 0 1 38.75 384.09 Tm (2.) Tj ET Q
+q
+0 0 0 rg BT 1 0 0 1 51.02 384.09 Tm /F1 9.07 Tf (Si la porte s’arrête en route, LED rouge : régler les capteurs \(sous-étape suivante\), puis un appui de 2 à 10 s efface le défaut et) Tj ET
+Q
+q
+0 0 0 rg BT 1 0 0 1 51.02 371.91 Tm /F1 9.07 Tf (un appui court recommence.) Tj ET
+Q
+q 0 0 0 rg BT /F2 9.07 Tf 1 0 0 1 38.75 359.72 Tm (3.) Tj ET Q
+q
+0 0 0 rg BT 1 0 0 1 51.02 359.72 Tm /F1 9.07 Tf (Ouvrir puis fermer la porte, d’un appui court chaque fois. Le pignon \(module 1, 20 dents\) entre dans les dents de la crémaillère) Tj ET
+Q
+q
+0 0 0 rg BT 1 0 0 1 51.02 347.53 Tm /F1 9.07 Tf (sur toute leur hauteur, sans point dur sur la course.) Tj ET
+Q
+q 0 0 0 rg BT /F2 9.07 Tf 1 0 0 1 38.75 335.34 Tm (4.) Tj ET Q
+q
+0 0 0 rg BT 1 0 0 1 51.02 335.34 Tm /F1 9.07 Tf (Aux deux bouts de la course, la crémaillère dépasse l’axe du pignon d’au moins 15 mm.) Tj ET
+Q
+q 0 0 0 rg BT /F2 9.07 Tf 1 0 0 1 38.75 323.15 Tm (5.) Tj ET Q
+q
+0 0 0 rg BT 1 0 0 1 51.02 323.15 Tm /F1 9.07 Tf (La suite \(bouton, LED, défauts, réglages\) : page « Utiliser la porte » du site.) Tj ET
 Q
 0.57 w 0.75 G [] 0 d 34.02 45.35 m 561.26 45.35 l S
 q 0.29 0.31 0.34 rg BT /F1 7.37 Tf 1 0 0 1 34.02 34.02 Tm (Thyra · notice de montage · porte 400 × 500) Tj ET Q
@@ -27204,10 +27225,10 @@ xref
 0005710263 00000 n 
 0005729377 00000 n 
 0005729523 00000 n 
-0005788261 00000 n 
-0005788407 00000 n 
+0005789378 00000 n 
+0005789524 00000 n 
 trailer
 << /Size 187 /Root 1 0 R >>
 startxref
-5810039
+5811156
 %%EOF

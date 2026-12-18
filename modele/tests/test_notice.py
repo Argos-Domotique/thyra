@@ -187,6 +187,10 @@ def test_les_reglages_au_premier_essai_sont_la_derniere_etape(nom):
             assert valeur in texte, (reglage, valeur)
     assert consignes[0].startswith("Adresse Modbus")  # couvercle encore ouvert
     assert "Fermer le couvercle" in consignes[1]
+    # Neuve, la porte refuse d’ouvrir : elle apprend sa course d’abord (ticket #53).
+    marche = next(c for c in consignes if c.startswith("Engrènement"))
+    assert marche.index("aller-retour lent") < marche.index("Ouvrir puis fermer la porte")
+    assert "page « Utiliser la porte » du site" in marche
     texte = " ".join(c for e in contenu["etapes"] for se in e["sous_etapes"] for c in se["consignes"])
     assert "{" not in texte and "Réglages au premier essai" not in texte
     assert "Avant le montage" not in texte  # le bloc a quitté la page

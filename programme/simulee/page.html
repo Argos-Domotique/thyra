@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Porte simulée — Thyra</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    color-scheme: light dark;
+    --fond: light-dark(#f4f1ec, #1c1a18);
+    --carte: light-dark(#fffdfa, #272421);
+    --texte: light-dark(#2b2622, #ece6df);
+    --discret: light-dark(#6b625a, #a89e94);
+    --trait: light-dark(#d9d1c7, #443e38);
+    --accent: light-dark(#b03f33, #dd8d84);
+    --mur: light-dark(#cfc5b8, #4a433c);
+    --dehors: light-dark(#a9c08f, #3b4a33);
+    --vantail: light-dark(#e9e6e1, #b9b3ab);
+    --metal: light-dark(#8d8780, #77716a);
+    --verte: #2fa84f;
+    --rouge: #d8342a;
+    --orange: #ee8a12;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fond); color: var(--texte); font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 72rem; margin: 0 auto; padding: 1.25rem; display: grid; gap: 1rem; }
+  h1 { font-size: 1.4rem; margin: 0; }
+  h2 { font-size: 1rem; margin: 0 0 .6rem; }
+  p { margin: 0; }
+  .discret { color: var(--discret); font-size: .875rem; }
+  section { background: var(--carte); border: 1px solid var(--trait); border-radius: .6rem; padding: 1rem; min-width: 0; }
+  .vue { display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 3fr) minmax(15rem, 2fr); }
+  .gestes { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+  @media (max-width: 45rem) { .vue { grid-template-columns: minmax(0, 1fr); } }
+  svg { width: 100%; height: auto; display: block; border-radius: .4rem; }
+  #vantail { transition: transform .1s linear; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: .35rem 1rem; margin: .75rem 0 0; }
+  dt { color: var(--discret); }
+  dd { margin: 0; font-variant-numeric: tabular-nums; }
+  #etat { font-size: 1.9rem; font-weight: 650; line-height: 1.2; }
+  #defauts { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .5rem; }
+  #defauts li { border-left: 3px solid var(--accent); padding-left: .6rem; }
+  .rangee { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  .rangee + .rangee, .rangee + p, p + .rangee { margin-top: .6rem; }
+  button, input, select { font: inherit; color: inherit; }
+  button { background: transparent; border: 1px solid var(--metal); border-radius: .4rem; padding: .4rem .8rem; cursor: pointer; }
+  button:hover { border-color: var(--accent); color: var(--accent); }
+  button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--carte); }
+  input:not([type=range], [type=checkbox]), select { background: var(--fond); border: 1px solid var(--trait); border-radius: .4rem; padding: .35rem .5rem; width: 100%; }
+  input[type=range] { flex: 1 1 10rem; accent-color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  form { display: grid; gap: .75rem 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); align-items: end; }
+  label { display: grid; gap: .2rem; font-size: .9rem; }
+  label.case { display: flex; align-items: center; gap: .5rem; padding: .4rem 0; }
+  #message { position: sticky; top: 0; z-index: 1; background: var(--accent); color: var(--carte); padding: .6rem 1rem; border-radius: .4rem; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Porte simulée</h1>
+    <p class="discret">Les décisions sont celles du programme de la carte ; la mécanique est imitée. Rien n’a encore été essayé sur une vraie porte.</p>
+  </header>
+
+  <p id="message" role="alert" hidden></p>
+
+  <section class="vue">
+    <svg id="scene" role="img" aria-label="La porte, vue du côté protégé">
+      <g id="miroir">
+        <rect id="mur" fill="var(--mur)"/>
+        <rect id="passage" fill="var(--dehors)"/>
+        <rect id="rail" fill="var(--metal)"/>
+        <g id="vantail">
+          <rect id="plaque" fill="var(--vantail)" stroke="var(--metal)" stroke-width="3"/>
+          <rect id="cremaillere" fill="var(--metal)"/>
+        </g>
+        <rect id="obstacle" fill="var(--accent)" rx="6" hidden/>
+        <g id="boitier">
+          <rect width="120" height="80" rx="8" fill="var(--carte)" stroke="var(--metal)" stroke-width="3"/>
+          <circle id="led" cx="60" cy="40" r="17" stroke="var(--metal)" stroke-width="3"/>
+        </g>
+      </g>
+    </svg>
+    <div>
+      <p id="etat" aria-live="polite">…</p>
+      <p id="sommeil" class="discret" hidden>Endormie sur sa réserve : elle ne répond plus en Modbus. L’état affiché est celui d’avant son sommeil.</p>
+      <ul id="defauts"></ul>
+      <dl>
+        <dt>LED</dt><dd id="led-texte"></dd>
+        <dt>Vantail</dt><dd id="position"></dd>
+        <dt>Heure simulée</dt><dd id="heure"></dd>
+        <dt>Horloge de la porte</dt><dd id="horloge"></dd>
+        <dt>Porte</dt><dd id="modele"></dd>
+      </dl>
+    </div>
+  </section>
+
+  <div class="gestes">
+    <section>
+      <h2>Bouton de la porte</h2>
+      <div class="rangee">
+        <button data-geste='{"geste":"bouton","appui":"court"}'>Appui court</button>
+        <button data-geste='{"geste":"bouton","appui":"long"}'>Appui long</button>
+        <button data-geste='{"geste":"bouton","appui":"dix_secondes"}'>Appui de 10 s</button>
+      </div>
+      <p class="discret">Court : ouvre, ferme ou arrête ; sur une porte à apprendre, lance l’apprentissage. Long : acquitte. 10 s : oublie la course et le contrôleur. Le temps de l’appui passe d’un coup.</p>
+    </section>
+
+    <section>
+      <h2>Avancer l’heure</h2>
+      <div class="rangee">
+        <button data-geste='{"geste":"avancer","duree_s":60}'>+ 1 min</button>
+        <button data-geste='{"geste":"avancer","duree_s":600}'>+ 10 min</button>
+        <button data-geste='{"geste":"avancer","duree_s":3600}'>+ 1 h</button>
+        <button data-geste='{"geste":"avancer","duree_s":21600}'>+ 6 h</button>
+        <button data-geste='{"geste":"avancer","duree_s":86400}'>+ 1 jour</button>
+      </div>
+      <p class="discret">La porte vit tout ce temps en un instant. Un contrôleur branché n’a pas pu lui parler pendant ce saut : elle peut le croire perdu.</p>
+    </section>
+
+    <section>
+      <h2>Obstacle</h2>
+      <div class="rangee">
+        <input type="range" id="obstacle-ou" min="10" step="5" aria-label="Place de l’obstacle">
+        <output id="obstacle-mm"></output>
+      </div>
+      <div class="rangee">
+        <button id="obstacle-mettre">Mettre l’obstacle</button>
+        <button id="obstacle-retirer" data-geste='{"geste":"obstacle","position_mm":null}'>Le retirer</button>
+      </div>
+      <p class="discret">La place se compte depuis la porte fermée. Devant un vantail ouvert, il gêne la fermeture ; derrière un vantail fermé, l’ouverture.</p>
+    </section>
+
+    <section>
+      <h2>Blocage et levier</h2>
+      <div class="rangee">
+        <button data-bascule="bloquer" data-capteur="ouverte">Bloquer avant « ouverte »</button>
+        <button data-bascule="bloquer" data-capteur="fermee">Bloquer avant « fermée »</button>
+        <button data-bascule="debrayer">Débrayer</button>
+      </div>
+      <p class="discret">Bloquée, la porte finit sa course sans que le capteur voie le vantail. Débrayée, son pignon tourne à vide.</p>
+    </section>
+
+    <section>
+      <h2>Courant et horloge</h2>
+      <div class="rangee">
+        <button data-bascule="couper">Couper le 12 V</button>
+        <button data-geste='{"geste":"vider_la_pile"}'>Vider la pile de l’horloge</button>
+        <button data-geste='{"geste":"mettre_a_l_heure"}'>Remettre l’horloge à l’heure</button>
+      </div>
+      <p class="discret">« Heure inconnue » n’apparaît que si un réglage utilise le soleil.</p>
+    </section>
+
+    <section>
+      <h2>Changer de porte</h2>
+      <form id="changer">
+        <label>Passage <select name="taille"></select></label>
+        <label>Côté de rangement
+          <select name="rangement"><option value="droite">Droite</option><option value="gauche">Gauche</option></select></label>
+        <label class="case"><input type="checkbox" name="neuve"> Neuve, à apprendre</label>
+        <button>Installer cette porte</button>
+      </form>
+      <p class="discret">Elle part fermée, avec ses réglages d’usine.</p>
+    </section>
+  </div>
+
+  <section>
+    <h2>Réglages de la porte</h2>
+    <form id="reglages"><button>Écrire les réglages</button></form>
+    <p class="discret" style="margin-top:.6rem">La position reste sur cet ordinateur et s’oublie quand la porte simulée s’arrête.</p>
+  </section>
+</main>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const SVG_MM = { recouvrement: 32, marge: 70, bloc: 45 };
+let description, vue, largeurDessinee;
+
+async function demander(chemin, corps) {
+  const reponse = await fetch(chemin, corps && { method: "POST", body: JSON.stringify(corps) });
+  const contenu = await reponse.json();
+  if (!reponse.ok) throw new Error(contenu.refus);
+  return contenu;
+}
+
+function dire(message) {
+  $("message").textContent = message ?? "";
+  $("message").hidden = !message;
+}
+
+// Vrai si la porte a accepté.
+async function agir(demande) {
+  try {
+    montrer(await demander("gestes", demande));
+    dire();
+    return true;
+  } catch (erreur) {
+    dire(erreur instanceof TypeError ? "La porte simulée ne répond plus." : `Refusé : ${erreur.message}.`);
+    return false;
+  }
+}
+
+function placer(id, x, y, width, height) {
+  for (const [nom, valeur] of Object.entries({ x, y, width, height })) $(id).setAttribute(nom, valeur);
+}
+
+// En millimètres, rangée à droite ; l’autre côté est son reflet.
+function dessiner({ largeur_mm: l, hauteur_mm: h, course_mm: course, rangement }) {
+  const { recouvrement, marge } = SVG_MM;
+  const gauche = -recouvrement - marge, droite = l + 10 + course + marge, haut = -190;
+  $("scene").setAttribute("viewBox", `${gauche} ${haut} ${droite - gauche} ${h + 60 - haut}`);
+  $("miroir").setAttribute("transform", rangement === "gauche" ? `translate(${gauche + droite} 0) scale(-1 1)` : "");
+  placer("mur", gauche, haut, droite - gauche, h + 60 - haut);
+  placer("passage", 0, 0, l, h);
+  placer("rail", -recouvrement - 20, -38, course + l + recouvrement + 50, 12);
+  placer("plaque", -recouvrement, -20, l + 10 + recouvrement, h + 30);
+  placer("cremaillere", -recouvrement, -26, l + 10 + recouvrement, 10);
+  $("boitier").setAttribute("transform", `translate(${l + 30} -150)`);
+  $("obstacle-ou").max = course - 10;
+  $("obstacle-ou").value = Math.round(l / 2);
+  $("obstacle-ou").dispatchEvent(new Event("input"));
+}
+
+function dessinerObstacle(obstacle, porte) {
+  $("obstacle").toggleAttribute("hidden", !obstacle);
+  if (!obstacle) return;
+  const bord = obstacle.retient === "fermeture"
+    ? obstacle.position_mm - SVG_MM.recouvrement - SVG_MM.bloc
+    : obstacle.position_mm + porte.largeur_mm + 10;
+  placer("obstacle", bord, porte.hauteur_mm - 90, SVG_MM.bloc, 90);
+}
+
+const heure = (utc) => new Date(utc * 1000).toLocaleString("fr-FR", { dateStyle: "medium", timeStyle: "medium" });
+const ecrire = (id, texte) => { if ($(id).textContent !== texte) $(id).textContent = texte; };
+
+// Un clignotement passe par « éteinte » : il se voit sur les dernières lectures.
+const lueurs = [];
+function nommerLaLed(led) {
+  const maintenant = performance.now();
+  lueurs.push([maintenant, led]);
+  while (lueurs[0][0] < maintenant - 1300) lueurs.shift();
+  const allumee = lueurs.findLast(([, l]) => l !== "eteinte")?.[1];
+  if (!allumee) return "Éteinte";
+  const nom = allumee[0].toUpperCase() + allumee.slice(1);
+  return lueurs.some(([, l]) => l === "eteinte") ? `${nom}, clignote` : nom;
+}
+
+function montrer(nouvelle) {
+  vue = nouvelle;
+  const { porte } = vue;
+  const dessin = porte.taille + porte.rangement;
+  if (dessin !== largeurDessinee) { dessiner(porte); largeurDessinee = dessin; }
+  $("vantail").style.transform = `translateX(${vue.position_mm}px)`;
+  dessinerObstacle(vue.obstacle, porte);
+  $("led").setAttribute("fill", vue.led === "eteinte" ? "var(--fond)" : `var(--${vue.led})`);
+
+  ecrire("etat", description.contrat.etat_principal.valeurs.find((v) => v.nom === vue.etat).titre);
+  $("sommeil").hidden = !vue.endormie;
+  const actifs = vue.defauts.join();
+  if ($("defauts").dataset.actifs !== actifs) {
+    $("defauts").dataset.actifs = actifs;
+    $("defauts").replaceChildren(...description.contrat.defauts.filter((d) => vue.defauts.includes(d.nom)).map((d) => {
+      const ligne = document.createElement("li"), nom = document.createElement("strong"), detail = document.createElement("p");
+      nom.textContent = d.titre + (d.verrouille ? " — à acquitter" : "");
+      detail.textContent = d.description;
+      detail.className = "discret";
+      ligne.append(nom, detail);
+      return ligne;
+    }));
+  }
+  ecrire("led-texte", nommerLaLed(vue.led));
+  ecrire("position", `ouvert de ${Math.round(vue.position_mm)} mm sur ${porte.course_mm}`);
+  ecrire("heure", heure(vue.heure_utc));
+  ecrire("horloge", vue.endormie ? "illisible, la porte dort" : heure(vue.horloge_utc));
+  ecrire("modele", `${porte.taille.replace("x", " × ")} mm, rangée à ${porte.rangement}`);
+
+  for (const bouton of document.querySelectorAll("[data-bascule]")) bouton.setAttribute("aria-pressed", enclenche(bouton));
+  for (const champ of $("reglages").querySelectorAll("[name]"))
+    if (!champ.dataset.modifie) champ.value = affichee(champ.name, vue.reglages[champ.name]);
+}
+
+const enclenche = ({ dataset: { bascule, capteur } }) =>
+  ({ bloquer: vue.bloques.includes(capteur), debrayer: vue.debrayee, couper: !vue.presence_12v })[bascule];
+
+// Les réglages voyagent tels que Modbus les porte (latitude en millionièmes de degré).
+const reglage = (nom) => description.contrat.reglages.find((r) => r.nom === nom);
+const absente = (nom) => description.registres.find((r) => r.nom === nom).absente;
+const affichee = (nom, valeur) => valeur === absente(nom) ? "" : String(valeur / 10 ** (reglage(nom).decimales ?? 0));
+const portee = (nom, texte) => texte === "" ? absente(nom) : Math.round(Number(texte) * 10 ** (reglage(nom).decimales ?? 0));
+
+function champDe(r) {
+  const choix = r.type === "booleen" ? [{ code: 0, titre: "Non" }, { code: 1, titre: "Oui" }] : r.valeurs;
+  const champ = document.createElement(choix ? "select" : "input");
+  if (choix) champ.append(...choix.map((c) => new Option(c.titre, c.code)));
+  else Object.assign(champ, { type: "number", min: r.min, max: r.max, step: 10 ** -(r.decimales ?? 0), required: !r.facultatif });
+  champ.name = r.nom;
+  champ.addEventListener("input", () => { champ.dataset.modifie = "oui"; });
+  const etiquette = document.createElement("label");
+  etiquette.title = r.description;
+  etiquette.append(r.titre + (r.unite ? ` (${r.unite})` : ""), champ);
+  return etiquette;
+}
+
+$("reglages").addEventListener("submit", async (evenement) => {
+  evenement.preventDefault();
+  const modifies = [...evenement.target.querySelectorAll("[data-modifie]")];
+  if (!modifies.length) return;
+  const reglages = Object.fromEntries(modifies.map((c) => [c.name, portee(c.name, c.value)]));
+  if (await agir({ geste: "regler", reglages })) for (const champ of modifies) delete champ.dataset.modifie;
+});
+
+$("changer").addEventListener("submit", async (evenement) => {
+  evenement.preventDefault();
+  const { taille, rangement, neuve } = evenement.target.elements;
+  if (await agir({ geste: "changer_de_porte", taille: taille.value, rangement: rangement.value, neuve: neuve.checked }))
+    for (const champ of $("reglages").querySelectorAll("[data-modifie]")) delete champ.dataset.modifie;
+});
+
+$("obstacle-ou").addEventListener("input", (e) => { $("obstacle-mm").textContent = `${e.target.value} mm`; });
+$("obstacle-mettre").addEventListener("click", () => agir({ geste: "obstacle", position_mm: Number($("obstacle-ou").value) }));
+for (const bouton of document.querySelectorAll("[data-geste]"))
+  bouton.addEventListener("click", () => agir(JSON.parse(bouton.dataset.geste)));
+for (const bouton of document.querySelectorAll("[data-bascule]"))
+  bouton.addEventListener("click", () => {
+    const oui = !enclenche(bouton);
+    agir({
+      bloquer: { geste: "bloquer", capteur: bouton.dataset.capteur, bloque: oui },
+      debrayer: { geste: "debrayer", debrayee: oui },
+      couper: { geste: "couper", coupe: oui },
+    }[bouton.dataset.bascule]);
+  });
+
+async function suivre() {
+  try {
+    montrer(await demander("etat"));
+    setTimeout(suivre, 100);
+  } catch {
+    dire("La porte simulée est arrêtée. Relancez la commande, puis ouvrez la nouvelle adresse.");
+  }
+}
+
+demander("description").then((d) => {
+  description = d;
+  $("changer").elements.taille.append(...d.tailles.map((t) => new Option(`${t.replace("x", " × ")} mm`, t)));
+  $("reglages").prepend(...d.contrat.reglages.filter((r) => !r.lecture_seule && r.nom !== "heure").map(champDe));
+  return demander("etat");
+}).then((v) => {
+  $("changer").elements.taille.value = v.porte.taille;
+  $("changer").elements.rangement.value = v.porte.rangement;
+  suivre();
+}).catch(() => dire("La page n’a pas pu se charger."));
+</script>
+</body>
+</html>

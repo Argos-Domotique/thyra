@@ -5,30 +5,11 @@ La porte automatique Thyra, conçue pour le poulailler [alektor](https://github.
 ## Déjà livré
 
 - **conception-porte** — Concevoir la porte ([#1](https://github.com/Argos-Domotique/thyra/issues/1), [spec](../../specs/conception-porte.md)) : les plans complets de la porte et son prix. Un modèle 3D paramétrique de porte à coulissement horizontal, en deux préréglages (350 × 450 et 400 × 500), avec ses plans A3, sa liste d’achat chiffrée, sa notice de montage illustrée et sa fiche d’intégration ; le schéma électronique et trois façons d’avoir les cartes (à la main, circuits nus à souder, commandées toutes faites) ; le contrat d’API, servi en Modbus RTU et en HTTP local. Aucune porte ni aucune carte n’a encore été construite. Sans Release.
+- **0.1.0** — Le programme de la porte (`firmware-porte`, [#41](https://github.com/Argos-Domotique/thyra/issues/41), [spec](../../specs/firmware-porte.md)) : le programme de la carte ESP32-S3. La porte apprend sa course au bouton, obéit au bouton et à un contrôleur en Modbus RTU (le HTTP sur Wi-Fi est retiré du contrat, ADR 0005), s’arrête et recule sur un obstacle, se dit bloquée d’après ses capteurs, ferme sur sa réserve en coupure de courant et, si on l’a réglée pour, suit le soleil sans contact ou sans contrôleur. Une porte simulée la fait voir et manipuler sur un ordinateur ; le site installe le programme et règle la porte par USB, et explique comment l’utiliser. Il n’a encore tourné que dans un émulateur, sur aucune vraie carte.
 
-## Prochaine : Le programme de la porte
+## Prochaine : Essai de la porte
 
 **État.** Ouvrable.
-
-**Nom.** `firmware-porte`
-
-**Type.** mineure
-
-**N° prévu.** **0.1.0**
-
-**Objectif.** La porte obéit à qui la commande : sa carte ouvre et ferme la porte sur demande par son API, s’arrête et recule sur un obstacle, signale une porte bloquée d’après ses capteurs de position, et se ferme seule la nuit si elle perd le contact avec le poulailler.
-
-**Bloquée par.**
-
-- **conception-porte** — la carte, les capteurs et le contrat d’API ne sont pas encore conçus.
-
-**Hors périmètre.**
-
-- Les règles du poulailler (soleil, alternance des parcs, confinement) → `portes-automatiques` d’alektor.
-
-## Ensuite : Essai de la porte
-
-**État.** Bloquée : il reste **firmware-porte**.
 
 **Nom.** `essai-porte`
 

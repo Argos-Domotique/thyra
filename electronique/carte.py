@@ -36,7 +36,7 @@ RAIL_3V3 = "3,3 V"           # régulateur de la DevKitC-1, tiré du 5 V
 class Consommation:
     """Courant annoncé (mA) sur un rail, par mode.
 
-    ``repos`` : 12 V présent, porte immobile, Wi-Fi allumé (pire cas) ;
+    ``repos`` : 12 V présent, porte immobile ;
     ``mouvement`` : vantail en course ; ``veille`` : sur réserve, la carte
     dort (sommeil profond de l’ESP32-S3) jusqu’à l’alarme de l’horloge.
     """
@@ -120,7 +120,7 @@ BROCHES_A_EVITER = {
 
 # Affectation des broches : GPIO → (réseau, usage). Les entrées qui réveillent
 # la carte endormie (alarme, retour du 12 V, bouton) sont sur GPIO0–21 (RTC),
-# les mesures analogiques sur l’ADC1 (l’ADC2 est pris par le Wi-Fi).
+# les mesures analogiques sur l’ADC1 (l’ADC2 est partagé avec le Wi-Fi, éteint).
 AFFECTATION_ESP32: dict[str, tuple[str, str]] = {
     "GPIO1": ("ALIM_PERIPH", "Coupe le 3,3 V du codeur et du RS-485 pendant la veille (actif bas)"),
     "GPIO2": ("PRESENCE_12V", "Détection de coupure du 12 V (ADC1, réveil au retour du courant)"),
@@ -156,10 +156,10 @@ def _esp32() -> Composant:
         cote = "gauche" if numero.startswith("J1") else "droite"
         broches.append(Broche(numero, nom, reseau, cote))
     return Composant(
-        "U1", "ESP32-S3 DevKitC-1", "Microcontrôleur : logique de la porte, Modbus, Wi-Fi (HTTP local)",
+        "U1", "ESP32-S3 DevKitC-1", "Microcontrôleur : logique de la porte, Modbus",
         "module", "ESP32-S3", tuple(broches), module=True,
         consommation=Consommation(RAIL_5V, 120, 120, 0.25,
-                                  "Wi-Fi allumé au repos (pire cas) ; sommeil profond en veille, "
+                                  "valeur majorée : compte le Wi-Fi allumé, alors qu’il reste éteint ; sommeil profond en veille, "
                                   "LED d’alimentation de la carte retirée"),
         note="retirer la LED d’alimentation, qui tirerait plus que toute la carte endormie")
 

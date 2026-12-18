@@ -651,11 +651,18 @@ ETAPES: list[Etape] = [
            "Si le levier ne redescend pas à fond, deux dents se touchent par la pointe : pousser le vantail de "
            "quelques millimètres."),
           montre=("Levier de débrayage",)),
-        S(("Engrènement (pignon et crémaillère sous le capot) : commander une ouverture puis une fermeture. Le pignon (module "
+        S(("Engrènement (pignon et crémaillère sous le capot) : il se vérifie porte en marche. La LED est rouge : la "
+           "porte ne connaît pas encore sa course. Dégager le passage ; un appui court sur le bouton la lui apprend, "
+           "par un aller-retour lent, puis la LED passe au vert. LED éteinte : l’ESP32 n’a pas son programme (page "
+           "« Installer et régler le programme » du site).",
+           "Si la porte s’arrête en route, LED rouge : régler les capteurs (sous-étape suivante), puis un appui de "
+           "2 à 10 s efface le défaut et un appui court recommence.",
+           "Ouvrir puis fermer la porte, d’un appui court chaque fois. Le pignon (module "
            "{module}, {dents_pignon} dents) entre dans les dents de la crémaillère sur toute leur "
            "hauteur, sans point dur sur la course.",
            "Aux deux bouts de la course, la crémaillère dépasse l’axe du pignon d’au moins "
-           "{marge_engrenement} mm."),
+           "{marge_engrenement} mm.",
+           "La suite (bouton, LED, défauts, réglages) : page « Utiliser la porte » du site."),
           montre=("Pignon", "Crémaillère")),
         S(("Aimants face aux capteurs (sous le U) : porte fermée, le capteur « fermée » bascule ; porte "
            "ouverte, le capteur « ouverte ». Sinon, rapprocher le capteur de l’aimant : "

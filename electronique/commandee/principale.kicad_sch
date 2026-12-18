@@ -13220,7 +13220,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Microcontrôleur : logique de la porte, Modbus, Wi-Fi (HTTP local)"
+		(property "Description" "Microcontrôleur : logique de la porte, Modbus"
 			(at 134.62 127 0)
 			(effects
 				(font

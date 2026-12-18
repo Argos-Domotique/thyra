@@ -10,10 +10,20 @@
 - **Débrayage** — sortir le pignon de la crémaillère par le levier pour manœuvrer le vantail à la main. On lève le levier et on le tient ; lâché, son ressort rengrène le pignon.
 - **Berceau** — la tôle qui porte le moteur et pivote sur la platine quand on débraye.
 - **État principal** — ce qu’on lit d’abord de la porte : ouverte, fermée, en mouvement ou alarme.
-- **Défaut** — le détail d’une alarme : bloquée, obstacle, débrayée, sur réserve, contact perdu. Un défaut verrouillé ne se lève que par « acquitter ».
+- **Défaut** — le détail d’une alarme : bloquée, obstacle, débrayée, sur réserve, contact perdu, à apprendre, heure inconnue. Un défaut verrouillé ne se lève que par « acquitter ».
 - **Réserve** — les supercondensateurs de la porte, qui lui permettent de fermer sans courant.
-- **Perte de contact** — aucune trame valide adressée à la porte depuis un délai réglable.
-- **Contrat** — `api/contrat.yaml`, la description indépendante du transport de ce que la porte expose ; ses formes Modbus et HTTP en sont générées.
+- **Contrôleur** — l’appareil relié au câble du bus qui commande la porte et lit son état ; la porte lui obéit, elle ne connaît pas ses règles.
+- **Porte autonome** — une porte à laquelle aucun contrôleur n’a jamais parlé : elle obéit au bouton et, si on l’a réglée pour, suit le soleil.
+- **Perte de contact** — aucune trame valide adressée à la porte depuis un délai réglable, alors qu’un contrôleur lui a déjà parlé. Une porte autonome n’est jamais en perte de contact.
+- **Sans contact** — l’état d’une porte en perte de contact ou autonome : ses réglages de perte de contact s’appliquent.
+- **Nuit** — pour la porte, du crépuscule civil (soleil à 6° sous l’horizon) au lever du jour suivant, décalages réglés compris.
+- **Coupure** — le 12 V manque : la porte est « sur réserve », et seul son réglage « en coupure » compte.
+- **Endormie** — l’état d’une porte sur réserve qui n’a rien à faire : elle ne répond plus et sa LED est éteinte, jusqu’au crépuscule, au retour du 12 V ou à un appui sur le bouton.
+- **Fermée d’elle-même** — fermée par une décision de la porte (coupure, soleil, perte de contact), pas par le bouton, le contrôleur ou la main ; elle seule rattrape une ouverture manquée.
+- **Apprentissage** — l’aller-retour lent, lancé au bouton, par lequel la porte retient le sens, la longueur et la durée normale de sa course.
+- **Programme** — ce qui tourne sur l’ESP32-S3 de la porte, le même pour toutes les portes.
+- **Porte simulée** — une porte sur ordinateur, qui fait tourner les décisions du programme, se manipule sur une page locale et répond en Modbus comme la vraie.
+- **Contrat** — `api/contrat.yaml`, la description indépendante du transport de ce que la porte expose ; sa forme Modbus en est générée.
 - **Table des registres** — `docs-site/static/api/registres-modbus.csv` : la forme Modbus RTU du contrat, générée par `api/generer.py`, une ligne par registre ou bobine.
 - **Compteur d’événements** — le nombre, sur 16 bits, des changements d’état principal et des apparitions ou disparitions de défaut ; il montre à un contrôleur qu’un événement est survenu entre deux interrogations.
 - **Fiche d’intégration** — le fichier JSON d’un préréglage qui donne à un intégrateur l’encombrement, les fixations, le câble, la masse, la consommation et le prix.

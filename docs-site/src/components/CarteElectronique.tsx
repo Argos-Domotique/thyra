@@ -168,7 +168,7 @@ export function Reserve(): ReactNode {
 export function Consommation12V(): ReactNode {
   const c = carte.consommation_12V;
   const lignes: [string, {puissance_W: number; courant_A: number}][] = [
-    ['Repos (réserve pleine, Wi-Fi allumé)', c.repos],
+    ['Repos (réserve pleine)', c.repos],
     ['Mouvement', c.mouvement],
     ['Recharge de la réserve (pic)', c.recharge],
   ];

@@ -28,6 +28,13 @@ COURANT_A_VIDE_A = 0.08
 COURANT_CALAGE_A = 1.0
 COUPLE_CALAGE_NM = 20 * 0.0980665  # 20 kg·cm
 
+# Codeur à effet Hall, sur l’arbre du moteur, avant le réducteur : 11 impulsions
+# par tour et par voie, deux voies, deux fronts chacune. Réducteur annoncé de
+# 1:576 à 1:600 selon les vendeurs du modèle à 10 tr/min (à mesurer).
+IMPULSIONS_CODEUR = 11
+REDUCTION = 600
+FRONTS_CODEUR_PAR_TOUR = IMPULSIONS_CODEUR * 4 * REDUCTION  # par tour de pignon
+
 # Plafond matériel de la force au bord du vantail, au calage (spec).
 FORCE_PLAFOND_N = 50
 

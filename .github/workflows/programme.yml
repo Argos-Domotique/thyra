@@ -1,0 +1,69 @@
+name: Programme
+
+# Lance les tests du programme de la carte (programme/tests) : ses décisions,
+# compilées pour l’ordinateur, face à une porte simulée, sans matériel. Puis
+# régénère les en-têtes tirés d’une autre source (contrat, seuils, broches du
+# schéma, montage) : échoue si l’un d’eux ne correspond plus.
+#
+# Le job « carte » compile le programme de l’ESP32-S3 dans l’image d’ESP-IDF et
+# le démarre dans l’émulateur.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: programme-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  programme:
+    name: programme
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Tests pytest
+        working-directory: programme
+        run: |
+          python -m pip install --quiet pyyaml pytest "pymodbus>=3.11,<4" pyserial
+          python -m pytest -q -p no:cacheprovider
+
+      - name: Régénérer les en-têtes (contrat, seuils, broches, montage)
+        run: |
+          python programme/generer.py
+          if ! git diff --exit-code -- programme; then
+            echo "::error::Un en-tête du programme ne correspond plus à sa source (api/contrat.yaml, programme/seuils.py, electronique/carte.py, moteur.py ou bilan.py) : lance « python3 programme/generer.py » et commite."
+            exit 1
+          fi
+
+  carte:
+    name: carte
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Compiler le programme de l’ESP32-S3
+        run: programme/esp32/compiler.sh
+
+      - name: Le démarrer dans l’émulateur
+        working-directory: programme
+        env:
+          EMULATEUR_EXIGE: "1"
+        run: |
+          python -m pip install --quiet pytest
+          python -m pytest -q -p no:cacheprovider tests/test_emulateur.py

@@ -1,0 +1,78 @@
+---
+sidebar_position: 9
+title: Installer et régler le programme
+---
+
+import InstallerProgramme from '@site/src/components/InstallerProgramme';
+import ReglerPorte from '@site/src/components/ReglerPorte';
+
+# Installer et régler le programme
+
+Le programme s’installe sur l’ESP32 de la porte par un câble USB, depuis cette page. Le plus simple est de le faire avant de l’enficher, à l’étape 14 de [la notice](./monter-la-porte).
+
+:::warning Jamais essayé sur une vraie porte
+
+Ce programme n’a jamais été essayé sur une vraie porte, ni sur une vraie carte : seulement sur ordinateur. Ne pas lui confier d’animaux. Au premier essai, rester à côté, la main sur le levier de débrayage.
+
+:::
+
+## Préparer la carte
+
+S’il est déjà enfiché, **couper le 12 V** puis **sortir l’ESP32 de ses deux supports** : seul sur la table, il ne peut pas faire bouger la porte. La réserve reste chargée ; ne rien toucher d’autre sur la carte.
+
+Relier l’ESP32 à l’ordinateur par un câble USB-C qui transporte les données, sur sa prise marquée **UART**.
+
+## Installer, ou mettre à jour
+
+Cliquer sur « Installer », puis choisir le port de la carte dans la fenêtre du navigateur. L’écriture prend moins d’une minute.
+
+<InstallerProgramme />
+
+Une **mise à jour** se fait de la même façon : la porte garde ses réglages et son apprentissage.
+
+Ensuite, débrancher le câble et enficher l’ESP32 dans ses supports, antenne au bord gauche, puis remettre le 12 V.
+
+<details>
+<summary>Aucun port dans la fenêtre</summary>
+
+- Le câble ne sert peut-être qu’à charger : en essayer un autre.
+- Le câble est peut-être sur l’autre prise de l’ESP32 : prendre celle marquée **UART**.
+- Sous Windows ou un ancien macOS, il manque peut-être le pilote de la puce USB de la carte : [CP210x, chez Silicon Labs](https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers).
+
+</details>
+
+<details>
+<summary>L’installation s’est arrêtée en route</summary>
+
+Recommencer suffit : une installation interrompue n’abîme pas la carte, et ne touche pas aux réglages.
+
+</details>
+
+## Régler la porte
+
+Lire son état, la mettre à l’heure et écrire ses réglages. Quels choix faire, et leur risque : [Utiliser la porte](./utiliser-la-porte#ce-que-la-porte-fait-seule).
+
+Ici, l’ESP32 est **dans ses supports** et la porte a son **12 V**.
+
+1. Ouvrir le boîtier. **Brancher l’USB seulement quand le 12 V est là**, sur la prise **UART** de l’ESP32.
+2. Cliquer sur « Lire la porte », puis choisir son port.
+3. À la fin, retirer le câble USB **avant** de couper le 12 V.
+
+:::caution La porte peut bouger
+
+Garder les mains loin du vantail. Selon les réglages et l’heure, elle peut se fermer dès qu’ils sont écrits. Brancher le câble peut aussi la redémarrer, donc l’arrêter en pleine course.
+
+:::
+
+<ReglerPorte />
+
+**La position ne quitte pas l’ordinateur**, sauf pour aller dans la porte.
+
+<details>
+<summary>La position, et le contrôleur</summary>
+
+- Le site n’envoie la position nulle part et ne la garde pas. Au centième de degré près, elle suffit pour le crépuscule.
+- Régler la porte ici ne compte pas comme un contrôleur : elle reste autonome, sans alarme « contact perdu ».
+- Un contrôleur peut écrire les mêmes réglages par [le contrat d’API](./contrat-api#les-réglages).
+
+</details>

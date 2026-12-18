@@ -1,0 +1,57 @@
+.etat {
+  font-size: 1.5rem;
+  font-weight: 650;
+}
+
+.defauts {
+  margin: 0.5rem 0 0;
+}
+
+.horloge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.horloge p {
+  margin: 0;
+}
+
+.reglages {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--thyra-bordure);
+}
+
+.reglages button {
+  justify-self: start;
+}
+
+.champ {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.champ label {
+  font-weight: 600;
+}
+
+.champ input,
+.champ select {
+  width: 100%;
+  max-width: 22rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-global-radius);
+  background: var(--thyra-fond);
+  color: inherit;
+  font: inherit;
+}
+
+.champ small {
+  color: var(--ifm-color-emphasis-700);
+}
